@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Bundle site
-        run: mkdir _site && cp -r index.html privacy.html style.css app.js fonts robots.txt sitemap.xml _site/
+        run: mkdir _site && cp -r index.html privacy.html style.css app.js fonts robots.txt sitemap.xml CNAME _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
