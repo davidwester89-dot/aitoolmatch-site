@@ -67,7 +67,7 @@ function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 function frame(screen, key) {
   const d = APPS[key];
   screen.innerHTML = `<div class="app"><i style="background:${d.color}"></i>${d.app}</div>
-    <div class="bub in"></div><div class="bub out" hidden></div><div class="meta">Gemaakt met AI · controleer voor gebruik</div>`;
+    <div class="bub in"></div><div class="bub out" hidden></div><div class="meta">Voorbeeld · gemaakt met AI</div>`;
 }
 
 async function play(screen, key) {
