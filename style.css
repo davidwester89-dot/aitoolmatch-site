@@ -150,3 +150,8 @@ footer a{color:var(--mut);text-decoration:none}
 .screen .bub.out::-webkit-scrollbar{display:none}
 .screen .meta{flex:0 0 auto;margin-top:0}
 @media(max-width:640px){.dock{gap:4px;padding:10px 8px}.dock a{width:58px;font-size:10px}.dock .ic{width:44px;height:44px;font-size:22px}}
+
+/* CTA verschijnt zodra de demo in beeld komt */
+.cta-reveal{opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease;background:var(--green)}
+.cta-reveal.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.cta-reveal{opacity:1;transform:none}}
