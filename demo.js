@@ -4,7 +4,7 @@
   const VB = {
     installateur: ["offerte", "Fam. Jansen, Heiloo. Hybride warmtepomp 5 kW plaatsen, 1 dag met 2 man. Thermostaat vervangen. Warmtepomp € 3.480, thermostaat € 210, uurtarief € 60."],
     aannemer: ["offerte", "Dhr. de Boer, Alkmaar. Uitbouw achterzijde 3x4 m, fundering, kozijnen met schuifpui, plat dak met bitumen. Doorlooptijd 4 weken. Schuifpui € 4.200."],
-    schoonmaak: ["offerte", "Kantoor Bakker Advies, 320 m², 2x per week, 8 werkplekken, 2 toiletten, pantry. Uurtarief € 34, norm 120 m² per uur."],
+    schoonmaak: ["offerte", "Kantoor Bakker Advies, 320 m², 2x per week schoonmaken: werkplekken, 2 toiletten en pantry. Per beurt 2,5 uur à € 34 excl. btw. Ramen 1x per maand € 85."],
     webshop: ["mail", "Hoi, ik heb vorige week een bank besteld (order 10482) maar nog niets gehoord over de levering. Kunnen jullie laten weten wanneer hij komt? Groet, Sanne"],
     horeca: ["mail", "Goedemiddag, wij willen op vrijdag 19 december met 24 collega's komen eten voor onze kerstborrel, rond 18:30. Hebben jullie een menu voor groepen en kan er iemand vegetarisch eten? Groet, Linda"],
     garage: ["tekst", "Volkswagen Golf 1.5 TSI Life, 2021, 48.000 km, benzine, automaat, adaptieve cruise control, Apple CarPlay, parkeersensoren voor en achter, dealeronderhouden, 1e eigenaar."],
@@ -35,7 +35,7 @@
     e.preventDefault();
     if (!ta.value.trim()) { const [m, t] = VB[STD[modus]]; ta.value = t; telBij(); laatste = STD[modus]; void m; }
     const invoer = ta.value.trim();
-    if (invoer.length < 15) {
+    if (invoer.length < 15 || invoer.split(/\s+/).length < 3) {
       hint.textContent = "Typ minimaal een korte zin, zoals \"badkamer verbouwen, 2 dagen, 1 man\". Of kies een voorbeeld hierboven.";
       hint.hidden = false; ta.classList.add("fout"); ta.focus(); return;
     }
@@ -45,7 +45,9 @@
       const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ modus, invoer, website: f.website.value }) });
       const d = await r.json().catch(() => ({}));
       if (r.ok && d.ok) meld(d.tekst);
-      else if (r.status === 429) meld("Je hebt de tool een paar keer gebruikt. Probeer het over een uur opnieuw, of vraag een demo met je eigen voorbeelden aan.");
+      else if (r.status === 422) meld("Deze demo maakt alleen offertes, antwoorden op klantmails en product- of woningteksten voor bedrijven. Probeer een voorbeeld uit je branche.");
+      else if (r.status === 400) meld("Typ een korte zin over het werk, de klantvraag of het product. Of kies een voorbeeld hierboven.");
+      else if (r.status === 429) meld("Je hebt de tool een paar keer gebruikt. Wil je meer zien? Vraag dan een gratis demo op maat aan, met je eigen voorbeelden.");
       else meld("De tool is even druk. Probeer het over een paar minuten opnieuw.");
       if (window.gtag) gtag("event", "demo_gebruikt", { modus, voorbeeld: laatste || "eigen" });
       out.scrollIntoView({ behavior: "smooth", block: "nearest" });
