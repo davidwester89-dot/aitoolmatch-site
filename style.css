@@ -204,3 +204,14 @@ footer .fnav{max-width:900px;margin:0 auto 16px}
 .demo-uit pre{white-space:pre-wrap;font:400 15px/1.55 Inter,sans-serif;color:#eee;margin:0 0 8px}
 .demo-uit .ai{font-size:13px;color:var(--green)}
 .demo .note{font-size:13px;color:#9a9a9a;margin:10px 0 0}
+.demo .vbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px;font-size:13px;color:var(--mut)}
+.demo .vbs button{min-height:36px;padding:0 12px;border-radius:8px;border:1px dashed var(--line2);background:transparent;color:#ddd;font:400 13px Inter,sans-serif;cursor:pointer}
+.demo .vbs button:hover{border-color:var(--green);color:#fff}
+.demo .teller{font-size:12px;color:var(--dim);margin-left:auto}
+.demo-cta{margin-top:14px;padding:14px;border-radius:12px;background:rgba(91,224,122,.08);border:1px solid rgba(91,224,122,.35)}
+.demo-cta p{margin:0 0 10px}
+.doc .tabel{overflow-x:auto;margin:14px 0}
+.doc table{border-collapse:collapse;width:100%;min-width:480px;font-size:15px}
+.doc th,.doc td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line2);vertical-align:top}
+.doc th{color:#fff;font-weight:600}
+.doc ol.stappen{padding-left:22px}.doc ol.stappen li{margin-bottom:8px}
