@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Bundle site
-        run: mkdir _site && cp -r index.html privacy.html style.css app.js fonts robots.txt sitemap.xml CNAME _site/
+        run: mkdir _site && cp -r index.html privacy.html style.css app.js fonts robots.txt sitemap.xml CNAME og.jpg ai-voor-installateurs ai-voor-webshops ai-voor-makelaars ai-voor-administratiekantoren ai-voor-kappers-en-salons ai-chatbot-laten-maken wat-kost-een-ai-tool _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

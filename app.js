@@ -118,8 +118,11 @@ if ("IntersectionObserver" in window) {
 }
 
 // Knoppen vullen het formulier alvast in
-document.querySelectorAll("[data-branche]").forEach(a => a.addEventListener("click", () => { document.getElementById("branche").value = a.dataset.branche; }));
-document.querySelectorAll("[data-pakket]").forEach(a => a.addEventListener("click", () => { document.getElementById("pakket").value = a.dataset.pakket; }));
+const zet = (id, v) => { const el = document.getElementById(id); if (el && v) el.value = v; };
+document.querySelectorAll("[data-branche]").forEach(a => a.addEventListener("click", () => zet("branche", a.dataset.branche)));
+document.querySelectorAll("[data-pakket]").forEach(a => a.addEventListener("click", () => zet("pakket", a.dataset.pakket)));
+// Vanaf een branchepagina: /#aanvragen?b=Makelaar vult de branche alvast in
+try { const q = new URLSearchParams(location.search); zet("branche", q.get("branche")); zet("pakket", q.get("pakket")); } catch (e) {}
 
 // Cookiebanner + Google Analytics 4 (laadt pas na "Accepteren", Consent Mode v2)
 const GA_ID = "G-28P11JNPY1", CKEY = "atm-consent";
@@ -138,11 +141,11 @@ function kies(ja) {
   keuze = ja ? "ja" : "nee";
   try { localStorage.setItem(CKEY, JSON.stringify({k: keuze, t: Date.now()})); } catch (e) {}
   if (ja) laadGA(); else if (gaGeladen) gtag("consent", "update", {analytics_storage: "denied"});
-  ban.hidden = true;
+  if (ban) ban.hidden = true;
 }
-if (keuze === "ja") laadGA(); else if (!keuze) ban.hidden = false;
-ban.addEventListener("click", e => { const b = e.target.closest("button[data-c]"); if (b) kies(b.dataset.c === "yes"); });
-document.querySelectorAll("[data-consent-open]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); ban.hidden = false; }));
+if (keuze === "ja") laadGA(); else if (!keuze && ban) ban.hidden = false;
+if (ban) ban.addEventListener("click", e => { const b = e.target.closest("button[data-c]"); if (b) kies(b.dataset.c === "yes"); });
+document.querySelectorAll("[data-consent-open]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); if (ban) ban.hidden = false; }));
 const track = (n, p) => { if (keuze === "ja") gtag("event", n, p || {}); };
 
 // Anonieme klikteller (zelfde Worker als de matchsites; geen cookies, geen IP, geen ID's)
@@ -176,17 +179,17 @@ function ktKlik(label, doel, pos) {
 }
 const slug = v => String(v || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 document.addEventListener("click", e => {
-  const a = e.target.closest("a[href='#aanvragen']");
+  const a = e.target.closest("a[href$='#aanvragen']");
   if (!a) return;
   const label = a.dataset.branche ? "cta-" + slug(a.dataset.branche) : a.dataset.pakket ? "pakket-" + slug(a.dataset.pakket) : "cta-algemeen";
-  const pos = a.closest(".block") ? "demo-blok" : a.closest(".plan") ? "prijzen" : a.closest("header") ? "menu" : a.closest(".hero") ? "hero" : "overig";
+  const pos = a.closest(".block") ? "demo-blok" : a.closest(".plan") ? "prijzen" : a.closest("header") ? "menu" : a.closest(".hero") ? "hero" : a.closest(".page") ? "branchepagina" : "overig";
   ktKlik(label, "aitoolmatch.nl/aanvragen", pos);
   track("cta_click", {cta: label, position: pos});
 });
 
 // Aanvraag versturen naar de Worker (opslag in Cloudflare D1)
 const form = document.getElementById("form"), msg = document.getElementById("msg");
-form.addEventListener("submit", async e => {
+if (form) form.addEventListener("submit", async e => {
   e.preventDefault();
   if (!form.checkValidity()) { msg.textContent = "Vul naam, bedrijf, e-mail en de taak in, en vink de privacyverklaring aan."; msg.style.color = "#ff8a8a"; return; }
   const data = Object.fromEntries(new FormData(form));
