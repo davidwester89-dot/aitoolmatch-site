@@ -192,3 +192,15 @@ footer .fnav{max-width:900px;margin:0 auto 16px}
 .plan:hover,.plan:focus-within{border-color:var(--green);box-shadow:0 0 0 1px var(--green),0 20px 60px rgba(91,224,122,.08);transform:translateY(-3px)}
 .plans:has(.plan:hover,.plan:focus-within) .plan.hot:not(:hover):not(:focus-within){border-color:var(--line2);box-shadow:none}
 @media (prefers-reduced-motion:reduce){.plan:hover,.plan:focus-within{transform:none}}
+.demo{background:#0d0d0e;border:1px solid var(--line2);border-radius:14px;padding:18px;margin:22px 0}
+.demo .modi{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.demo .modi button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
+.demo .modi button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#050505}
+.demo .acties{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.demo .acties .btn{min-height:44px}
+.demo .link{background:none;border:0;color:#cfcfcf;text-decoration:underline;font:400 14px Inter,sans-serif;cursor:pointer;min-height:44px}
+.demo .hp{position:absolute;left:-9999px}
+.demo-uit{margin-top:16px;border-top:1px solid var(--line2);padding-top:14px}
+.demo-uit pre{white-space:pre-wrap;font:400 15px/1.55 Inter,sans-serif;color:#eee;margin:0 0 8px}
+.demo-uit .ai{font-size:13px;color:var(--green)}
+.demo .note{font-size:13px;color:#9a9a9a;margin:10px 0 0}
