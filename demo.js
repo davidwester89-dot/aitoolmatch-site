@@ -48,9 +48,8 @@
     } catch (err) { meld("Geen verbinding. Probeer het opnieuw."); }
     knop.disabled = false; knop.textContent = "Maak gratis concept";
   });
-  document.getElementById("demo-kopie").addEventListener("click", (e) => {
-    navigator.clipboard && navigator.clipboard.writeText(out.querySelector("pre").textContent).then(() => { e.target.textContent = "Gekopieerd"; setTimeout(() => e.target.textContent = "Kopieer tekst", 1500); });
-  });
+  // Resultaat is alleen om te bekijken: niet selecteren of kopiëren
+  ["copy", "cut", "contextmenu", "selectstart", "dragstart"].forEach(ev => out.addEventListener(ev, e => { if (e.target.closest("pre")) e.preventDefault(); }));
   document.getElementById("demo-opnieuw").addEventListener("click", () => { ta.value = ""; telBij(); out.hidden = true; f.scrollIntoView({ behavior: "smooth" }); });
   document.getElementById("demo-cta").addEventListener("click", () => { if (window.gtag) gtag("event", "demo_cta_klik", { modus }); });
 })();
