@@ -1,28 +1,39 @@
-// Gratis AI-demo. Tekst gaat alleen naar de AI en wordt niet bewaard.
+// Gratis AI-tool. Tekst gaat alleen naar de AI en wordt niet bewaard.
 (function () {
   const API = "https://atm-demo.matchteller.workers.dev/";
   const VB = {
-    offerte: "Fam. Jansen, Heiloo. Hybride warmtepomp 5 kW plaatsen, 1 dag met 2 man. Thermostaat vervangen. Warmtepomp € 3.480, thermostaat € 210, uurtarief € 60.",
-    mail: "Hoi, ik heb vorige week een bank besteld (order 10482) maar nog niets gehoord over de levering. Kunnen jullie laten weten wanneer hij komt? Groet, Sanne",
-    tekst: "Tussenwoning 1985, 112 m², energielabel A, 3 slaapkamers, zonnepanelen, tuin op het zuiden, nieuwe keuken 2023, rustige straat in Heiloo."
+    installateur: ["offerte", "Fam. Jansen, Heiloo. Hybride warmtepomp 5 kW plaatsen, 1 dag met 2 man. Thermostaat vervangen. Warmtepomp € 3.480, thermostaat € 210, uurtarief € 60."],
+    aannemer: ["offerte", "Dhr. de Boer, Alkmaar. Uitbouw achterzijde 3x4 m, fundering, kozijnen met schuifpui, plat dak met bitumen. Doorlooptijd 4 weken. Schuifpui € 4.200."],
+    schoonmaak: ["offerte", "Kantoor Bakker Advies, 320 m², 2x per week, 8 werkplekken, 2 toiletten, pantry. Uurtarief € 34, norm 120 m² per uur."],
+    webshop: ["mail", "Hoi, ik heb vorige week een bank besteld (order 10482) maar nog niets gehoord over de levering. Kunnen jullie laten weten wanneer hij komt? Groet, Sanne"],
+    horeca: ["mail", "Goedemiddag, wij willen op vrijdag 19 december met 24 collega's komen eten voor onze kerstborrel, rond 18:30. Hebben jullie een menu voor groepen en kan er iemand vegetarisch eten? Groet, Linda"],
+    garage: ["tekst", "Volkswagen Golf 1.5 TSI Life, 2021, 48.000 km, benzine, automaat, adaptieve cruise control, Apple CarPlay, parkeersensoren voor en achter, dealeronderhouden, 1e eigenaar."],
+    makelaar: ["tekst", "Tussenwoning 1985, 112 m², energielabel A, 3 slaapkamers, zonnepanelen, tuin op het zuiden, nieuwe keuken 2023, rustige straat in Heiloo."]
   };
+  const STD = { offerte: "installateur", mail: "webshop", tekst: "makelaar" };
   const PH = {
     offerte: "Typ je notities: klant, werk, uren en eventueel prijzen…",
     mail: "Plak hier een klantmail (zonder echte namen of gegevens)…",
-    tekst: "Typ de kenmerken van je product of woning…"
+    tekst: "Typ de kenmerken van je product, auto of woning…"
   };
   const f = document.getElementById("demo"); if (!f) return;
-  const ta = f.querySelector("textarea"), out = document.getElementById("demo-uit"), knop = f.querySelector("button[type=submit]");
-  let modus = "offerte";
-  f.querySelectorAll("[data-modus]").forEach(b => b.addEventListener("click", () => {
-    modus = b.dataset.modus;
-    f.querySelectorAll("[data-modus]").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
-    ta.placeholder = PH[modus];
+  const ta = f.querySelector("textarea"), out = document.getElementById("demo-uit"), knop = f.querySelector("button[type=submit]"), tel = document.getElementById("demo-tel");
+  let modus = "offerte", laatste = "";
+  const zetModus = (m) => {
+    modus = m;
+    f.querySelectorAll("[data-modus]").forEach(x => x.setAttribute("aria-pressed", x.dataset.modus === m ? "true" : "false"));
+    ta.placeholder = PH[m];
+  };
+  const telBij = () => { tel.textContent = ta.value.length + " / 1500"; };
+  f.querySelectorAll("[data-modus]").forEach(b => b.addEventListener("click", () => zetModus(b.dataset.modus)));
+  f.querySelectorAll("[data-vb]").forEach(b => b.addEventListener("click", () => {
+    const [m, t] = VB[b.dataset.vb]; zetModus(m); ta.value = t; telBij(); laatste = b.dataset.vb; ta.focus();
   }));
-  document.getElementById("demo-vb").addEventListener("click", () => { ta.value = VB[modus]; ta.focus(); });
+  ta.addEventListener("input", telBij);
   const meld = (t) => { out.hidden = false; out.querySelector("pre").textContent = t; };
   f.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (!ta.value.trim()) { const [m, t] = VB[STD[modus]]; ta.value = t; telBij(); laatste = STD[modus]; void m; }
     const invoer = ta.value.trim();
     if (invoer.length < 15) { meld("Typ iets meer tekst, dan heeft de AI genoeg om mee te werken."); return; }
     knop.disabled = true; knop.textContent = "Bezig…";
@@ -30,13 +41,16 @@
       const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ modus, invoer, website: f.website.value }) });
       const d = await r.json().catch(() => ({}));
       if (r.ok && d.ok) meld(d.tekst);
-      else if (r.status === 429) meld("Je hebt de demo een paar keer gebruikt. Probeer het over een uur opnieuw, of vraag een demo met je eigen voorbeelden aan.");
-      else meld("De demo is even druk. Probeer het over een paar minuten opnieuw.");
-      if (window.gtag) gtag("event", "demo_gebruikt", { modus });
+      else if (r.status === 429) meld("Je hebt de tool een paar keer gebruikt. Probeer het over een uur opnieuw, of vraag een demo met je eigen voorbeelden aan.");
+      else meld("De tool is even druk. Probeer het over een paar minuten opnieuw.");
+      if (window.gtag) gtag("event", "demo_gebruikt", { modus, voorbeeld: laatste || "eigen" });
+      out.scrollIntoView({ behavior: "smooth", block: "nearest" });
     } catch (err) { meld("Geen verbinding. Probeer het opnieuw."); }
-    knop.disabled = false; knop.textContent = "Maak concept";
+    knop.disabled = false; knop.textContent = "Maak gratis concept";
   });
-  document.getElementById("demo-kopie").addEventListener("click", () => {
-    navigator.clipboard && navigator.clipboard.writeText(out.querySelector("pre").textContent);
+  document.getElementById("demo-kopie").addEventListener("click", (e) => {
+    navigator.clipboard && navigator.clipboard.writeText(out.querySelector("pre").textContent).then(() => { e.target.textContent = "Gekopieerd"; setTimeout(() => e.target.textContent = "Kopieer tekst", 1500); });
   });
+  document.getElementById("demo-opnieuw").addEventListener("click", () => { ta.value = ""; telBij(); out.hidden = true; f.scrollIntoView({ behavior: "smooth" }); });
+  document.getElementById("demo-cta").addEventListener("click", () => { if (window.gtag) gtag("event", "demo_cta_klik", { modus }); });
 })();
