@@ -183,3 +183,8 @@ footer .fnav{max-width:900px;margin:0 auto 16px}
 .doc th,.doc td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);color:#cfcfcf;vertical-align:top}
 .doc th{color:#fff;font-size:13px}
 .doc h1,.doc h2{overflow-wrap:break-word;hyphens:auto}
+.doc .btn{color:#000}.doc .btn.ghost{color:#fff}
+.doc .plans{margin:18px 0 16px}.doc .plan ul{padding:0;margin:14px 0 20px}.doc .plan li{font-size:14px;margin:0;color:#d6d6d6}
+.doc .plan h3{margin:0}
+.top nav a.btn{color:#000}
+.doc .plan .price{font-size:34px}.doc .plan .price small{display:block;margin-top:6px}
