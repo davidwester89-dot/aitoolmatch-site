@@ -215,3 +215,4 @@ footer .fnav{max-width:900px;margin:0 auto 16px}
 .doc th,.doc td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line2);vertical-align:top}
 .doc th{color:#fff;font-weight:600}
 .doc ol.stappen{padding-left:22px}.doc ol.stappen li{margin-bottom:8px}
+.demo-uit pre{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
