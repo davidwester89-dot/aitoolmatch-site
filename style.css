@@ -188,3 +188,7 @@ footer .fnav{max-width:900px;margin:0 auto 16px}
 .doc .plan h3{margin:0}
 .top nav a.btn{color:#000}
 .doc .plan .price{font-size:34px}.doc .plan .price small{display:block;margin-top:6px}
+.plan{transition:border-color .2s,box-shadow .2s,transform .2s}
+.plan:hover,.plan:focus-within{border-color:var(--green);box-shadow:0 0 0 1px var(--green),0 20px 60px rgba(91,224,122,.08);transform:translateY(-3px)}
+.plans:has(.plan:hover,.plan:focus-within) .plan.hot:not(:hover):not(:focus-within){border-color:var(--line2);box-shadow:none}
+@media (prefers-reduced-motion:reduce){.plan:hover,.plan:focus-within{transform:none}}
