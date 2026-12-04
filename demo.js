@@ -17,7 +17,7 @@
     tekst: "Typ de kenmerken van je product, auto of woning…"
   };
   const f = document.getElementById("demo"); if (!f) return;
-  const ta = f.querySelector("textarea"), out = document.getElementById("demo-uit"), knop = f.querySelector("button[type=submit]"), tel = document.getElementById("demo-tel");
+  const ta = f.querySelector("textarea"), hint = document.getElementById("demo-hint"), out = document.getElementById("demo-uit"), knop = f.querySelector("button[type=submit]"), tel = document.getElementById("demo-tel");
   let modus = "offerte", laatste = "";
   const zetModus = (m) => {
     modus = m;
@@ -29,13 +29,17 @@
   f.querySelectorAll("[data-vb]").forEach(b => b.addEventListener("click", () => {
     const [m, t] = VB[b.dataset.vb]; zetModus(m); ta.value = t; telBij(); laatste = b.dataset.vb; ta.focus();
   }));
-  ta.addEventListener("input", telBij);
+  ta.addEventListener("input", () => { telBij(); if (ta.value.trim().length >= 15) { hint.hidden = true; ta.classList.remove("fout"); } });
   const meld = (t) => { out.hidden = false; out.querySelector("pre").textContent = t; };
   f.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!ta.value.trim()) { const [m, t] = VB[STD[modus]]; ta.value = t; telBij(); laatste = STD[modus]; void m; }
     const invoer = ta.value.trim();
-    if (invoer.length < 15) { meld("Typ iets meer tekst, dan heeft de AI genoeg om mee te werken."); return; }
+    if (invoer.length < 15) {
+      hint.textContent = "Typ minimaal een korte zin, zoals \"badkamer verbouwen, 2 dagen, 1 man\". Of kies een voorbeeld hierboven.";
+      hint.hidden = false; ta.classList.add("fout"); ta.focus(); return;
+    }
+    hint.hidden = true; ta.classList.remove("fout");
     knop.disabled = true; knop.textContent = "Bezig…";
     try {
       const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ modus, invoer, website: f.website.value }) });
