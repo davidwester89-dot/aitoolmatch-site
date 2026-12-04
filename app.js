@@ -121,7 +121,70 @@ if ("IntersectionObserver" in window) {
 document.querySelectorAll("[data-branche]").forEach(a => a.addEventListener("click", () => { document.getElementById("branche").value = a.dataset.branche; }));
 document.querySelectorAll("[data-pakket]").forEach(a => a.addEventListener("click", () => { document.getElementById("pakket").value = a.dataset.pakket; }));
 
-// Aanvraag versturen naar /api/aanvraag (Cloudflare Worker, volgt bij livegang)
+// Cookiebanner + Google Analytics 4 (laadt pas na "Accepteren", Consent Mode v2)
+const GA_ID = "G-28P11JNPY1", CKEY = "atm-consent";
+const ban = document.getElementById("consent");
+let keuze = null;
+try { const c = JSON.parse(localStorage.getItem(CKEY)); if (c && Date.now() - c.t < 365 * 864e5) keuze = c.k; } catch (e) {}
+let gaGeladen = false;
+function laadGA() {
+  if (gaGeladen) return; gaGeladen = true;
+  gtag("consent", "update", {analytics_storage: "granted"});
+  const sc = document.createElement("script"); sc.async = true; sc.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+  document.head.append(sc);
+  gtag("js", new Date()); gtag("config", GA_ID, {anonymize_ip: true});
+}
+function kies(ja) {
+  keuze = ja ? "ja" : "nee";
+  try { localStorage.setItem(CKEY, JSON.stringify({k: keuze, t: Date.now()})); } catch (e) {}
+  if (ja) laadGA(); else if (gaGeladen) gtag("consent", "update", {analytics_storage: "denied"});
+  ban.hidden = true;
+}
+if (keuze === "ja") laadGA(); else if (!keuze) ban.hidden = false;
+ban.addEventListener("click", e => { const b = e.target.closest("button[data-c]"); if (b) kies(b.dataset.c === "yes"); });
+document.querySelectorAll("[data-consent-open]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); ban.hidden = false; }));
+const track = (n, p) => { if (keuze === "ja") gtag("event", n, p || {}); };
+
+// Anonieme klikteller (zelfde Worker als de matchsites; geen cookies, geen IP, geen ID's)
+const KT = "https://klikteller.matchteller.workers.dev/";
+const ktBron = (() => {
+  const K = "kt_bron"; let bron = null, op = null;
+  try { op = sessionStorage.getItem(K); } catch (e) {}
+  try {
+    const utm = new URLSearchParams(location.search).get("utm_source");
+    if (utm) bron = "utm-" + utm.toLowerCase().replace(/[^a-z0-9.-]/g, "").slice(0, 30);
+    else if (!document.referrer) bron = op ? null : "direct";
+    else {
+      const h = new URL(document.referrer).hostname.replace(/^www\./, "");
+      if (h !== location.hostname.replace(/^www\./, "")) {
+        const L = [[/(^|\.)gemini\.google\./, "gemini"], [/(^|\.)(chatgpt\.com|chat\.openai\.com)$/, "chatgpt"], [/(^|\.)perplexity\.ai$/, "perplexity"], [/(^|\.)copilot\.microsoft\.com$/, "copilot"], [/(^|\.)claude\.ai$/, "claude"], [/(^|\.)google\./, "google"], [/(^|\.)bing\.com$/, "bing"], [/(^|\.)duckduckgo\.com$/, "duckduckgo"], [/(^|\.)ecosia\.org$/, "ecosia"], [/(^|\.)toolmatch\.nl$/, "toolmatch"]];
+        bron = h.replace(/[^a-z0-9.-]/g, "").slice(0, 40);
+        for (const [re, n] of L) if (re.test(h)) { bron = n; break; }
+      }
+    }
+  } catch (e) {}
+  if (bron) { try { sessionStorage.setItem(K, bron); } catch (e) {} return bron; }
+  return op || "intern";
+})();
+function ktKlik(label, doel, pos) {
+  try {
+    const w = innerWidth || 1200, grof = matchMedia("(pointer: coarse)").matches;
+    const d = w < 768 ? "mobiel" : (grof && w < 1280 ? "tablet" : "desktop");
+    fetch(KT, {method: "POST", keepalive: true, credentials: "omit", mode: "no-cors", headers: {"Content-Type": "text/plain"},
+      body: JSON.stringify({s: "atm", p: location.pathname, l: label, t: doel, b: ktBron, d, k: pos || ""})}).catch(() => {});
+  } catch (e) {}
+}
+const slug = v => String(v || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[href='#aanvragen']");
+  if (!a) return;
+  const label = a.dataset.branche ? "cta-" + slug(a.dataset.branche) : a.dataset.pakket ? "pakket-" + slug(a.dataset.pakket) : "cta-algemeen";
+  const pos = a.closest(".block") ? "demo-blok" : a.closest(".plan") ? "prijzen" : a.closest("header") ? "menu" : a.closest(".hero") ? "hero" : "overig";
+  ktKlik(label, "aitoolmatch.nl/aanvragen", pos);
+  track("cta_click", {cta: label, position: pos});
+});
+
+// Aanvraag versturen naar de Worker (opslag in Cloudflare D1)
 const form = document.getElementById("form"), msg = document.getElementById("msg");
 form.addEventListener("submit", async e => {
   e.preventDefault();
@@ -129,8 +192,10 @@ form.addEventListener("submit", async e => {
   const data = Object.fromEntries(new FormData(form));
   msg.style.color = ""; msg.textContent = "Versturen…";
   try {
-    const r = await fetch("/api/aanvraag", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(data)});
+    const r = await fetch(KT + "aanvraag", {method: "POST", credentials: "omit", headers: {"Content-Type": "text/plain"}, body: JSON.stringify(data)});
     if (!r.ok) throw new Error(r.status);
+    ktKlik("aanvraag-" + slug(data.pakket || "onbekend"), "aitoolmatch.nl/aanvraag-verstuurd", slug(data.branche || "-"));
+    track("generate_lead", {branche: data.branche || "", pakket: data.pakket || ""});
     form.reset();
     msg.style.color = "#5be07a";
     msg.textContent = "Dank je! Je hoort binnen 2 werkdagen van ons, met je demo.";

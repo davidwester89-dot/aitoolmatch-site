@@ -155,3 +155,8 @@ footer a{color:var(--mut);text-decoration:none}
 .cta-reveal{opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease;background:var(--green)}
 .cta-reveal.on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.cta-reveal{opacity:1;transform:none}}
+.consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;max-width:760px;margin:0 auto;background:#111;border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.consent[hidden]{display:none}
+.consent p{flex:1 1 320px;font-size:14px;color:#cfcfcf;margin:0}
+.consent a{color:#fff}
+.consent-btns{display:flex;gap:8px;flex-wrap:wrap}
