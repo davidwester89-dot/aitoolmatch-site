@@ -2,13 +2,13 @@
 (function () {
   const API = "https://atm-demo.matchteller.workers.dev/";
   const VB = {
-    installateur: ["offerte", "Fam. Jansen, Heiloo. Hybride warmtepomp 5 kW plaatsen, 1 dag met 2 man. Thermostaat vervangen. Warmtepomp € 3.480, thermostaat € 210, uurtarief € 60."],
-    aannemer: ["offerte", "Dhr. de Boer, Alkmaar. Uitbouw achterzijde 3x4 m, fundering, kozijnen met schuifpui, plat dak met bitumen. Doorlooptijd 4 weken. Schuifpui € 4.200."],
+    installateur: ["offerte", "Fam. Jansen, Arnhem. Hybride warmtepomp 5 kW plaatsen, 1 dag met 2 man. Thermostaat vervangen. Warmtepomp € 3.480, thermostaat € 210, uurtarief € 60."],
+    aannemer: ["offerte", "Dhr. de Boer, Breda. Uitbouw achterzijde 3x4 m, fundering, kozijnen met schuifpui, plat dak met bitumen. Doorlooptijd 4 weken. Schuifpui € 4.200."],
     schoonmaak: ["offerte", "Kantoor Bakker Advies, 320 m², 2x per week schoonmaken: werkplekken, 2 toiletten en pantry. Per maand 20 uur à € 34 excl. btw. Ramen 1x per maand € 85."],
     webshop: ["mail", "Hoi, ik heb vorige week een bank besteld (order 10482) maar nog niets gehoord over de levering. Kunnen jullie laten weten wanneer hij komt? Groet, Sanne"],
     horeca: ["mail", "Goedemiddag, wij willen op vrijdag 19 december met 24 collega's komen eten voor onze kerstborrel, rond 18:30. Hebben jullie een menu voor groepen en kan er iemand vegetarisch eten? Groet, Linda"],
     garage: ["tekst", "Volkswagen Golf 1.5 TSI Life, 2021, 48.000 km, benzine, automaat, adaptieve cruise control, Apple CarPlay, parkeersensoren voor en achter, dealeronderhouden, 1e eigenaar."],
-    makelaar: ["tekst", "Tussenwoning 1985, 112 m², energielabel A, 3 slaapkamers, zonnepanelen, tuin op het zuiden, nieuwe keuken 2023, rustige straat in Heiloo."]
+    makelaar: ["tekst", "Tussenwoning 1985, 112 m², energielabel A, 3 slaapkamers, zonnepanelen, tuin op het zuiden, nieuwe keuken 2023, rustige straat in Houten."]
   };
   const STD = { offerte: "installateur", mail: "webshop", tekst: "makelaar" };
   const PH = {

@@ -9,11 +9,11 @@ const APPS = {
 };
 const DEMOS = {
   installateur: [
-    {q: "Fam. de Vries, Alkmaar. Hybride warmtepomp 5 kW, cv-ketel blijft. 1 dag, 2 man. Thermostaat vervangen.",
+    {q: "Fam. de Vries, Amersfoort. Hybride warmtepomp 5 kW, cv-ketel blijft. 1 dag, 2 man. Thermostaat vervangen.",
      a: "OFFERTE 2026-118\nHybride warmtepomp 5 kW\n\n• Warmtepomp: €3.480\n• Thermostaat: €210\n• Montage (2 man): €960\n• Materiaal: €145\n\nTotaal incl. btw: €4.795\nISDE: ca. €1.850 terug\n\n✓ Klaar om te versturen"},
-    {q: "Badkamer Bakker, Heiloo. Douche verplaatsen, nieuwe afvoer, 2 dagen 1 man, tegels levert klant.",
+    {q: "Badkamer Bakker, Zwolle. Douche verplaatsen, nieuwe afvoer, 2 dagen 1 man, tegels levert klant.",
      a: "OFFERTE 2026-121\nBadkamer aanpassen\n\n• Afvoer + leidingwerk: €640\n• Inbouwthermostaat: €385\n• Arbeid (2 dagen): €1.120\n• Afvoer puin: €95\n\nTotaal incl. btw: €2.240\nTegels: door klant geleverd\n\n✓ Klaar om te versturen"},
-    {q: "Mevr. Smit, Schagen. Cv-ketel 15 jaar oud, vervangen door HR-combi CW4. Rookgasafvoer kan blijven.",
+    {q: "Mevr. Smit, Tilburg. Cv-ketel 15 jaar oud, vervangen door HR-combi CW4. Rookgasafvoer kan blijven.",
      a: "OFFERTE 2026-124\nVervangen cv-ketel\n\n• HR-combiketel CW4: €1.690\n• Montage + inregelen: €545\n• Afvoer oude ketel: €65\n\nTotaal incl. btw: €2.300\nTip: vraag naar een hybride optie (subsidie mogelijk)\n\n✓ Klaar om te versturen"}
   ],
   webshop: [
@@ -25,12 +25,12 @@ const DEMOS = {
      a: "Concept-antwoord:\n\nHoi Fatima,\n\nWat vervelend! Stuur je een foto van de schade? Dan sturen we kosteloos een nieuwe vaas, je hoeft niets terug te sturen.\n\nGroet, Team Lumo\n\n⚠ Label: schade · prioriteit hoog"}
   ],
   makelaar: [
-    {q: "Tussenwoning 1985, 112 m², label A, 3 slpk, zonnepanelen, tuin zuid, nieuwe keuken 2023, rustige straat Heiloo.",
-     a: "Licht, duurzaam en instapklaar!\n\nIn een rustige straat in Heiloo staat deze ruime tussenwoning (112 m²) met energielabel A. Dankzij de zonnepanelen blijft de energierekening laag. De moderne keuken uit 2023 en de zonnige tuin op het zuiden maken het af…\n\n✓ Ook als teaser en social-post"},
-    {q: "Bovenwoning centrum Alkmaar, 68 m², 2 slpk, dakterras 20 m², VvE €95, label C, opknapper.",
-     a: "Wonen boven de stad, met je eigen dakterras!\n\nMidden in het centrum van Alkmaar vind je dit appartement van 68 m² met maar liefst 20 m² dakterras. Met twee slaapkamers en een gezonde VvE (€95 p/m) is dit dé kans om iets moois te maken…\n\n✓ Ook in het Engels"},
-    {q: "Vrijstaand 1932, 165 m², 5 slpk, kavel 640 m², garage, rand van Bergen, deels gerenoveerd.",
-     a: "Karakter, ruimte en rust aan de rand van Bergen\n\nDeze vrijstaande jaren-30 woning (165 m²) op een kavel van 640 m² combineert authentieke details met moderne comfort. Vijf slaapkamers, een garage en het bos op loopafstand…\n\n✓ Lange tekst, teaser en social-post klaar"}
+    {q: "Tussenwoning 1985, 112 m², label A, 3 slpk, zonnepanelen, tuin zuid, nieuwe keuken 2023, rustige straat in Houten.",
+     a: "Licht, duurzaam en instapklaar!\n\nIn een rustige straat in Houten staat deze ruime tussenwoning (112 m²) met energielabel A. Dankzij de zonnepanelen blijft de energierekening laag. De moderne keuken uit 2023 en de zonnige tuin op het zuiden maken het af…\n\n✓ Ook als teaser en social-post"},
+    {q: "Bovenwoning centrum Utrecht, 68 m², 2 slpk, dakterras 20 m², VvE €95, label C, opknapper.",
+     a: "Wonen boven de stad, met je eigen dakterras!\n\nMidden in het centrum van Utrecht vind je dit appartement van 68 m² met maar liefst 20 m² dakterras. Met twee slaapkamers en een gezonde VvE (€95 p/m) is dit dé kans om iets moois te maken…\n\n✓ Ook in het Engels"},
+    {q: "Vrijstaand 1932, 165 m², 5 slpk, kavel 640 m², garage, rand van Zeist, deels gerenoveerd.",
+     a: "Karakter, ruimte en rust aan de rand van Zeist\n\nDeze vrijstaande jaren-30 woning (165 m²) op een kavel van 640 m² combineert authentieke details met moderne comfort. Vijf slaapkamers, een garage en het bos op loopafstand…\n\n✓ Lange tekst, teaser en social-post klaar"}
   ],
   administratie: [
     {q: "📷 bon_gamma_0312.jpg",
