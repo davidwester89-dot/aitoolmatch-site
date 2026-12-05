@@ -63,6 +63,7 @@ h2.big{font-family:"Archivo Black",Impact,"Arial Black",sans-serif;font-weight:4
 .col{display:flex;flex-direction:column;gap:16px}
 .tile{background:var(--tile);border:1px solid var(--line);border-radius:14px;padding:16px 16px 18px}
 .tile .e{font-size:22px;line-height:1}
+.tile .flag{display:block;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
 .tile h3{font-size:15px;line-height:1.25;margin:10px 0 6px;font-weight:600}
 .tile p{font-size:13px;color:var(--mut);line-height:1.5}
 
