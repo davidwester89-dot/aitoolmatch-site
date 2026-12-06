@@ -201,7 +201,7 @@ if (form) form.addEventListener("submit", async e => {
     track("generate_lead", {branche: data.branche || "", pakket: data.pakket || ""});
     form.reset();
     msg.style.color = "#5be07a";
-    msg.textContent = "Dank je! Je hoort binnen 2 werkdagen van ons, met je demo.";
+    msg.textContent = "Dank je! Je hoort binnen 48 uur van ons, met je demo.";
   } catch (err) {
     msg.style.color = "#ff8a8a";
     msg.textContent = "Versturen lukte niet. Probeer het later nog eens.";
