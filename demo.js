@@ -31,6 +31,7 @@
   f.querySelectorAll("[data-vb]").forEach(b => b.addEventListener("click", () => {
     const [m, t] = VB[b.dataset.vb]; zetModus(m); ta.value = t; telBij(); laatste = b.dataset.vb; ta.focus();
   }));
+  try { const pv = new URLSearchParams(location.search).get("vb"); if (pv && VB[pv]) { const [m, t] = VB[pv]; zetModus(m); ta.value = t; telBij(); laatste = pv; } } catch (e) {}
   ta.addEventListener("input", () => { telBij(); if (ta.value.trim().length >= 15) { hint.hidden = true; ta.classList.remove("fout"); } });
   const meld = (t) => { out.hidden = false; out.querySelector("pre").textContent = t; };
   f.addEventListener("submit", async (e) => {
