@@ -8,7 +8,9 @@
     webshop: ["mail", "Hoi, ik heb vorige week een bank besteld (order 10482) maar nog niets gehoord over de levering. Kunnen jullie laten weten wanneer hij komt? Groet, Sanne"],
     horeca: ["mail", "Goedemiddag, wij willen op vrijdag 19 december met 24 collega's komen eten voor onze kerstborrel, rond 18:30. Hebben jullie een menu voor groepen en kan er iemand vegetarisch eten? Groet, Linda"],
     garage: ["tekst", "Volkswagen Golf 1.5 TSI Life, 2021, 48.000 km, benzine, automaat, adaptieve cruise control, Apple CarPlay, parkeersensoren voor en achter, dealeronderhouden, 1e eigenaar."],
-    makelaar: ["tekst", "Tussenwoning 1985, 112 m², energielabel A, 3 slaapkamers, zonnepanelen, tuin op het zuiden, nieuwe keuken 2023, rustige straat in Houten."]
+    makelaar: ["tekst", "Tussenwoning 1985, 112 m², energielabel A, 3 slaapkamers, zonnepanelen, tuin op het zuiden, nieuwe keuken 2023, rustige straat in Houten."],
+    administratie: ["mail", "Hoi, ik heb de bonnen van het derde kwartaal nog niet aangeleverd. Tot wanneer kan dat nog voor de btw-aangifte, en moeten de bankafschriften er ook bij? Groet, Mark"],
+    transport: ["offerte", "Bouwmaterialen Peters, Zwolle. Wekelijks 6 pallets van Zwolle naar Utrecht, dinsdag laden om 07:00, levering voor 12:00. Trekker met oplegger, rit ca. 2 uur, laden en lossen 1 uur. Tarief € 95 per uur."]
   };
   const STD = { offerte: "installateur", mail: "webshop", tekst: "makelaar" };
   const PH = {
