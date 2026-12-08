@@ -17,7 +17,7 @@ const S = {
   modern: {k: "#111", a: "#16a34a", z: "#f4f4f5", h: "linear-gradient(120deg,#0b0b0b,#1c1c1c)", ht: "#fff", em: "#5be07a"}
 };
 function site(c) {
-  const b = B[c.branche] || B.anders, s = S[c.stijl] || S.klassiek;
+  const b = B[c.branche] || B.anders, s0 = S[c.stijl] || S.klassiek, s = c.kleur && c.stijl !== "modern" ? {...s0, k: c.kleur, ...(c.stijl === "klassiek" ? {h: `linear-gradient(110deg,${c.kleur},${c.kleur}dd 55%,${c.kleur}66)`} : {})} : s0;
   const d = c.diensten.split(",").map(x => x.trim()).filter(Boolean).slice(0, 4);
   const naam = esc(c.naam || "Jouw bedrijf"), plaats = esc(c.plaats || "jouw regio");
   const dien = d.map(x => `<div class="d"><h3>${esc(x)}</h3><p>${esc(b.t[x] || "Vakkundig uitgevoerd, met een duidelijke prijs vooraf.")}</p></div>`).join("");
@@ -33,14 +33,42 @@ nav{display:flex;gap:24px;font-weight:600;font-size:14.5px;color:${s.k}}.btn{dis
 .sec{padding:60px 0}.sec h2{font-size:30px;color:${s.k};margin-bottom:24px}.ds{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.d{border:1px solid #e8e8e8;border-radius:14px;padding:20px;background:#fff}.d h3{font-size:17px;color:${s.k};margin-bottom:6px}.d p{font-size:14px;color:#5a6472}
 .hs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.h{background:#fff;border-radius:14px;overflow:hidden}.h .i{height:130px;background:linear-gradient(150deg,${s.z},${s.k}55)}.h b{display:block;padding:12px 14px 0;color:${s.k}}.h span{display:block;padding:0 14px 14px;font-size:13.5px;color:#5a6472}
 .cta .w{background:${s.k};color:#fff;border-radius:18px;padding:32px 36px;display:flex;justify-content:space-between;align-items:center;margin:0 auto 56px}.cta h2{font-size:26px}
-</style></head><body><header class="n"><div class="w"><div class="l"><b>${naam}</b><span>${esc(b.w)}</span></div><nav>${d.slice(0,3).map(x=>`<a>${esc(x)}</a>`).join("")}<a>Contact</a></nav><a class="btn">${esc(b.cta)}</a></div></header>
+</style></head><body><header class="n"><div class="w"><div class="l">${c.logo ? `<img src="${esc(c.logo)}" alt="${naam}" style="max-height:46px;max-width:220px;display:block" referrerpolicy="no-referrer">` : `<b>${naam}</b><span>${esc(b.w)}</span>`}</div><nav>${d.slice(0,3).map(x=>`<a>${esc(x)}</a>`).join("")}<a>Contact</a></nav><a class="btn">${esc(b.cta)}</a></div></header>
 <section class="hero"><div class="w"><span class="k">${esc(b.w)} in ${plaats}</span><h1>${b.kop(plaats)}</h1><p>${esc(c.trots ? c.trots + ". " : "")}${esc(b.intro)}</p><a class="btn">${esc(b.cta)}</a></div></section>
 <section class="st z"><div class="w"><div><b>Vaste prijs</b><span>vooraf, geen verrassingen</span></div><div><b>1 werkdag</b><span>en je hebt antwoord</span></div><div><b>${plaats}</b><span>en omgeving</span></div></div></section>
 <section class="sec"><div class="w"><h2>Wat we voor u doen</h2><div class="ds">${dien}</div></div></section>
 <section class="sec z"><div class="w"><h2>${esc(b.blok)}</h2><div class="hs">${items}</div></div></section>
 <section class="sec"><div class="w cta"><div><h2>Klaar voor de volgende stap?</h2><p>Binnen één werkdag reactie.</p></div><a class="btn" style="background:#fff;color:${s.k}">${esc(b.cta)}</a></div></section></body></html>`;
 }
-const lees = () => ({naam: $("wm-naam").value.trim(), branche: $("wm-branche").value, plaats: $("wm-plaats").value.trim(), diensten: $("wm-diensten").value, trots: $("wm-trots").value.trim(), stijl: (document.querySelector("input[name=wm-stijl]:checked") || {}).value || "klassiek"});
+let scan = {};
+const DEMO = "https://atm-demo.matchteller.workers.dev/";
+async function leesSite() {
+  const u = $("wm-site").value.trim(), st = $("wm-scan-msg"), knop = $("wm-scan");
+  if (!/\.[a-z]{2,}/i.test(u)) { st.textContent = "Vul het adres van je website in, bijv. mijnbedrijf.nl"; return; }
+  knop.disabled = true; st.textContent = "We lezen je website…";
+  if (window.ktKlik) ktKlik("websitemaker-scan", "aitoolmatch.nl/website-maken/scan", "");
+  try {
+    const r = await fetch(DEMO, {method: "POST", credentials: "omit", headers: {"Content-Type": "application/json"}, body: JSON.stringify({modus: "scan", url: u})});
+    const j = await r.json(); if (!j.ok) throw new Error(j.fout || r.status);
+    scan = {logo: j.logo || "", kleur: j.kleur || ""};
+    if (j.naam) $("wm-naam").value = j.naam;
+    if (j.branche) $("wm-branche").value = j.branche;
+    if (j.plaats) $("wm-plaats").value = j.plaats;
+    $("wm-diensten").value = (j.diensten && j.diensten.length ? j.diensten : (B[j.branche] || B.anders).d).join(", ");
+    $("wm-trots").value = j.trots || "";
+    st.textContent = "Gelukt. Controleer de velden hieronder en pas aan wat niet klopt.";
+    toon(); document.querySelector(".frame").scrollIntoView({behavior: "smooth", block: "center"});
+  } catch (e) {
+    const h = u.replace(/^https?:\/\//, "").replace(/^www\./, "").split(/[/.]/)[0];
+    if (h && $("wm-naam").value === T0n) $("wm-naam").value = h.charAt(0).toUpperCase() + h.slice(1);
+    st.textContent = "Je site lezen lukte nu niet. Vul de velden hieronder in, dan nemen we je huidige site mee als je Pro aanvraagt.";
+    toon();
+  } finally { knop.disabled = false; }
+}
+const T0n = $("wm-naam").value;
+$("wm-scan").addEventListener("click", leesSite);
+$("wm-site").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); leesSite(); } });
+const lees = () => ({naam: $("wm-naam").value.trim(), branche: $("wm-branche").value, plaats: $("wm-plaats").value.trim(), diensten: $("wm-diensten").value, trots: $("wm-trots").value.trim(), stijl: (document.querySelector("input[name=wm-stijl]:checked") || {}).value || "klassiek", logo: scan.logo || "", kleur: scan.kleur || "", url: $("wm-site").value.trim()});
 const toon = () => { const c = lees(); $("wm-frame").srcdoc = site(c); $("wm-url").textContent = (c.naam || "jouwbedrijf").toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 24) || "jouwbedrijf"; };
 $("wm-branche").addEventListener("change", () => { $("wm-diensten").value = (B[$("wm-branche").value] || B.anders).d.join(", "); toon(); });
 document.querySelectorAll("input[name=wm-stijl]").forEach(r => r.addEventListener("change", toon));
@@ -52,7 +80,7 @@ f.addEventListener("submit", async e => {
   e.preventDefault();
   if (!f.checkValidity()) { m.textContent = "Vul je naam en e-mail in en vink de privacyverklaring aan."; m.style.color = "#ff8a8a"; return; }
   const c = lees(), x = Object.fromEntries(new FormData(f));
-  const data = {naam: x.naam, bedrijf: c.naam || x.naam, email: x.email, telefoon: x.telefoon || "", branche: (B[c.branche] || B.anders).w, pakket: x.pakket, taak: `Websitemaker: ${x.pakket}. Plaats: ${c.plaats}. Diensten: ${c.diensten}. Trots op: ${c.trots}. Stijl: ${c.stijl}. Domein: ${x.domein || "-"}`, software: "", website: x.website || ""};
+  const data = {naam: x.naam, bedrijf: c.naam || x.naam, email: x.email, telefoon: x.telefoon || "", branche: (B[c.branche] || B.anders).w, pakket: x.pakket, taak: `Websitemaker: ${x.pakket}. Plaats: ${c.plaats}. Diensten: ${c.diensten}. Trots op: ${c.trots}. Stijl: ${c.stijl}. Huidige site: ${c.url || "-"}. Domein: ${x.domein || "-"}`, software: "", website: x.website || ""};
   m.style.color = ""; m.textContent = "Versturen…";
   try {
     const r = await fetch("https://klikteller.matchteller.workers.dev/aanvraag", {method: "POST", credentials: "omit", headers: {"Content-Type": "text/plain"}, body: JSON.stringify(data)});
