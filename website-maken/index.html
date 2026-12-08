@@ -29,7 +29,7 @@
 .vp{position:relative;height:600px;overflow:hidden;background:#fff}.vp iframe{width:1040px;height:1200px;border:0;transform:scale(.75);transform-origin:0 0;position:absolute;left:0;top:0}
 .vfree{position:absolute;left:0;right:0;bottom:0;background:#050505;color:#fff;font-size:13px;padding:9px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .addons{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}.addon{background:var(--panel);border:1px solid var(--line2);border-radius:18px;padding:20px}.addon b{color:var(--green);font-size:13.5px}.addon h3{font-size:18px;margin:4px 0 6px}.addon p{font-size:14.5px;color:var(--mut)}
-#wm-form{margin-top:16px}
+#wm-form{margin-top:16px}.keuze{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--tile);border:1px solid var(--line2);border-radius:14px;padding:5px;margin-bottom:6px}.keuze .tab{background:none;border:0;color:var(--mut);font:600 14px Inter,sans-serif;padding:10px 6px;border-radius:10px;cursor:pointer}.keuze .tab.on{background:#fff;color:#000}.pane{display:flex;flex-direction:column;gap:9px}.pane[hidden]{display:none}.hint{font-size:13px;color:var(--mut)}.smsg{font-size:13.5px;color:var(--green)}.smsg.fout{color:#ffb86b}
 @media(max-width:900px){.wm{grid-template-columns:1fr}.addons{grid-template-columns:1fr}}
 </style>
 </head><body>
@@ -46,12 +46,14 @@
   <p class="answer">Vul vier vragen in, kies een stijl en zie direct een complete website voor je bedrijf, met teksten voor jouw branche. Gratis en zonder account. Bevalt hij, dan zet je hem met Pro voor €19 per maand live op je eigen domein.</p>
   <div class="wm">
    <div class="chat">
-    <label for="wm-site">Heb je al een website? Dan vullen we alles voor je in</label><div style="display:flex;gap:8px"><input type="text" id="wm-site" placeholder="mijnbedrijf.nl" maxlength="200" inputmode="url" autocomplete="url"><button class="btn sm" type="button" id="wm-scan" style="white-space:nowrap">Lees in</button></div><p id="wm-scan-msg" role="status" style="font-size:13px;color:var(--green);min-height:0"></p>
-    <label for="wm-naam">Hoe heet je bedrijf?</label><input type="text" id="wm-naam" value="Makelaardij De Linde" maxlength="60">
+    <div class="keuze" role="tablist"><button type="button" role="tab" class="tab on" data-tab="nieuw" aria-selected="true">Nieuwe website</button><button type="button" role="tab" class="tab" data-tab="bestaand" aria-selected="false">Ik heb al een website</button></div>
+    <div class="pane" id="pane-bestaand" hidden><label for="wm-site">Adres van je huidige website</label><div style="display:flex;gap:8px"><input type="text" id="wm-site" placeholder="mijnbedrijf.nl" maxlength="200" inputmode="url" autocomplete="url"><button class="btn sm" type="button" id="wm-scan" style="white-space:nowrap">Lees in</button></div><p class="hint">We lezen naam, diensten, logo en kleur van je homepage. Daarna kun je alles nog aanpassen.</p><p id="wm-scan-msg" role="status" class="smsg"></p></div>
+    <div class="pane" id="pane-nieuw"><label for="wm-naam">Hoe heet je bedrijf?</label><input type="text" id="wm-naam" value="Makelaardij De Linde" maxlength="60">
     <label for="wm-branche">Wat voor bedrijf ben je?</label><select id="wm-branche"><option value="makelaar" selected>Makelaar</option><option value="hovenier">Hovenier</option><option value="aannemer">Aannemer / bouw</option><option value="schilder">Schilder</option><option value="salon">Kapper / salon</option><option value="garage">Autobedrijf / garage</option><option value="anders">Anders</option></select>
     <label for="wm-plaats">Waar zit je?</label><input type="text" id="wm-plaats" value="Amersfoort" maxlength="40">
     <label for="wm-diensten">Welke diensten wil je laten zien? (komma ertussen)</label><input type="text" id="wm-diensten" value="Verkopen, Aankopen, Verhuur, Taxaties" maxlength="160">
     <label for="wm-trots">Waar ben je trots op?</label><textarea id="wm-trots" maxlength="140">Al 25 jaar de makelaar van Amersfoort</textarea>
+    </div>
     <label>Kies een stijl</label><div class="stijl"><label><input type="radio" name="wm-stijl" value="klassiek" checked><i style="background:linear-gradient(135deg,#13294b 60%,#c8102e)"></i>Klassiek</label><label><input type="radio" name="wm-stijl" value="licht"><i style="background:linear-gradient(135deg,#f3f7f1 60%,#2d6a4f)"></i>Licht</label><label><input type="radio" name="wm-stijl" value="modern"><i style="background:linear-gradient(135deg,#111 60%,#5be07a)"></i>Modern</label></div>
     <button class="btn" type="button" id="wm-maak">Maak mijn website</button>
    </div>
@@ -79,6 +81,6 @@
   <div class="consent-btns"><button type="button" class="btn ghost sm" data-c="no">Alleen essentieel</button><button type="button" class="btn sm" data-c="yes">Accepteren</button></div>
 </section>
 <script src="/app.js" defer></script>
-<script src="/website-maken/maker.js?v=3" defer></script>
+<script src="/website-maken/maker.js?v=4" defer></script>
 </body>
 </html>

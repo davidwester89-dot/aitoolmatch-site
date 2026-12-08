@@ -56,16 +56,25 @@ async function leesSite() {
     if (j.plaats) $("wm-plaats").value = j.plaats;
     $("wm-diensten").value = (j.diensten && j.diensten.length ? j.diensten : (B[j.branche] || B.anders).d).join(", ");
     $("wm-trots").value = j.trots || "";
-    st.textContent = "Gelukt. Controleer de velden hieronder en pas aan wat niet klopt.";
+    st.className = "smsg"; st.textContent = "Gelukt. Je voorbeeld staat rechts. Klopt iets niet, pas het dan hieronder aan.";
+    $("pane-nieuw").hidden = false;
     toon(); document.querySelector(".frame").scrollIntoView({behavior: "smooth", block: "center"});
   } catch (e) {
     const h = u.replace(/^https?:\/\//, "").replace(/^www\./, "").split(/[/.]/)[0];
-    if (h && $("wm-naam").value === T0n) $("wm-naam").value = h.charAt(0).toUpperCase() + h.slice(1);
-    st.textContent = "Je site lezen lukte nu niet. Vul de velden hieronder in, dan nemen we je huidige site mee als je Pro aanvraagt.";
+    if (h) $("wm-naam").value = h.charAt(0).toUpperCase() + h.slice(1);
+    st.className = "smsg fout"; st.innerHTML = 'Je site lezen lukte nu niet. <a href="#" id="wm-zelf" style="color:#fff;text-decoration:underline">Vul het zelf in</a>, je huidige site nemen we mee als je Pro aanvraagt.';
+    $("wm-zelf").addEventListener("click", ev => { ev.preventDefault(); $("pane-nieuw").hidden = false; $("wm-naam").focus(); });
     toon();
   } finally { knop.disabled = false; }
 }
 const T0n = $("wm-naam").value;
+document.querySelectorAll(".keuze .tab").forEach(b => b.addEventListener("click", () => {
+  const best = b.dataset.tab === "bestaand";
+  document.querySelectorAll(".keuze .tab").forEach(x => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-selected", on); });
+  $("pane-bestaand").hidden = !best; $("pane-nieuw").hidden = best; $("wm-scan-msg").textContent = "";
+  if (best) $("wm-site").focus();
+  if (window.ktKlik) ktKlik("websitemaker-tab-" + b.dataset.tab, "aitoolmatch.nl/website-maken/" + b.dataset.tab, "");
+}));
 $("wm-scan").addEventListener("click", leesSite);
 $("wm-site").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); leesSite(); } });
 const lees = () => ({naam: $("wm-naam").value.trim(), branche: $("wm-branche").value, plaats: $("wm-plaats").value.trim(), diensten: $("wm-diensten").value, trots: $("wm-trots").value.trim(), stijl: (document.querySelector("input[name=wm-stijl]:checked") || {}).value || "klassiek", logo: scan.logo || "", kleur: scan.kleur || "", url: $("wm-site").value.trim()});
