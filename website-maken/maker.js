@@ -9,19 +9,32 @@ const B = {
   schilder: {w: "Schilder", kop: p => `Strak schilderwerk in ${p}, <em>binnen en buiten</em>`, intro: "Duurzame verf, nette afwerking en een planning waar u op kunt rekenen.", cta: "Vraag een offerte aan", d: ["Buitenschilderwerk", "Binnenschilderwerk", "Houtrotherstel", "Behangen"], t: {}, blok: "Recent werk", items: ["Kozijnen en deuren", "Woonkamer en hal", "Houtrot hersteld"]},
   salon: {w: "Salon", kop: p => `Even tijd voor jezelf, <em>in hartje ${p}</em>`, intro: "Persoonlijk advies, een fijne behandeling en online een afspraak maken wanneer het jou uitkomt.", cta: "Maak een afspraak", d: ["Knippen", "Kleuren", "Behandelingen", "Producten"], t: {}, blok: "Onze salon", items: ["Kleuradvies", "Behandelruimte", "Onze producten"]},
   garage: {w: "Autobedrijf", kop: p => `Onderhoud en APK in ${p}, <em>eerlijk geprijsd</em>`, intro: "Alle merken, vaste prijzen vooraf en je auto dezelfde dag terug.", cta: "Plan je onderhoud", d: ["APK", "Onderhoud", "Banden", "Occasions"], t: {}, blok: "Occasions", items: ["Compacte hatchback", "Ruime stationwagen", "Zuinige hybride"]},
-  anders: {w: "Bedrijf", kop: p => `Uw vakman in ${p}, <em>snel en vakkundig</em>`, intro: "Persoonlijk contact, een duidelijke prijs vooraf en werk waar we trots op zijn.", cta: "Neem contact op", d: ["Advies", "Uitvoering", "Onderhoud", "Service"], t: {}, blok: "Ons werk", items: ["Project één", "Project twee", "Project drie"]}
+  installateur: {w: "Installateur", kop: p => `Installatiewerk in ${p}, <em>goed geregeld</em>`, intro: "Advies, installatie en onderhoud door eigen monteurs, met een duidelijke afspraak vooraf.", cta: "Vraag een offerte aan", d: ["Advies", "Installatie", "Onderhoud", "Storingen"], t: {}, blok: "Waar we u mee helpen", items: []},
+  groothandel: {w: "Groothandel", kop: () => `Alles voor de vakman, <em>snel geleverd</em>`, intro: "Een breed assortiment, scherpe prijzen en levering waar u op kunt rekenen.", cta: "Bekijk assortiment", d: ["Assortiment", "Levering", "Advies", "Service"], t: {}, blok: "Waar we u mee helpen", items: []},
+  zakelijk: {w: "Dienstverlening", kop: () => `Zakelijke dienstverlening, <em>persoonlijk geregeld</em>`, intro: "Eén vast aanspreekpunt dat uw bedrijf kent en snel schakelt.", cta: "Plan een kennismaking", d: ["Advies", "Uitvoering", "Ondersteuning"], t: {}, blok: "Waar we u mee helpen", items: []},
+  horeca: {w: "Horeca", kop: p => `Gastvrij in ${p}, <em>schuif aan</em>`, intro: "Goed eten, een fijne plek en online reserveren wanneer het u uitkomt.", cta: "Reserveer een tafel", d: ["Lunch", "Diner", "Groepen", "Catering"], t: {}, blok: "Bij ons", items: []},
+  webshop: {w: "Webshop", kop: () => `Snel in huis, <em>zorgvuldig gekozen</em>`, intro: "Een assortiment waar we achter staan, snelle verzending en service als er iets is.", cta: "Bekijk de collectie", d: ["Collectie", "Verzending", "Retour", "Service"], t: {}, blok: "Populair", items: []},
+  anders: {w: "Bedrijf", kop: (p, c, d) => `${esc(c.naam || "Uw bedrijf")}: <em>${esc((d[0] || "service") + (d.length > 1 ? " en meer" : ""))}</em>${p && p !== "jouw regio" ? " in " + p : ""}`, intro: "Persoonlijk contact, korte lijnen en een duidelijke afspraak vooraf.", cta: "Neem contact op", d: ["Advies", "Uitvoering", "Service"], t: {}, blok: "Waar we u mee helpen", items: []}
 };
 const S = {
-  klassiek: {k: "#13294b", a: "#c8102e", z: "#f4f1ec", h: "linear-gradient(110deg,rgba(19,41,75,.97),rgba(19,41,75,.8) 55%,rgba(19,41,75,.35))", ht: "#fff", em: "#ffb3bf"},
+  klassiek: {k: "#13294b", a: "#c8102e", z: "#f4f1ec", h: "linear-gradient(110deg,rgba(19,41,75,.97),rgba(19,41,75,.8) 55%,rgba(19,41,75,.35))", ht: "#fff", em: "#cfe0ff"},
   licht: {k: "#2d6a4f", a: "#d98e2b", z: "#f5f8f3", h: "linear-gradient(180deg,#f3f7f1,#fff)", ht: "#14231a", em: "#2d6a4f"},
   modern: {k: "#111", a: "#16a34a", z: "#f4f4f5", h: "linear-gradient(120deg,#0b0b0b,#1c1c1c)", ht: "#fff", em: "#5be07a"}
 };
 function site(c) {
-  const b = B[c.branche] || B.anders, s0 = S[c.stijl] || S.klassiek, s = c.kleur && c.stijl !== "modern" ? {...s0, k: c.kleur, ...(c.stijl === "klassiek" ? {h: `linear-gradient(110deg,${c.kleur},${c.kleur}dd 55%,${c.kleur}66)`} : {})} : s0;
+  const b = B[c.branche] || B.anders, s0 = S[c.stijl] || S.klassiek, s = c.kleur && c.stijl !== "modern" ? {...s0, k: c.kleur, ...(c.stijl === "klassiek" ? {h: `linear-gradient(110deg,${c.kleur},${c.kleur}ee 55%,${c.kleur}aa)`, em: `color-mix(in srgb,${c.kleur} 25%,#fff)`} : {em: c.kleur})} : s0;
   const d = c.diensten.split(",").map(x => x.trim()).filter(Boolean).slice(0, 4);
-  const naam = esc(c.naam || "Jouw bedrijf"), plaats = esc(c.plaats || "jouw regio");
-  const dien = d.map(x => `<div class="d"><h3>${esc(x)}</h3><p>${esc(b.t[x] || "Vakkundig uitgevoerd, met een duidelijke prijs vooraf.")}</p></div>`).join("");
-  const items = b.items.map(x => `<div class="h"><div class="i"></div><b>${esc(x)}</b><span>${plaats}</span></div>`).join("");
+  const naam = esc(c.naam || "Jouw bedrijf"), plaats = esc(c.plaats || ""), pk = plaats || "jouw regio";
+  const dt = c.dt || [];
+  const dien = d.map((x, i) => { const t = dt[i] || b.t[x] || ""; return `<div class="d"><h3>${esc(x)}</h3>${t ? `<p>${esc(t)}</p>` : ""}</div>`; }).join("");
+  const iq = b.items.length ? b.items : d.slice(0, 3);
+  const items = iq.map(x => `<div class="h"><div class="i"></div><b>${esc(x)}</b>${plaats ? `<span>${plaats}</span>` : ""}</div>`).join("");
+  const kop = c.kop ? esc(c.kop).replace(/^(.*?)([,:] )(.+)$/, "$1$2<em>$3</em>") : b.kop(pk, c, d);
+  const intro = c.intro || ((c.trots ? c.trots.replace(/[.!]?$/, ". ") : "") + b.intro);
+  const cta = c.cta || b.cta;
+  const km = (c.kenm && c.kenm.length ? c.kenm.map(x => [x.titel, x.sub]) : [["Vaste prijs", "vooraf, geen verrassingen"], ["1 werkdag", "en u hebt antwoord"]].concat(plaats ? [[plaats, "en omgeving"]] : [])).slice(0, 3);
+  const logoHtml = c.logo && c.logoSoort !== "icoon" ? `<img src="${esc(c.logo)}" alt="${naam}" style="height:44px;width:auto;max-width:220px;object-fit:contain;display:block" referrerpolicy="no-referrer">` : `${c.logo ? `<img src="${esc(c.logo)}" alt="" style="height:38px;width:38px;border-radius:8px;float:left;margin-right:10px" referrerpolicy="no-referrer">` : ""}<b>${naam}</b><span>${esc(b.w)}</span>`;
+  const contact = c.tel || c.mail ? `<p style="margin-top:10px;opacity:.85">${esc([c.tel, c.mail].filter(Boolean).join(" · "))}</p>` : "";
   return `<!doctype html><html lang="nl"><head><meta charset="utf-8"><style>
 @font-face{font-family:Arch;src:url(/fonts/archivo-black.woff2)}@font-face{font-family:Inter;src:url(/fonts/inter-400.woff2);font-weight:400}@font-face{font-family:Inter;src:url(/fonts/inter-600.woff2);font-weight:600 800}
 *{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,sans-serif;color:#1a2230;background:#fff;line-height:1.55}.w{max-width:1040px;margin:0 auto;padding:0 28px}h1,h2,h3{font-family:Arch;font-weight:400;line-height:1.1}
@@ -33,12 +46,12 @@ nav{display:flex;gap:24px;font-weight:600;font-size:14.5px;color:${s.k}}.btn{dis
 .sec{padding:60px 0}.sec h2{font-size:30px;color:${s.k};margin-bottom:24px}.ds{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.d{border:1px solid #e8e8e8;border-radius:14px;padding:20px;background:#fff}.d h3{font-size:17px;color:${s.k};margin-bottom:6px}.d p{font-size:14px;color:#5a6472}
 .hs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.h{background:#fff;border-radius:14px;overflow:hidden}.h .i{height:130px;background:linear-gradient(150deg,${s.z},${s.k}55)}.h b{display:block;padding:12px 14px 0;color:${s.k}}.h span{display:block;padding:0 14px 14px;font-size:13.5px;color:#5a6472}
 .cta .w{background:${s.k};color:#fff;border-radius:18px;padding:32px 36px;display:flex;justify-content:space-between;align-items:center;margin:0 auto 56px}.cta h2{font-size:26px}
-</style></head><body><header class="n"><div class="w"><div class="l">${c.logo ? `<img src="${esc(c.logo)}" alt="${naam}" style="max-height:46px;max-width:220px;display:block" referrerpolicy="no-referrer">` : `<b>${naam}</b><span>${esc(b.w)}</span>`}</div><nav>${d.slice(0,3).map(x=>`<a>${esc(x)}</a>`).join("")}<a>Contact</a></nav><a class="btn">${esc(b.cta)}</a></div></header>
-<section class="hero"><div class="w"><span class="k">${esc(b.w)} in ${plaats}</span><h1>${b.kop(plaats)}</h1><p>${esc(c.trots ? c.trots + ". " : "")}${esc(b.intro)}</p><a class="btn">${esc(b.cta)}</a></div></section>
-<section class="st z"><div class="w"><div><b>Vaste prijs</b><span>vooraf, geen verrassingen</span></div><div><b>1 werkdag</b><span>en je hebt antwoord</span></div><div><b>${plaats}</b><span>en omgeving</span></div></div></section>
+</style></head><body><header class="n"><div class="w"><div class="l">${logoHtml}</div><nav>${d.slice(0,3).map(x=>`<a>${esc(x)}</a>`).join("")}<a>Contact</a></nav><a class="btn">${esc(cta)}</a></div></header>
+<section class="hero"><div class="w"><span class="k">${esc(b.w)}${plaats ? " in " + plaats : ""}</span><h1>${kop}</h1><p>${esc(intro)}</p><a class="btn">${esc(cta)}</a></div></section>
+<section class="st z"><div class="w">${km.map(x => `<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("")}</div></section>
 <section class="sec"><div class="w"><h2>Wat we voor u doen</h2><div class="ds">${dien}</div></div></section>
 <section class="sec z"><div class="w"><h2>${esc(b.blok)}</h2><div class="hs">${items}</div></div></section>
-<section class="sec"><div class="w cta"><div><h2>Klaar voor de volgende stap?</h2><p>Binnen één werkdag reactie.</p></div><a class="btn" style="background:#fff;color:${s.k}">${esc(b.cta)}</a></div></section></body></html>`;
+<section class="sec"><div class="w cta"><div><h2>Klaar voor de volgende stap?</h2><p>Binnen één werkdag reactie.</p>${contact}</div><a class="btn" style="background:#fff;color:${s.k}">${esc(cta)}</a></div></section></body></html>`;
 }
 let scan = {};
 const DEMO = "https://atm-demo.matchteller.workers.dev/";
@@ -50,13 +63,16 @@ async function leesSite() {
   try {
     const r = await fetch(DEMO, {method: "POST", credentials: "omit", headers: {"Content-Type": "application/json"}, body: JSON.stringify({modus: "scan", url: u})});
     const j = await r.json(); if (!j.ok) throw new Error(j.fout || r.status);
-    scan = {logo: j.logo || "", kleur: j.kleur || ""};
-    if (j.naam) $("wm-naam").value = j.naam;
-    if (j.branche) $("wm-branche").value = j.branche;
-    if (j.plaats) $("wm-plaats").value = j.plaats;
+    scan = {logo: j.logo || "", logoSoort: j.logoSoort || "", kleur: j.kleur || "", kop: j.kop || "", intro: j.intro || "", cta: j.cta || "", dt: j.dienstteksten || [], kenm: j.kenmerken || [], tel: j.telefoon || "", mail: j.email || ""};
+    $("wm-naam").value = j.naam || "";
+    $("wm-branche").value = B[j.branche] ? j.branche : "anders";
+    $("wm-plaats").value = j.plaats || "";
     $("wm-diensten").value = (j.diensten && j.diensten.length ? j.diensten : (B[j.branche] || B.anders).d).join(", ");
-    $("wm-trots").value = j.trots || "";
-    st.className = "smsg"; st.textContent = "Gelukt. Je voorbeeld staat rechts. Klopt iets niet, pas het dan hieronder aan.";
+    $("wm-trots").value = "";
+    const mis = [];
+    if (!j.logo || j.logoSoort === "icoon") mis.push("geen logo gevonden, upload het hieronder");
+    if (!j.plaats) mis.push("plaats niet gevonden");
+    st.className = "smsg"; st.textContent = "Ingelezen. " + (mis.length ? mis.join("; ").replace(/^./, x => x.toUpperCase()) + ". " : "") + "Pas hieronder aan wat niet klopt.";
     $("pane-nieuw").hidden = false;
     toon(); document.querySelector(".frame").scrollIntoView({behavior: "smooth", block: "center"});
   } catch (e) {
@@ -72,14 +88,18 @@ document.querySelectorAll(".keuze .tab").forEach(b => b.addEventListener("click"
   const best = b.dataset.tab === "bestaand";
   document.querySelectorAll(".keuze .tab").forEach(x => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-selected", on); });
   $("pane-bestaand").hidden = !best; $("pane-nieuw").hidden = best; $("wm-scan-msg").textContent = "";
+  if (!best && (scan.kop || scan.logo)) { scan = {}; toon(); }
   if (best) $("wm-site").focus();
   if (window.ktKlik) ktKlik("websitemaker-tab-" + b.dataset.tab, "aitoolmatch.nl/website-maken/" + b.dataset.tab, "");
 }));
 $("wm-scan").addEventListener("click", leesSite);
 $("wm-site").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); leesSite(); } });
-const lees = () => ({naam: $("wm-naam").value.trim(), branche: $("wm-branche").value, plaats: $("wm-plaats").value.trim(), diensten: $("wm-diensten").value, trots: $("wm-trots").value.trim(), stijl: (document.querySelector("input[name=wm-stijl]:checked") || {}).value || "klassiek", logo: scan.logo || "", kleur: scan.kleur || "", url: $("wm-site").value.trim()});
+const lees = () => ({naam: $("wm-naam").value.trim(), branche: $("wm-branche").value, plaats: $("wm-plaats").value.trim(), diensten: $("wm-diensten").value, trots: $("wm-trots").value.trim(), stijl: (document.querySelector("input[name=wm-stijl]:checked") || {}).value || "klassiek", logo: scan.logo || "", logoSoort: scan.logoSoort || "", kleur: scan.kleur || "", kop: scan.kop || "", intro: scan.intro || "", cta: scan.cta || "", dt: scan.dt || [], kenm: scan.kenm || [], tel: scan.tel || "", mail: scan.mail || "", url: $("wm-site").value.trim()});
+// Eigen logo uploaden: blijft in de browser
+if ($("wm-logo")) $("wm-logo").addEventListener("change", e => { const fl = e.target.files && e.target.files[0]; if (!fl || fl.size > 2e6 || !/^image\//.test(fl.type)) return; const rd = new FileReader(); rd.onload = () => { scan.logo = rd.result; scan.logoSoort = "logo"; toon(); }; rd.readAsDataURL(fl); });
+$("wm-diensten").addEventListener("change", () => { scan.dt = []; toon(); });
 const toon = () => { const c = lees(); $("wm-frame").srcdoc = site(c); $("wm-url").textContent = (c.naam || "jouwbedrijf").toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 24) || "jouwbedrijf"; };
-$("wm-branche").addEventListener("change", () => { $("wm-diensten").value = (B[$("wm-branche").value] || B.anders).d.join(", "); toon(); });
+$("wm-branche").addEventListener("change", () => { $("wm-diensten").value = (B[$("wm-branche").value] || B.anders).d.join(", "); scan.kop = scan.intro = scan.cta = ""; scan.dt = []; toon(); });
 document.querySelectorAll("input[name=wm-stijl]").forEach(r => r.addEventListener("change", toon));
 $("wm-maak").addEventListener("click", () => { toon(); if (window.ktKlik) ktKlik("websitemaker-maak-" + $("wm-branche").value, "aitoolmatch.nl/website-maken/voorbeeld", lees().stijl); document.querySelector(".frame").scrollIntoView({behavior: "smooth", block: "center"}); });
 // Pro of afmaken aanvragen: stuurt de gekozen instellingen mee naar het bestaande aanvraagformulier (Worker /aanvraag)

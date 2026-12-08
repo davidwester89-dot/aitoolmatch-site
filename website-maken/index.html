@@ -49,10 +49,11 @@
     <div class="keuze" role="tablist"><button type="button" role="tab" class="tab on" data-tab="nieuw" aria-selected="true">Nieuwe website</button><button type="button" role="tab" class="tab" data-tab="bestaand" aria-selected="false">Ik heb al een website</button></div>
     <div class="pane" id="pane-bestaand" hidden><label for="wm-site">Adres van je huidige website</label><div style="display:flex;gap:8px"><input type="text" id="wm-site" placeholder="mijnbedrijf.nl" maxlength="200" inputmode="url" autocomplete="url"><button class="btn sm" type="button" id="wm-scan" style="white-space:nowrap">Lees in</button></div><p class="hint">We lezen naam, diensten, logo en kleur van je homepage. Daarna kun je alles nog aanpassen.</p><p id="wm-scan-msg" role="status" class="smsg"></p></div>
     <div class="pane" id="pane-nieuw"><label for="wm-naam">Hoe heet je bedrijf?</label><input type="text" id="wm-naam" value="Makelaardij De Linde" maxlength="60">
-    <label for="wm-branche">Wat voor bedrijf ben je?</label><select id="wm-branche"><option value="makelaar" selected>Makelaar</option><option value="hovenier">Hovenier</option><option value="aannemer">Aannemer / bouw</option><option value="schilder">Schilder</option><option value="salon">Kapper / salon</option><option value="garage">Autobedrijf / garage</option><option value="anders">Anders</option></select>
+    <label for="wm-branche">Wat voor bedrijf ben je?</label><select id="wm-branche"><option value="makelaar" selected>Makelaar</option><option value="hovenier">Hovenier</option><option value="aannemer">Aannemer / bouw</option><option value="schilder">Schilder</option><option value="salon">Kapper / salon</option><option value="garage">Autobedrijf / garage</option><option value="installateur">Installateur</option><option value="groothandel">Groothandel / B2B</option><option value="zakelijk">Zakelijke dienstverlening</option><option value="horeca">Horeca</option><option value="webshop">Webshop</option><option value="anders">Anders</option></select>
     <label for="wm-plaats">Waar zit je?</label><input type="text" id="wm-plaats" value="Amersfoort" maxlength="40">
     <label for="wm-diensten">Welke diensten wil je laten zien? (komma ertussen)</label><input type="text" id="wm-diensten" value="Verkopen, Aankopen, Verhuur, Taxaties" maxlength="160">
     <label for="wm-trots">Waar ben je trots op?</label><textarea id="wm-trots" maxlength="140">Al 25 jaar de makelaar van Amersfoort</textarea>
+    <label for="wm-logo">Je logo (optioneel)</label><input type="file" id="wm-logo" accept="image/png,image/jpeg,image/svg+xml,image/webp">
     </div>
     <label>Kies een stijl</label><div class="stijl"><label><input type="radio" name="wm-stijl" value="klassiek" checked><i style="background:linear-gradient(135deg,#13294b 60%,#c8102e)"></i>Klassiek</label><label><input type="radio" name="wm-stijl" value="licht"><i style="background:linear-gradient(135deg,#f3f7f1 60%,#2d6a4f)"></i>Licht</label><label><input type="radio" name="wm-stijl" value="modern"><i style="background:linear-gradient(135deg,#111 60%,#5be07a)"></i>Modern</label></div>
     <button class="btn" type="button" id="wm-maak">Maak mijn website</button>
@@ -81,6 +82,6 @@
   <div class="consent-btns"><button type="button" class="btn ghost sm" data-c="no">Alleen essentieel</button><button type="button" class="btn sm" data-c="yes">Accepteren</button></div>
 </section>
 <script src="/app.js" defer></script>
-<script src="/website-maken/maker.js?v=4" defer></script>
+<script src="/website-maken/maker.js?v=5" defer></script>
 </body>
 </html>
