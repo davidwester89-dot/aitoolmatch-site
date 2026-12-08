@@ -10,7 +10,9 @@
     garage: ["tekst", "Volkswagen Golf 1.5 TSI Life, 2021, 48.000 km, benzine, automaat, adaptieve cruise control, Apple CarPlay, parkeersensoren voor en achter, dealeronderhouden, 1e eigenaar."],
     makelaar: ["tekst", "Tussenwoning 1985, 112 m², energielabel A, 3 slaapkamers, zonnepanelen, tuin op het zuiden, nieuwe keuken 2023, rustige straat in Houten."],
     administratie: ["mail", "Hoi, ik heb de bonnen van het derde kwartaal nog niet aangeleverd. Tot wanneer kan dat nog voor de btw-aangifte, en moeten de bankafschriften er ook bij? Groet, Mark"],
-    transport: ["offerte", "Bouwmaterialen Peters, Zwolle. Wekelijks 6 pallets van Zwolle naar Utrecht, dinsdag laden om 07:00, levering voor 12:00. Trekker met oplegger, rit ca. 2 uur, laden en lossen 1 uur. Tarief € 95 per uur."]
+    transport: ["offerte", "Bouwmaterialen Peters, Zwolle. Wekelijks 6 pallets van Zwolle naar Utrecht, dinsdag laden om 07:00, levering voor 12:00. Trekker met oplegger, rit ca. 2 uur, laden en lossen 1 uur. Tarief € 95 per uur."],
+    uitzend: ["tekst", "Vacature orderpicker, distributiecentrum Tilburg, 3-ploegendienst, 38 uur, € 15,20 per uur plus ploegentoeslag, start direct, uitzicht op vast contract, heftruckcertificaat is een pré."],
+    juridisch: ["mail", "Goedemiddag, wij willen ons testament laten aanpassen nu we een tweede kindje hebben. Wat kost dat ongeveer, welke stukken moeten we meenemen en hoe snel kunnen we terecht? Groet, Eva en Mark"]
   };
   const STD = { offerte: "installateur", mail: "webshop", tekst: "makelaar" };
   const PH = {
