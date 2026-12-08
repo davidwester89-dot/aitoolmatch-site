@@ -53,12 +53,39 @@ nav{display:flex;gap:24px;font-weight:600;font-size:14.5px;color:${s.k}}.btn{dis
 <section class="sec z"><div class="w"><h2>${esc(b.blok)}</h2><div class="hs">${items}</div></div></section>
 <section class="sec"><div class="w cta"><div><h2>Klaar voor de volgende stap?</h2><p>Binnen één werkdag reactie.</p>${contact}</div><a class="btn" style="background:#fff;color:${s.k}">${esc(cta)}</a></div></section></body></html>`;
 }
+// Laadscherm tijdens het maken: stappen + wat je met je site kunt
+const LS = document.createElement("style");
+LS.textContent = `.vp{position:relative}.wm-laad{position:absolute;inset:0;z-index:5;background:rgba(8,8,8,.94);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;gap:14px;transition:opacity .3s}.wm-laad[hidden]{display:none}.wm-laad .sp{width:38px;height:38px;border:3px solid #2a2a2a;border-top-color:#5be07a;border-radius:50%;animation:wmr 0.9s linear infinite}@keyframes wmr{to{transform:rotate(360deg)}}.wm-laad ol{list-style:none;margin:0;padding:0;font-size:15px;line-height:1.9;text-align:left}.wm-laad li{opacity:.35}.wm-laad li.on{opacity:1}.wm-laad li.ok{opacity:.8}.wm-laad li.ok:before{content:"✓ ";color:#5be07a}.wm-laad li.on:before{content:"• ";color:#5be07a}.wm-laad .tip{max-width:30em;border:1px solid #2a2a2a;border-radius:12px;padding:12px 16px;font-size:14px;color:#cfcfcf;min-height:4.2em}.wm-laad .tip b{color:#5be07a;display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}`;
+document.head.appendChild(LS);
+const TIPS = [
+  ["Pro", "Met Pro (€19 per maand) staat deze site live op je eigen domein, met werkend contactformulier en aangemeld bij Google."],
+  ["Chatbot", "Voeg een AI-chatbot toe die vragen van bezoekers dag en nacht beantwoordt in jouw stijl (+€29 per maand)."],
+  ["Offertetool", "Laat bezoekers zelf een offerte aanvragen die direct in je mail klaarstaat (+€29 per maand)."],
+  ["Koppelingen", "Koppel je site aan je agenda, CRM of boekhouding, zodat aanvragen vanzelf op de goede plek komen."],
+  ["Stijl", "Niet helemaal je smaak? Kies hieronder een andere stijl, je voorbeeld past zich meteen aan."],
+  ["Afmaken", "Liever alles uit handen? Voor €750 schrijven wij alle teksten en zetten we jouw foto's erin."]
+];
+const laad = document.createElement("div"); laad.className = "wm-laad"; laad.hidden = true; laad.setAttribute("role", "status");
+laad.innerHTML = '<div class="sp"></div><ol></ol><div class="tip"></div>';
+document.querySelector(".vp").appendChild(laad);
+let laadT = [], tipI = Math.floor(Math.random() * TIPS.length);
+function toonLaad(stappen, ms) {
+  laadT.forEach(clearTimeout); laadT = []; laad.hidden = false;
+  const ol = laad.querySelector("ol"); ol.innerHTML = stappen.map(x => `<li>${esc(x)}</li>`).join("");
+  const li = [...ol.children], tip = laad.querySelector(".tip");
+  const zetTip = () => { const t = TIPS[tipI++ % TIPS.length]; tip.innerHTML = `<b>${esc(t[0])}</b>${esc(t[1])}`; };
+  zetTip(); const ti = setInterval(zetTip, 3500); laadT.push(ti);
+  li.forEach((x, i) => laadT.push(setTimeout(() => { li.forEach((y, j) => { y.className = j < i ? "ok" : j === i ? "on" : ""; }); }, i * ms)));
+  return () => new Promise(r => { li.forEach(y => y.className = "ok"); laadT.forEach(t => { clearTimeout(t); clearInterval(t); }); setTimeout(() => { laad.hidden = true; r(); }, 450); });
+}
 let scan = {};
 const DEMO = "https://atm-demo.matchteller.workers.dev/";
 async function leesSite() {
   const u = $("wm-site").value.trim(), st = $("wm-scan-msg"), knop = $("wm-scan");
   if (!/\.[a-z]{2,}/i.test(u)) { st.textContent = "Vul het adres van je website in, bijv. mijnbedrijf.nl"; return; }
   knop.disabled = true; st.textContent = "We lezen je website…";
+  document.querySelector(".frame").scrollIntoView({behavior: "smooth", block: "center"});
+  const klaar = toonLaad(["Je huidige website lezen", "Logo, kleuren en contactgegevens zoeken", "Teksten voor je nieuwe homepage schrijven", "Je voorbeeld opbouwen"], 2200);
   if (window.ktKlik) ktKlik("websitemaker-scan", "aitoolmatch.nl/website-maken/scan", "");
   try {
     const r = await fetch(DEMO, {method: "POST", credentials: "omit", headers: {"Content-Type": "application/json"}, body: JSON.stringify({modus: "scan", url: u})});
@@ -74,14 +101,14 @@ async function leesSite() {
     if (!j.plaats) mis.push("plaats niet gevonden");
     st.className = "smsg"; st.textContent = "Ingelezen. " + (mis.length ? mis.join("; ").replace(/^./, x => x.toUpperCase()) + ". " : "") + "Pas hieronder aan wat niet klopt.";
     $("pane-nieuw").hidden = false;
-    toon(); document.querySelector(".frame").scrollIntoView({behavior: "smooth", block: "center"});
+    await klaar(); toon();
   } catch (e) {
     const h = u.replace(/^https?:\/\//, "").replace(/^www\./, "").split(/[/.]/)[0];
     if (h) $("wm-naam").value = h.charAt(0).toUpperCase() + h.slice(1);
     st.className = "smsg fout"; st.innerHTML = 'Je site lezen lukte nu niet. <a href="#" id="wm-zelf" style="color:#fff;text-decoration:underline">Vul het zelf in</a>, je huidige site nemen we mee als je Pro aanvraagt.';
     $("wm-zelf").addEventListener("click", ev => { ev.preventDefault(); $("pane-nieuw").hidden = false; $("wm-naam").focus(); });
     toon();
-  } finally { knop.disabled = false; }
+  } finally { knop.disabled = false; if (!laad.hidden) await klaar(); }
 }
 const T0n = $("wm-naam").value;
 document.querySelectorAll(".keuze .tab").forEach(b => b.addEventListener("click", () => {
@@ -101,7 +128,7 @@ $("wm-diensten").addEventListener("change", () => { scan.dt = []; toon(); });
 const toon = () => { const c = lees(); $("wm-frame").srcdoc = site(c); $("wm-url").textContent = (c.naam || "jouwbedrijf").toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 24) || "jouwbedrijf"; };
 $("wm-branche").addEventListener("change", () => { $("wm-diensten").value = (B[$("wm-branche").value] || B.anders).d.join(", "); scan.kop = scan.intro = scan.cta = ""; scan.dt = []; toon(); });
 document.querySelectorAll("input[name=wm-stijl]").forEach(r => r.addEventListener("change", toon));
-$("wm-maak").addEventListener("click", () => { toon(); if (window.ktKlik) ktKlik("websitemaker-maak-" + $("wm-branche").value, "aitoolmatch.nl/website-maken/voorbeeld", lees().stijl); document.querySelector(".frame").scrollIntoView({behavior: "smooth", block: "center"}); });
+$("wm-maak").addEventListener("click", async () => { const k = toonLaad(["Sjabloon voor je branche kiezen", "Teksten invullen", "Stijl en kleuren toepassen", "Je voorbeeld opbouwen"], 600); setTimeout(async () => { await k(); toon(); }, 2600); if (window.ktKlik) ktKlik("websitemaker-maak-" + $("wm-branche").value, "aitoolmatch.nl/website-maken/voorbeeld", lees().stijl); document.querySelector(".frame").scrollIntoView({behavior: "smooth", block: "center"}); });
 // Pro of afmaken aanvragen: stuurt de gekozen instellingen mee naar het bestaande aanvraagformulier (Worker /aanvraag)
 const f = $("wm-form"), m = $("wm-msg");
 document.querySelectorAll("[data-wm-pakket]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); $("wm-pakket").value = a.dataset.wmPakket; if (window.ktKlik) ktKlik("websitemaker-" + a.dataset.wmPakket.toLowerCase().replace(/[^a-z0-9]+/g, "-"), "aitoolmatch.nl/website-maken/aanvragen", a.closest(".plan") ? "prijzen" : "voorbeeld"); f.scrollIntoView({behavior: "smooth", block: "center"}); }));
