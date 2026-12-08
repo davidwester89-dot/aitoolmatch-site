@@ -28,7 +28,11 @@ function site(c) {
   const dt = c.dt || [];
   const dien = d.map((x, i) => { const t = dt[i] || b.t[x] || ""; return `<div class="d"><h3>${esc(x)}</h3>${t ? `<p>${esc(t)}</p>` : ""}</div>`; }).join("");
   const iq = b.items.length ? b.items : d.slice(0, 3);
-  const items = iq.map(x => `<div class="h"><div class="i"></div><b>${esc(x)}</b>${plaats ? `<span>${plaats}</span>` : ""}</div>`).join("");
+  const fo = (c.fotos || []).filter(u => /^https:\/\//.test(u));
+  const iu = u => `url('${String(u).replace(/['"()\\\s<>]/g, encodeURIComponent)}')`;
+  const items = iq.map((x, i) => `<div class="h"><div class="i"${fo[i + 1] ? ` style="background:${iu(fo[i + 1])} center/cover"` : ""}></div><b>${esc(x)}</b>${plaats ? `<span>${plaats}</span>` : ""}</div>`).join("");
+  const k6 = /^#[0-9a-f]{3}$/i.test(s.k) ? "#" + [...s.k.slice(1)].map(x => x + x).join("") : s.k;
+  const heroBg = fo[0] ? (c.stijl === "licht" ? `linear-gradient(90deg,#f3f7f1 42%,rgba(243,247,241,.55) 65%,rgba(243,247,241,0)),${iu(fo[0])} center/cover` : `linear-gradient(105deg,${k6} 38%,${k6}cc 58%,${k6}22),${iu(fo[0])} center/cover`) : "";
   const kop = c.kop ? esc(c.kop).replace(/^(.*?)([,:] )(.+)$/, "$1$2<em>$3</em>") : b.kop(pk, c, d);
   const intro = c.intro || ((c.trots ? c.trots.replace(/[.!]?$/, ". ") : "") + b.intro);
   const cta = c.cta || b.cta;
@@ -47,7 +51,7 @@ nav{display:flex;gap:24px;font-weight:600;font-size:14.5px;color:${s.k}}.btn{dis
 .hs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.h{background:#fff;border-radius:14px;overflow:hidden}.h .i{height:130px;background:linear-gradient(150deg,${s.z},${s.k}55)}.h b{display:block;padding:12px 14px 0;color:${s.k}}.h span{display:block;padding:0 14px 14px;font-size:13.5px;color:#5a6472}
 .cta .w{background:${s.k};color:#fff;border-radius:18px;padding:32px 36px;display:flex;justify-content:space-between;align-items:center;margin:0 auto 56px}.cta h2{font-size:26px}
 </style></head><body><header class="n"><div class="w"><div class="l">${logoHtml}</div><nav>${d.slice(0,3).map(x=>`<a>${esc(x)}</a>`).join("")}<a>Contact</a></nav><a class="btn">${esc(cta)}</a></div></header>
-<section class="hero"><div class="w"><span class="k">${esc(b.w)}${plaats ? " in " + plaats : ""}</span><h1>${kop}</h1><p>${esc(intro)}</p><a class="btn">${esc(cta)}</a></div></section>
+<section class="hero"${heroBg ? ` style="background:${heroBg}"` : ""}><div class="w"><span class="k">${esc(b.w)}${plaats ? " in " + plaats : ""}</span><h1>${kop}</h1><p>${esc(intro)}</p><a class="btn">${esc(cta)}</a></div></section>
 <section class="st z"><div class="w">${km.map(x => `<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("")}</div></section>
 <section class="sec"><div class="w"><h2>Wat we voor u doen</h2><div class="ds">${dien}</div></div></section>
 <section class="sec z"><div class="w"><h2>${esc(b.blok)}</h2><div class="hs">${items}</div></div></section>
@@ -90,7 +94,7 @@ async function leesSite() {
   try {
     const r = await fetch(DEMO, {method: "POST", credentials: "omit", headers: {"Content-Type": "application/json"}, body: JSON.stringify({modus: "scan", url: u})});
     const j = await r.json(); if (!j.ok) throw new Error(j.fout || r.status);
-    scan = {logo: j.logo || "", logoSoort: j.logoSoort || "", kleur: j.kleur || "", kop: j.kop || "", intro: j.intro || "", cta: j.cta || "", dt: j.dienstteksten || [], kenm: j.kenmerken || [], tel: j.telefoon || "", mail: j.email || ""};
+    scan = {fotos: j.fotos || [], logo: j.logo || "", logoSoort: j.logoSoort || "", kleur: j.kleur || "", kop: j.kop || "", intro: j.intro || "", cta: j.cta || "", dt: j.dienstteksten || [], kenm: j.kenmerken || [], tel: j.telefoon || "", mail: j.email || ""};
     $("wm-naam").value = j.naam || "";
     $("wm-branche").value = B[j.branche] ? j.branche : "anders";
     $("wm-plaats").value = j.plaats || "";
@@ -121,7 +125,7 @@ document.querySelectorAll(".keuze .tab").forEach(b => b.addEventListener("click"
 }));
 $("wm-scan").addEventListener("click", leesSite);
 $("wm-site").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); leesSite(); } });
-const lees = () => ({naam: $("wm-naam").value.trim(), branche: $("wm-branche").value, plaats: $("wm-plaats").value.trim(), diensten: $("wm-diensten").value, trots: $("wm-trots").value.trim(), stijl: (document.querySelector("input[name=wm-stijl]:checked") || {}).value || "klassiek", logo: scan.logo || "", logoSoort: scan.logoSoort || "", kleur: scan.kleur || "", kop: scan.kop || "", intro: scan.intro || "", cta: scan.cta || "", dt: scan.dt || [], kenm: scan.kenm || [], tel: scan.tel || "", mail: scan.mail || "", url: $("wm-site").value.trim()});
+const lees = () => ({fotos: scan.fotos || [], naam: $("wm-naam").value.trim(), branche: $("wm-branche").value, plaats: $("wm-plaats").value.trim(), diensten: $("wm-diensten").value, trots: $("wm-trots").value.trim(), stijl: (document.querySelector("input[name=wm-stijl]:checked") || {}).value || "klassiek", logo: scan.logo || "", logoSoort: scan.logoSoort || "", kleur: scan.kleur || "", kop: scan.kop || "", intro: scan.intro || "", cta: scan.cta || "", dt: scan.dt || [], kenm: scan.kenm || [], tel: scan.tel || "", mail: scan.mail || "", url: $("wm-site").value.trim()});
 // Eigen logo uploaden: blijft in de browser
 if ($("wm-logo")) $("wm-logo").addEventListener("change", e => { const fl = e.target.files && e.target.files[0]; if (!fl || fl.size > 2e6 || !/^image\//.test(fl.type)) return; const rd = new FileReader(); rd.onload = () => { scan.logo = rd.result; scan.logoSoort = "logo"; toon(); }; rd.readAsDataURL(fl); });
 $("wm-diensten").addEventListener("change", () => { scan.dt = []; toon(); });
