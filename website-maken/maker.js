@@ -178,17 +178,42 @@ if ($("wm-deel")) $("wm-deel").addEventListener("click", async e => {
   catch (err) { history.replaceState(null, "", link); gm.textContent = "Kopieer de link uit je adresbalk."; }
   if (window.ktKlik) ktKlik("websitemaker-deel", "aitoolmatch.nl/website-maken/deel", lees().branche);
 });
+const zet = c => {
+  const ok = u => typeof u === "string" && /^https:\/\/[^\s"'()<>\\]+$/.test(u);
+  scan = {fotos: (c.fotos || []).filter(ok).slice(0, 6), logo: ok(c.logo) ? c.logo : "", logoSoort: c.logoSoort === "icoon" ? "icoon" : "logo", kleur: /^#[0-9a-f]{3,8}$/i.test(c.kleur || "") ? c.kleur : "", kop: c.kop || "", intro: c.intro || "", cta: c.cta || "", dt: c.dt || [], kenm: c.kenm || [], tel: c.tel || "", mail: c.mail || ""};
+  $("wm-naam").value = c.naam || ""; $("wm-branche").value = B[c.branche] ? c.branche : "anders"; $("wm-plaats").value = c.plaats || ""; $("wm-diensten").value = c.diensten || ""; $("wm-trots").value = c.trots || "";
+  if (c.url) $("wm-site").value = c.url;
+  const st = document.querySelector(`input[name=wm-stijl][value="${c.stijl}"]`); if (st) st.checked = true;
+  $("pane-nieuw").hidden = false; toon(); setTimeout(() => document.querySelector(".frame").scrollIntoView({block: "center"}), 300);
+};
+const melding = (t, fout) => { const b = document.createElement("div"); b.className = "wm-bekijk"; if (fout) b.style.borderColor = "#ff8a8a"; b.textContent = t; const fr0 = document.querySelector(".frame"); fr0.parentNode.insertBefore(b, fr0); };
 try {
   const h = location.hash.match(/^#vb=([\w-]+)/);
-  if (h) {
-    const c = JSON.parse(decodeURIComponent(escape(atob(h[1].replace(/-/g, "+").replace(/_/g, "/")))));
-    const ok = u => typeof u === "string" && /^https:\/\/[^\s"'()<>\\]+$/.test(u);
-    scan = {fotos: (c.fotos || []).filter(ok).slice(0, 6), logo: ok(c.logo) ? c.logo : "", logoSoort: c.logoSoort === "icoon" ? "icoon" : "logo", kleur: /^#[0-9a-f]{3,8}$/i.test(c.kleur || "") ? c.kleur : "", kop: c.kop || "", intro: c.intro || "", cta: c.cta || "", dt: c.dt || [], kenm: c.kenm || [], tel: c.tel || "", mail: c.mail || ""};
-    $("wm-naam").value = c.naam || ""; $("wm-branche").value = B[c.branche] ? c.branche : "anders"; $("wm-plaats").value = c.plaats || ""; $("wm-diensten").value = c.diensten || ""; $("wm-trots").value = c.trots || "";
-    if (c.url) $("wm-site").value = c.url;
-    const st = document.querySelector(`input[name=wm-stijl][value="${c.stijl}"]`); if (st) st.checked = true;
-    $("pane-nieuw").hidden = false; setTimeout(() => document.querySelector(".frame").scrollIntoView({block: "center"}), 300);
-  }
+  if (h) zet(JSON.parse(decodeURIComponent(escape(atob(h[1].replace(/-/g, "+").replace(/_/g, "/"))))));
 } catch (err) {}
+const GV = "https://mailsync.matchteller.workers.dev/gratis";
+const bk = new URLSearchParams(location.search).get("bekijk");
+if (bk && /^[a-f0-9]{32}$/.test(bk)) fetch(GV + "/" + bk, {credentials: "omit"}).then(r => r.json()).then(j => {
+  if (!j.ok) { melding("Dit voorbeeld is verlopen en automatisch gewist. Maak hieronder in een minuut een nieuw voorbeeld.", true); return; }
+  zet(j.voorbeeld); melding("Dit is je voorbeeldwebsite. Hij blijft bewaard tot en met " + new Date(j.verloopt).toLocaleDateString("nl-NL", {day: "numeric", month: "long"}) + ". Wil je hem live? Kies onderaan Pro.");
+  if (window.ktKlik) ktKlik("websitemaker-bekijk", "aitoolmatch.nl/website-maken/bekijk", "");
+}).catch(() => melding("Je voorbeeld laden lukte nu niet. Probeer het straks nog eens.", true));
+// Gratis: voorbeeld per mail (link 14 dagen geldig)
+const gf = $("wm-gform");
+if ($("wm-gopen")) $("wm-gopen").addEventListener("click", e => { e.preventDefault(); gf.hidden = false; $("wm-gopen").hidden = true; if (!$("wm-gbedrijf").value) $("wm-gbedrijf").value = $("wm-naam").value.trim(); $("wm-gnaam").focus(); if (window.ktKlik) ktKlik("websitemaker-gratis-open", "aitoolmatch.nl/website-maken/gratis", ""); });
+if (gf) gf.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!gf.checkValidity()) { gm.style.color = "#ff8a8a"; gm.textContent = "Vul je naam en e-mail in en vink de privacyverklaring aan."; return; }
+  const c = lees(); if (/^data:/.test(c.logo)) c.logo = "";
+  const knop = gf.querySelector("button"); knop.disabled = true; gm.style.color = ""; gm.textContent = "Versturen…";
+  try {
+    const r = await fetch(GV, {method: "POST", credentials: "omit", headers: {"Content-Type": "text/plain"}, body: JSON.stringify({naam: $("wm-gnaam").value.trim(), bedrijf: $("wm-gbedrijf").value.trim(), email: $("wm-gmail").value.trim(), akkoord: $("wm-gok").checked, toestemming: $("wm-gtips").checked, website: $("wm-gweb").value, voorbeeld: c})});
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 429) throw new Error("Je hebt er net al een paar verstuurd. Probeer het over een uur nog eens.");
+    if (!r.ok || !j.ok) throw new Error("Versturen lukte niet. Probeer het later nog eens, of download je voorbeeld als bestand.");
+    gf.hidden = true; gm.style.color = "#5be07a"; gm.textContent = "Verstuurd! Check je mail (ook de spammap). De link werkt 14 dagen.";
+    if (window.ktKlik) ktKlik("aanvraag-gratis-voorbeeld", "aitoolmatch.nl/website-maken/gratis-verstuurd", c.branche);
+  } catch (err) { gm.style.color = "#ff8a8a"; gm.textContent = err.message; knop.disabled = false; }
+});
 toon();
 })();
