@@ -268,3 +268,6 @@ if (form) form.addEventListener("submit", async e => {
   els.forEach(function(e){if(e.getBoundingClientRect().top>innerHeight){e.classList.add('rv');io.observe(e)}});
   document.addEventListener('pointermove',function(e){var t=e.target.closest&&e.target.closest('.tile,.plan,.step');if(!t)return;var r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
 })();
+// CRO 9-12: video-start en mailadres-klik meten
+document.querySelectorAll("video[data-kt]").forEach(v => v.addEventListener("play", () => ktKlik(v.dataset.kt, "video", ""), {once: true}));
+document.addEventListener("click", e => { const a = e.target.closest("a[href^='mailto:']"); if (a) ktKlik("mail", "mailto", ""); });
