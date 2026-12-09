@@ -161,23 +161,7 @@ document.querySelectorAll(".ptog button").forEach(b => b.addEventListener("click
   $("pro-prijs").innerHTML = v[0]; $("pro-mo").textContent = v[1]; const k = $("pro-knop"); k.dataset.wmPakket = v[2]; k.textContent = v[3];
   if (window.ktKlik) ktKlik("websitemaker-pro-" + b.dataset.per, "aitoolmatch.nl/website-maken/prijs", "");
 }));
-// Gratis: voorbeeld downloaden als HTML of delen via link (instellingen in de link, niets opgeslagen)
-const gm = $("wm-gmsg"), slug = () => (lees().naam || "mijn-bedrijf").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "mijn-bedrijf";
-if ($("wm-download")) $("wm-download").addEventListener("click", e => {
-  e.preventDefault(); const c = lees();
-  const html = site(c).replace(/<\/body>/i, '<div style="text-align:center;font:13px Arial,sans-serif;padding:14px;background:#111;color:#bbb">Gratis voorbeeld, gemaakt met de <a href="https://aitoolmatch.nl/website-maken/" style="color:#5be07a">websitemaker van AI Tool Match</a></div></body>');
-  const u = URL.createObjectURL(new Blob([html], {type: "text/html"})), l = document.createElement("a");
-  l.href = u; l.download = "voorbeeld-" + slug() + ".html"; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
-  gm.textContent = "Gedownload. Open het bestand in je browser of stuur het door.";
-  if (window.ktKlik) ktKlik("websitemaker-download", "aitoolmatch.nl/website-maken/download", c.branche);
-});
-const pak = c => { const o = {...c}; if (/^data:/.test(o.logo)) o.logo = ""; return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
-if ($("wm-deel")) $("wm-deel").addEventListener("click", async e => {
-  e.preventDefault(); const link = location.origin + location.pathname + "#vb=" + pak(lees());
-  try { await navigator.clipboard.writeText(link); gm.textContent = "Link gekopieerd. Wie hem opent, ziet jouw voorbeeld."; }
-  catch (err) { history.replaceState(null, "", link); gm.textContent = "Kopieer de link uit je adresbalk."; }
-  if (window.ktKlik) ktKlik("websitemaker-deel", "aitoolmatch.nl/website-maken/deel", lees().branche);
-});
+const gm = $("wm-gmsg");
 const zet = c => {
   const ok = u => typeof u === "string" && /^https:\/\/[^\s"'()<>\\]+$/.test(u);
   scan = {fotos: (c.fotos || []).filter(ok).slice(0, 6), logo: ok(c.logo) ? c.logo : "", logoSoort: c.logoSoort === "icoon" ? "icoon" : "logo", kleur: /^#[0-9a-f]{3,8}$/i.test(c.kleur || "") ? c.kleur : "", kop: c.kop || "", intro: c.intro || "", cta: c.cta || "", dt: c.dt || [], kenm: c.kenm || [], tel: c.tel || "", mail: c.mail || ""};
@@ -187,10 +171,6 @@ const zet = c => {
   $("pane-nieuw").hidden = false; toon(); setTimeout(() => document.querySelector(".frame").scrollIntoView({block: "center"}), 300);
 };
 const melding = (t, fout) => { const b = document.createElement("div"); b.className = "wm-bekijk"; if (fout) b.style.borderColor = "#ff8a8a"; b.textContent = t; document.querySelector(".frame").prepend(b); };
-try {
-  const h = location.hash.match(/^#vb=([\w-]+)/);
-  if (h) zet(JSON.parse(decodeURIComponent(escape(atob(h[1].replace(/-/g, "+").replace(/_/g, "/"))))));
-} catch (err) {}
 const GV = "https://mailsync.matchteller.workers.dev/gratis";
 const bk = new URLSearchParams(location.search).get("bekijk");
 if (bk && /^[a-f0-9]{32}$/.test(bk)) fetch(GV + "/" + bk, {credentials: "omit"}).then(r => r.json()).then(j => {
