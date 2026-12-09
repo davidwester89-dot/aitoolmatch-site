@@ -186,7 +186,7 @@ const zet = c => {
   const st = document.querySelector(`input[name=wm-stijl][value="${c.stijl}"]`); if (st) st.checked = true;
   $("pane-nieuw").hidden = false; toon(); setTimeout(() => document.querySelector(".frame").scrollIntoView({block: "center"}), 300);
 };
-const melding = (t, fout) => { const b = document.createElement("div"); b.className = "wm-bekijk"; if (fout) b.style.borderColor = "#ff8a8a"; b.textContent = t; const fr0 = document.querySelector(".frame"); fr0.parentNode.insertBefore(b, fr0); };
+const melding = (t, fout) => { const b = document.createElement("div"); b.className = "wm-bekijk"; if (fout) b.style.borderColor = "#ff8a8a"; b.textContent = t; document.querySelector(".frame").prepend(b); };
 try {
   const h = location.hash.match(/^#vb=([\w-]+)/);
   if (h) zet(JSON.parse(decodeURIComponent(escape(atob(h[1].replace(/-/g, "+").replace(/_/g, "/"))))));
