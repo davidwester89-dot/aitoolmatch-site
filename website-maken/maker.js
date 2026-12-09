@@ -39,7 +39,7 @@ function site(c) {
   const km = (c.kenm && c.kenm.length ? c.kenm.map(x => [x.titel, x.sub]) : [["Vaste prijs", "vooraf, geen verrassingen"], ["1 werkdag", "en u hebt antwoord"]].concat(plaats ? [[plaats, "en omgeving"]] : [])).slice(0, 3);
   const logoHtml = c.logo && c.logoSoort !== "icoon" ? `<img src="${esc(c.logo)}" alt="${naam}" style="height:44px;width:auto;max-width:220px;object-fit:contain;display:block" referrerpolicy="no-referrer">` : `<div style="display:flex;align-items:center;gap:10px">${c.logo ? `<img src="${esc(c.logo)}" alt="" style="height:38px;width:38px;border-radius:8px" referrerpolicy="no-referrer">` : ""}<div><b>${naam}</b><span>${esc(b.w)}</span></div></div>`;
   const contact = c.tel || c.mail ? `<p style="margin-top:10px;opacity:.85">${esc([c.tel, c.mail].filter(Boolean).join(" · "))}</p>` : "";
-  return `<!doctype html><html lang="nl"><head><meta charset="utf-8"><style>
+  return `<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
 @font-face{font-family:Arch;src:url(/fonts/archivo-black.woff2)}@font-face{font-family:Inter;src:url(/fonts/inter-400.woff2);font-weight:400}@font-face{font-family:Inter;src:url(/fonts/inter-600.woff2);font-weight:600 800}
 *{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,sans-serif;color:#1a2230;background:#fff;line-height:1.55}.w{max-width:1040px;margin:0 auto;padding:0 28px}h1,h2,h3{font-family:Arch;font-weight:400;line-height:1.1}
 .n .w{display:flex;justify-content:space-between;align-items:center;height:74px;border-bottom:1px solid #eee}.l b{font-family:Arch;font-size:21px;color:${s.k};font-weight:400;display:block;line-height:1}.l span{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:${s.a};font-weight:800}
@@ -50,6 +50,7 @@ nav{display:flex;gap:24px;font-weight:600;font-size:14.5px;color:${s.k}}.btn{dis
 .sec{padding:60px 0}.sec h2{font-size:30px;color:${s.k};margin-bottom:24px}.ds{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.d{border:1px solid #e8e8e8;border-radius:14px;padding:20px;background:#fff}.d h3{font-size:17px;color:${s.k};margin-bottom:6px}.d p{font-size:14px;color:#5a6472}
 .hs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.h{background:#fff;border-radius:14px;overflow:hidden}.h .i{height:130px;background:linear-gradient(150deg,${s.z},${s.k}55)}.h b{display:block;padding:12px 14px 0;color:${s.k}}.h span{display:block;padding:0 14px 14px;font-size:13.5px;color:#5a6472}
 .cta .w{background:${s.k};color:#fff;border-radius:18px;padding:32px 36px;display:flex;justify-content:space-between;align-items:center;margin:0 auto 56px}.cta h2{font-size:26px}
+@media(max-width:640px){.w{padding:0 18px}nav{display:none}.n .w{height:64px}.n .btn{padding:8px 11px;font-size:12px;line-height:1.25;max-width:48%;text-align:center}.l b{font-size:17px}.hero .w{padding:44px 18px 50px}.hero h1{font-size:31px}.hero p{font-size:16px}.st .w{grid-template-columns:1fr;gap:12px;padding:22px 18px}.ds,.hs{grid-template-columns:1fr}.sec{padding:40px 0}.sec h2{font-size:24px}.w.cta,.cta .w{flex-direction:column;align-items:flex-start;gap:16px;padding:24px 22px}}
 </style></head><body><header class="n"${c.logo && /(^|[^a-z])(wit|white|negatief|inverse|light)([^a-z]|$)/i.test(String(c.logo).split("/").pop()) ? ` style="background:${s.k}"` : ""}><div class="w"><div class="l">${logoHtml}</div><nav>${d.slice(0,3).map(x=>`<a>${esc(x)}</a>`).join("")}<a>Contact</a></nav><a class="btn">${esc(cta)}</a></div></header>
 <section class="hero"${heroBg ? ` style="background:${heroBg}"` : ""}><div class="w"><span class="k">${esc(b.w)}${plaats ? " in " + plaats : ""}</span><h1>${kop}</h1><p>${esc(intro)}</p><a class="btn">${esc(cta)}</a></div></section>
 <section class="st z"><div class="w">${km.map(x => `<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("")}</div></section>
@@ -150,8 +151,31 @@ f.addEventListener("submit", async e => {
   } catch (err) { m.style.color = "#ff8a8a"; m.textContent = "Versturen lukte niet. Probeer het later nog eens."; }
 });
 const vp = document.querySelector(".vp"), fr = $("wm-frame");
-const schaal = () => { const k = vp.clientWidth / 1040; fr.style.transform = `scale(${k})`; vp.style.height = Math.round(Math.min(600, 1200 * k)) + "px"; };
-addEventListener("resize", schaal); schaal();
+let modus = matchMedia("(max-width: 700px), (pointer: coarse) and (max-width: 900px)").matches ? "mobiel" : "desktop"; // standaard de weergave van het apparaat van de bezoeker
+const schaal = () => {
+  if (modus === "mobiel") { const h = Math.min(600, Math.max(460, vp.clientWidth * 0.9)), k = (h - 40) / 780; vp.style.height = h + "px"; fr.style.width = "390px"; fr.style.height = "780px"; fr.style.transform = `scale(${k})`; fr.style.left = Math.round((vp.clientWidth - 390 * k) / 2) + "px"; fr.style.top = "20px"; vp.classList.add("mob"); return; }
+  const k = vp.clientWidth / 1040; vp.classList.remove("mob"); fr.style.width = "1040px"; fr.style.height = "1200px"; fr.style.left = "0"; fr.style.top = "0"; fr.style.transform = `scale(${k})`; vp.style.height = Math.round(Math.min(600, 1200 * k)) + "px";
+};
+const zetModus = m => { modus = m; document.querySelectorAll("[data-wm-modus]").forEach(x => { const on = x.dataset.wmModus === m; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); }); schaal(); const o = $("wm-vol"); if (o) o.classList.toggle("mob", m === "mobiel"); };
+document.querySelectorAll("[data-wm-modus]").forEach(x => x.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); zetModus(x.dataset.wmModus); if (window.ktKlik) ktKlik("websitemaker-" + x.dataset.wmModus, "aitoolmatch.nl/website-maken/weergave", ""); }));
+// volledig scherm: klik op het voorbeeld (geen download, geen rechtsklik)
+const vol = () => {
+  let o = $("wm-vol");
+  if (!o) {
+    o = document.createElement("div"); o.id = "wm-vol"; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", "Voorbeeld op volledig scherm");
+    o.innerHTML = '<div class="vbar"><span>Je voorbeeld</span><div class="seg"><button type="button" data-wm-modus="desktop">Desktop</button><button type="button" data-wm-modus="mobiel">Mobiel</button></div><button type="button" class="vdicht" aria-label="Sluiten">Sluiten ✕</button></div><div class="vwrap"><iframe title="Je voorbeeldwebsite op volledig scherm" sandbox="allow-same-origin"></iframe></div>';
+    o.addEventListener("contextmenu", e => e.preventDefault());
+    o.querySelector(".vdicht").addEventListener("click", () => { o.hidden = true; document.body.style.overflow = ""; });
+    o.querySelectorAll("[data-wm-modus]").forEach(x => x.addEventListener("click", () => zetModus(x.dataset.wmModus)));
+    document.body.appendChild(o);
+    addEventListener("keydown", e => { if (e.key === "Escape" && !o.hidden) { o.hidden = true; document.body.style.overflow = ""; } });
+  }
+  o.querySelector("iframe").srcdoc = fr.srcdoc; o.hidden = false; document.body.style.overflow = "hidden"; zetModus(modus);
+  if (window.ktKlik) ktKlik("websitemaker-volledig", "aitoolmatch.nl/website-maken/volledig", modus);
+};
+vp.addEventListener("click", e => { if (!e.target.closest("a,button")) vol(); });
+if ($("wm-volknop")) $("wm-volknop").addEventListener("click", e => { e.preventDefault(); vol(); });
+addEventListener("resize", schaal); zetModus(modus);
 const T0 = $("wm-trots").value;
 $("wm-branche").addEventListener("change", () => { if ($("wm-trots").value === T0) { $("wm-trots").value = ""; toon(); } });
 // Pro: kies per jaar (standaard, voordeligst) of per maand
