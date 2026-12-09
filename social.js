@@ -16,8 +16,9 @@
     const r = f.querySelector(`[name=kleur][value="${v[4]}"]`); if (r) r.checked = true;
   }));
   const blokken = t => {
-    const out = {}; let cur = null;
-    t.split("\n").forEach(r => { const m = r.trim().match(/^\[?(Facebook|Instagram|Google)[^\]\n:]*\]?:?\s*$/i); if (m) { cur = m[1].toLowerCase(); out[cur] = ""; } else if (cur) out[cur] += r + "\n"; });
+    const out = {}, re = /(?:\[|^)(Facebook|Instagram|Google)\b[^\]\n:]*(?:\]|:)/gim;
+    const delen = t.split(re);
+    for (let i = 1; i < delen.length; i += 2) { const k = delen[i].toLowerCase(); if (!out[k]) out[k] = (delen[i + 1] || "").trim(); }
     return out;
   };
   const kaart = (naam, kl, soort, tekst) => {
