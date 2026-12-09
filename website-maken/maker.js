@@ -68,7 +68,7 @@ const TIPS = [
   ["Offertetool", "Laat bezoekers zelf een offerte aanvragen die direct in je mail klaarstaat (+€29 per maand)."],
   ["Koppelingen", "Koppel je site aan je agenda, CRM of boekhouding, zodat aanvragen vanzelf op de goede plek komen."],
   ["Stijl", "Niet helemaal je smaak? Kies hieronder een andere stijl, je voorbeeld past zich meteen aan."],
-  ["Afmaken", "Liever alles uit handen? Voor €750 schrijven wij alle teksten en zetten we jouw foto's erin."]
+  ["Afmaken", "Liever alles uit handen? Voor €695 schrijven wij alle teksten en zetten we jouw foto's erin."]
 ];
 const laad = document.createElement("div"); laad.className = "wm-laad"; laad.hidden = true; laad.setAttribute("role", "status");
 laad.innerHTML = '<div class="sp"></div><ol></ol><div class="tip"></div>';
