@@ -103,7 +103,7 @@ async function leesSite() {
     const mis = [];
     if (!j.logo || j.logoSoort === "icoon") mis.push("geen logo gevonden, upload het hieronder");
     if (!j.plaats) mis.push("plaats niet gevonden");
-    st.className = "smsg"; st.textContent = "Ingelezen. " + (mis.length ? mis.join("; ").replace(/^./, x => x.toUpperCase()) + ". " : "") + "Pas hieronder aan wat niet klopt.";
+    st.className = "smsg"; st.textContent = "Ingelezen. " + (mis.length ? mis.join("; ").replace(/^./, x => x.toUpperCase()) + ". " : "") + "Pas hieronder aan wat niet klopt. Bevalt het? Klik op Zet live met Pro.";
     $("pane-nieuw").hidden = false;
     await klaar(); toon();
   } catch (e) {
@@ -135,7 +135,7 @@ document.querySelectorAll("input[name=wm-stijl]").forEach(r => r.addEventListene
 $("wm-maak").addEventListener("click", async () => { const k = toonLaad(["Sjabloon voor je branche kiezen", "Teksten invullen", "Stijl en kleuren toepassen", "Je voorbeeld opbouwen"], 600); setTimeout(async () => { await k(); toon(); }, 2600); if (window.ktKlik) ktKlik("websitemaker-maak-" + $("wm-branche").value, "aitoolmatch.nl/website-maken/voorbeeld", lees().stijl); document.querySelector(".frame").scrollIntoView({behavior: "smooth", block: "center"}); });
 // Pro of afmaken aanvragen: stuurt de gekozen instellingen mee naar het bestaande aanvraagformulier (Worker /aanvraag)
 const f = $("wm-form"), m = $("wm-msg");
-document.querySelectorAll("[data-wm-pakket]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); $("wm-pakket").value = a.dataset.wmPakket; if (window.ktKlik) ktKlik("websitemaker-" + a.dataset.wmPakket.toLowerCase().replace(/[^a-z0-9]+/g, "-"), "aitoolmatch.nl/website-maken/aanvragen", a.closest(".plan") ? "prijzen" : "voorbeeld"); f.scrollIntoView({behavior: "smooth", block: "center"}); }));
+document.querySelectorAll("[data-wm-pakket]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); $("wm-pakket").value = a.dataset.wmPakket; if (window.ktKlik) ktKlik("websitemaker-" + a.dataset.wmPakket.toLowerCase().replace(/[^a-z0-9]+/g, "-"), "aitoolmatch.nl/website-maken/aanvragen", a.closest(".plan") ? "prijzen" : "voorbeeld"); f.scrollIntoView({behavior: "smooth", block: "center"}); const d = $("wm-fdom"), u = $("wm-site").value.trim().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/.*$/, ""); if (d && !d.value && /\.[a-z]{2,}$/i.test(u)) d.value = u; setTimeout(() => $("wm-fnaam").focus({preventScroll: true}), 600); }));
 f.addEventListener("submit", async e => {
   e.preventDefault();
   if (!f.checkValidity()) { m.textContent = "Vul je naam en e-mail in en vink de privacyverklaring aan."; m.style.color = "#ff8a8a"; return; }
