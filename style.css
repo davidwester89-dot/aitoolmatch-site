@@ -350,3 +350,20 @@ body .vbk{background:#fff;box-shadow:0 20px 40px -30px rgba(10,30,60,.25)}
 body .vbk pre{color:#1a202c}
 body .demo .hint{color:#9f1239;background:#fff1f4}
 body .demo .teller{color:var(--dim)}
+/* Dave 9-12: knoppen zonder glans (statisch), websitemaker-venster licht */
+.btn:after,.btn:not(.ghost):after{content:none!important;animation:none!important}
+body .frame{background:#fff;border-color:var(--line2);box-shadow:0 1px 2px rgba(0,0,0,.04),0 30px 60px -30px rgba(0,0,0,.2)}
+body .fbar{background:#fbfbf9}
+body .fbar i{background:#d6d6d2}
+body .furl{background:#f1f1ee;color:var(--mut)}body .furl b{color:var(--txt)}
+body .seg{background:#efefea}body .seg button{color:var(--mut)}body .seg button.on{background:#0b0b0b;color:#fff}
+body .volk{color:var(--txt)}
+body .vp.mob{background:#efefea}
+body .vfree{background:#fff;color:var(--txt);border-top:1px solid var(--line2)}
+body .wm-laad{background:#fff;color:var(--txt)}
+body .wm-laad .sp{border-color:#e6e6e1;border-top-color:#1d7a3a}
+body .wm-laad li.ok:before,body .wm-laad li.on:before,body .wm-laad .tip b{color:#1d7a3a}
+body .wm-laad .tip{border-color:#e6e6e1;color:#444;background:#fafaf7}
+body #wm-vol{background:#fff}
+body #wm-vol .vbar{color:var(--txt);border-bottom-color:#e6e6e1}
+body #wm-vol .vwrap{background:#efefea}
