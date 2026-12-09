@@ -64,5 +64,5 @@ bouw('/social-media-posts-maken/', 'Social-media-posts', 'Social media posts mak
      'Maak gratis social media posts met AI voor Facebook, Instagram en je Google Bedrijfsprofiel, in de kleuren van je bedrijf. Typ een onderwerp en zie direct drie posts.',
      'Social media posts maken met AI, in je eigen huisstijl',
      'Typ in een paar woorden waar je post over gaat. De AI schrijft er drie posts van: voor Facebook, Instagram en je Google Bedrijfsprofiel, in de toon en kleuren van je bedrijf. Gratis, zonder account, en we bewaren niets.',
-     demo, body, faq, 'Elke week posts zonder gedoe?', 'Binnen 48 uur een werkende demo met jouw huisstijl en onderwerpen. Gratis en zonder verplichting.', '/social.js?v=1', css,
+     demo, body, faq, 'Elke week posts zonder gedoe?', 'Binnen 48 uur een werkende demo met jouw huisstijl en onderwerpen. Gratis en zonder verplichting.', '/social.js?v=2', css,
      {"@type": "WebApplication", "name": "Social media posts maken met AI (demo)", "url": "https://aitoolmatch.nl/social-media-posts-maken/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "nl-NL", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}})
