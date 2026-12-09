@@ -62,7 +62,7 @@ const LS = document.createElement("style");
 LS.textContent = `.vp{position:relative}.wm-laad{position:absolute;inset:0;z-index:5;background:#0a0a0a;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;gap:14px;transition:opacity .3s}.wm-laad[hidden]{display:none}.wm-laad .sp{width:38px;height:38px;border:3px solid #2a2a2a;border-top-color:#5be07a;border-radius:50%;animation:wmr 0.9s linear infinite}@keyframes wmr{to{transform:rotate(360deg)}}.wm-laad ol{list-style:none;margin:0;padding:0;font-size:15px;line-height:1.9;text-align:left}.wm-laad li{opacity:.35}.wm-laad li.on{opacity:1}.wm-laad li.ok{opacity:.8}.wm-laad li.ok:before{content:"✓ ";color:#5be07a}.wm-laad li.on:before{content:"• ";color:#5be07a}.wm-laad .tip{max-width:30em;border:1px solid #2a2a2a;border-radius:12px;padding:12px 16px;font-size:14px;color:#cfcfcf;min-height:4.2em}.wm-laad .tip b{color:#5be07a;display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}`;
 document.head.appendChild(LS);
 const TIPS = [
-  ["Pro", "Met Pro (€19 per maand) staat deze site live op je eigen domein, met werkend contactformulier en aangemeld bij Google."],
+  ["Pro", "Met Pro (€179 per jaar, of €19 per maand) staat deze site live op je eigen domein, met werkend contactformulier en aangemeld bij Google."],
   ["Chatbot", "Voeg een AI-chatbot toe die vragen van bezoekers dag en nacht beantwoordt in jouw stijl (+€29 per maand)."],
   ["Offertetool", "Laat bezoekers zelf een offerte aanvragen die direct in je mail klaarstaat (+€29 per maand)."],
   ["Koppelingen", "Koppel je site aan je agenda, CRM of boekhouding, zodat aanvragen vanzelf op de goede plek komen."],
@@ -154,5 +154,41 @@ const schaal = () => { const k = vp.clientWidth / 1040; fr.style.transform = `sc
 addEventListener("resize", schaal); schaal();
 const T0 = $("wm-trots").value;
 $("wm-branche").addEventListener("change", () => { if ($("wm-trots").value === T0) { $("wm-trots").value = ""; toon(); } });
+// Pro: kies per jaar (standaard, voordeligst) of per maand
+const PER = {jaar: ["€179 <small>per jaar</small>", "Komt neer op €14,92 per maand", "Websitemaker Pro per jaar", "Kies Pro per jaar"], maand: ["€19 <small>per maand</small>", "Maandelijks opzegbaar", "Websitemaker Pro per maand", "Kies Pro per maand"]};
+document.querySelectorAll(".ptog button").forEach(b => b.addEventListener("click", () => {
+  const v = PER[b.dataset.per]; document.querySelectorAll(".ptog button").forEach(x => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-checked", on); });
+  $("pro-prijs").innerHTML = v[0]; $("pro-mo").textContent = v[1]; const k = $("pro-knop"); k.dataset.wmPakket = v[2]; k.textContent = v[3];
+  if (window.ktKlik) ktKlik("websitemaker-pro-" + b.dataset.per, "aitoolmatch.nl/website-maken/prijs", "");
+}));
+// Gratis: voorbeeld downloaden als HTML of delen via link (instellingen in de link, niets opgeslagen)
+const gm = $("wm-gmsg"), slug = () => (lees().naam || "mijn-bedrijf").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "mijn-bedrijf";
+if ($("wm-download")) $("wm-download").addEventListener("click", e => {
+  e.preventDefault(); const c = lees();
+  const html = site(c).replace(/<\/body>/i, '<div style="text-align:center;font:13px Arial,sans-serif;padding:14px;background:#111;color:#bbb">Gratis voorbeeld, gemaakt met de <a href="https://aitoolmatch.nl/website-maken/" style="color:#5be07a">websitemaker van AI Tool Match</a></div></body>');
+  const u = URL.createObjectURL(new Blob([html], {type: "text/html"})), l = document.createElement("a");
+  l.href = u; l.download = "voorbeeld-" + slug() + ".html"; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
+  gm.textContent = "Gedownload. Open het bestand in je browser of stuur het door.";
+  if (window.ktKlik) ktKlik("websitemaker-download", "aitoolmatch.nl/website-maken/download", c.branche);
+});
+const pak = c => { const o = {...c}; if (/^data:/.test(o.logo)) o.logo = ""; return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
+if ($("wm-deel")) $("wm-deel").addEventListener("click", async e => {
+  e.preventDefault(); const link = location.origin + location.pathname + "#vb=" + pak(lees());
+  try { await navigator.clipboard.writeText(link); gm.textContent = "Link gekopieerd. Wie hem opent, ziet jouw voorbeeld."; }
+  catch (err) { history.replaceState(null, "", link); gm.textContent = "Kopieer de link uit je adresbalk."; }
+  if (window.ktKlik) ktKlik("websitemaker-deel", "aitoolmatch.nl/website-maken/deel", lees().branche);
+});
+try {
+  const h = location.hash.match(/^#vb=([\w-]+)/);
+  if (h) {
+    const c = JSON.parse(decodeURIComponent(escape(atob(h[1].replace(/-/g, "+").replace(/_/g, "/")))));
+    const ok = u => typeof u === "string" && /^https:\/\/[^\s"'()<>\\]+$/.test(u);
+    scan = {fotos: (c.fotos || []).filter(ok).slice(0, 6), logo: ok(c.logo) ? c.logo : "", logoSoort: c.logoSoort === "icoon" ? "icoon" : "logo", kleur: /^#[0-9a-f]{3,8}$/i.test(c.kleur || "") ? c.kleur : "", kop: c.kop || "", intro: c.intro || "", cta: c.cta || "", dt: c.dt || [], kenm: c.kenm || [], tel: c.tel || "", mail: c.mail || ""};
+    $("wm-naam").value = c.naam || ""; $("wm-branche").value = B[c.branche] ? c.branche : "anders"; $("wm-plaats").value = c.plaats || ""; $("wm-diensten").value = c.diensten || ""; $("wm-trots").value = c.trots || "";
+    if (c.url) $("wm-site").value = c.url;
+    const st = document.querySelector(`input[name=wm-stijl][value="${c.stijl}"]`); if (st) st.checked = true;
+    $("pane-nieuw").hidden = false; setTimeout(() => document.querySelector(".frame").scrollIntoView({block: "center"}), 300);
+  }
+} catch (err) {}
 toon();
 })();
