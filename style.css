@@ -285,3 +285,55 @@ h2.mid .acc{color:var(--g)}
 main{overflow-x:clip}
 .ticker{margin-left:-4vw;margin-right:-4vw}
 .top nav a.btn{background:var(--g);color:var(--g-ink)}
+
+/* ===== Huisstijl v2, richting C in blauw (licht) ===== */
+:root{--bg:#f6f8fb;--panel:#fff;--tile:#f3f6fa;--line:rgba(10,30,60,.08);--line2:rgba(10,30,60,.14);--txt:#0b1220;--mut:#4a5568;--dim:#718096;--bg2:#f6f8fb;--blockbg:#fff}
+body{background:var(--bg);color:var(--txt)}
+.top{background:rgba(246,248,251,.85)}.top nav a{color:#3a4456}.top nav a:hover{color:#000}.top nav a.lang{color:var(--txt)}
+.top .mini i{background:var(--c-btn)}.top .mini i:after{background:var(--c-hl)}
+.btn{background:var(--c-btn);color:var(--c-btn-ink)}.top nav a.btn,.btn.cta-reveal,.formbox .btn,.hero .cta .btn:not(.ghost){background:var(--c-btn);color:var(--c-btn-ink);box-shadow:0 10px 30px -10px rgba(var(--g-rgb),.6)}
+.btn.ghost{background:#fff;color:var(--txt);border-color:var(--line2)}
+.hero:before,.hero:after{opacity:.35}
+.headline{color:var(--txt)}
+.headline em{background:linear-gradient(transparent 60%,var(--c-hl) 60%);-webkit-background-clip:border-box;background-clip:border-box;color:var(--c-acc);animation:none}
+h2.big .acc,h2.mid .acc,.step b,.plan li:before,.faq summary:after,.top .mini b{color:var(--c-acc)}
+.step b{-webkit-text-stroke:1px var(--c-acc);color:transparent}
+.eyebrow{background:#fff}
+.tag strong,.label{color:var(--txt)}
+.block{background:#fff;box-shadow:0 1px 2px rgba(10,30,60,.04),0 30px 60px -30px rgba(10,30,60,.22)}
+.block:before{background:radial-gradient(closest-side,rgba(var(--g-rgb),.08),transparent)}
+.sub{color:#2d3748}.tile p,.step p,.plan .mo,.ex{color:var(--mut)}
+.tile .e.icn,.dock .ic.icn{background:var(--c-icbg);color:var(--c-icfg);box-shadow:none}
+.dock a{color:#3a4456}
+.ticker{background:var(--c-tick);color:var(--c-tick-ink);box-shadow:0 20px 50px -20px rgba(var(--g-rgb),.6)}.ticker i{color:var(--c-hl)}
+.plan{background:#fff}.plan.hot{border-color:var(--c-btn);box-shadow:0 0 0 1px var(--c-btn),0 30px 60px -30px rgba(10,30,60,.3)}
+.plan .pill{background:var(--c-btn);color:var(--c-btn-ink)}.plan ul{color:#2d3748}
+input,select,textarea{background:#fff;color:var(--txt)}
+footer{background:#eef2f7}.consent{background:#fff;color:var(--txt)}.consent p{color:#2d3748}.consent a{color:var(--c-acc)}
+.trustrow{color:#5a6578}.trustrow span:before{color:var(--c-acc)}
+.screen{box-shadow:inset 0 0 0 1px #e3e3e8}
+.doc p,.doc li,.doc td{color:#2d3748}.doc a,.doc strong,.doc th{color:var(--txt)}.doc .answer{color:#1a202c;border-left-color:var(--c-acc)}
+.doc .btn{color:var(--c-btn-ink)}.doc .btn.ghost{color:var(--txt)}
+.endcta{background:linear-gradient(180deg,rgba(var(--g-rgb),.08),#fff);border-color:rgba(var(--g-rgb),.3)}
+.demo{background:#fff}.demo-uit pre{color:#1a202c}.demo .modi button{color:var(--txt)}.demo .vbs button{color:#2d3748}
+.meer a{background:#fff}
+.more a{color:var(--mut)}.more a:hover{color:var(--txt)}
+body:has(.doc){background-image:radial-gradient(900px 420px at 50% -160px,rgba(var(--g-rgb),.16),transparent 70%)}
+:root{--g:#1d4ed8;--g-rgb:29,78,216;--g-ink:#fff;--g2:#60a5fa;--g3:#1e3a8a;--blob1:#93c5fd;--blob2:#c7d2fe;
+--c-btn:#0b2a66;--c-btn-ink:#fff;--c-acc:#1d4ed8;--c-hl:#bfdbfe;--c-icbg:#0b2a66;--c-icfg:#93c5fd;--c-tick:#0b2a66;--c-tick-ink:#fff}
+/* licht: losse paginastijlen bijtrekken */
+body .calc input[type=number],body .soc input[type=text],body .soc select,body .soc textarea,body .wm input[type=text],body .wm select,body .wm textarea,body .gform input:not([type=checkbox]),body .wl input[type=text]{background:#fff;color:var(--txt)}
+body .calc .cchk,body .calc summary,body .ctab td{color:#2d3748}
+body .ctab .sub td,body .ctab .tot td{color:var(--txt)}
+body .wl{background:#eef2f7;color:#2d3748}
+body .wl .kl label:has(input:checked),body .soc .kl label:has(input:checked){border-color:var(--txt)}
+body .doc .laden{color:var(--mut)}
+body .stijl label:has(input:checked){border-color:var(--c-btn);color:var(--txt)}
+body .ptog,body .seg{background:#e8edf4}
+body .wm-bekijk{background:#e8f0ff;border-color:var(--c-btn)}
+body .smsg.fout{color:#b45309}
+body .doc p,body .doc li,body .doc .plan li{color:#2d3748}
+body .vbk{background:#fff;box-shadow:0 20px 40px -30px rgba(10,30,60,.25)}
+body .vbk pre{color:#1a202c}
+body .demo .hint{color:#9f1239;background:#fff1f4}
+body .demo .teller{color:var(--dim)}
