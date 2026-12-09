@@ -367,3 +367,25 @@ body .wm-laad .tip{border-color:#e6e6e1;color:#444;background:#fafaf7}
 body #wm-vol{background:#fff}
 body #wm-vol .vbar{color:var(--txt);border-bottom-color:#e6e6e1}
 body #wm-vol .vwrap{background:#efefea}
+/* Compacte landingspagina's (Dave 9-12): voordelen + formulier bovenaan, lange tekst ingeklapt */
+.doc:has(.lp){max-width:1120px}
+.doc:has(.lp)>:not(.lp){max-width:760px;margin-left:auto;margin-right:auto}
+.doc:has(.lp)>.crumbs:not(.lp),.doc:has(.lp)>h1:not(.lp),.doc:has(.lp)>.byline:not(.lp){max-width:1120px}
+.lp{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:start;margin:8px 0 34px}
+.lp .answer{margin-bottom:18px}
+.voordelen{list-style:none;padding:0!important;margin:0 0 14px!important;display:grid;gap:10px}
+.voordelen li{display:grid;grid-template-columns:44px 1fr;column-gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin:0!important}
+.voordelen .icn{grid-row:1/3;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--c-icbg,#0b0b0b);color:var(--c-icfg,#5be07a)}
+.voordelen b{font-size:16px;color:var(--txt)}
+.voordelen li>span:last-child{font-size:14px;color:var(--mut);line-height:1.45}
+.lp-demo{font-size:15px;margin:6px 0 0!important}.lp-demo a{color:var(--c-acc)!important;font-weight:600;text-decoration:none}
+.lpform{margin:0;position:sticky;top:80px;padding:24px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 30px 60px -30px rgba(0,0,0,.25)}
+.lpkop{font-family:"Archivo Black",sans-serif;font-size:22px;line-height:1.15;margin:0 0 14px!important;color:var(--txt)!important;scroll-margin-top:90px}
+.lpform .f{margin-bottom:12px}.lpform textarea{min-height:84px}
+details.lees{border:1px solid var(--line2);border-radius:var(--r);background:#fff;margin:0 auto 34px;padding:0 20px}
+details.lees>summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:600;font-size:16px;display:flex;justify-content:space-between;gap:12px;color:var(--txt)}
+details.lees>summary::-webkit-details-marker{display:none}
+details.lees>summary:after{content:"+";color:var(--c-acc);font-size:22px;line-height:1}
+details.lees[open]>summary:after{content:"–"}
+details.lees .lees-in{padding:0 0 12px;border-top:1px solid var(--line)}
+@media(max-width:860px){.lp{grid-template-columns:1fr}.lpform{position:static}}
