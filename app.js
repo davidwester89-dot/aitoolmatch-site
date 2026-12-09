@@ -252,10 +252,19 @@ if (form) form.addEventListener("submit", async e => {
     ktKlik("aanvraag-" + slug(data.pakket || "onbekend"), "aitoolmatch.nl/aanvraag-verstuurd", slug(data.branche || "-"));
     track("generate_lead", {branche: data.branche || "", pakket: data.pakket || ""});
     form.reset();
-    msg.style.color = "#5be07a";
+    msg.style.color = getComputedStyle(document.documentElement).getPropertyValue("--g").trim()||"#5be07a";
     msg.textContent = EN ? "Thank you! You'll hear from us within 48 hours, with your demo." : "Dank je! Je hoort binnen 48 uur van ons, met je demo.";
   } catch (err) {
     msg.style.color = "#ff8a8a";
     msg.textContent = EN ? "Sending failed. Please try again later." : "Versturen lukte niet. Probeer het later nog eens.";
   }
 });
+
+/* Huisstijl v2: inschuiven bij scrollen + lichtvlek op kaarten */
+(function(){
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var els=document.querySelectorAll('.block,.step,.plan,.trust .tile,section.plain h2,.formbox');
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){if(e.getBoundingClientRect().top>innerHeight){e.classList.add('rv');io.observe(e)}});
+  document.addEventListener('pointermove',function(e){var t=e.target.closest&&e.target.closest('.tile,.plan,.step');if(!t)return;var r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
+})();
