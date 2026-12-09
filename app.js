@@ -1,13 +1,62 @@
 // Demo's met nepgegevens. Geen AI-aanroep: dit laat zien wat de tool doet.
 // Per branche meerdere voorbeelden; bij elk bezoek en elke keer dat het blok opnieuw in beeld komt een ander.
-const APPS = {
+const EN = document.documentElement.lang === "en";
+const APPS = EN ? {
+  installateur: {app: "QuoteMaker", color: "#5be07a"},
+  webshop: {app: "CustomerHelp", color: "#a64fe0"},
+  makelaar: {app: "ListingWriter", color: "#ff8a1f"},
+  administratie: {app: "ReceiptScan", color: "#4aa8ff"},
+  salon: {app: "Salon Assistant", color: "#ff5c8a"}
+} : {
   installateur: {app: "OfferteMaker", color: "#5be07a"},
   webshop: {app: "KlantHulp", color: "#a64fe0"},
   makelaar: {app: "WoningTekst", color: "#ff8a1f"},
   administratie: {app: "BonScan", color: "#4aa8ff"},
   salon: {app: "Salon Assistent", color: "#ff5c8a"}
 };
-const DEMOS = {
+const DEMOS_EN = {
+  installateur: [
+    {q: "De Vries family, Amersfoort. Hybrid heat pump 5 kW, boiler stays. 1 day, 2 fitters. Replace thermostat.",
+     a: "QUOTE 2026-118\nHybrid heat pump 5 kW\n\n• Heat pump: €3,480\n• Thermostat: €210\n• Installation (2 fitters): €960\n• Materials: €145\n\nTotal incl. VAT: €4,795\nISDE grant: approx. €1,850 back\n\n✓ Ready to send"},
+    {q: "Bathroom Baker, Zwolle. Move the shower, new drain, 2 days 1 fitter, client supplies the tiles.",
+     a: "QUOTE 2026-121\nBathroom alterations\n\n• Drain + pipework: €640\n• Built-in thermostat: €385\n• Labour (2 days): €1,120\n• Rubble removal: €95\n\nTotal incl. VAT: €2,240\nTiles: supplied by client\n\n✓ Ready to send"},
+    {q: "Mrs Smit, Tilburg. Boiler 15 years old, replace with HR combi CW4. Flue can stay.",
+     a: "QUOTE 2026-124\nBoiler replacement\n\n• HR combi boiler CW4: €1,690\n• Installation + commissioning: €545\n• Removal of old boiler: €65\n\nTotal incl. VAT: €2,300\nTip: ask about a hybrid option (grant available)\n\n✓ Ready to send"}
+  ],
+  webshop: [
+    {q: "Hi, I ordered last week (#10482) but haven't received anything yet?",
+     a: "Draft reply:\n\nHi Sanne,\n\nYour order #10482 was shipped yesterday with PostNL and will be delivered tomorrow between 14:00 and 17:00.\n\nTrack & trace: 3SABCD1234567\n\nBest, Team Lumo\n\n✓ Order found"},
+    {q: "Can I still swap the sneakers in size 43 for a 44? Only worn them indoors once.",
+     a: "Draft reply:\n\nHi Mark,\n\nOf course! You can exchange for free within 30 days. Size 44 is in stock and I've reserved a pair for you.\n\nThe return label is in your inbox.\n\nBest, Team Lumo\n\n✓ Exchange policy applied"},
+    {q: "My parcel arrived damaged, the vase is broken 😞",
+     a: "Draft reply:\n\nHi Fatima,\n\nSo sorry to hear that! Could you send us a photo of the damage? We'll ship a new vase free of charge, no need to return anything.\n\nBest, Team Lumo\n\n⚠ Label: damage · high priority"}
+  ],
+  makelaar: [
+    {q: "Terraced house 1985, 112 m², label A, 3 bedrooms, solar panels, south-facing garden, new kitchen 2023, quiet street in Houten.",
+     a: "Bright, sustainable and ready to move into!\n\nOn a quiet street in Houten you'll find this spacious terraced house (112 m²) with energy label A. Solar panels keep the energy bill low. The modern 2023 kitchen and sunny south-facing garden make it complete…\n\n✓ Long text, teaser and social post"},
+    {q: "Upper-floor flat, Utrecht centre, 68 m², 2 bedrooms, roof terrace 20 m², HOA €95, label C, needs work.",
+     a: "Live above the city, with your own roof terrace!\n\nRight in the centre of Utrecht, this 68 m² apartment comes with no less than 20 m² of roof terrace. Two bedrooms and a healthy owners' association (€95 p/m): a great chance to make it your own…\n\n✓ Long text, teaser and social post"},
+    {q: "Detached 1932, 165 m², 5 bedrooms, plot 640 m², garage, edge of Zeist, partly renovated.",
+     a: "Character, space and calm on the edge of Zeist\n\nThis detached 1930s home (165 m²) on a 640 m² plot combines original details with modern comfort. Five bedrooms, a garage and the woods within walking distance…\n\n✓ Long text, teaser and social post"}
+  ],
+  administratie: [
+    {q: "📷 receipt_gamma_0312.jpg",
+     a: "Recognised:\nSupplier: Gamma\nDate: 3-12-2026\nAmount: €84.70\nVAT 21%: €14.70\n\nSuggested ledger:\n4500 Small materials\n\n✓ Ready to book"},
+    {q: "📨 Email from client Jansen Bouw: 'Attached the documents for Q4, the van rental will follow.'",
+     a: "Summary:\nClient: Jansen Bouw\nSubject: VAT return Q4\n\nReceived: 23 receipts, 4 invoices\nStill needed:\n• Invoice van rental Nov.\n• Bank statement December\n\n✓ Reminder ready"},
+    {q: "📷 fuel_receipt_shell_2811.pdf",
+     a: "Recognised:\nSupplier: Shell\nDate: 28-11-2026\nAmount: €96.40\nVAT 21%: €16.73\n\nSuggested ledger:\n4310 Car fuel\nNumber plate: XK-123-B\n\n✓ Ready to book"}
+  ],
+  salon: [
+    {q: "Hi! How much is balayage and can I still come in on Saturday?",
+     a: "Hi! 👋 I'm the digital assistant of Studio Noor.\n\nBalayage starts at €145 (incl. cut and blow-dry, approx. 3 hours).\n\nSaturday still has slots at 9:30 and 13:00. 👉 Book via the calendar\n\nRather talk to someone? Noor will call you back."},
+    {q: "Do you also do gel polish? And how long does it last?",
+     a: "Hi! 💅 Yes, gel polish is €35 (approx. 45 min).\n\nIt usually lasts 2 to 3 weeks. Removal is free when you book a new set.\n\nThis week there's still a slot on Thursday at 16:00. 👉 Book via the calendar"},
+    {q: "I need to move my appointment tomorrow at 11:00, is that possible?",
+     a: "No problem! 😊\n\nYour appointment tomorrow at 11:00 (women's cut) can move to:\n• Friday 10:00\n• Friday 15:30\n• Saturday 12:00\n\nWhich one suits you? I'll change it right away."}
+  ]
+};
+const DEMOS_NL = {
   installateur: [
     {q: "Fam. de Vries, Amersfoort. Hybride warmtepomp 5 kW, cv-ketel blijft. 1 dag, 2 man. Thermostaat vervangen.",
      a: "OFFERTE 2026-118\nHybride warmtepomp 5 kW\n\n• Warmtepomp: €3.480\n• Thermostaat: €210\n• Montage (2 man): €960\n• Materiaal: €145\n\nTotaal incl. btw: €4.795\nISDE: ca. €1.850 terug\n\n✓ Klaar om te versturen"},
@@ -50,6 +99,8 @@ const DEMOS = {
   ]
 };
 
+const DEMOS = EN ? DEMOS_EN : DEMOS_NL;
+
 // Per bezoek een andere startvolgorde (geen opslag van gegevens: alleen een teller in deze browser)
 let visit = 0;
 try { visit = (parseInt(localStorage.getItem("atm_visit") || "0", 10) + 1) % 1000; localStorage.setItem("atm_visit", String(visit)); } catch (e) { visit = Math.floor(Math.random() * 3); }
@@ -67,7 +118,7 @@ function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 function frame(screen, key) {
   const d = APPS[key];
   screen.innerHTML = `<div class="app"><i style="background:${d.color}"></i>${d.app}</div>
-    <div class="bub in"></div><div class="bub out" hidden></div><div class="meta">Voorbeeld · gemaakt met AI</div>`;
+    <div class="bub in"></div><div class="bub out" hidden></div><div class="meta">${EN ? "Example · made with AI" : "Voorbeeld · gemaakt met AI"}</div>`;
 }
 
 async function play(screen, key) {
@@ -179,7 +230,7 @@ function ktKlik(label, doel, pos) {
 }
 const slug = v => String(v || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 document.addEventListener("click", e => {
-  const a = e.target.closest("a[href$='#aanvragen']");
+  const a = e.target.closest("a[href$='#aanvragen'],a[href$='#request']");
   if (!a) return;
   const label = a.dataset.branche ? "cta-" + slug(a.dataset.branche) : a.dataset.pakket ? "pakket-" + slug(a.dataset.pakket) : "cta-algemeen";
   const pos = a.closest(".block") ? "demo-blok" : a.closest(".plan") ? "prijzen" : a.closest("header") ? "menu" : a.closest(".hero") ? "hero" : a.closest(".page") ? "branchepagina" : "overig";
@@ -191,9 +242,10 @@ document.addEventListener("click", e => {
 const form = document.getElementById("form"), msg = document.getElementById("msg");
 if (form) form.addEventListener("submit", async e => {
   e.preventDefault();
-  if (!form.checkValidity()) { msg.textContent = "Vul naam, bedrijf, e-mail en de taak in, en vink de privacyverklaring aan."; msg.style.color = "#ff8a8a"; return; }
+  if (!form.checkValidity()) { msg.textContent = EN ? "Please fill in name, company, email and the task, and tick the privacy box." : "Vul naam, bedrijf, e-mail en de taak in, en vink de privacyverklaring aan."; msg.style.color = "#ff8a8a"; return; }
   const data = Object.fromEntries(new FormData(form));
-  msg.style.color = ""; msg.textContent = "Versturen…";
+  if (EN) data.taak = "[EN] " + (data.taak || "");
+  msg.style.color = ""; msg.textContent = EN ? "Sending…" : "Versturen…";
   try {
     const r = await fetch(KT + "aanvraag", {method: "POST", credentials: "omit", headers: {"Content-Type": "text/plain"}, body: JSON.stringify(data)});
     if (!r.ok) throw new Error(r.status);
@@ -201,9 +253,9 @@ if (form) form.addEventListener("submit", async e => {
     track("generate_lead", {branche: data.branche || "", pakket: data.pakket || ""});
     form.reset();
     msg.style.color = "#5be07a";
-    msg.textContent = "Dank je! Je hoort binnen 48 uur van ons, met je demo.";
+    msg.textContent = EN ? "Thank you! You'll hear from us within 48 hours, with your demo." : "Dank je! Je hoort binnen 48 uur van ons, met je demo.";
   } catch (err) {
     msg.style.color = "#ff8a8a";
-    msg.textContent = "Versturen lukte niet. Probeer het later nog eens.";
+    msg.textContent = EN ? "Sending failed. Please try again later." : "Versturen lukte niet. Probeer het later nog eens.";
   }
 });

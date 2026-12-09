@@ -32,7 +32,7 @@ img{max-width:100%;display:block}
 .btn:hover{transform:translateY(-1px)}
 .btn.ghost{background:transparent;color:#fff;border:1px solid var(--line2)}
 .btn.sm{padding:8px 14px;font-size:14px;border-radius:10px}
-@media(max-width:640px){.top nav a:not(.btn){display:none}}
+@media(max-width:640px){.top nav a:not(.btn):not(.lang){display:none}}
 
 /* hero */
 .hero{text-align:center;padding:96px 16px 72px}
@@ -219,3 +219,7 @@ footer .fnav{max-width:900px;margin:0 auto 16px}
 .demo-uit pre{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .demo .hint{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:rgba(255,92,138,.1);border:1px solid rgba(255,92,138,.45);color:#ffd0dc;font-size:14px}
 .demo textarea.fout{border-color:var(--pink)}
+
+.top nav a.lang{border:1px solid var(--line2);border-radius:99px;padding:3px 9px;font-size:12px;font-weight:600;letter-spacing:.04em;color:#fff}
+.top nav a.btn{white-space:nowrap}
+@media(max-width:400px){.top .in{gap:8px}.top nav{gap:8px}.top nav a.lang{padding:2px 7px}.top .btn.sm{padding-left:12px;padding-right:12px}.top .mini{white-space:nowrap;letter-spacing:.1em;font-size:12px}}
