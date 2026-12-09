@@ -409,3 +409,10 @@ details.lees .lees-in{padding:0 0 12px;border-top:1px solid var(--line)}
 .hierna b{flex:0 0 26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;background:var(--c-icbg,#0b0b0b);color:var(--c-icfg,#5be07a);font-size:13px}
 #contact .lead a,.over a.mail{color:var(--c-acc);font-weight:600}
 .lpform .zeker,.doc .formbox .zeker{font-size:14px!important;color:var(--mut)!important;margin:10px 0 0!important}
+/* Sfeerbeeld bij Onze afspraken (9-12) */
+.afs-wrap{display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:16px;align-items:stretch;margin-top:24px}
+.afs-wrap .afspraken{margin:0;grid-template-columns:repeat(2,1fr)}
+.afs-wrap .afspraken li:last-child{grid-column:1/-1}
+.sfeer{margin:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#e9e6df}
+.sfeer img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+@media(max-width:760px){.afs-wrap{grid-template-columns:1fr}.sfeer{aspect-ratio:4/3}.afs-wrap .afspraken{grid-template-columns:1fr}}
