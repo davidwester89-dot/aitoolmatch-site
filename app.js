@@ -259,3 +259,12 @@ if (form) form.addEventListener("submit", async e => {
     msg.textContent = EN ? "Sending failed. Please try again later." : "Versturen lukte niet. Probeer het later nog eens.";
   }
 });
+
+/* Huisstijl v2: inschuiven bij scrollen + lichtvlek op kaarten */
+(function(){
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var els=document.querySelectorAll('.block,.step,.plan,.trust .tile,section.plain h2,.formbox');
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){if(e.getBoundingClientRect().top>innerHeight){e.classList.add('rv');io.observe(e)}});
+  document.addEventListener('pointermove',function(e){var t=e.target.closest&&e.target.closest('.tile,.plan,.step');if(!t)return;var r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
+})();
