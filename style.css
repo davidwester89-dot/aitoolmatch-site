@@ -286,7 +286,7 @@ main{overflow-x:clip}
 .ticker{margin-left:-4vw;margin-right:-4vw}
 .top nav a.btn{background:var(--g);color:var(--g-ink)}
 
-/* ===== Huisstijl v2, richting C in blauw (licht) ===== */
+/* ===== Huisstijl v2, richting C (licht, zakelijk) ===== */
 :root{--bg:#f6f8fb;--panel:#fff;--tile:#f3f6fa;--line:rgba(10,30,60,.08);--line2:rgba(10,30,60,.14);--txt:#0b1220;--mut:#4a5568;--dim:#718096;--bg2:#f6f8fb;--blockbg:#fff}
 body{background:var(--bg);color:var(--txt)}
 .top{background:rgba(246,248,251,.85)}.top nav a{color:#3a4456}.top nav a:hover{color:#000}.top nav a.lang{color:var(--txt)}
@@ -319,8 +319,21 @@ footer{background:#eef2f7}.consent{background:#fff;color:var(--txt)}.consent p{c
 .meer a{background:#fff}
 .more a{color:var(--mut)}.more a:hover{color:var(--txt)}
 body:has(.doc){background-image:radial-gradient(900px 420px at 50% -160px,rgba(var(--g-rgb),.16),transparent 70%)}
-:root{--g:#1d4ed8;--g-rgb:29,78,216;--g-ink:#fff;--g2:#60a5fa;--g3:#1e3a8a;--blob1:#93c5fd;--blob2:#c7d2fe;
---c-btn:#0b2a66;--c-btn-ink:#fff;--c-acc:#1d4ed8;--c-hl:#bfdbfe;--c-icbg:#0b2a66;--c-icfg:#93c5fd;--c-tick:#0b2a66;--c-tick-ink:#fff}
+:root{--g:#5be07a;--g-rgb:91,224,122;--g-ink:#04130a;--g2:#2fd3c4;--g3:#1d7a3a;--blob1:#8ef0a8;--blob2:#c9f7d6;
+--bg:#f7f7f4;--tile:#f7f7f4;--line:rgba(0,0,0,.08);--line2:rgba(0,0,0,.13);--txt:#0b0b0b;--mut:#555;--dim:#7a7a7a;--bg2:#f7f7f4;
+--c-btn:#0b0b0b;--c-btn-ink:#fff;--c-acc:#1d7a3a;--c-hl:rgba(91,224,122,.55);--c-icbg:#0b0b0b;--c-icfg:#5be07a;--c-tick:#0b0b0b;--c-tick-ink:#fff}
+.top{background:rgba(247,247,244,.85)}footer{background:#efefea}
+.headline em{color:var(--txt)}
+.ticker i{color:#5be07a}
+.ticker{box-shadow:0 20px 50px -25px rgba(0,0,0,.5)}
+.hero:before,.hero:after{opacity:.3}
+.plan .pill{background:#0b0b0b;color:#5be07a}
+.plan .btn:not(.ghost),.btn.cta-reveal,.formbox .btn{background:var(--g);color:var(--g-ink)}
+.btn{box-shadow:none}.top nav a.btn,.hero .cta .btn:not(.ghost){box-shadow:0 10px 30px -12px rgba(0,0,0,.45)}
+.top .mini i:after{background:#5be07a}
+.eyebrow .dot{background:#2bb24c}
+.wm-bekijk,body .wm-bekijk{background:#eafbef}
+body .endcta{background:linear-gradient(180deg,rgba(91,224,122,.12),#fff)}
 /* licht: losse paginastijlen bijtrekken */
 body .calc input[type=number],body .soc input[type=text],body .soc select,body .soc textarea,body .wm input[type=text],body .wm select,body .wm textarea,body .gform input:not([type=checkbox]),body .wl input[type=text]{background:#fff;color:var(--txt)}
 body .calc .cchk,body .calc summary,body .ctab td{color:#2d3748}
