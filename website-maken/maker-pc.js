@@ -1,0 +1,292 @@
+// GEBUNDELD door build.mjs uit site-template.js + maker-ui.js
+// Websitemaker sjabloon: bouwt de HTML van de voorbeeldsite. Gedeeld door maker.js (browser) en leads/maak-voorbeelden.mjs (Node).
+const WMSite = (() => {
+const esc = s => String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cssUrl = u => String(u || "").replace(/["'()\\\s]/g, encodeURIComponent);
+const B = {
+  makelaar: {w: "Makelaar", kop: p => `Uw woning verkopen in ${p}? <em>Wij kennen de buurt</em>`, intro: "Eerlijk advies, een scherpe vraagprijs en korte lijnen, van eerste bezichtiging tot de sleutel.", cta: "Gratis waardebepaling", d: ["Verkopen", "Aankopen", "Verhuur", "Taxaties"], t: {Verkopen: "Een vraagprijs en verkoopplan die passen bij uw woning.", Aankopen: "Wij bieden met u mee en zien wat een ander mist.", Verhuur: "Huurders gezocht, gescreend en goed begeleid.", Taxaties: "Gevalideerde taxatie voor hypotheek of erfenis."}, u: [["Lokaal", "we kennen de buurt"], ["Persoonlijk", "één vast aanspreekpunt"], ["Snel", "binnen één werkdag reactie"]], blok: "Nieuw in de verkoop", items: ["Eengezinswoning", "Appartement", "Vrijstaande woning"]},
+  hovenier: {w: "Hovenier", kop: p => `Een tuin om in te leven, <em>aangelegd in ${p}</em>`, intro: "Ontwerp, aanleg en onderhoud uit één hand.", cta: "Plan een tuingesprek", d: ["Tuinontwerp", "Tuinaanleg", "Tuinonderhoud", "Bestrating"], t: {Tuinontwerp: "Een ontwerp dat past bij uw huis en hoe u leeft.", Tuinaanleg: "Van grondwerk tot beplanting, netjes opgeleverd.", Tuinonderhoud: "Het hele jaar een verzorgde tuin.", Bestrating: "Terras, paden en opritten die blijven liggen."}, u: [["Uit één hand", "ontwerp, aanleg, onderhoud"], ["Vakmanschap", "eigen hoveniers"], ["Regio", "en omgeving"]], blok: "Tuinen die we maakten", items: ["Familietuin met terras", "Strakke stadstuin", "Onderhoud het hele jaar"]},
+  aannemer: {w: "Aannemer", kop: p => `Verbouwen in ${p}? <em>Eén aanspreekpunt</em>`, intro: "Aanbouw, renovatie of nieuwbouw: vakkundig gebouwd en netjes opgeleverd.", cta: "Vraag een offerte aan", d: ["Aanbouw en uitbouw", "Renovatie", "Nieuwbouw", "Onderhoud"], t: {}, u: [["Eén aanspreekpunt", "van plan tot oplevering"], ["Eigen vakmensen", "geen losse ploegen"], ["Regio", "en omgeving"]], blok: "Recente projecten", items: ["Uitbouw met lichtstraat", "Complete renovatie", "Vrijstaande nieuwbouw"]},
+  schilder: {w: "Schilder", kop: p => `Strak schilderwerk in ${p}, <em>binnen en buiten</em>`, intro: "Duurzame verf, nette afwerking en een planning waar u op kunt rekenen.", cta: "Vraag een offerte aan", d: ["Buitenschilderwerk", "Binnenschilderwerk", "Houtrotherstel", "Behangen"], t: {}, u: [["Netjes", "schoon opgeleverd"], ["Planning", "afspraak is afspraak"], ["Regio", "en omgeving"]], blok: "Recent werk", items: ["Kozijnen en deuren", "Woonkamer en hal", "Houtrot hersteld"]},
+  installateur: {w: "Installateur", kop: p => `Installatiewerk in ${p}, <em>goed geregeld</em>`, intro: "Verwarming, elektra, water en duurzame energie: advies, installatie en onderhoud.", cta: "Plan een afspraak", d: ["Verwarming", "Elektra", "Sanitair", "Duurzame energie"], t: {}, u: [["Erkend", "vakkundig geïnstalleerd"], ["Service", "ook voor onderhoud"], ["Regio", "en omgeving"]], blok: "Recent werk", items: ["Warmtepomp", "Groepenkast", "Nieuwe badkamer"]},
+  groothandel: {w: "Groothandel", kop: p => `Alles voor de vakman, <em>snel geleverd</em>`, intro: "Een breed assortiment, deskundig advies en levering waar u op kunt bouwen.", cta: "Neem contact op", d: ["Assortiment", "Advies", "Levering", "Service"], t: {}, u: [["Assortiment", "breed en op voorraad"], ["Levering", "snel en betrouwbaar"], ["Advies", "van specialisten"]], blok: "Uitgelicht", items: ["Assortiment", "Advies op maat", "Logistiek"]},
+  salon: {w: "Salon", kop: p => `Even tijd voor jezelf, <em>in hartje ${p}</em>`, intro: "Persoonlijk advies, een fijne behandeling en online een afspraak maken wanneer het jou uitkomt.", cta: "Maak een afspraak", d: ["Knippen", "Kleuren", "Behandelingen", "Producten"], t: {}, u: [["Persoonlijk", "advies op maat"], ["Online", "afspraak maken"], ["Centraal", "goed bereikbaar"]], blok: "Onze salon", items: ["Kleuradvies", "Behandelruimte", "Onze producten"]},
+  garage: {w: "Autobedrijf", kop: p => `Onderhoud en APK in ${p}, <em>eerlijk geprijsd</em>`, intro: "Alle merken, heldere afspraken en je auto snel weer op de weg.", cta: "Plan je onderhoud", d: ["APK", "Onderhoud", "Banden", "Occasions"], t: {}, u: [["Alle merken", "één adres"], ["Helder", "prijs vooraf"], ["Regio", "en omgeving"]], blok: "Occasions", items: ["Compacte hatchback", "Ruime stationwagen", "Zuinige hybride"]},
+  horeca: {w: "Horeca", kop: p => `Welkom in ${p}, <em>schuif aan</em>`, intro: "Goed eten, een warme ontvangst en een plek waar je graag terugkomt.", cta: "Reserveer een tafel", d: ["Lunch", "Diner", "Borrel", "Groepen"], t: {}, u: [["Vers", "met de seizoenen"], ["Gastvrij", "voor iedereen"], ["Centraal", "goed bereikbaar"]], blok: "Bij ons", items: ["Het terras", "De keuken", "Groepen"]},
+  winkel: {w: "Winkel", kop: p => `Uw winkel in ${p}, <em>met advies erbij</em>`, intro: "Een zorgvuldig gekozen assortiment en eerlijk advies, in de winkel en online.", cta: "Bekijk het assortiment", d: ["Assortiment", "Advies", "Service", "Bestellen"], t: {}, u: [["Advies", "van mensen met kennis"], ["Service", "ook na aankoop"], ["Lokaal", "in de buurt"]], blok: "Uitgelicht", items: ["Nieuw binnen", "Favorieten", "Cadeau-ideeën"]},
+  zakelijk: {w: "Zakelijke dienstverlening", kop: p => `Uw partner in ${p}, <em>helder en betrokken</em>`, intro: "Deskundig advies en persoonlijke begeleiding voor ondernemers en organisaties.", cta: "Plan een kennismaking", d: ["Advies", "Begeleiding", "Uitvoering", "Ondersteuning"], t: {}, u: [["Persoonlijk", "vast aanspreekpunt"], ["Deskundig", "ervaren team"], ["Helder", "duidelijke afspraken"]], blok: "Zo werken we", items: ["Kennismaking", "Plan van aanpak", "Uitvoering"]},
+  zorg: {w: "Zorg", kop: p => `Zorg dichtbij in ${p}, <em>met aandacht</em>`, intro: "Persoonlijke zorg en begeleiding, met tijd voor de mens.", cta: "Neem contact op", d: ["Behandeling", "Begeleiding", "Advies", "Informatie"], t: {}, u: [["Persoonlijk", "tijd voor u"], ["Deskundig", "geregistreerd"], ["Dichtbij", "goed bereikbaar"]], blok: "Onze praktijk", items: ["Ons team", "De praktijk", "Werkwijze"]},
+  anders: {w: "Bedrijf", kop: (p, n, d) => d ? `${esc(n)}: <em>${esc(d)}${p ? " in " + p : ""}</em>` : `Welkom bij ${esc(n)}${p ? ` <em>in ${p}</em>` : ""}`, intro: "", cta: "Neem contact op", d: ["Advies", "Uitvoering", "Onderhoud", "Service"], t: {}, u: [["Persoonlijk", "vast aanspreekpunt"], ["Betrokken", "korte lijnen"], ["Regio", "en omgeving"]], blok: "Ons werk", items: ["Project één", "Project twee", "Project drie"]}
+};
+const S = {
+  klassiek: {k: "#13294b", a: "#c8102e", z: "#f4f1ec", ht: "#fff"},
+  licht: {k: "#2d6a4f", a: "#d98e2b", z: "#f5f8f3", ht: "#14231a"},
+  modern: {k: "#111111", a: "#16a34a", z: "#f4f4f5", ht: "#fff"}
+};
+// ---- kleurhulpjes ----
+const hex2 = h => { h = String(h || "").trim().toLowerCase(); if (/^#[0-9a-f]{3}$/.test(h)) h = "#" + h[1] + h[1] + h[2] + h[2] + h[3] + h[3]; return /^#[0-9a-f]{6}$/.test(h) ? h : ""; };
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const lum = h => { const c = rgb(h).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+const mix = (h, m, t) => { const a = rgb(h), b = rgb(m); return "#" + a.map((v, i) => Math.round(v + (b[i] - v) * t).toString(16).padStart(2, "0")).join(""); };
+const donkerGenoeg = (h, op = "#ffffff", min = 4.5) => { let c = h, i = 0; while (contrast(c, op) < min && i++ < 12) c = mix(c, "#000000", 0.12); return c; };
+
+function site(c) {
+  const b = B[c.branche] || B.anders, sc = c.scan || {};
+  const st = S[c.stijl] || S.klassiek;
+  // Merkkleur uit de scan (logo of site) gaat voor; de stijl bepaalt dan alleen de opbouw
+  const merk = hex2(c.kleur), acc = hex2(sc.accent);
+  const k = merk ? donkerGenoeg(merk) : st.k;
+  let a = acc && contrast(acc, "#ffffff") >= 3 ? acc : merk ? (contrast(merk, "#ffffff") >= 3 ? merk : donkerGenoeg(merk, "#ffffff", 3)) : st.a;
+  // Knopkleur moet afsteken tegen de merkkleur: zo nodig lichter maken, anders de stijlkleur
+  if (contrast(a, k) < 1.8) { let t = a, i = 0; while (contrast(t, k) < 2 && i++ < 10) t = mix(t, "#ffffff", 0.12); a = contrast(t, k) >= 2 && contrast(t, "#ffffff") >= 2.6 ? t : (contrast(st.a, k) >= 1.8 ? st.a : "#c8102e"); }
+  const z = merk ? mix(merk, "#ffffff", 0.93) : st.z;
+  const modern = c.stijl === "modern", licht = c.stijl === "licht";
+  const foto = (sc.fotos || [])[0] || "";
+  const heroBg = modern ? "linear-gradient(120deg,#0b0b0b,#1c1c1c)" : licht ? `linear-gradient(180deg,${z},#fff)` : foto ? `linear-gradient(110deg,${k}f5,${k}e0 50%,${k}b3)` : `linear-gradient(110deg,${k}f7,${k}d9 50%,${k}80)`;
+  const heroDonker = modern ? "#111111" : k;
+  const em = licht ? k : [modern && !merk ? "#5be07a" : "", mix(a, "#ffffff", 0.45), merk ? mix(merk, "#ffffff", 0.55) : "", "#ffd27a"].find(x => x && contrast(x, heroDonker) >= 3.2 && Math.max(...rgb(x)) - Math.min(...rgb(x)) > 40) || "#ffd27a";
+  const heroTxt = licht ? "#14231a" : "#fff";
+  const logoLicht = !!c.logoLicht; // wit/licht logo: kopbalk in merkkleur
+
+  const naamRaw = c.naam || "Jouw bedrijf", naam = esc(naamRaw), plaats = esc(c.plaats || "");
+  // Diensten: uit de scan met eigen teksten, anders uit het veld (zonder verzonnen standaardzin)
+  const rijk = (sc.dienstenRijk || []).filter(d => d && d.naam);
+  const veld = c.diensten.split(",").map(x => x.trim()).filter(Boolean);
+  const dl = (rijk.length && c.dienstenOngewijzigd ? rijk : veld.map(n => ({naam: n, tekst: (rijk.find(r => r.naam.toLowerCase() === n.toLowerCase()) || {}).tekst || b.t[n] || ""}))).slice(0, 6);
+  const dien = dl.map(d => `<div class="d"><h3>${esc(d.naam)}</h3>${d.tekst ? `<p>${esc(d.tekst)}</p>` : ""}</div>`).join("");
+  const kop = sc.kop && c.kopUitScan ? esc(sc.kop) : b.kop(plaats || "uw regio", naamRaw, dl[0] && dl[0].naam);
+  const intro = c.trots || sc.intro || b.intro;
+  const cta = sc.cta || b.cta;
+  let usps = (sc.usps && sc.usps.length === 3 ? sc.usps.map(u => [u.t, u.s]) : b.u.map(([t, s]) => t === "Regio" ? [c.plaats || "Regio", s] : [t, s]));
+  const fotos = (sc.fotos || []).slice(1, 4);
+  const bs = sc.bijschrift || {};
+  const items = fotos.length >= 3
+    ? fotos.map(f => `<div class="h"><div class="i" style="background-image:url('${cssUrl(f)}')"></div>${bs[f] ? `<b>${esc(bs[f].charAt(0).toUpperCase() + bs[f].slice(1))}</b><span>${plaats || "&nbsp;"}</span>` : ""}</div>`).join("")
+    : b.items.map(x => `<div class="h"><div class="i"></div><b>${esc(x)}</b><span>${plaats || "&nbsp;"}</span></div>`).join("");
+  const ct = sc.contact || {};
+  const adres = !(ct.straat || ct.postcode) ? "" : [ct.straat,[ct.postcode, ct.plaats || c.plaats].filter(Boolean).join(" ")].filter(Boolean).map(esc).join("<br>");
+  const contactHtml = (ct.telefoon || ct.email || adres) ? `<section class="sec" id="contact"><div class="w cg"><div><h2>Contact</h2><p class="lead">${esc(cta)}? We horen graag van u.</p></div><div class="cb">${adres ? `<p><b>Adres</b><br>${adres}</p>` : ""}${ct.telefoon ? `<p><b>Telefoon</b><br>${esc(ct.telefoon)}</p>` : ""}${ct.email ? `<p><b>E-mail</b><br>${esc(ct.email)}</p>` : ""}</div></div></section>` : "";
+  const over = sc.over ? `<section class="sec z"><div class="w og"><div><h2>Over ${naam}</h2><p class="lead">${esc(sc.over)}</p></div>${(sc.fotos || [])[4] ? `<div class="of" style="background-image:url('${cssUrl(sc.fotos[4])}')"></div>` : ""}</div></section>` : "";
+  const soc = Object.keys(sc.social || {}).map(s => `<span>${esc(s.charAt(0).toUpperCase() + s.slice(1))}</span>`).join("");
+  const menu = (sc.menu && sc.menu.length >= 3 && c.dienstenOngewijzigd ? sc.menu : dl.map(d => d.naam)).filter(x => !/^(home|contact|welkom)$/i.test(x)).slice(0, 4);
+  // Eigen lettertypen van de site (Google Fonts); niet beschikbaar = valt terug op onze standaard
+  const fk = /^[A-Z][A-Za-z0-9 ]{1,39}$/.test((sc.fonts || {}).kop || "") ? sc.fonts.kop : "", ft = /^[A-Z][A-Za-z0-9 ]{1,39}$/.test((sc.fonts || {}).tekst || "") ? sc.fonts.tekst : "";
+  const fontLinks = [fk, ft].filter(Boolean).map(f => `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${encodeURIComponent(f).replace(/%20/g, "+")}:wght@400;600;700;800&display=swap">`).join("");
+  const kopFam = fk ? `"${fk}",Arch,sans-serif` : "Arch,sans-serif", tekstFam = ft ? `"${ft}",Inter,sans-serif` : "Inter,sans-serif";
+  const kopGewicht = fk ? 800 : 400;
+  // Reviewscore die de site zelf publiceert, als eerste sterk punt
+  const rt = sc.rating && sc.rating.score ? [`${String(sc.rating.score).replace(".", ",")} / ${sc.rating.max || 5}`, sc.rating.aantal ? `uit ${sc.rating.aantal} beoordelingen` : "klantbeoordeling"] : null;
+  if (rt) { usps.unshift(rt); usps.splice(3); }
+  const logoHtml =c.logo ? `<img src="${esc(c.logo)}" alt="${naam}" referrerpolicy="no-referrer">` : `<b>${naam}</b><span>${esc(b.w)}</span>`;
+
+  return `<!doctype html><html lang="nl"><head><meta charset="utf-8">${fontLinks}<style>
+@font-face{font-family:Arch;src:url(/fonts/archivo-black.woff2)}@font-face{font-family:Inter;src:url(/fonts/inter-400.woff2);font-weight:400}@font-face{font-family:Inter;src:url(/fonts/inter-600.woff2);font-weight:600 800}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:${tekstFam};color:#1a2230;background:#fff;line-height:1.55}.w{max-width:1040px;margin:0 auto;padding:0 28px}h1,h2,h3{font-family:${kopFam};font-weight:${kopGewicht};line-height:1.12}
+.n{background:${logoLicht ? k : "#fff"};${logoLicht ? "" : "border-bottom:1px solid #eee"}}.n .w{display:flex;justify-content:space-between;align-items:center;height:78px;gap:20px}.l{flex:0 0 auto}.l img{height:48px;width:auto;max-width:230px;display:block;object-fit:contain;object-position:left center}.l b{font-family:${kopFam};font-size:21px;color:${logoLicht ? "#fff" : k};font-weight:400;display:block;line-height:1}.l span{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:${a};font-weight:800}
+nav{flex:1 1 auto;min-width:0;justify-content:center;display:flex;gap:22px;font-weight:600;font-size:14.5px;color:${logoLicht ? "#fff" : k};white-space:nowrap;overflow:hidden}.btn{display:inline-block;background:${a};color:#fff;border-radius:8px;padding:12px 18px;font-weight:700;font-size:14.5px;white-space:nowrap}
+.hero{position:relative;background:${heroBg};color:${heroTxt};overflow:hidden}${foto && !licht ? `.hero:before{content:"";position:absolute;inset:0;background:url('${cssUrl(foto)}') center/cover;z-index:0}.hero:after{content:"";position:absolute;inset:0;background:${heroBg};z-index:0}` : ""}.hero .w{position:relative;z-index:1;padding:78px 28px 82px}
+.k{display:inline-block;border:1px solid rgba(127,127,127,.45);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:600}.hero h1{font-size:44px;max-width:14em;margin:16px 0}.hero h1 em{font-style:normal;color:${em}}.hero p{font-size:17.5px;max-width:33em;opacity:.92}.hero .btn{margin-top:26px}
+${licht && foto ? `.hero .w{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center}.hf{height:320px;border-radius:18px;background:url('${cssUrl(foto)}') center/cover}` : ".hf{display:none}"}
+.z{background:${z}}.st .w{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:26px 28px}.st b{display:block;font-family:${kopFam};font-weight:${kopGewicht};font-size:21px;color:${k}}.st span{font-size:13.5px;color:#5a6472}
+.sec{padding:60px 0}.sec h2{font-size:30px;color:${k};margin-bottom:22px}.lead{font-size:16.5px;color:#3a4452;max-width:36em}.ds{display:grid;grid-template-columns:repeat(${dl.length > 4 ? 3 : Math.max(dl.length, 2)},1fr);gap:14px}.d{border:1px solid #e8e8e8;border-top:3px solid ${a};border-radius:12px;padding:20px;background:#fff}.d h3{font-size:17px;color:${k};margin-bottom:6px}.d p{font-size:14px;color:#5a6472}
+.hs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}.h{background:#fff;border-radius:14px;overflow:hidden}.h .i{height:${fotos.length >= 3 ? 190 : 130}px;background:linear-gradient(150deg,${z},${k}55) center/cover}.h b{display:block;padding:12px 14px 0;color:${k}}.h span{display:block;padding:0 14px 14px;font-size:13.5px;color:#5a6472}
+.og{display:grid;grid-template-columns:1.3fr 1fr;gap:36px;align-items:center}.of{height:260px;border-radius:16px;background-size:cover;background-position:center}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:36px}.cb{display:grid;grid-template-columns:1fr 1fr;gap:18px;font-size:15px}.cb b{color:${k}}
+.w.cta{background:${k};color:#fff;border-radius:18px;padding:32px 36px;display:flex;justify-content:space-between;align-items:center;margin:0 auto 56px}.cta h2{font-size:26px;color:#fff;margin:0}
+footer{background:#0f141b;color:#c7ccd3;font-size:13.5px}footer .w{display:flex;justify-content:space-between;padding:22px 28px;gap:16px}footer span{margin-left:14px}
+</style></head><body><header class="n"><div class="w"><div class="l">${logoHtml}</div><nav>${menu.map(x => `<a>${esc(x)}</a>`).join("")}<a>Contact</a></nav><a class="btn">${esc(cta)}</a></div></header>
+<section class="hero"><div class="w"><div><span class="k">${esc(b.w === "Bedrijf" ? naamRaw : b.w)}${plaats ? " in " + plaats : ""}</span><h1>${kop}</h1>${intro ? `<p>${esc(intro)}</p>` : ""}<a class="btn">${esc(cta)}</a></div><div class="hf"></div></div></section>
+<section class="st z"><div class="w">${usps.map(([t, s]) => `<div><b>${esc(t)}</b><span>${esc(s)}</span></div>`).join("")}</div></section>
+${dl.length ? `<section class="sec"><div class="w"><h2>${b.w === "Groothandel" ? "Wat we leveren" : "Wat we voor u doen"}</h2><div class="ds">${dien}</div></div></section>` : ""}
+${over}
+<section class="sec${over ? "" : " z"}"><div class="w"><h2>${esc(fotos.length >= 3 ? ({makelaar: "Uit ons aanbod", groothandel: "Bij " + naamRaw, horeca: "Bij ons", winkel: "Uit de winkel", salon: "In de salon", zorg: "Onze praktijk"}[c.branche] || "Uit ons werk") : b.blok)}</h2><div class="hs">${items}</div></div></section>
+${contactHtml}
+<section class="sec"><div class="w cta"><div><h2>Klaar voor de volgende stap?</h2><p>${ct.telefoon ? "Bel " + esc(ct.telefoon) + " of stuur een bericht." : "Stuur een bericht, we reageren snel."}</p></div><a class="btn" style="background:#fff;color:${k}">${esc(cta)}</a></div></section>
+<footer><div class="w"><div>© ${naam}${plaats ? " · " + plaats : ""}</div><div>${soc}</div></div></footer></body></html>`;
+}
+
+return {site, B, S, esc, cssUrl, hex2, rgb, lum, contrast, mix};
+})();
+
+
+// Websitemaker v5: bouwt in de browser een voorbeeldsite. Met "Ik heb al een website" lezen we de huidige site
+// volledig in (logo, merkkleuren, teksten, diensten, foto's, contactgegevens) en bouwen daar de nieuwe site mee.
+// Niets wordt opgeslagen tot iemand Pro aanvraagt.
+(() => {
+const $ = id => document.getElementById(id);
+const {site, B, S, esc, cssUrl, hex2, rgb, lum, contrast, mix} = WMSite;
+const EXTRA = [["installateur", "Installateur"], ["groothandel", "Groothandel / leverancier"], ["horeca", "Horeca"], ["winkel", "Winkel"], ["zakelijk", "Zakelijke dienstverlening"], ["zorg", "Zorg / praktijk"]];
+const sel = $("wm-branche");
+EXTRA.forEach(([v, t]) => { if (!sel.querySelector(`option[value="${v}"]`)) { const o = new Option(t, v); sel.insertBefore(o, sel.querySelector('option[value="anders"]')); } });
+
+// ---- logo bekijken in de browser: hoofdkleur en of het logo licht is (wit logo → donkere kopbalk) ----
+function bekijkLogo(src) {
+  return new Promise(res => {
+    if (!src || !/^data:image\//.test(src)) return res({});
+    const img = new Image(); img.onload = () => {
+      try {
+        const w = 80, h = Math.max(1, Math.round(80 * img.naturalHeight / Math.max(1, img.naturalWidth)));
+        const cv = document.createElement("canvas"); cv.width = w; cv.height = Math.min(h, 200);
+        const cx = cv.getContext("2d"); cx.drawImage(img, 0, 0, cv.width, cv.height);
+        const d = cx.getImageData(0, 0, cv.width, cv.height).data; let n = 0, L = 0; const tel = {};
+        for (let i = 0; i < d.length; i += 4) {
+          if (d[i + 3] < 128) continue; const r = d[i], g = d[i + 1], b = d[i + 2]; n++; L += (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+          const mx = Math.max(r, g, b), mn = Math.min(r, g, b); if (mx - mn < 40 || mx < 30) continue; // grijs/zwart/wit telt niet als merkkleur
+          const key = [r, g, b].map(v => Math.round(v / 24) * 24).join(","); tel[key] = (tel[key] || 0) + 1;
+        }
+        const top = Object.entries(tel).sort((x, y) => y[1] - x[1])[0];
+        const kleur = top && top[1] > n * 0.04 ? "#" + top[0].split(",").map(v => Math.min(255, +v).toString(16).padStart(2, "0")).join("") : "";
+        // Transparant logo met vooral lichte pixels: dat is een wit logo voor een donkere achtergrond
+        const transparant = n < (d.length / 4) * 0.85;
+        res({kleur, licht: transparant && n > 0 && L / n > 0.82});
+      } catch (e) { res({}); }
+    }; img.onerror = () => res({}); img.src = src;
+  });
+}
+
+// ---- laadscherm over het voorbeeld: stappen + wisselende kaartjes met opties en ervaringen ----
+// ERVARINGEN: alleen echte uitspraken van echte klanten (met hun toestemming) invullen. Leeg = we tonen alleen opties en tips.
+const ERVARINGEN = [
+  // {tekst: "…", naam: "Voornaam", bedrijf: "Bedrijf, Plaats"},
+];
+const OPTIES = [
+  {k: "Pro · €19 p/m", t: "Live op je eigen domein", s: "Je site op jouwbedrijf.nl, met een werkend contactformulier en aangemeld bij Google."},
+  {k: "Optie · €29 p/m", t: "AI-chatbot op je site", s: "Beantwoordt vragen van bezoekers met de teksten van je eigen site, ook 's avonds en in het weekend."},
+  {k: "Optie · €29 p/m", t: "Offerte- of waardebepalingstool", s: "Bezoekers krijgen direct een indicatie, jij een warme aanvraag in je mail."},
+  {k: "Optie · op maat", t: "Koppelingen", s: "Je site praat met je agenda, boekhouding of CRM."},
+  {k: "Tip", t: "Aanpassen via chat", s: "Met Pro vraag je een wijziging gewoon in een berichtje. Wij passen het aan."},
+  {k: "Liever uitbesteden?", t: "Laat ons het afmaken", s: "Wij schrijven alle teksten en zetten je foto's en projecten erin. Live in 5 werkdagen."},
+];
+const STAP_SCAN = ["Je website openen", "Logo zoeken", "Merkkleuren bepalen", "Teksten en diensten lezen", "Foto's en contactgegevens verzamelen", "Je nieuwe site opbouwen"];
+const STAP_MAAK = ["Branche en diensten verwerken", "Stijl en kleuren toepassen", "Teksten plaatsen", "Je nieuwe site opbouwen"];
+const laadCss = `.wm-laad{position:absolute;inset:0;z-index:5;background:rgba(10,10,10,.96);color:#fff;display:flex;flex-direction:column;justify-content:center;gap:22px;padding:28px 30px;font-size:15px;line-height:1.5;opacity:0;transition:opacity .25s}.wm-laad.on{opacity:1}
+.wm-laad h3{font-size:20px;margin:0}.wm-laad ol{list-style:none;margin:0;padding:0;display:grid;gap:7px}.wm-laad li{display:flex;gap:10px;align-items:center;color:#8a8f98;transition:color .2s}.wm-laad li i{width:18px;height:18px;border-radius:50%;border:2px solid #3a3f47;flex:0 0 18px;display:grid;place-items:center;font-style:normal;font-size:11px}
+.wm-laad li.bezig{color:#fff}.wm-laad li.bezig i{border-color:#5be07a;border-top-color:transparent;animation:wmdraai .8s linear infinite}.wm-laad li.klaar{color:#c9cdd3}.wm-laad li.klaar i{background:#5be07a;border-color:#5be07a;color:#0a0a0a}.wm-laad li.klaar i:after{content:"✓"}
+.wm-laad .bar{height:4px;background:#24272c;border-radius:9px;overflow:hidden}.wm-laad .bar b{display:block;height:100%;width:0;background:#5be07a;transition:width .5s}
+.wm-kaart{border:1px solid #2a2e34;border-radius:14px;padding:16px 18px;background:#141619;min-height:112px;transition:opacity .35s}.wm-kaart small{color:#5be07a;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:11.5px}.wm-kaart b{display:block;font-size:16.5px;margin:4px 0 2px}.wm-kaart p{margin:0;color:#b9bec6;font-size:14px}.wm-kaart q{display:block;font-size:15.5px;color:#fff;margin:6px 0}
+@media(max-width:640px){.wm-laad{gap:10px;padding:14px 16px;font-size:13px;justify-content:flex-start;overflow:auto}.wm-laad h3{font-size:16px}.wm-laad ol{gap:2px}.wm-laad li:not(.bezig){display:none}.wm-laad li i{width:14px;height:14px;flex-basis:14px}.wm-kaart{min-height:0;padding:10px 12px}.wm-kaart b{font-size:14.5px}.wm-kaart p{font-size:12.5px}}
+@keyframes wmdraai{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.wm-laad,.wm-kaart,.wm-laad .bar b{transition:none}.wm-laad li.bezig i{animation:none}}`;
+let laad = null;
+function laadStart(stappen, titel = "We maken je website…") {
+  laadStop(true);
+  if (!document.getElementById("wm-laad-css")) { const s = document.createElement("style"); s.id = "wm-laad-css"; s.textContent = laadCss; document.head.appendChild(s); }
+  const vpEl = document.querySelector(".vp"); if (getComputedStyle(vpEl).position === "static") vpEl.style.position = "relative";
+  const el = document.createElement("div"); el.className = "wm-laad"; el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite");
+  el.innerHTML = `<h3>${esc(titel)}</h3><div class="bar"><b></b></div><ol>${stappen.map(s => `<li><i></i>${esc(s)}</li>`).join("")}</ol><div class="wm-kaart"></div>`;
+  vpEl.appendChild(el); requestAnimationFrame(() => el.classList.add("on"));
+  // Kaartjes: opties en (als ze er zijn) echte ervaringen door elkaar
+  const kaarten = [];
+  OPTIES.forEach((o, i) => { kaarten.push(o); if (ERVARINGEN[i]) kaarten.push(ERVARINGEN[i]); });
+  let ki = Math.floor(Math.random() * kaarten.length);
+  const kaartEl = el.querySelector(".wm-kaart");
+  const toonKaart = () => {
+    const c = kaarten[ki++ % kaarten.length]; kaartEl.style.opacity = 0;
+    setTimeout(() => { kaartEl.innerHTML = c.tekst ? `<small>Ervaring</small><q>${esc(c.tekst)}</q><p>${esc(c.naam)}${c.bedrijf ? ", " + esc(c.bedrijf) : ""}</p>` : `<small>${esc(c.k)}</small><b>${esc(c.t)}</b><p>${esc(c.s)}</p>`; kaartEl.style.opacity = 1; }, 180);
+  };
+  toonKaart();
+  laad = {el, n: stappen.length, i: -1, kaartTimer: setInterval(toonKaart, 3200), t0: Date.now()};
+  laadStap(0);
+}
+function laadStap(i) {
+  if (!laad) return; i = Math.min(i, laad.n - 1); if (i <= laad.i) return; laad.i = i;
+  laad.el.querySelectorAll("li").forEach((li, j) => { li.className = j < i ? "klaar" : j === i ? "bezig" : ""; });
+  laad.el.querySelector(".bar b").style.width = Math.round((i / laad.n) * 100) + "%";
+}
+// Laat de stappen vanzelf doorlopen zolang we wachten (de scan meldt geen tussenstappen)
+function laadLoop(ms) { if (!laad) return; const l = laad; l.loop = setInterval(() => { if (laad !== l) return clearInterval(l.loop); if (l.i < l.n - 2) laadStap(l.i + 1); }, ms); }
+async function laadKlaar(minMs) {
+  if (!laad) return; const l = laad; clearInterval(l.loop);
+  const rest = Math.max(0, minMs - (Date.now() - l.t0)); if (rest) await new Promise(r => setTimeout(r, rest));
+  for (let i = l.i + 1; i < l.n; i++) { laadStap(i); await new Promise(r => setTimeout(r, 260)); }
+  l.el.querySelectorAll("li").forEach(li => li.className = "klaar"); l.el.querySelector(".bar b").style.width = "100%";
+  await new Promise(r => setTimeout(r, 350)); laadStop();
+}
+function laadStop(direct) {
+  if (!laad) return; const l = laad; laad = null; clearInterval(l.kaartTimer); clearInterval(l.loop);
+  if (direct) return l.el.remove(); l.el.classList.remove("on"); setTimeout(() => l.el.remove(), 260);
+}
+
+let scan = {}, logoInfo = {};
+const DEMO = "https://atm-demo.matchteller.workers.dev/";
+const zet = (id, v) => { $(id).value = v || ""; };
+async function leesSite() {
+  const u = $("wm-site").value.trim(), st = $("wm-scan-msg"), knop = $("wm-scan");
+  if (!/\.[a-z]{2,}/i.test(u)) { st.textContent = "Vul het adres van je website in, bijv. mijnbedrijf.nl"; return; }
+  knop.disabled = true; st.className = "smsg"; st.textContent = "We lezen je hele homepage: logo, kleuren, teksten, diensten, foto's en contactgegevens…";
+  if (window.ktKlik) ktKlik("websitemaker-scan", "aitoolmatch.nl/website-maken/scan", "");
+  $("wm-url").textContent = u.replace(/^https?:\/\//, "").replace(/^www\./, "").split(/[/.]/)[0].toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 24);
+  laadStart(STAP_SCAN, "We lezen je website en bouwen je nieuwe site…"); laadLoop(1300); document.querySelector(".frame").scrollIntoView({behavior: "smooth", block: "center"});
+  try {
+    const r = await fetch(DEMO, {method: "POST", credentials: "omit", headers: {"Content-Type": "application/json"}, body: JSON.stringify({modus: "scan", url: u})});
+    const j = await r.json(); if (!j.ok) throw new Error(j.fout || r.status);
+    scan = j; logoInfo = await bekijkLogo(j.logo);
+    // Alles wat de scan vond, komt in de velden; wat hij niet vond, maken we leeg (geen voorbeeldtekst laten staan)
+    zet("wm-naam", j.naam); $("wm-branche").value = (B[j.branche] ? j.branche : "anders"); zet("wm-plaats", j.plaats);
+    zet("wm-diensten", (j.dienstenRijk && j.dienstenRijk.length ? j.dienstenRijk.map(d => d.naam) : j.diensten || []).join(", "));
+    zet("wm-trots", "");
+    dienstenUitScan = $("wm-diensten").value; kopUitScan = true;
+    const gevonden = [j.logo && "logo", (j.kleur || logoInfo.kleur) && "kleuren", j.dienstenRijk && j.dienstenRijk.length && "diensten", j.fotos && j.fotos.length && "foto's", j.contact && (j.contact.telefoon || j.contact.email) && "contactgegevens"].filter(Boolean);
+    const mist = [!j.logo && "logo", !j.plaats && "plaats"].filter(Boolean);
+    st.className = "smsg"; st.textContent = `Gelukt. We namen je ${gevonden.length > 1 ? gevonden.slice(0, -1).join(", ") + " en " + gevonden.slice(-1) : gevonden[0] || "teksten"} over in je nieuwe site.` + (mist.length ? ` Niet gevonden: ${mist.join(" en ")}. Vul het hieronder aan.` : " Klopt iets niet, pas het hieronder aan.");
+    $("pane-nieuw").hidden = false;
+    toon(); await laadKlaar(3800);
+  } catch (e) {
+    laadStop();
+    scan = {}; logoInfo = {}; kopUitScan = false; dienstenUitScan = null;
+    const h = u.replace(/^https?:\/\//, "").replace(/^www\./, "").split(/[/.]/)[0];
+    zet("wm-naam", h ? h.charAt(0).toUpperCase() + h.slice(1) : ""); zet("wm-plaats", ""); zet("wm-trots", ""); $("wm-branche").value = "anders"; zet("wm-diensten", "");
+    st.className = "smsg fout"; st.innerHTML = 'We konden je site nu niet lezen. <a href="#" id="wm-zelf" style="color:#fff;text-decoration:underline">Vul het zelf in</a>, je huidige site nemen we mee als je Pro aanvraagt.';
+    $("wm-zelf").addEventListener("click", ev => { ev.preventDefault(); $("pane-nieuw").hidden = false; $("wm-naam").focus(); });
+    toon();
+  } finally { knop.disabled = false; }
+}
+let kopUitScan = false, dienstenUitScan = null;
+document.querySelectorAll(".keuze .tab").forEach(b => b.addEventListener("click", () => {
+  const best = b.dataset.tab === "bestaand";
+  document.querySelectorAll(".keuze .tab").forEach(x => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-selected", on); });
+  $("pane-bestaand").hidden = !best; $("pane-nieuw").hidden = best; $("wm-scan-msg").textContent = "";
+  if (!best) { scan = {}; logoInfo = {}; kopUitScan = false; dienstenUitScan = null; toon(); }
+  if (best) $("wm-site").focus();
+  if (window.ktKlik) ktKlik("websitemaker-tab-" + b.dataset.tab, "aitoolmatch.nl/website-maken/" + b.dataset.tab, "");
+}));
+$("wm-scan").addEventListener("click", leesSite);
+$("wm-site").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); leesSite(); } });
+const lees = () => ({naam: $("wm-naam").value.trim(), branche: $("wm-branche").value, plaats: $("wm-plaats").value.trim(), diensten: $("wm-diensten").value, trots: $("wm-trots").value.trim(), stijl: (document.querySelector("input[name=wm-stijl]:checked") || {}).value || "klassiek",
+  logo: scan.logo || "", kleur: hex2(logoInfo.kleur) || hex2(scan.kleur) || "", logoLicht: !!logoInfo.licht, scan, kopUitScan, dienstenOngewijzigd: dienstenUitScan !== null && $("wm-diensten").value === dienstenUitScan, url: $("wm-site").value.trim()});
+const toon = () => { const c = lees(); $("wm-frame").srcdoc = site(c); $("wm-url").textContent = (c.naam || "jouwbedrijf").toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 24) || "jouwbedrijf"; };
+$("wm-branche").addEventListener("change", () => { if (!scan.ok) $("wm-diensten").value = (B[$("wm-branche").value] || B.anders).d.join(", "); toon(); });
+["wm-naam", "wm-plaats", "wm-diensten", "wm-trots"].forEach(id => $(id).addEventListener("change", toon));
+document.querySelectorAll("input[name=wm-stijl]").forEach(r => r.addEventListener("change", toon));
+$("wm-maak").addEventListener("click", async () => {
+  const knop = $("wm-maak"); if (knop.disabled) return; knop.disabled = true;
+  if (window.ktKlik) ktKlik("websitemaker-maak-" + $("wm-branche").value, "aitoolmatch.nl/website-maken/voorbeeld", lees().stijl);
+  document.querySelector(".frame").scrollIntoView({behavior: "smooth", block: "center"});
+  laadStart(STAP_MAAK); laadLoop(550); toon();
+  try { await laadKlaar(2400); } finally { knop.disabled = false; }
+});
+// Pro of afmaken aanvragen: stuurt de gekozen instellingen mee naar het bestaande aanvraagformulier (Worker /aanvraag)
+const f = $("wm-form"), m = $("wm-msg");
+document.querySelectorAll("[data-wm-pakket]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); $("wm-pakket").value = a.dataset.wmPakket; if (window.ktKlik) ktKlik("websitemaker-" + a.dataset.wmPakket.toLowerCase().replace(/[^a-z0-9]+/g, "-"), "aitoolmatch.nl/website-maken/aanvragen", a.closest(".plan") ? "prijzen" : "voorbeeld"); f.scrollIntoView({behavior: "smooth", block: "center"}); }));
+f.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!f.checkValidity()) { m.textContent = "Vul je naam en e-mail in en vink de privacyverklaring aan."; m.style.color = "#ff8a8a"; return; }
+  const c = lees(), x = Object.fromEntries(new FormData(f));
+  const data = {naam: x.naam, bedrijf: c.naam || x.naam, email: x.email, telefoon: x.telefoon || "", branche: (B[c.branche] || B.anders).w, pakket: x.pakket, taak: `Websitemaker: ${x.pakket}. Plaats: ${c.plaats}. Diensten: ${c.diensten}. Trots op: ${c.trots}. Stijl: ${c.stijl}. Huidige site: ${c.url || "-"}${scan.ok ? " (ingelezen: logo " + (scan.logo ? "ja" : "nee") + ", kleur " + (c.kleur || "-") + ", " + (scan.fotos || []).length + " foto's)" : ""}. Domein: ${x.domein || "-"}`, software: "", website: x.website || ""};
+  m.style.color = ""; m.textContent = "Versturen…";
+  try {
+    const r = await fetch("https://klikteller.matchteller.workers.dev/aanvraag", {method: "POST", credentials: "omit", headers: {"Content-Type": "text/plain"}, body: JSON.stringify(data)});
+    if (!r.ok) throw new Error(r.status);
+    if (window.ktKlik) ktKlik("aanvraag-" + x.pakket.toLowerCase().replace(/[^a-z0-9]+/g, "-"), "aitoolmatch.nl/aanvraag-verstuurd", c.branche);
+    f.reset(); m.style.color = "#5be07a"; m.textContent = "Dank je! Binnen één werkdag hoor je van ons hoe we je site live zetten.";
+  } catch (err) { m.style.color = "#ff8a8a"; m.textContent = "Versturen lukte niet. Probeer het later nog eens."; }
+});
+const vp = document.querySelector(".vp"), fr = $("wm-frame");
+const schaal = () => { const k = vp.clientWidth / 1040; fr.style.transform = `scale(${k})`; vp.style.height = Math.round(Math.min(600, 1200 * k)) + "px"; };
+addEventListener("resize", schaal); schaal();
+const T0 = $("wm-trots").value;
+$("wm-branche").addEventListener("change", () => { if ($("wm-trots").value === T0) { $("wm-trots").value = ""; toon(); } });
+toon();
+// Voor testen zonder netwerk: window.__wmToon(scanResultaat)
+window.__wmToon = async j => { scan = j; logoInfo = await bekijkLogo(j.logo); zet("wm-naam", j.naam); $("wm-branche").value = B[j.branche] ? j.branche : "anders"; zet("wm-plaats", j.plaats); zet("wm-diensten", (j.dienstenRijk || []).map(d => d.naam).join(", ")); zet("wm-trots", ""); dienstenUitScan = $("wm-diensten").value; kopUitScan = true; toon(); return lees(); };
+})();
