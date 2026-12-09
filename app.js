@@ -252,7 +252,7 @@ if (form) form.addEventListener("submit", async e => {
     ktKlik("aanvraag-" + slug(data.pakket || "onbekend"), "aitoolmatch.nl/aanvraag-verstuurd", slug(data.branche || "-"));
     track("generate_lead", {branche: data.branche || "", pakket: data.pakket || ""});
     form.reset();
-    msg.style.color = "#5be07a";
+    msg.style.color = getComputedStyle(document.documentElement).getPropertyValue("--g").trim()||"#5be07a";
     msg.textContent = EN ? "Thank you! You'll hear from us within 48 hours, with your demo." : "Dank je! Je hoort binnen 48 uur van ons, met je demo.";
   } catch (err) {
     msg.style.color = "#ff8a8a";
