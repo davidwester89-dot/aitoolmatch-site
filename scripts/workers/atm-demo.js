@@ -47,7 +47,9 @@ function merkKleuren(css, svg, themeColor) {
   // Standaardpalet van WordPress/Gutenberg staat op bijna elke WP-site en zegt niets over het merk
   const WP = new Set(["#0693e3", "#ff6900", "#fcb900", "#7bdcb5", "#00d084", "#8ed1fc", "#abb8c3", "#cf2e2e", "#f78da7", "#9b51e0", "#eeeeee", "#313131",
     // standaardkleuren van Elementor en Hello-thema (niet aangepast = geen merkkleur)
-    "#6ec1e4", "#61ce70", "#54595f", "#7a7a7a", "#cc3366", "#336699"]);
+    "#6ec1e4", "#61ce70", "#54595f", "#7a7a7a", "#cc3366", "#336699",
+    // merkkleuren van sociale media en Google (deelknoppen, reviewwidgets) zijn niet de kleur van het bedrijf
+    "#ea4335", "#4285f4", "#34a853", "#fbbc05", "#0077b5", "#0a66c2", "#3b5998", "#1877f2", "#1da1f2", "#25d366", "#e1306c", "#c13584", "#bd081c", "#e60023"]);
   const add = (hex, w) => { hex = hexNorm(hex); if (!hex || WP.has(hex)) return; const { s, l } = hsl(hex); if (s < 0.22 || l < 0.08 || l > 0.92) return; tel.set(hex, (tel.get(hex) || 0) + w); };
   const scan = (txt, w) => {
     for (const m of txt.matchAll(/(?:color|background(?:-color)?|fill|stroke|border(?:-[a-z]+)?-color|--[\w-]+)\s*:\s*([^;}{]+)/gi)) {
@@ -218,7 +220,7 @@ function extract(html, base, css = "", logoSvgTekst = "") {
   const kleuren = merkKleuren(inlineCss + "\n" + (css || ""), logoSvg || logoSvgTekst, d.themeColor);
 
   // Stylesheets om eventueel op te halen (zelfde domein eerst)
-  const sheets = [...head.matchAll(/<link\b[^>]*>/gi)].filter(m => /stylesheet/i.test(attr(m[0], "rel"))).map(m => abs(attr(m[0], "href"), base)).filter(Boolean);
+  const sheets = uniq([...head.matchAll(/<link\b[^>]*>/gi)].filter(m => /stylesheet/i.test(attr(m[0], "rel")) && attr(m[0], "href").trim()).map(m => abs(attr(m[0], "href"), base)).filter(u => u && u.split("#")[0] !== String(base).split("#")[0]));
   const host = (() => { try { return new URL(base).hostname.replace(/^www\./, ""); } catch (e) { return ""; } })();
   // Eigen stylesheets, de meest merkgebonden eerst (Elementor-kit, child-thema, custom); standaard-thema's en resets overslaan
   const rang = u => /elementor\/css\/post-|custom|child|style\.css|main|app|theme-options|global/i.test(u) ? 0 : 1;
@@ -322,7 +324,7 @@ async function scanSite(u, env) {
     contactNodig ? haal(x.contactUrl, 5000, 800000, "text/html") : null,
     x.logo ? logoDataUri(x.logo) : "",
   ]);
-  const css = cssen.filter(Boolean).map(c => c.tekst).join("\n");
+  const css = cssen.filter(c => c && !/html/i.test(c.type) && !/^\s*<(!doctype|html)/i.test(c.tekst)).map(c => c.tekst).join("\n").slice(0, 700000);
   if (css || svg) x = extract(home.tekst, home.url, css, svg ? svg.tekst : "");
   if (contact && /html/i.test(contact.type)) {
     const c = extract(contact.tekst, contact.url).contact;
@@ -406,7 +408,7 @@ export default {
       const ip0 = req.headers.get("CF-Connecting-IP") || "x", h0 = await hash(ip0 + "|atm-scan-zout-2026a");
       if (await tel("s/" + new Date().toISOString().slice(0, 13) + "/" + h0, 3600) > 20) return json({ ok: false, fout: "limiet" }, 429);
       if (await tel("st/" + new Date().toISOString().slice(0, 10), 86400) > 300) return json({ ok: false, fout: "druk" }, 503);
-      const r = await scanSite(schoon(b.url, 200), { AI: env.AI, MODEL });
+      let r; try { r = await scanSite(schoon(b.url, 200), { AI: env.AI, MODEL }); } catch (e) { return json({ ok: false, fout: "bereik" }, 422); }
       return json(r.ok ? r : { ok: false, fout: r.fout }, r.ok ? 200 : 422);
     }
     const mode = MODES[b.modus] ? b.modus : null, invoer = schoon(b.invoer, 1500);
