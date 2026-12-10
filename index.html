@@ -181,15 +181,25 @@
 <section class="plain" id="afspraken">
   <p class="kicker">Onze afspraken</p>
   <h2 class="mid">Geen risico.<br><span class="acc">Zwart op wit.</span></h2>
-  <div class="afs-wrap">
-  <figure class="sfeer rond"><img src="/media/portret-rond-800.webp" srcset="/media/portret-rond-480.webp 480w, /media/portret-rond-800.webp 800w" sizes="(max-width:760px) 220px, 300px" width="800" height="800" loading="lazy" decoding="async" alt="Portret van de maker van AI Tool Match"></figure>
-  <ol class="afspraken">
-    <li><h3>Demo eerst, gratis</h3><p>Binnen 48 uur een werkende demo met jouw voorbeelden. Past hij niet? Dan stopt het daar en betaal je niets.</p></li>
-    <li><h3>Vaste prijs</h3><p>Na de demo krijg je één prijs voor wat in de offerte staat. Duurt het bouwen langer, dan is dat voor ons.</p></li>
-    <li><h3>Pas betalen na akkoord</h3><p>50% bij akkoord, 50% als de tool live staat en werkt.</p></li>
-    <li><h3>Twee correctierondes inbegrepen</h3><p>Iets nog niet goed? We passen het aan, zonder meerprijs.</p></li>
-    <li><h3>Alles op jouw naam</h3><p>Het AI-account staat op jouw naam en je gegevens blijven van jou, opgeslagen in de EU. Met verwerkersovereenkomst.</p></li>
-  </ol>
+  <div class="orbit" data-orbit>
+    <div class="orbit-stage">
+      <span class="orbit-ring r1" aria-hidden="true"></span><span class="orbit-ring r2" aria-hidden="true"></span>
+      <figure class="orbit-foto"><img src="/media/portret-rond-800.webp" srcset="/media/portret-rond-480.webp 480w, /media/portret-rond-800.webp 800w" sizes="(max-width:760px) 170px, 250px" width="800" height="800" loading="lazy" decoding="async" alt="Portret van de maker van AI Tool Match"></figure>
+      <ol class="orbit-items">
+      <li class="o1"><button type="button" class="orbit-chip is-on" aria-controls="afs-1" aria-expanded="true"><b>01</b><span>Demo eerst, gratis</span></button></li>
+      <li class="o2"><button type="button" class="orbit-chip" aria-controls="afs-2" aria-expanded="false"><b>02</b><span>Vaste prijs</span></button></li>
+      <li class="o3"><button type="button" class="orbit-chip" aria-controls="afs-3" aria-expanded="false"><b>03</b><span>Pas betalen na akkoord</span></button></li>
+      <li class="o4"><button type="button" class="orbit-chip" aria-controls="afs-4" aria-expanded="false"><b>04</b><span>Twee correctierondes inbegrepen</span></button></li>
+      <li class="o5"><button type="button" class="orbit-chip" aria-controls="afs-5" aria-expanded="false"><b>05</b><span>Alles op jouw naam</span></button></li>
+      </ol>
+    </div>
+    <div class="orbit-detail" aria-live="polite">
+    <div class="orbit-pane is-on" id="afs-1" role="region"><b>01</b><h3>Demo eerst, gratis</h3><p>Binnen 48 uur een werkende demo met jouw voorbeelden. Past hij niet? Dan stopt het daar en betaal je niets.</p></div>
+    <div class="orbit-pane" id="afs-2" role="region"><b>02</b><h3>Vaste prijs</h3><p>Na de demo krijg je één prijs voor wat in de offerte staat. Duurt het bouwen langer, dan is dat voor ons.</p></div>
+    <div class="orbit-pane" id="afs-3" role="region"><b>03</b><h3>Pas betalen na akkoord</h3><p>50% bij akkoord, 50% als de tool live staat en werkt.</p></div>
+    <div class="orbit-pane" id="afs-4" role="region"><b>04</b><h3>Twee correctierondes inbegrepen</h3><p>Iets nog niet goed? We passen het aan, zonder meerprijs.</p></div>
+    <div class="orbit-pane" id="afs-5" role="region"><b>05</b><h3>Alles op jouw naam</h3><p>Het AI-account staat op jouw naam en je gegevens blijven van jou, opgeslagen in de EU. Met verwerkersovereenkomst.</p></div>
+    </div>
   </div>
 </section>
 
@@ -289,6 +299,7 @@
   <p id="consent-text"><strong id="consent-title">Cookies</strong> Mogen we bezoeken meten met Google Analytics? Zonder toestemming plaatsen we geen statistiekcookies. <a href="privacy.html#cookies">Privacy en cookies</a></p>
   <div class="consent-btns"><button type="button" class="btn ghost sm" data-c="no">Alleen essentieel</button><button type="button" class="btn sm" data-c="yes">Accepteren</button></div>
 </section>
+<script>document.querySelectorAll('[data-orbit]').forEach(function(o){var c=o.querySelectorAll('.orbit-chip'),p=o.querySelectorAll('.orbit-pane'),n=0,t,u=false;function go(i){n=i;c.forEach(function(x,j){x.classList.toggle('is-on',j===i);x.setAttribute('aria-expanded',j===i)});p.forEach(function(x,j){x.classList.toggle('is-on',j===i)})}c.forEach(function(x,i){x.addEventListener('click',function(){u=true;clearInterval(t);go(i)});x.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover)').matches){u=true;clearInterval(t);go(i)}})});if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver'in window){new IntersectionObserver(function(e){if(e[0].isIntersecting&&!u&&!t){t=setInterval(function(){go((n+1)%c.length)},3800)}else if(!e[0].isIntersecting){clearInterval(t);t=0}}).observe(o)}var st=o.querySelector('.orbit-stage'),f=o.querySelector('.orbit-foto');st.addEventListener('mousemove',function(e){var r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;f.style.transform='translate(-50%,-50%) rotateY('+(x*14)+'deg) rotateX('+(-y*14)+'deg)'});st.addEventListener('mouseleave',function(){f.style.transform=''})})</script>
 <script src="app.js" defer></script>
 </body>
 </html>
