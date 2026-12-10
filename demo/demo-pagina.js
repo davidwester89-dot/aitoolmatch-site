@@ -58,7 +58,11 @@ const vol = () => {
     document.body.appendChild(o);
     addEventListener("keydown", e => { if (e.key === "Escape" && !o.hidden) dicht(); });
   }
-  o.querySelector("iframe").srcdoc = fr.srcdoc; o.hidden = false; document.body.style.overflow = "hidden"; zetModus(modus); kt("demo-volledig", "volledig", modus);
+  const vf = o.querySelector("iframe");
+  // volledig scherm = de complete, werkende website (meerdere pagina's, formulier, chatbot en offertetool)
+  if (window.WMCompleet && c) { try { WMCompleet.toon(vf, c, WMCompleet.uitLink()); } catch (e) { vf.setAttribute("sandbox", "allow-same-origin"); vf.srcdoc = fr.srcdoc; } } else vf.srcdoc = fr.srcdoc;
+  if (window.WMCompleet && !WMCompleet.uitLink().tools) o.querySelector(".vb span").innerHTML = "Je nieuwe website<small> · chatbot en offertetool zijn extra's</small>";
+  o.hidden = false; document.body.style.overflow = "hidden"; zetModus(modus); kt("demo-volledig", "volledig", modus);
 };
 $("dm-volknop").addEventListener("click", vol);
 addEventListener("resize", schaal);

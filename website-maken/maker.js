@@ -319,7 +319,11 @@ const vol = () => {
     document.body.appendChild(o);
     addEventListener("keydown", e => { if (e.key === "Escape" && !o.hidden) { o.hidden = true; document.body.style.overflow = ""; } });
   }
-  o.querySelector("iframe").srcdoc = fr.srcdoc; o.hidden = false; document.body.style.overflow = "hidden"; zetModus(modus);
+  const vf = o.querySelector("iframe");
+  // volledig scherm = de complete, werkende website (meerdere pagina's, formulier, chatbot en offertetool)
+  if (window.WMCompleet) { try { WMCompleet.toon(vf, lees(), WMCompleet.uitLink()); } catch (e) { vf.setAttribute("sandbox", "allow-same-origin"); vf.srcdoc = fr.srcdoc; } } else vf.srcdoc = fr.srcdoc;
+  if (window.WMCompleet && !WMCompleet.uitLink().tools) o.querySelector(".vbar span").innerHTML = "Je voorbeeld<small> · chatbot en offertetool zijn extra's</small>";
+  o.hidden = false; document.body.style.overflow = "hidden"; zetModus(modus);
   if (window.ktKlik) ktKlik("websitemaker-volledig", "aitoolmatch.nl/website-maken/volledig", modus);
 };
 vp.addEventListener("click", e => { if (!e.target.closest("a,button")) vol(); });
