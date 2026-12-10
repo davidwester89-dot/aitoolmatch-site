@@ -293,8 +293,10 @@ f.addEventListener("submit", async e => {
     const r = await fetch("https://klikteller.matchteller.workers.dev/aanvraag", {method: "POST", credentials: "omit", headers: {"Content-Type": "text/plain"}, body: JSON.stringify(data)});
     if (!r.ok) throw new Error(r.status);
     if (window.ktKlik) ktKlik("aanvraag-" + x.pakket.toLowerCase().replace(/[^a-z0-9]+/g, "-"), "aitoolmatch.nl/aanvraag-verstuurd", c.branche);
+    // Bevestiging per mail direct laten versturen (de mail-worker leest de bestelling zelf uit de database)
+    fetch("https://mailsync.matchteller.workers.dev/bestelling/bevestig", {method: "POST", credentials: "omit", headers: {"Content-Type": "text/plain"}, body: "{}", keepalive: true}).catch(() => {});
     if (window.WMWagen && await WMWagen.naVersturen({naam: x.naam, email: x.email, bedrijf: c.naam || x.naam})) return;
-    f.reset(); m.style.color = "#5be07a"; m.textContent = "Dank je! Binnen één werkdag hoor je van ons hoe we je site live zetten.";
+    f.reset(); m.style.color = "#5be07a"; m.textContent = "Dank je! De bevestiging staat zo in je mail. Binnen één werkdag krijg je de betaallink.";
   } catch (err) { m.style.color = "#ff8a8a"; m.textContent = "Versturen lukte niet. Probeer het later nog eens."; }
 });
 const vp = document.querySelector(".vp"), fr = $("wm-frame");
