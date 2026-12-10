@@ -203,7 +203,7 @@ f.addEventListener("submit", async e => {
     const r = await fetch(SCAN, {method: "POST", credentials: "omit", headers: {"Content-Type": "application/json"}, body: JSON.stringify({modus: "scan", url: u})});
     const j = await r.json().catch(() => ({}));
     if (!j.ok) throw new Error(j.fout || String(r.status));
-    c = await uitScan(j, u); const q = toon(); await klaar(); bewaarLokaal();
+    c = await uitScan(j, u); const q = toon(); await klaar(); bewaarLokaal(); try { sessionStorage.setItem("atm-demo-contact", JSON.stringify({email: mail, dom: kaal(u)})); } catch (e) {}
     kt("demo-gemaakt-" + bSel.value, "gemaakt", q.sterk ? "sterk" : "zwak");
     const gevonden = [q.logo && "je logo", (c.kleur) && "je kleuren", q.diensten && `${q.diensten} diensten`, q.fotos && `${q.fotos} foto's`, (c.scan.contact || {}).telefoon && "je contactgegevens"].filter(Boolean);
     const lijst = gevonden.length > 1 ? gevonden.slice(0, -1).join(", ") + " en " + gevonden.slice(-1) : gevonden[0] || "je teksten";
