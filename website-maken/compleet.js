@@ -14,7 +14,7 @@ const CSS = (k, a, z) => `
 .n{position:sticky;top:0;z-index:30}.mb{display:none}
 .ph{background:${k};color:#fff}.ph .w{padding:46px 28px}.ph h1{font-size:36px}.ph p{opacity:.92;margin-top:10px;max-width:36em;font-size:16.5px}
 .d[data-ga]{transition:transform .15s,box-shadow .15s}.d[data-ga]:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.08)}.d .meer{display:block;margin-top:10px;font-size:13.5px;font-weight:700;color:${k}}
-.dl{display:grid;gap:14px}.dr{display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center;border:1px solid #e8e8e8;border-left:4px solid ${a};border-radius:12px;padding:22px 24px;background:#fff;scroll-margin-top:96px}.dr h2{font-size:21px;color:${k};margin:0 0 6px}.dr p{color:#5a6472;font-size:15px;max-width:40em}
+.dl{display:grid;gap:14px}.dr p.pr{margin-top:10px;font-weight:600;color:${k};font-size:14.5px}.dr{display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center;border:1px solid #e8e8e8;border-left:4px solid ${a};border-radius:12px;padding:22px 24px;background:#fff;scroll-margin-top:96px}.dr h2{font-size:21px;color:${k};margin:0 0 6px}.dr p{color:#5a6472;font-size:15px;max-width:40em}
 .cg2{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:start}.cg2 .cb{grid-template-columns:1fr}
 .fm{display:grid;gap:12px}.fm label{font-weight:600;font-size:14px;color:${k};display:grid;gap:5px}.fm input,.fm textarea{font:inherit;font-size:15px;font-weight:400;color:#1a2230;padding:11px 12px;border:1px solid #d5d9df;border-radius:8px;width:100%;background:#fff}.fm textarea{min-height:130px;resize:vertical}.fm input:focus,.fm textarea:focus{outline:2px solid ${a};outline-offset:1px}.fm .btn{justify-self:start}.fm .btn[disabled]{opacity:.6;cursor:default}
 .uit{background:${z};border-radius:12px;padding:18px 20px;font-size:15px;white-space:pre-wrap}.fout{color:#b42318;font-size:14px;font-weight:600}
@@ -78,9 +78,9 @@ const FRAME = () => {
     if (t.closest("#of-k")) {
       var k = $("#of-k"), o = $("#of-u"), tx = $("#of-t").value.trim();
       if (tx.length < 15) { o.hidden = false; o.className = "fout"; o.textContent = "Beschrijf in een of twee zinnen wat u nodig heeft."; return; }
-      if (k.disabled) return; k.disabled = true; k.textContent = "Bezig…"; o.hidden = false; o.className = "uit"; o.textContent = "Uw aanvraag wordt bekeken…";
+      if (k.disabled) return; var lbl = k.textContent; k.disabled = true; k.textContent = "Bezig…"; o.hidden = false; o.className = "uit"; o.textContent = "Uw aanvraag wordt bekeken…";
       ai("aanvraag", tx.slice(0, 1200), function (r) {
-        k.disabled = false; k.textContent = "Vraag offerte aan";
+        k.disabled = false; k.textContent = lbl;
         if (!r.ok) { o.className = "fout"; o.textContent = r.fout === "onderwerp" ? "Beschrijf kort wat u nodig heeft van " + D.naam + "." : (FOUT[r.fout] || "Dat lukte nu niet. Probeer het zo nog eens."); return; }
         o.className = "uit"; o.textContent = r.tekst; $("#of-v").hidden = false;
       });
@@ -112,11 +112,16 @@ function html(c, opt) {
   const usps = st ? [...st.querySelectorAll(".w > div")].map(d => txt(d.querySelector("b")) + " (" + txt(d.querySelector("span")) + ")") : [];
   const ct = sc.contact || {};
   const doel = off ? "offerte" : "contact";
+  // Rijk voorbeeld (startvoorbeeld De Linde): aanbod, werkwijze, reviews, team en FAQ krijgen een eigen plek
+  const aanbod = (sc.aanbod || []).filter(x => x && x.titel), rijk = (sc.dienstenRijk || []);
+  const wwSec = q("section.ww"), rvSec = q("section.rvs"), tmSec = q("section.tms"), fqSec = q("section.fqs");
+  const rijkSite = !!(aanbod.length || wwSec || rvSec || tmSec || fqSec);
+  const of = Object.assign({menu: "Offerte", kop: "Offerte aanvragen", tekst: "Beschrijf wat u nodig heeft. U ziet direct of uw aanvraag compleet is.", knop: "Vraag offerte aan", placeholder: "Bijvoorbeeld: wat, waar, hoeveel en wanneer"}, sc.offerte || {});
   const kopBanner = (p, h, t) => el(`<section class="ph" data-p="${p}"><div class="w"><h1>${esc(h)}</h1>${t ? `<p>${esc(t)}</p>` : ""}</div></section>`);
 
   // Menu en knoppen
   const nav = kopbalk.querySelector("nav");
-  nav.innerHTML = [["home", "Home"], diensten.length ? ["diensten", "Diensten"] : null, ["over", "Over ons"], off ? ["offerte", "Offerte"] : null, ["contact", "Contact"]].filter(Boolean).map(([p, t]) => `<a data-ga="${p}" role="link" tabindex="0">${t}</a>`).join("");
+  nav.innerHTML = [["home", "Home"], aanbod.length ? ["aanbod", "Aanbod"] : null, diensten.length ? ["diensten", "Diensten"] : null, ["over", "Over ons"], off ? ["offerte", of.menu] : null, ["contact", "Contact"]].filter(Boolean).map(([p, t]) => `<a data-ga="${p}" role="link" tabindex="0">${t}</a>`).join("");
   kopbalk.querySelector(".l").setAttribute("data-ga", "home");
   kopbalk.querySelector(".w").appendChild(el(`<button type="button" class="mb" aria-label="Menu">☰</button>`));
   doc.querySelectorAll("a.btn").forEach(b => { b.setAttribute("data-ga", doel); b.setAttribute("role", "link"); b.setAttribute("tabindex", "0"); });
@@ -128,18 +133,21 @@ function html(c, opt) {
   ctaSec.setAttribute("data-p", "home diensten over");
 
   // Diensten
+  let bD = null, lD = null, bO = null, tO = null, bC = null, bF = null, sF = null;
   if (diensten.length) {
     const kopD = dienSec ? txt(dienSec.querySelector("h2")) : "Wat we voor u doen";
-    const lijst = el(`<section class="sec" data-p="diensten"><div class="w"><div class="dl">${diensten.map(d => `<div class="dr" data-naam="${esc(d.naam)}"><div><h2>${esc(d.naam)}</h2><p>${esc(d.tekst || "Meer weten over " + d.naam.charAt(0).toLowerCase() + d.naam.slice(1) + "? Stel uw vraag, we denken graag met u mee.")}</p></div><a class="btn" data-ga="${doel}" data-dienst="${esc(d.naam)}" role="link" tabindex="0">${off ? "Offerte aanvragen" : "Stel uw vraag"}</a></div>`).join("")}</div></div></section>`);
-    body.insertBefore(kopBanner("diensten", "Diensten", kopD), ctaSec); body.insertBefore(lijst, ctaSec);
+    const lijst = el(`<section class="sec" data-p="diensten"><div class="w"><div class="dl">${diensten.map(d => `<div class="dr" data-naam="${esc(d.naam)}"><div><h2>${esc(d.naam)}</h2>${(r => r && r.lang ? `<p>${esc(r.lang)}</p>${r.prijs ? `<p class="pr">${esc(r.prijs)}</p>` : ""}` : "")(rijk.find(r => r && r.naam === d.naam)) || `<p>${esc(d.tekst || "Meer weten over " + d.naam.charAt(0).toLowerCase() + d.naam.slice(1) + "? Stel uw vraag, we denken graag met u mee.")}</p>`}</div><a class="btn" data-ga="${doel}" data-dienst="${esc(d.naam)}" role="link" tabindex="0">${off ? of.kop : "Stel uw vraag"}</a></div>`).join("")}</div></div></section>`);
+    bD = kopBanner("diensten", "Diensten", kopD); lD = lijst;
+    body.insertBefore(bD, ctaSec); body.insertBefore(lijst, ctaSec);
   }
 
   // Over ons: eigen tekst van het bedrijf (over-tekst of intro), nooit verzonnen
   const fotoOver = (sc.fotos || [])[4] || (sc.fotos || [])[1] || "";
   const overTekst = over || intro;
   if (overSec) overSec.remove();
-  body.insertBefore(kopBanner("over", "Over " + naam, c.plaats ? (WMSite.B[c.branche] || WMSite.B.anders).w + " in " + c.plaats : ""), st || ctaSec);
-  if (overTekst) body.insertBefore(el(`<section class="sec" data-p="over"><div class="w og"><div><p class="lead">${esc(overTekst)}</p></div>${fotoOver ? `<div class="of" style="background-image:url('${WMSite.cssUrl(fotoOver)}')"></div>` : ""}</div></section>`), st || ctaSec);
+  bO = kopBanner("over", "Over " + naam, c.plaats ? (WMSite.B[c.branche] || WMSite.B.anders).w + " in " + c.plaats : "");
+  body.insertBefore(bO, st || ctaSec);
+  if (overTekst) body.insertBefore(tO = el(`<section class="sec" data-p="over"><div class="w og"><div><p class="lead">${esc(overTekst)}</p></div>${fotoOver ? `<div class="of" style="background-image:url('${WMSite.cssUrl(fotoOver)}')"></div>` : ""}</div></section>`), st || ctaSec);
   if (st) { body.insertBefore(st, ctaSec); body.insertBefore(hero, body.children[1]); }
 
   // Contact: gegevens van het bedrijf plus een formulier
@@ -147,17 +155,35 @@ function html(c, opt) {
   const contact = el(`<section class="sec" data-p="contact"><div class="w cg2"><div class="links"></div><div><div class="fm" id="ct-f"><label>Naam<input id="ct-n" type="text" maxlength="80" autocomplete="off"></label><label>E-mail of telefoon<input id="ct-e" type="text" maxlength="120" autocomplete="off"></label><label>Uw bericht<textarea id="ct-t" maxlength="1500"></textarea></label><a class="btn" id="ct-k" role="button" tabindex="0">Verstuur bericht</a></div><div id="ct-u" hidden></div><p class="vb" id="ct-v" hidden style="margin-top:12px"><b>Voorbeeld.</b> Er is niets verstuurd. Op je echte website komt dit bericht in je mailbox.</p></div></div></section>`);
   const links = contact.querySelector(".links");
   if (gegevens) links.appendChild(gegevens); else links.appendChild(el(`<p class="lead">Stuur een bericht, we reageren snel.</p>`));
-  body.insertBefore(kopBanner("contact", "Contact", ctaTekst + "? We horen graag van u."), footer); body.insertBefore(contact, footer);
+  bC = kopBanner("contact", "Contact", ctaTekst + "? We horen graag van u.");
+  body.insertBefore(bC, footer); body.insertBefore(contact, footer);
 
   // Offertetool (extra)
   if (off) {
-    body.insertBefore(kopBanner("offerte", "Offerte aanvragen", "Beschrijf wat u nodig heeft. U ziet direct of uw aanvraag compleet is."), footer);
-    body.insertBefore(el(`<section class="sec" data-p="offerte"><div class="w cg2"><div><div class="fm"><label>Naam<input id="of-n" type="text" maxlength="80" autocomplete="off"></label><label>E-mail<input id="of-e" type="text" maxlength="120" autocomplete="off"></label><label>Wat heeft u nodig<textarea id="of-t" maxlength="1200" placeholder="Bijvoorbeeld: wat, waar, hoeveel en wanneer"></textarea></label><a class="btn" id="of-k" role="button" tabindex="0">Vraag offerte aan</a></div></div><div><div id="of-u" hidden></div><p class="vb" id="of-v" hidden style="margin-top:12px"><b>Voorbeeld.</b> Er is niets verstuurd. Op je echte website komt deze aanvraag, met de samenvatting erbij, in je mailbox.</p></div></div></section>`), footer);
+    body.insertBefore(bF = kopBanner("offerte", of.kop, of.tekst), footer);
+    body.insertBefore(sF = el(`<section class="sec" data-p="offerte"><div class="w cg2"><div><div class="fm"><label>Naam<input id="of-n" type="text" maxlength="80" autocomplete="off"></label><label>E-mail<input id="of-e" type="text" maxlength="120" autocomplete="off"></label><label>Wat heeft u nodig<textarea id="of-t" maxlength="1200" placeholder="${esc(of.placeholder)}"></textarea></label><a class="btn" id="of-k" role="button" tabindex="0">${esc(of.knop)}</a></div></div><div><div id="of-u" hidden></div><p class="vb" id="of-v" hidden style="margin-top:12px"><b>Voorbeeld.</b> Er is niets verstuurd. Op je echte website komt deze aanvraag, met de samenvatting erbij, in je mailbox.</p></div></div></section>`), footer);
+  }
+
+  // Rijke site: eigen paginavolgorde (elke pagina toont alleen zijn eigen secties, in deze volgorde)
+  let bA = null, sA = null;
+  if (rijkSite) {
+    if (werkSec && aanbod.length) {
+      sA = werkSec.cloneNode(true); sA.setAttribute("data-p", "aanbod"); sA.querySelector(".hs").classList.add("alle"); const h = sA.querySelector("h2"); if (h) h.remove();
+      bA = kopBanner("aanbod", "Ons aanbod", "Woningen te koop en te huur in " + (c.plaats || "de regio") + ".");
+      werkSec.querySelector(".w").appendChild(el(`<p style="margin-top:22px"><a data-ga="aanbod" role="link" tabindex="0" style="font-weight:700;color:${k};cursor:pointer">Bekijk al ons aanbod →</a></p>`));
+    }
+    if (st) st.setAttribute("data-p", "home");
+    if (tmSec) tmSec.setAttribute("data-p", "over");
+    if (wwSec) wwSec.setAttribute("data-p", "home over");
+    if (rvSec) rvSec.setAttribute("data-p", "home over");
+    if (fqSec) fqSec.setAttribute("data-p", "home diensten");
+    ctaSec.setAttribute("data-p", "home diensten over aanbod");
+    [hero, st, dienSec, werkSec, bA, sA, bD, lD, bO, tO, tmSec, wwSec, rvSec, fqSec, ctaSec, bC, contact, bF, sF].filter(Boolean).forEach(x => body.insertBefore(x, footer));
   }
 
   // Chatbot (extra)
   if (chat) {
-    const tips = ["Wat doen jullie precies?", diensten[0] ? "Vertel meer over " + diensten[0].naam.charAt(0).toLowerCase() + diensten[0].naam.slice(1) : "", "Hoe neem ik contact op?"].filter(Boolean);
+    const tips = rijkSite && aanbod.length ? ["Wat kost verkopen via jullie?", "Welke woningen staan te koop?", "Hoe vraag ik een waardebepaling aan?"] : ["Wat doen jullie precies?", diensten[0] ? "Vertel meer over " + diensten[0].naam.charAt(0).toLowerCase() + diensten[0].naam.slice(1) : "", "Hoe neem ik contact op?"].filter(Boolean);
     body.appendChild(el(`<button type="button" class="cb-k" aria-label="Chat openen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Stel uw vraag</button>`));
     body.appendChild(el(`<div class="cb-p" role="dialog" aria-label="Chat met ${esc(naam)}" hidden><div class="cb-h"><div><b>Stel uw vraag</b><span>${esc(naam)}</span></div><button type="button" class="cb-x" aria-label="Chat sluiten">✕</button></div><div class="cb-m" aria-live="polite"></div><div class="cb-s">${tips.map(t => `<button type="button">${esc(t)}</button>`).join("")}</div><div class="cb-i"><input type="text" maxlength="300" placeholder="Typ uw vraag…" aria-label="Uw vraag"><button type="button">Verstuur</button></div></div>`));
   }
@@ -171,12 +197,17 @@ function html(c, opt) {
   const b = WMSite.B[c.branche] || WMSite.B.anders;
   const ctx = [
     `Bedrijf: ${naam}${b.w !== "Bedrijf" ? " (" + b.w.toLowerCase() + ")" : ""}${c.plaats ? " in " + c.plaats : ""}.`,
-    overTekst ? "Over het bedrijf: " + kort(over || intro, 500) : "",
+    overTekst ? "Over het bedrijf: " + kort(over || intro, rijkSite ? 330 : 500) : "",
     over && intro ? "Kort: " + kort(intro, 220) : "",
     diensten.length ? "Diensten: " + kort(diensten.map(d => d.naam + (d.tekst ? " (" + kort(d.tekst, 130) + ")" : "")).join("; "), 900) : "",
     usps.length ? "Sterke punten: " + kort(usps.join("; "), 260) : "",
     (ct.telefoon || ct.email || ct.straat) ? "Contact: " + [ct.telefoon && "telefoon " + ct.telefoon, ct.email && "e-mail " + ct.email, ct.straat && "adres " + [ct.straat, ct.postcode, ct.plaats || c.plaats].filter(Boolean).join(" ")].filter(Boolean).join(", ") + "." : "",
-    "Op de website staan de pagina's Diensten, Over ons en Contact" + (off ? " en een pagina Offerte aanvragen" : "") + "."
+    rijk.some(r => r && r.prijs) ? "Tarieven: " + kort(rijk.filter(r => r && r.prijs).map(r => r.naam + ": " + r.prijs).join(" "), 380) : "",
+    aanbod.length ? "Aanbod: " + kort(aanbod.map(x => x.titel + " (" + x.wijk + ", " + x.prijs + (x.kenm && x.kenm[0] ? ", " + x.kenm[0] : "") + (x.status ? ", " + x.status.toLowerCase() : "") + ")").join("; "), 520) : "",
+    (sc.team || []).length ? "Team: " + kort(sc.team.map(t => t.naam + " (" + t.rol + ")").join(", "), 240) : "",
+    (sc.faq || []).length ? "Veelgestelde vragen: " + kort(sc.faq.map(f => f.v + " " + f.a).join(" "), 480) : "",
+    ct.open ? "Openingstijden: " + ct.open + "." : "",
+    "Op de website staan de pagina's " + (aanbod.length ? "Aanbod, " : "") + "Diensten, Over ons en Contact" + (off ? " en een pagina " + of.kop : "") + "."
   ].filter(Boolean).join("\n");
   return {html: "<!doctype html>" + doc.documentElement.outerHTML, ctx, naam};
 }
@@ -197,7 +228,9 @@ addEventListener("message", async e => {
   if (tekst.length < 2) return terug({ok: false, fout: "invoer"});
   const nu = Date.now(); if (nu - laatst < 1200) return terug({ok: false, fout: "druk"}); laatst = nu;
   const hist = soort === "chat" && Array.isArray(m.hist) ? m.hist.slice(-3).map(h => "Bezoeker: " + kort(h && h.v, 200) + "\nAssistent: " + kort(h && h.a, 320)).join("\n") : "";
-  const invoer = (actief.ctx + (hist ? "\n\nEerdere berichten:\n" + hist : "") + "\n\n" + (soort === "chat" ? "Vraag van de bezoeker: " : "Aanvraag van de bezoeker: ") + tekst).slice(0, 2700);
+  // De vraag zelf gaat altijd mee: bij een lange bedrijfsbeschrijving wordt die ingekort, niet de vraag
+  const staart = (hist ? "\n\nEerdere berichten:\n" + hist : "") + "\n\n" + (soort === "chat" ? "Vraag van de bezoeker: " : "Aanvraag van de bezoeker: ") + tekst;
+  const invoer = (actief.ctx.slice(0, Math.max(500, 2700 - staart.length)) + staart).slice(0, 2700);
   try {
     const r = await fetch(API, {method: "POST", credentials: "omit", headers: {"Content-Type": "application/json"}, body: JSON.stringify({modus: soort, invoer})});
     const j = await r.json().catch(() => ({}));
