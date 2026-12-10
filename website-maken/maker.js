@@ -32,6 +32,18 @@ const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y
 const mix = (h, m, t) => { const a = rgb(h), b = rgb(m); return "#" + a.map((v, i) => Math.round(v + (b[i] - v) * t).toString(16).padStart(2, "0")).join(""); };
 const donkerGenoeg = (h, op = "#ffffff", min = 4.5) => { let c = h, i = 0; while (contrast(c, op) < min && i++ < 12) c = mix(c, "#000000", 0.12); return c; };
 
+// Geen bruikbare accentkleur op de site: kies een knopkleur die bij de merkkleur past (complementair of buurkleur), niet altijd rood
+const hsl2hex = (h, s, l) => { const f = n => { const k = (n + h / 30) % 12, a = s * Math.min(l, 1 - l); return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, "0"); }; return "#" + f(0) + f(8) + f(4); };
+const tint = h => { const [r, g, b] = rgb(h).map(v => v / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn; if (!d) return 0; let t = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; t *= 60; return t < 0 ? t + 360 : t; };
+function knopBij(merk, k) {
+  // Warme oranje knop past bij blauw, groen, paars en grijs; bij rode/oranje/gele merken een petrol knop
+  const [r, g, b] = rgb(merk), grijs = Math.max(r, g, b) - Math.min(r, g, b) < 40, h0 = tint(merk);
+  const tinten = !grijs && (h0 < 65 || h0 >= 330) ? [192, 205, 175] : [26, 32, 20];
+  for (const h of tinten) for (const l of [0.42, 0.38, 0.34, 0.46]) for (const s of [0.85, 0.7]) {
+    const c = hsl2hex(h, s, l); if (contrast(c, "#ffffff") >= 3 && contrast(c, k) >= 1.3) return c;
+  }
+  return "";
+}
 function site(c) {
   const b = B[c.branche] || B.anders, sc = c.scan || {};
   const st = S[c.stijl] || S.klassiek;
@@ -40,7 +52,7 @@ function site(c) {
   const k = merk ? donkerGenoeg(merk) : st.k;
   let a = acc && contrast(acc, "#ffffff") >= 3 ? acc : merk ? (contrast(merk, "#ffffff") >= 3 ? merk : donkerGenoeg(merk, "#ffffff", 3)) : st.a;
   // Knopkleur moet afsteken tegen de merkkleur: zo nodig lichter maken, anders de stijlkleur
-  if (contrast(a, k) < 1.8) { let t = a, i = 0; while (contrast(t, k) < 2 && i++ < 10) t = mix(t, "#ffffff", 0.12); a = contrast(t, k) >= 2 && contrast(t, "#ffffff") >= 2.6 ? t : (contrast(st.a, k) >= 1.8 ? st.a : "#c8102e"); }
+  if (contrast(a, k) < 1.8) { let t = a, i = 0; while (contrast(t, k) < 2 && i++ < 10) t = mix(t, "#ffffff", 0.12); a = contrast(t, k) >= 2 && contrast(t, "#ffffff") >= 2.6 ? t : merk ? knopBij(merk, k) || (contrast(st.a, k) >= 1.8 ? st.a : "#c8102e") : (contrast(st.a, k) >= 1.8 ? st.a : "#c8102e"); }
   const z = merk ? mix(merk, "#ffffff", 0.93) : st.z;
   const modern = c.stijl === "modern", licht = c.stijl === "licht";
   const foto = (sc.fotos || [])[0] || "";
@@ -72,7 +84,9 @@ function site(c) {
   const soc = Object.keys(sc.social || {}).map(s => `<span>${esc(s.charAt(0).toUpperCase() + s.slice(1))}</span>`).join("");
   const menu = (sc.menu && sc.menu.length >= 3 && c.dienstenOngewijzigd ? sc.menu : dl.map(d => d.naam)).filter(x => !/^(home|contact|welkom)$/i.test(x)).slice(0, 4);
   // Eigen lettertypen van de site (Google Fonts); niet beschikbaar = valt terug op onze standaard
-  const fk = /^[A-Z][A-Za-z0-9 ]{1,39}$/.test((sc.fonts || {}).kop || "") ? sc.fonts.kop : "", ft = /^[A-Z][A-Za-z0-9 ]{1,39}$/.test((sc.fonts || {}).tekst || "") ? sc.fonts.tekst : "";
+  // Sier- en handschriftletters (logo-fonts) zijn onleesbaar als kop of lopende tekst: die slaan we over
+  const fontOk = f => /^[A-Z][A-Za-z0-9 ]{1,39}$/.test(f || "") && !/script|vibes|pacifico|lobster|satisfy|cursive|hand|brush|allura|parisienne|sacramento|tangerine|kaushan|cookie|yellowtail|marck|caveat|amatic|shadows|dancing|courgette|great|petit|pinyon|alex brush|italianno|rouge|kristi|calligraf|signature|bad script|homemade|indie flower|permanent marker|bangers|creepster|monoton|fascinate/i.test(f);
+  const fk = fontOk((sc.fonts || {}).kop) ? sc.fonts.kop : "", ft = fontOk((sc.fonts || {}).tekst) ? sc.fonts.tekst : "";
   const fontLinks = [fk, ft].filter(Boolean).map(f => `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${encodeURIComponent(f).replace(/%20/g, "+")}:wght@400;600;700;800&display=swap">`).join("");
   const kopFam = fk ? `"${fk}",Arch,sans-serif` : "Arch,sans-serif", tekstFam = ft ? `"${ft}",Inter,sans-serif` : "Inter,sans-serif";
   const kopGewicht = fk ? 800 : 400;
@@ -289,7 +303,7 @@ f.addEventListener("submit", async e => {
   e.preventDefault();
   if (!f.checkValidity()) { m.textContent = "Vul je naam, e-mail en factuuradres in en vink de voorwaarden aan."; m.style.color = "#ff8a8a"; return; }
   const c = lees(), x = Object.fromEntries(new FormData(f));
-  const data = {naam: x.naam, bedrijf: c.naam || x.naam, email: x.email, telefoon: x.telefoon || "", branche: (B[c.branche] || B.anders).w, pakket: x.pakket, taak: `Websitemaker: ${x.pakket}. Plaats: ${c.plaats}. Diensten: ${c.diensten}. Trots op: ${c.trots}. Stijl: ${c.stijl}. Huidige site: ${c.url || "-"}${scan.ok ? " (ingelezen: logo " + (scan.logo ? "ja" : "nee") + ", kleur " + (c.kleur || "-") + ", " + (scan.fotos || []).length + " foto's)" : ""}. Domein: ${x.domein || "-"}${window.WMWagen ? ". Bestelling: " + WMWagen.tekst() : ""}`, software: fadres(x), website: x.website || "", bestelling: window.WMWagen ? WMWagen.data() : null};
+  const data = {naam: x.naam, bedrijf: c.naam || x.naam, email: x.email, telefoon: x.telefoon || "", branche: (B[c.branche] || B.anders).w, pakket: x.pakket, taak: `Websitemaker: ${x.pakket}. Plaats: ${c.plaats}. Diensten: ${c.diensten}. Trots op: ${c.trots}. Stijl: ${c.stijl}. Huidige site: ${c.url || "-"}${scan.ok ? " (ingelezen: logo " + (scan.logo ? "ja" : "nee") + ", kleur " + (c.kleur || "-") + ", " + (scan.fotos || []).length + " foto's)" : ""}. Domein: ${x.domein || "-"}${window.WMVoorbeeld ? ". Voorbeeldpagina: /voorbeeld/" + window.WMVoorbeeld + "/" : ""}${window.WMWagen ? ". Bestelling: " + WMWagen.tekst() : ""}`, software: fadres(x), website: x.website || "", bestelling: window.WMWagen ? WMWagen.data() : null};
   m.style.color = ""; m.textContent = "Versturen…";
   try {
     const r = await fetch("https://klikteller.matchteller.workers.dev/aanvraag", {method: "POST", credentials: "omit", headers: {"Content-Type": "text/plain"}, body: JSON.stringify(data)});
@@ -381,6 +395,23 @@ if (bk && /^[a-f0-9]{32}$/.test(bk)) fetch(GV + "/" + bk, {credentials: "omit"})
 }).catch(() => melding("Je voorbeeld laden lukte nu niet. Probeer het straks nog eens.", true));
 // Vanuit de gratis demo (/demo/): de zojuist gemaakte demo staat in sessionStorage van deze browser, zodat bestellen direct kan
 if (!bk && new URLSearchParams(location.search).get("demo")) { try { const v = JSON.parse(sessionStorage.getItem("atm-demo") || "null"); if (v && v.naam) { herstel(v); melding("Dit is de website uit je demo. Pas hem hier aan of bestel hem onderaan."); if (window.ktKlik) ktKlik("websitemaker-uit-demo", "aitoolmatch.nl/website-maken/uit-demo", ""); } } catch (e) {} }
+// Vanaf een voorbeeldpagina (/voorbeeld/<slug>/): naam, branche en huidige site invullen en meteen naar het bestelformulier
+const vbq = new URLSearchParams(location.search), vbSlug = /^[a-z0-9-]{2,80}$/.test(vbq.get("voorbeeld") || "") ? vbq.get("voorbeeld") : "";
+if (!bk && vbSlug) {
+  const VB = {kapper: "salon", bakker: "winkel", slager: "winkel", bloemist: "winkel", dakdekker: "aannemer", advocaat: "zakelijk", notaris: "zakelijk", recruitment: "zakelijk"};
+  const vb = String(vbq.get("b") || ""), br = B[vb] ? vb : VB[vb] || "";
+  const vnaam = String(vbq.get("naam") || "").slice(0, 80), vsite = String(vbq.get("site") || "").replace(/[^a-z0-9.-]/gi, "").slice(0, 80);
+  if (vnaam) $("wm-naam").value = vnaam;
+  if (br) { $("wm-branche").value = br; if (!scan.ok) $("wm-diensten").value = (B[br] || B.anders).d.join(", "); }
+  if (vsite) { $("wm-site").value = vsite; const d = $("wm-fdom"); if (d && !d.value) d.value = vsite; }
+  toon();
+  const box = document.createElement("div"); box.className = "wm-bekijk";
+  box.innerHTML = `Je bestelt de website van <a href="/voorbeeld/${vbSlug}/" target="_blank" rel="noopener">je voorbeeldpagina</a>${vnaam ? " voor " + esc(vnaam) : ""}. Wij bouwen hem zoals in dat voorbeeld, met je eigen foto's en teksten. Kies je pakket en vul je gegevens in.`;
+  const live = $("live"); if (live) live.insertAdjacentElement("afterend", box);
+  window.WMVoorbeeld = vbSlug;
+  if (window.ktKlik) ktKlik("websitemaker-uit-voorbeeld", "aitoolmatch.nl/website-maken/uit-voorbeeld", br);
+  setTimeout(() => { if (live) live.scrollIntoView({behavior: "smooth", block: "start"}); }, 300);
+}
 // Gratis: voorbeeld per mail (link 14 dagen geldig)
 const gf = $("wm-gform");
 if ($("wm-gopen")) $("wm-gopen").addEventListener("click", e => { e.preventDefault(); gf.hidden = false; $("wm-gopen").hidden = true; if (!$("wm-gbedrijf").value) $("wm-gbedrijf").value = $("wm-naam").value.trim(); $("wm-gnaam").focus(); if (window.ktKlik) ktKlik("websitemaker-gratis-open", "aitoolmatch.nl/website-maken/gratis", ""); });
