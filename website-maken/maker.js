@@ -283,11 +283,13 @@ $("wm-maak").addEventListener("click", async () => {
 // Pro of afmaken aanvragen: stuurt de gekozen instellingen mee naar het bestaande aanvraagformulier (Worker /aanvraag)
 const f = $("wm-form"), m = $("wm-msg");
 document.querySelectorAll("[data-wm-pakket]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); $("wm-pakket").value = a.dataset.wmPakket; if (window.ktKlik) ktKlik("websitemaker-" + a.dataset.wmPakket.toLowerCase().replace(/[^a-z0-9]+/g, "-"), "aitoolmatch.nl/website-maken/aanvragen", a.closest(".plan") ? "prijzen" : "voorbeeld"); f.scrollIntoView({behavior: "smooth", block: "center"}); const d = $("wm-fdom"), u = $("wm-site").value.trim().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/.*$/, ""); if (d && !d.value && /\.[a-z]{2,}$/i.test(u)) d.value = u; setTimeout(() => $("wm-fnaam").focus({preventScroll: true}), 600); }));
+// Factuuradres gaat mee in een vast formaat, zodat de factuur direct bij de bestelbevestiging kan
+const fadres = x => { const sch = v => String(v || "").replace(/[|\s]+/g, " ").trim(); const ad = sch(x.adres), pc = sch(x.postcode).toUpperCase(), pl = sch(x.fplaats); return ad && pc && pl ? `Factuuradres: ${ad} | ${pc} | ${pl}` : ""; };
 f.addEventListener("submit", async e => {
   e.preventDefault();
-  if (!f.checkValidity()) { m.textContent = "Vul je naam en e-mail in en vink de privacyverklaring aan."; m.style.color = "#ff8a8a"; return; }
+  if (!f.checkValidity()) { m.textContent = "Vul je naam, e-mail en factuuradres in en vink de voorwaarden aan."; m.style.color = "#ff8a8a"; return; }
   const c = lees(), x = Object.fromEntries(new FormData(f));
-  const data = {naam: x.naam, bedrijf: c.naam || x.naam, email: x.email, telefoon: x.telefoon || "", branche: (B[c.branche] || B.anders).w, pakket: x.pakket, taak: `Websitemaker: ${x.pakket}. Plaats: ${c.plaats}. Diensten: ${c.diensten}. Trots op: ${c.trots}. Stijl: ${c.stijl}. Huidige site: ${c.url || "-"}${scan.ok ? " (ingelezen: logo " + (scan.logo ? "ja" : "nee") + ", kleur " + (c.kleur || "-") + ", " + (scan.fotos || []).length + " foto's)" : ""}. Domein: ${x.domein || "-"}${window.WMWagen ? ". Bestelling: " + WMWagen.tekst() : ""}`, software: "", website: x.website || "", bestelling: window.WMWagen ? WMWagen.data() : null};
+  const data = {naam: x.naam, bedrijf: c.naam || x.naam, email: x.email, telefoon: x.telefoon || "", branche: (B[c.branche] || B.anders).w, pakket: x.pakket, taak: `Websitemaker: ${x.pakket}. Plaats: ${c.plaats}. Diensten: ${c.diensten}. Trots op: ${c.trots}. Stijl: ${c.stijl}. Huidige site: ${c.url || "-"}${scan.ok ? " (ingelezen: logo " + (scan.logo ? "ja" : "nee") + ", kleur " + (c.kleur || "-") + ", " + (scan.fotos || []).length + " foto's)" : ""}. Domein: ${x.domein || "-"}${window.WMWagen ? ". Bestelling: " + WMWagen.tekst() : ""}`, software: fadres(x), website: x.website || "", bestelling: window.WMWagen ? WMWagen.data() : null};
   m.style.color = ""; m.textContent = "Versturen…";
   try {
     const r = await fetch("https://klikteller.matchteller.workers.dev/aanvraag", {method: "POST", credentials: "omit", headers: {"Content-Type": "text/plain"}, body: JSON.stringify(data)});
@@ -296,7 +298,7 @@ f.addEventListener("submit", async e => {
     // Bevestiging per mail direct laten versturen (de mail-worker leest de bestelling zelf uit de database)
     fetch("https://mailsync.matchteller.workers.dev/bestelling/bevestig", {method: "POST", credentials: "omit", headers: {"Content-Type": "text/plain"}, body: "{}", keepalive: true}).catch(() => {});
     if (window.WMWagen && await WMWagen.naVersturen({naam: x.naam, email: x.email, bedrijf: c.naam || x.naam})) return;
-    f.reset(); m.style.color = "#5be07a"; m.textContent = "Dank je! De bevestiging staat zo in je mail. Binnen één werkdag krijg je de betaallink.";
+    f.reset(); m.style.color = "#5be07a"; m.textContent = "Dank je! De bevestiging staat zo in je mail.";
   } catch (err) { m.style.color = "#ff8a8a"; m.textContent = "Versturen lukte niet. Probeer het later nog eens."; }
 });
 const vp = document.querySelector(".vp"), fr = $("wm-frame");
