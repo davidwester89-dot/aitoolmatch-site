@@ -3,23 +3,28 @@
    + <script src="/voorbeeld/assistent.js" defer></script>. Kleuren uit --k/--a van de pagina, logo uit .eigenlogo. */
 (function () {
   var API = "https://atm-demo.matchteller.workers.dev/";
-  var KLANT = ["mail", "Klantvraag", "Een klantvraag beantwoorden"];
   // per branche: tabs [modus, label, uitleg], voorbeeldinvoer per modus, vooraf gemaakte uitkomst van de eerste tab (echte uitvoer van dezelfde AI)
   var BR = {
-    makelaar: { tabs: [["tekst", "Woningtekst", "Een Funda-tekst uit een paar kenmerken"], KLANT],
-      vb: { tekst: "Jaren 30 tussenwoning, 118 m2 woonoppervlak, perceel 142 m2, 4 slaapkamers, diepe tuin op het zuiden, nieuwe keuken 2023, energielabel B, rustige straat vlak bij centrum en basisschool",
-            mail: "Goedemiddag, wij willen ons huis in het voorjaar verkopen. Wat kost een waardebepaling bij jullie en wanneer kunnen jullie langskomen? Groet, Sanne" },
-      uit: "Ontdek deze charmante jaren 30 tussenwoning met een woonoppervlakte van 118 m2 en een perceel van 142 m2. De woning beschikt over vier slaapkamers en een gloednieuwe keuken uit 2023. Dankzij het energielabel B geniet u van een gunstig energieverbruik. De diepe tuin ligt op het zuiden, wat zorgt voor veel zonlicht. Deze woning bevindt zich in een rustige straat, maar ligt toch vlak bij het centrum en de basisschool.\n\nEen karakteristieke jaren 30 tussenwoning met een diepe zuidtuin en een nieuwe keuken, gelegen in een rustige straat nabij het centrum." },
-    schilder: { tabs: [["offerte", "Offerte", "Een offerte uit je notities"], KLANT],
-      vb: { offerte: "Buitenschilderwerk kozijnen tussenwoning, 8 kozijnen schuren, bijwerken en 2 lagen dekverf, 16 uur, uurtarief 55 euro, materiaal en verf 180 euro, prijzen excl. btw",
-            mail: "Hallo, onze kozijnen bladderen aan de voorkant. Kunnen jullie dit voorjaar komen kijken en wat kost dat ongeveer? Groet, Mark" },
-      uit: "Beste klant,\n\nHierbij ontvangt u de offerte voor het buitenschilderwerk aan de kozijnen van uw tussenwoning.\n\n- Schuren, bijwerken en 2 lagen dekverf op 8 kozijnen (16 uur x € 55) - € 880\n- Materiaal en verf - € 180\n\nTotaalbedrag: € 1060 excl. btw\n\nDe offerte is geldig tot 30 dagen na dagtekening. De werkzaamheden worden uitgevoerd conform de standaard afspraken.\n\n[naam bedrijf]" }
+    makelaar: { tabs: [["tekst", "Woningtekst"], ["mail", "Klantvraag"]], vb: {"tekst": "Jaren 30 tussenwoning, 118 m2 woonoppervlak, perceel 142 m2, 4 slaapkamers, diepe tuin op het zuiden, nieuwe keuken 2023, energielabel B, rustige straat vlak bij centrum en basisschool", "mail": "Goedemiddag, wij willen ons huis in het voorjaar verkopen. Wat kost een waardebepaling bij jullie en wanneer kunnen jullie langskomen? Groet, Sanne"}, uit: "" },
+    schilder: { tabs: [["offerte", "Offerte"], ["mail", "Klantvraag"]], vb: {"offerte": "Buitenschilderwerk kozijnen tussenwoning, 8 kozijnen schuren, bijwerken en 2 lagen dekverf, 16 uur, uurtarief 55 euro, materiaal en verf 180 euro, prijzen excl. btw", "mail": "Hallo, onze kozijnen bladderen aan de voorkant. Kunnen jullie dit voorjaar komen kijken en wat kost dat ongeveer? Groet, Mark"}, uit: "" },
+    dakdekker: { tabs: [["offerte", "Offerte"], ["mail", "Klantvraag"]], vb: {"offerte": "Plat dak aanbouw 24 m2: oude bitumen verwijderen, nieuwe isolatie 12 cm en 2 lagen bitumen, 2 man 1,5 dag = 24 uur, uurtarief 52 euro, materiaal 1450 euro, prijzen excl. btw", "mail": "Hallo, na de storm van vorige week lekt ons dak boven de slaapkamer. Kunnen jullie snel komen kijken? Groet, Jeroen"}, uit: "" },
+    aannemer: { tabs: [["offerte", "Offerte"], ["mail", "Klantvraag"]], vb: {"offerte": "Uitbouw 3 bij 4 meter achterzijde woning: fundering, metselwerk, plat dak met lichtstraat, 3 man 10 dagen = 240 uur, uurtarief 48 euro, materiaal 14500 euro, prijzen excl. btw", "mail": "Goedendag, wij denken aan een uitbouw van ongeveer 3 bij 4 meter. Hoe lang van tevoren moeten we dat plannen en wat is de eerste stap? Groet, Marloes"}, uit: "" },
+    hovenier: { tabs: [["offerte", "Offerte"], ["mail", "Klantvraag"]], vb: {"offerte": "Achtertuin 60 m2. Arbeid: oude tegels verwijderen, 35 m2 keramische tegels leggen en 25 m2 graszoden leggen, 3 man 2 dagen = 48 uur, uurtarief 45 euro. Materiaal: tegels 2100 euro, graszoden 190 euro, afvoer puin 150 euro. Prijzen excl. btw", "mail": "Hoi, wij willen onze achtertuin dit voorjaar laten opknappen, met minder tegels en meer groen. Komen jullie ook eerst kijken? Groet, Sophie"}, uit: "" },
+    garage: { tabs: [["tekst", "Occasiontekst"], ["mail", "Klantvraag"]], vb: {"tekst": "Volkswagen Golf 1.5 TSI Life, 2021, 48.000 km, automaat, benzine, Apple CarPlay, adaptieve cruise control, parkeersensoren voor en achter, 1e eigenaar, dealeronderhouden, nieuwe APK", "mail": "Goedemiddag, mijn auto moet binnenkort APK en er brandt een oranje lampje op het dashboard. Kan ik volgende week langskomen? Groet, Henk"}, uit: "" },
+    kapper: { tabs: [["mail", "Klantvraag"], ["social", "Social posts"]], vb: {"mail": "Hoi! Ik wil mijn haar laten kleuren van donkerblond naar koper en ook knippen. Hoeveel tijd moet ik ervoor rekenen en kan dat op een zaterdag? Groetjes, Lisa", "social": "Onderwerp: de nieuwe koperkleuren van deze winter in de salon. Toon: vrolijk en persoonlijk"}, uit: "" },
+    salon: { tabs: [["mail", "Klantvraag"], ["social", "Social posts"]], vb: {"mail": "Goedemiddag, ik heb last van een onrustige huid met wat puistjes rond mijn kin. Welke behandeling raden jullie aan en wat kost een eerste afspraak? Met vriendelijke groet, Fatima", "social": "Onderwerp: tijd voor jezelf na de drukke feestdagen, een gezichtsbehandeling in de salon. Toon: rustig en warm"}, uit: "" },
+    zorg: { tabs: [["mail", "Klantvraag"], ["social", "Social posts"]], vb: {"mail": "Beste, ik heb sinds twee weken last van mijn onderrug na het tillen. Heb ik een verwijzing van de huisarts nodig en hoe snel kan ik terecht? Groet, Peter", "social": "Onderwerp: goede voornemens en sporten zonder blessures, kom langs voor advies. Toon: deskundig en vriendelijk"}, uit: "" },
+    horeca: { tabs: [["mail", "Reservering"], ["social", "Social posts"]], vb: {"mail": "Hallo, wij willen op zaterdag 24 januari met 14 personen komen eten voor een verjaardag. Kan dat, en hebben jullie een groepsmenu? Een van de gasten is vegetarisch. Groet, Ilse", "social": "Onderwerp: ons nieuwe wintermenu met stoofgerechten. Toon: gezellig en uitnodigend"}, uit: "" },
+    bakker: { tabs: [["mail", "Bestelling"], ["social", "Social posts"]], vb: {"mail": "Goedemorgen, ik wil graag een verjaardagstaart bestellen voor 12 personen, met slagroom en aardbeien en de tekst Gefeliciteerd Noor. Hoe lang van tevoren moet ik bestellen? Groet, Anouk", "social": "Onderwerp: vers desembrood, elke ochtend uit onze eigen oven. Toon: ambachtelijk en hartelijk"}, uit: "" },
+    bloemist: { tabs: [["mail", "Klantvraag"], ["social", "Social posts"]], vb: {"mail": "Hallo, mijn schoonvader is overleden en de uitvaart is vrijdag. Wij willen graag een rouwstuk in witte en blauwe tinten met een lint. Kunnen jullie dat op tijd maken? Groet, Erik", "social": "Onderwerp: Valentijnsboeketten, nu al te bestellen. Toon: romantisch en speels"}, uit: "" },
+    slager: { tabs: [["mail", "Bestelling"], ["social", "Social posts"]], vb: {"mail": "Goedendag, wij willen voor de verjaardag van mijn vader een gourmetschotel voor 10 personen bestellen. Wat zit erin en kan ik hem zaterdagochtend ophalen? Groet, Ruud", "social": "Onderwerp: onze huisgemaakte rookworst, vers uit eigen werkplaats. Toon: eerlijk en ambachtelijk"}, uit: "" }
   };
-  var el = document.getElementById("assistent");
-  if (!el) return;
+  var EIGEN = { makelaar: "woning", garage: "auto" };
+  function maak(el) {
   var b = BR[el.dataset.b]; if (!b) return;
   var naam = el.dataset.naam || "", tel = el.dataset.tel || "";
-  var lg = document.querySelector(".eigenlogo"), donker = !!document.querySelector(".nav.donker");
+  var lg0 = document.querySelector(".eigenlogo"), lg = el.dataset.logo ? { src: el.dataset.logo } : lg0;
+  var donker = el.dataset.donker ? el.dataset.donker === "1" : !!document.querySelector(".nav.donker");
   var e = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var css = "#assistent{padding:80px 0;background:#f5f8f3}#assistent .as{max-width:880px;margin:0 auto;padding:0 24px}" +
     "#assistent h2{font-size:34px;margin:10px 0 10px}#assistent .as-in{color:#56645a;max-width:40em;margin-bottom:26px}" +
@@ -36,15 +41,15 @@
     ".as-s{display:flex;align-items:center;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid #e6ebe6;white-space:normal}.as-s img{height:28px;max-width:140px;width:auto;object-fit:contain}.as-s .bg{background:var(--k);border-radius:6px;padding:4px 8px}.as-s span{font-size:13px;color:#56645a}" +
     ".as-f{font-size:13px;color:#a33;margin-top:8px}.as-c{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:22px}.as-c p{color:#56645a;font-size:14.5px;max-width:34em}" +
     "@media(max-width:760px){.as-b{grid-template-columns:1fr}#assistent h2{font-size:27px}}";
-  var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+  if (!document.getElementById("as-css")) { var st = document.createElement("style"); st.id = "as-css"; st.textContent = css; document.head.appendChild(st); }
   var logoImg = lg ? '<img src="' + e(lg.src) + '" alt="' + e(naam) + '" referrerpolicy="no-referrer">' : "<b>" + e(naam) + "</b>";
   var sig = '<div class="as-s">' + (lg ? '<span class="' + (donker ? "bg" : "") + '"><img src="' + e(lg.src) + '" alt="" referrerpolicy="no-referrer"></span>' : "") +
     "<span><b>" + e(naam) + "</b>" + (tel ? "<br>" + e(tel) : "") + "</span></div>";
-  el.innerHTML = '<div class="as"><p class="k">Jullie eigen AI-assistent</p><h2>Probeer hem met een eigen ' + (b.tabs[0][0] === "tekst" ? "woning" : b.tabs[0][0] === "offerte" ? "klus" : "vraag") + '</h2>' +
+  el.innerHTML = '<div class="as"><p class="k">Jullie eigen AI-assistent</p><h2>Probeer hem met een eigen ' + (EIGEN[el.dataset.b] || (b.tabs[0][0] === "offerte" ? "klus" : "klantvraag")) + '</h2>' +
     '<p class="as-in">Zo kan een assistent voor ' + e(naam) + ' eruitzien: in jullie eigen huisstijl, met een concept dat je alleen nog nakijkt. Typ hieronder je eigen gegevens en klik op de knop.</p>' +
     '<div class="as-p"><div class="as-h' + (donker ? " d" : "") + '">' + logoImg + '<span class="as-l">Voorbeeld</span></div>' +
     '<div class="as-t">' + b.tabs.map(function (t, i) { return '<button type="button" data-m="' + t[0] + '" aria-pressed="' + (i ? "false" : "true") + '">' + e(t[1]) + "</button>"; }).join("") + "</div>" +
-    '<div class="as-b"><div><label for="as-ta">Jouw invoer</label><textarea id="as-ta" maxlength="1400"></textarea><button type="button" class="btn as-go">Maak het concept</button><div class="as-f" hidden></div></div>' +
+    '<div class="as-b"><div><label>Jouw invoer</label><textarea maxlength="1400" aria-label="Jouw invoer"></textarea><button type="button" class="btn as-go">Maak het concept</button><div class="as-f" hidden></div></div>' +
     '<div><label>Concept van de assistent</label><div class="as-u"><div class="as-tx"></div>' + sig + "</div></div></div></div>" +
     '<div class="as-c"><p>Deze assistent echt laten draaien in jullie mail of op jullie site? Antwoord gewoon op mijn mail, dan regel ik het.</p>' +
     '<a class="btn" href="https://aitoolmatch.nl/contact/?utm_source=voorbeeld-assistent">Assistent laten maken</a></div></div>';
@@ -75,4 +80,7 @@
       .then(function () { go.disabled = false; go.textContent = "Maak het concept"; });
   });
   zet(modus);
+  }
+  window.ATMassistent = maak;
+  var el0 = document.getElementById("assistent"); if (el0) maak(el0);
 })();
