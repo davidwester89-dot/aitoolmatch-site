@@ -75,17 +75,20 @@
   var tel1 = function (l) { try { fetch("https://klikteller.matchteller.workers.dev/", { method: "POST", keepalive: true, credentials: "omit", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ s: "atm", p: location.pathname, l: l, t: "aitoolmatch.nl" + location.pathname, b: "assistent", d: innerWidth < 768 ? "mobiel" : "desktop", k: modus }) }).catch(function () {}); } catch (x) {} };
   go.addEventListener("click", function () {
     var v = ta.value.trim(); fout.hidden = true;
-    if (v.length < 15 || v.split(/\s+/).length < 3) { fout.textContent = "Typ iets meer, een paar zinnen of kenmerken is genoeg."; fout.hidden = false; return; }
+    var q = new URLSearchParams(location.search), bron = q.get("utm_source") || "", test = bron === "intern" || (function () { try { return localStorage.getItem("atmtest") === "1"; } catch (x) { return false; } })();
+    var body = JSON.stringify({ modus: modus, invoer: v, pagina: location.pathname, bron: bron.slice(0, 60), test: test ? 1 : 0 });
+    if (v.length < 15 || v.split(/\s+/).length < 3) { fout.textContent = "Typ iets meer, een paar zinnen of kenmerken is genoeg."; fout.hidden = false; if (v.length) try { fetch(API, { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: body }).catch(function () {}); } catch (x) {} return; }
     go.disabled = true; go.textContent = "Bezig..."; tx.textContent = "";
-    fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ modus: modus, invoer: v }) })
+    var ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ctl) ctl.abort(); }, 45000);
+    fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: body, signal: ctl ? ctl.signal : undefined })
       .then(function (r) { return r.json(); })
       .then(function (r) {
         if (r.ok) { vul(r.tekst); tel1("assistent-geprobeerd"); return; }
         fout.textContent = r.fout === "limiet" ? "Je hebt het al vaak geprobeerd. Probeer het over een uur nog eens." : r.fout === "onderwerp" ? "Dat past niet bij deze assistent. Probeer een echte klantvraag of klus." : "Even te druk, probeer het zo nog eens.";
         fout.hidden = false;
       })
-      .catch(function () { fout.textContent = "Even te druk, probeer het zo nog eens."; fout.hidden = false; })
-      .then(function () { go.disabled = false; go.textContent = "Maak het concept"; });
+      .catch(function (e) { tel1(e && e.name === "AbortError" ? "assistent-mislukt-timeout" : "assistent-mislukt-netwerk"); fout.textContent = "Even te druk, probeer het zo nog eens."; fout.hidden = false; })
+      .then(function () { clearTimeout(tm); go.disabled = false; go.textContent = "Maak het concept"; });
   });
   zet(modus);
   }
