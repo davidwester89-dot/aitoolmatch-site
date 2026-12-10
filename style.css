@@ -478,3 +478,49 @@ body.bestelmodus .wagen .wn{display:none}
 .bm-noot{display:block;color:#6b7684;font-size:12.5px;margin-top:4px}
 body.bestelmodus #wm-form button[type=submit]{width:100%;font-size:17px;padding:15px 18px}
 @media(max-width:600px){.bm-kop h1{font-size:30px;margin-top:20px}.bm-stap li{font-size:12px;gap:5px}}
+/* Bewijsblok home (#bewijs): tellers, voor/na-schuif, kaarten, demo-pillen, ervaringen; controle-rij onder Zekerheid */
+.bw-tel{list-style:none;padding:0;margin:40px auto 0;max-width:980px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.bw-tel li{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 20px;text-align:left}
+.bw-tel b{display:block;font:400 34px/1.05 "Archivo Black",sans-serif;letter-spacing:-.01em;color:var(--txt)}
+.bw-tel span{display:block;margin-top:8px;font-size:14px;line-height:1.45;color:var(--mut)}
+.bw-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1120px;margin:22px auto 0;align-items:stretch}
+.bw-gal figure{margin:0}
+.bw-vn{grid-column:1/-1;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:12px;display:flex;flex-direction:column}
+.bw-vn-in{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:1280/578;background:#ddd;touch-action:pan-y}
+.bw-vn-in img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.bw-na{clip-path:inset(0 0 0 var(--pos))}
+.bw-greep{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.12);pointer-events:none}
+.bw-greep:after{content:"";position:absolute;top:50%;left:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.22);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b1220' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 7-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E");background-size:20px;background-position:center;background-repeat:no-repeat}
+.bw-vn input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.bw-vn input:focus-visible~.bw-greep,.bw-vn-in:has(input:focus-visible) .bw-greep{box-shadow:0 0 0 3px var(--g)}
+.bw-tag{position:absolute;top:12px;font-size:12px;font-weight:600;letter-spacing:.04em;padding:4px 10px;border-radius:99px;background:rgba(11,18,32,.72);color:#fff;pointer-events:none}
+.bw-tag.l{left:12px}.bw-tag.r{right:12px}
+.bw-vn figcaption{font-size:14px;color:var(--mut);padding:12px 6px 2px;margin-top:auto}
+.bw-vn figcaption a{color:var(--txt);font-weight:600;text-decoration:none;white-space:nowrap}.bw-vn figcaption a:hover{text-decoration:underline}
+.bw-kaart{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:12px;display:flex;flex-direction:column;overflow:hidden}
+.bw-kaart img{width:100%;height:260px;object-fit:contain;object-position:center top;border-radius:12px;display:block;background:var(--tile);flex:1 1 auto;min-height:0}
+.bw-kaart figcaption{font-size:14px;color:var(--mut);padding:12px 4px 2px;line-height:1.45}
+.bw-kaart figcaption b{display:block;color:var(--txt);font-size:15px;margin-bottom:2px}
+.bw-demo{padding:22px 20px}
+.bw-demo h3{margin:0;font-size:15px;color:var(--txt)}.bw-demo>p{margin:2px 0 14px;font-size:14px;color:var(--mut)}
+.bw-pills{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.bw-pills a{font-size:14px;text-decoration:none;color:var(--txt);border:1px solid var(--line2);border-radius:99px;padding:7px 14px;background:var(--panel);transition:border-color .15s,background .15s}
+.bw-pills a:hover,.bw-pills a:focus-visible{border-color:var(--g3,#1d7a3a);background:#eefbf1}
+.bw-erv{max-width:1120px;margin:16px auto 0}
+.bw-case{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px 28px}
+.bw-case .kicker{text-align:left}.bw-case h3{font-size:22px;margin:6px 0 8px}.bw-case p{color:var(--mut)}
+.bw-res{color:var(--txt)!important;font-weight:600}.bw-wie{font-size:14px}
+.bw-erv-kop{text-align:center;font-size:18px;margin:28px 0 12px}
+.bw-erv-rij{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.bw-quote{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.bw-quote p{margin:0 0 12px;font-size:16px;line-height:1.55}.bw-quote footer{font-size:13.5px;color:var(--mut)}
+.bw-check{list-style:none;padding:0;margin:22px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;max-width:980px}
+.bw-check li{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}
+.bw-check .v{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#eafbef;color:var(--g3,#1d7a3a);font-size:12px;font-weight:700}
+.bw-check a{color:var(--txt)}
+@media(max-width:980px){.bw-tel{grid-template-columns:repeat(2,1fr)}.bw-gal{grid-template-columns:1fr 1fr}.bw-demo{grid-column:1/-1}}
+@media(max-width:600px){.bw-tel{gap:10px}.bw-tel li{padding:16px}.bw-tel b{font-size:26px}.bw-tel span{font-size:13px}
+.bw-gal{gap:10px}.bw-kaart img{height:200px}.bw-kaart figcaption{font-size:13px}
+.bw-demo{padding:18px}.bw-pills a{font-size:13.5px;padding:6px 12px}
+.bw-check{flex-direction:column;align-items:flex-start;max-width:340px}}
