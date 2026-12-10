@@ -407,7 +407,7 @@ export default {
     let b; try { b = JSON.parse(raw); } catch (e) { return json({ ok: false }, 400); }
     if (b.website) return json({ ok: true, tekst: "" }, 200);
     if (b.modus === "scan") {
-      const ip0 = req.headers.get("CF-Connecting-IP") || "x", h0 = await hash(ip0 + "|atm-scan-zout-2026a");
+      const ip0 = req.headers.get("CF-Connecting-IP") || "x", h0 = await hash(ip0 + "|atm-scan-zout-2026b");
       if (await tel("s/" + new Date().toISOString().slice(0, 13) + "/" + h0, 3600) > 20) return json({ ok: false, fout: "limiet" }, 429);
       if (await tel("st/" + new Date().toISOString().slice(0, 10), 86400) > 300) return json({ ok: false, fout: "druk" }, 503);
       let r; try { r = await scanSite(schoon(b.url, 200), { AI: env.AI, MODEL }); } catch (e) { return json({ ok: false, fout: "bereik" }, 422); }
