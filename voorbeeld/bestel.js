@@ -13,7 +13,7 @@
   for (var i = 0; i < imgs.length; i++) { try { var h = new URL(imgs[i].src).hostname.replace(/^www\./, ""); if (!/aitoolmatch\.nl$|googleusercontent|gstatic|cloudfront|wp\.com$|unsplash|imgix|cdn\./.test(h)) { site = h; break; } } catch (e) {} }
   var q = "voorbeeld=" + encodeURIComponent(slug) + (naam ? "&naam=" + encodeURIComponent(naam) : "") + (br ? "&b=" + encodeURIComponent(br) : "") + (site ? "&site=" + encodeURIComponent(site) : "");
   var u = new URLSearchParams(location.search).get("utm_source") || "";
-  var link = "/website-maken/?" + q + "&utm_source=" + encodeURIComponent(u ? "voorbeeld-" + u.slice(0, 30) : "voorbeeld") + "#live";
+  var link = "/website-maken/?" + q + "&bestel=1&utm_source=" + encodeURIComponent(u ? "voorbeeld-" + u.slice(0, 30) : "voorbeeld");
   var kl = function (l) { try { var t = /[?&]utm_source=intern\b/.test(location.search) || localStorage.getItem("atmtest") === "1"; fetch("https://klikteller.matchteller.workers.dev/", { method: "POST", keepalive: true, credentials: "omit", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ s: t ? "atm-t" : "atm", p: location.pathname, l: l, t: "aitoolmatch.nl/website-maken/voorbeeld-bestel", b: "bestelbalk", d: innerWidth < 768 ? "mobiel" : "desktop" }) }).catch(function () {}); } catch (e) {} };
   var css = document.createElement("style");
   css.textContent = ".atm-bb{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#0f1411;color:#eef3ef;font:14.5px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;box-shadow:0 -6px 24px rgba(0,0,0,.22);transform:translateY(110%);transition:transform .35s}" +
