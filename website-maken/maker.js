@@ -118,6 +118,9 @@ return {site, B, S, esc, cssUrl, hex2, rgb, lum, contrast, mix};
 (() => {
 const $ = id => document.getElementById(id);
 const {site, B, S, esc, cssUrl, hex2, rgb, lum, contrast, mix} = WMSite;
+// Gedeeld met /demo/: de logo-analyse. Op pagina's zonder het makerformulier stopt de UI hier.
+WMSite.bekijkLogo = bekijkLogo;
+if (!$("wm-branche")) return;
 const EXTRA = [["installateur", "Installateur"], ["groothandel", "Groothandel / leverancier"], ["horeca", "Horeca"], ["winkel", "Winkel"], ["zakelijk", "Zakelijke dienstverlening"], ["zorg", "Zorg / praktijk"]];
 const sel = $("wm-branche");
 EXTRA.forEach(([v, t]) => { if (!sel.querySelector(`option[value="${v}"]`)) { const o = new Option(t, v); sel.insertBefore(o, sel.querySelector('option[value="anders"]')); } });
@@ -353,7 +356,7 @@ const herstel = v => {
   kopUitScan = v.v2 ? !!v.kopUitScan : !!v.kop; dienstenUitScan = v.v2 && !v.dienstenOngewijzigd ? null : $("wm-diensten").value;
   if (v.url) $("wm-site").value = v.url;
   const st = document.querySelector(`input[name=wm-stijl][value="${v.stijl}"]`); if (st) st.checked = true;
-  $("pane-nieuw").hidden = false; toon(); setTimeout(() => document.querySelector(".frame").scrollIntoView({block: "center"}), 300);
+  $("pane-nieuw").hidden = false; toon(); setTimeout(() => { const live = location.hash === "#live" && $("live"); live ? live.scrollIntoView({block: "start"}) : document.querySelector(".frame").scrollIntoView({block: "center"}); }, 300);
 };
 const melding = (t, fout) => { const b = document.createElement("div"); b.className = "wm-bekijk"; if (fout) b.style.borderColor = "#ff8a8a"; b.textContent = t; document.querySelector(".frame").prepend(b); };
 const GV = "https://mailsync.matchteller.workers.dev/gratis";
@@ -363,6 +366,8 @@ if (bk && /^[a-f0-9]{32}$/.test(bk)) fetch(GV + "/" + bk, {credentials: "omit"})
   herstel(j.voorbeeld); melding("Dit is je voorbeeldwebsite. Hij blijft bewaard tot en met " + new Date(j.verloopt).toLocaleDateString("nl-NL", {day: "numeric", month: "long"}) + ". Wil je hem live? Kies onderaan Pro.");
   if (window.ktKlik) ktKlik("websitemaker-bekijk", "aitoolmatch.nl/website-maken/bekijk", "");
 }).catch(() => melding("Je voorbeeld laden lukte nu niet. Probeer het straks nog eens.", true));
+// Vanuit de gratis demo (/demo/): de zojuist gemaakte demo staat in sessionStorage van deze browser, zodat bestellen direct kan
+if (!bk && new URLSearchParams(location.search).get("demo")) { try { const v = JSON.parse(sessionStorage.getItem("atm-demo") || "null"); if (v && v.naam) { herstel(v); melding("Dit is de website uit je demo. Pas hem hier aan of bestel hem onderaan."); if (window.ktKlik) ktKlik("websitemaker-uit-demo", "aitoolmatch.nl/website-maken/uit-demo", ""); } } catch (e) {} }
 // Gratis: voorbeeld per mail (link 14 dagen geldig)
 const gf = $("wm-gform");
 if ($("wm-gopen")) $("wm-gopen").addEventListener("click", e => { e.preventDefault(); gf.hidden = false; $("wm-gopen").hidden = true; if (!$("wm-gbedrijf").value) $("wm-gbedrijf").value = $("wm-naam").value.trim(); $("wm-gnaam").focus(); if (window.ktKlik) ktKlik("websitemaker-gratis-open", "aitoolmatch.nl/website-maken/gratis", ""); });
