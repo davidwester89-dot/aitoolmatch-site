@@ -49,7 +49,9 @@ function merkKleuren(css, svg, themeColor) {
     // standaardkleuren van Elementor en Hello-thema (niet aangepast = geen merkkleur)
     "#6ec1e4", "#61ce70", "#54595f", "#7a7a7a", "#cc3366", "#336699",
     // merkkleuren van sociale media en Google (deelknoppen, reviewwidgets) zijn niet de kleur van het bedrijf
-    "#ea4335", "#4285f4", "#34a853", "#fbbc05", "#0077b5", "#0a66c2", "#3b5998", "#1877f2", "#1da1f2", "#25d366", "#e1306c", "#c13584", "#bd081c", "#e60023"]);
+    "#ea4335", "#4285f4", "#34a853", "#fbbc05", "#0077b5", "#0a66c2", "#3b5998", "#1877f2", "#1da1f2", "#25d366", "#e1306c", "#c13584", "#bd081c", "#e60023",
+    // statuskleuren van Bootstrap (melding, fout, succes)
+    "#d9534f", "#5cb85c", "#f0ad4e", "#5bc0de", "#dc3545", "#28a745", "#ffc107", "#17a2b8", "#198754", "#0dcaf0"]);
   const add = (hex, w) => { hex = hexNorm(hex); if (!hex || WP.has(hex)) return; const { s, l } = hsl(hex); if (s < 0.22 || l < 0.08 || l > 0.92) return; tel.set(hex, (tel.get(hex) || 0) + w); };
   const scan = (txt, w) => {
     for (const m of txt.matchAll(/(?:color|background(?:-color)?|fill|stroke|border(?:-[a-z]+)?-color|--[\w-]+)\s*:\s*([^;}{]+)/gi)) {
