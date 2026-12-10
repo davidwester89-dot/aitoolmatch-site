@@ -13,7 +13,7 @@ def pagina(pad, titel, kruimel, inhoud, script):
     s = re.sub(r'(<meta property="og:description" content=")[^"]*(")', rf"\g<1>{titel} bij AI Tool Match.\g<2>", s)
     i, j = s.find('<main'), s.find('</main>')
     s = s[:i] + f'<main id="main" class="page">\n<article class="doc">\n  <nav class="crumbs" aria-label="Kruimelpad"><a href="/">AI Tool Match</a> / <span>{kruimel}</span></nav>\n{inhoud}\n</article>\n' + s[j:]
-    s = re.sub(r'<script src="/correcties/correcties\.js\?v=\d+" defer></script>', f'<script src="/{pad}/{script}?v=1" defer></script>', s)
+    s = re.sub(r'<script src="/correcties/correcties\.js\?v=\d+" defer></script>', f'<script src="/{pad}/{script}?v=2" defer></script>', s)
     assert f"/{pad}/{script}" in s and 'name="robots" content="noindex' in s
     (R / pad).mkdir(exist_ok=True); (R / pad / "index.html").write_text(s, encoding="utf-8")
 
@@ -26,5 +26,6 @@ pagina("betaald", "Je betaling", "Je betaling", '''  <h1 id="bd-kop">Even kijken
   <p class="answer" id="bd-tekst" aria-live="polite">We halen de stand van je betaling op.</p>
   <div class="cr-stand" id="bd-kaart" hidden><b id="bd-nr"></b><span id="bd-bedrag"></span></div>
   <p id="bd-opnieuw" hidden><a class="btn" id="bd-link" href="#">Betaal nu</a></p>
+  <p id="bd-factuur" hidden><a id="bd-pdf" href="#" target="_blank" rel="noopener">Open je factuur (pdf)</a></p>
   <p id="bd-verder" hidden>Je krijgt een bevestiging per mail. Daarna zetten we je website klaar en krijg je een link om alles rustig te controleren.</p>''', "betaald.js")
 print("geschreven: betalen/index.html, betaald/index.html")
