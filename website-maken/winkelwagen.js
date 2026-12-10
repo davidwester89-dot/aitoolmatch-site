@@ -40,7 +40,7 @@ doos.innerHTML = `<h3>Je bestelling</h3>
 <h4>Voeg toe aan je site</h4>
 <div class="wa">${ADDONS.map(k => `<label><input type="checkbox" data-wg-add="${k}"><span><b>${PRIJS[k].naam}</b><small>${PRIJS[k].uitleg}</small></span><span class="pr" data-wg-pr="${k}"></span></label>`).join("")}</div>
 <div class="wtot" aria-live="polite"></div>
-<p class="wn">Prijzen excl. btw. Je verstuurt hieronder een aanvraag; binnen één werkdag krijg je de bevestiging met betaallink.</p>`;
+<p class="wn">Prijzen excl. btw. Na het versturen krijg je per mail de bevestiging en de factuur met betaallink.</p>`;
 
 const regels = () => {
   const r = [], p = st.per;
