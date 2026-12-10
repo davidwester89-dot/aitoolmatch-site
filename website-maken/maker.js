@@ -367,6 +367,9 @@ if (bk && /^[a-f0-9]{32}$/.test(bk)) fetch(GV + "/" + bk, {credentials: "omit"})
   if (!j.ok) { melding("Dit voorbeeld is verlopen en automatisch gewist. Maak hieronder in een minuut een nieuw voorbeeld.", true); return; }
   herstel(j.voorbeeld); melding("Dit is je voorbeeldwebsite. Hij blijft bewaard tot en met " + new Date(j.verloopt).toLocaleDateString("nl-NL", {day: "numeric", month: "long"}) + ". Wil je hem live? Kies onderaan Pro.");
   if (window.ktKlik) ktKlik("websitemaker-bekijk", "aitoolmatch.nl/website-maken/bekijk", "");
+  // vanuit de bestelbevestiging: de bestelde website direct op volledig scherm
+  const qv = new URLSearchParams(location.search);
+  if (qv.get("vol") || qv.get("utm_source") === "mail-bestelling") { vol(); const t = document.querySelector("#wm-vol .vbar span"); if (t) t.textContent = "Je bestelde website" + (j.voorbeeld && j.voorbeeld.naam ? " · " + j.voorbeeld.naam : ""); }
 }).catch(() => melding("Je voorbeeld laden lukte nu niet. Probeer het straks nog eens.", true));
 // Vanuit de gratis demo (/demo/): de zojuist gemaakte demo staat in sessionStorage van deze browser, zodat bestellen direct kan
 if (!bk && new URLSearchParams(location.search).get("demo")) { try { const v = JSON.parse(sessionStorage.getItem("atm-demo") || "null"); if (v && v.naam) { herstel(v); melding("Dit is de website uit je demo. Pas hem hier aan of bestel hem onderaan."); if (window.ktKlik) ktKlik("websitemaker-uit-demo", "aitoolmatch.nl/website-maken/uit-demo", ""); } } catch (e) {} }
