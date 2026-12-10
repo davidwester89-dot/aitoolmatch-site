@@ -13,8 +13,8 @@
     $("cr-sub").textContent = over > 0 ? `${Math.min(g, n)} van ${n} correctierondes gebruikt, nog ${over} over.` : `De ${n} correctierondes uit je pakket zijn gebruikt.`;
     $("cr-balk").innerHTML = Array.from({length: n}, (_, i) => `<i${i < g ? ' class="vol"' : ""}></i>`).join("");
     $("cr-eerder").innerHTML = stand.rondes.map(r => `<li>Ronde ${r.ronde} ontvangen op ${datum(r.datum)}${r.status === "meerwerk" ? " (meerwerk)" : ""}</li>`).join("");
-    $("cr-knop").textContent = over > 0 ? `Verstuur correctieronde ${g + 1} van ${n}` : "Vraag een meerwerkofferte aan";
-    $("cr-noot").textContent = over > 0 ? (over === 1 ? "Dit is je laatste correctieronde binnen je pakket. Zet er dus alles in." : "Na het versturen telt dit als één correctieronde.") : "Je kunt je wijzigingen gewoon insturen. Je krijgt dan eerst een meerwerkofferte met een vast bedrag; we beginnen pas na je akkoord.";
+    $("cr-knop").textContent = over > 0 ? `Verstuur correctieronde ${g + 1} van ${n}` : "Vraag een offerte aan";
+    $("cr-noot").textContent = over > 0 ? (over === 1 ? "Dit is je laatste correctieronde binnen je pakket. Zet er dus alles in." : "Na het versturen telt dit als één correctieronde.") : "Je kunt je wijzigingen gewoon insturen. Je krijgt dan eerst een offerte met een vast bedrag; we beginnen pas na je akkoord.";
   };
   const meld = (t, soort) => { $("cr-msg").textContent = t; $("cr-msg").className = "cr-msg" + (soort ? " " + soort : ""); };
   fetch(API + sleutel, {credentials: "omit"}).then(r => r.json()).then(j => { if (!j.ok) return geen(); stand = j; $("cr-blok").hidden = false; teken(); }).catch(geen);
@@ -28,7 +28,7 @@
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.ok) throw new Error(j.fout || String(r.status));
       stand = j; teken(); $("cr-tekst").value = "";
-      meld(j.status === "meerwerk" ? "Ontvangen. Je krijgt binnen één werkdag een meerwerkofferte. We beginnen pas na je akkoord." : `Ontvangen als correctieronde ${j.ronde} van ${j.inbegrepen}. Je krijgt een bevestiging per mail.`, "ok");
+      meld(j.status === "meerwerk" ? "Ontvangen. Je krijgt binnen één werkdag een offerte. We beginnen pas na je akkoord." : `Ontvangen als correctieronde ${j.ronde} van ${j.inbegrepen}. Je krijgt een bevestiging per mail.`, "ok");
       if (window.ktKlik) ktKlik("correctieronde-" + (j.status === "meerwerk" ? "meerwerk" : j.ronde), "aitoolmatch.nl/correcties", "verstuurd");
     } catch (err) {
       meld(err.message === "net" ? "Je lijst van zojuist is al binnen. Nog iets vergeten? Wacht twee minuten, dan kun je het insturen als volgende ronde." : err.message === "lang" ? "Je lijst is te lang. Kort hem in tot 6000 tekens of mail de rest." : "Versturen lukte niet. Probeer het zo nog eens of mail je lijst naar info@aitoolmatch.nl.", "fout");
