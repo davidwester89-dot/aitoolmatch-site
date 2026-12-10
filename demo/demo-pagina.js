@@ -228,6 +228,8 @@ if (d && /^[a-f0-9]{32}$/.test(d)) {
     bewaardId = d; c = uitOpslag(j.voorbeeld); toon(); f.hidden = true; if (f.nextElementSibling) f.nextElementSibling.hidden = true;
     info(`Dit is je demo. Hij blijft bewaard tot en met ${new Date(j.verloopt).toLocaleDateString("nl-NL", {day: "numeric", month: "long"})}. Bekijk ook het tabblad <b>Je AI-tool</b>.`);
     kt("demo-bekijk", "bekijk");
+    // vanuit de bestelbevestiging: de bestelde website direct op volledig scherm
+    if (qs.get("vol") || qs.get("utm_source") === "mail-bestelling") { vol(); const t = document.querySelector("#dm-vol .vb span"); if (t) t.textContent = "Je bestelde website" + (c && c.naam ? " · " + c.naam : ""); info("Dit is de website uit je bestelling. Bekijk ook het tabblad <b>Je AI-tool</b>."); }
   }).catch(() => meld("Je demo laden lukte nu niet. Probeer het straks nog eens.", true));
 }
 // Voor testen zonder netwerk: window.__dmToon(scanResultaat, url)
