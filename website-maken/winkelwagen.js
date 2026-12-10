@@ -26,7 +26,7 @@ css.textContent = `.wagen{background:var(--panel,#fff);border:1px solid var(--li
 .wagen .wper{display:inline-flex;border:1px solid var(--line2,#dde3ea);border-radius:99px;padding:3px;margin:2px 0 14px}.wagen .wper button{border:0;background:none;border-radius:99px;padding:6px 14px;font:inherit;font-size:13.5px;cursor:pointer;color:inherit}
 .wagen .wper button.on{background:var(--green,#16a34a);color:var(--g-ink,#000);font-weight:600}.wagen .wa{display:grid;gap:8px}.wagen h4{font-size:14px;margin:4px 0 8px;color:var(--mut,#4a5568);font-weight:600}
 .wagen .wtot{border-top:1px solid var(--line,#eef1f5);margin-top:14px;padding-top:12px;display:grid;gap:4px;font-size:14.5px}.wagen .wtot div{display:flex;justify-content:space-between;gap:12px}
-.wagen .wtot .g{font-size:17px;font-weight:700}.wagen .wtot .s{color:var(--green,#16a34a);font-weight:600;font-size:13.5px}.wagen .wn{color:var(--mut,#4a5568);font-size:13px;margin-top:8px}
+.wagen .wtot .g{font-size:17px;font-weight:700}.wagen .wtot .ib{font-size:15.5px;font-weight:700;background:#eafbef;border-radius:8px;padding:8px 10px;margin-top:6px}.wagen .wtot .lt{color:var(--mut,#4a5568);font-size:13px}.wagen .wtot .s{color:var(--green,#16a34a);font-weight:600;font-size:13.5px}.wagen .wn{color:var(--mut,#4a5568);font-size:13px;margin-top:8px}
 .addon .wvoeg{margin-top:12px;width:auto;min-height:38px;padding:8px 14px;font-size:14px}.addon .wvoeg.on{background:transparent;color:inherit;border:1px solid var(--green,#16a34a)}
 @media(max-width:640px){.wagen{padding:16px 14px}.wagen .wk{grid-template-columns:1fr}}`;
 document.head.appendChild(css);
@@ -69,7 +69,10 @@ const teken = () => {
   doos.querySelector(".wtot").innerHTML = d.regels.map(x => `<div><span>${x.naam}</span><span>${x.periode === "op maat" ? "op maat" : eur(x.bedrag) + (x.periode === "eenmalig" ? " eenmalig" : " / " + x.periode)}</span></div>`).join("")
     + (d.eenmalig ? `<div class="g"><span>Eenmalig</span><span>${eur(d.eenmalig)}</span></div>` : "")
     + `<div class="g"><span>Per ${d.per}</span><span>${eur(d.terugkerend)}</span></div>`
-    + (st.per === "jaar" ? `<div class="s"><span>Je bespaart ${eur(spaar)} per jaar ten opzichte van per maand</span></div>` : `<div class="s"><span>Per jaar betalen scheelt ${eur(spaar)}</span></div>`);
+    + (st.per === "jaar" ? `<div class="s"><span>Je bespaart ${eur(spaar)} per jaar ten opzichte van per maand</span></div>` : `<div class="s"><span>Per jaar betalen scheelt ${eur(spaar)}</span></div>`)
+    // Vooraf het bedrag dat je echt betaalt (incl. 21% btw) en wat je aangaat: geen verrassingen bij de factuur
+    + `<div class="ib"><span>Nu te betalen, incl. 21% btw</span><span>${eur(Math.round((d.eenmalig + d.terugkerend) * 121) / 100)}</span></div>`
+    + `<div class="lt"><span>${st.per === "jaar" ? "Looptijd 12 maanden, daarna steeds een jaar verlengd. Opzeggen kan tot 1 maand voor het einde." : "Per maand, steeds een maand verlengd. Opzeggen kan per het einde van de maand."}${d.regels.some(x => x.periode === "op maat") ? " Koppelingen: prijs op maat, pas na je akkoord." : ""}</span></div>`;
 };
 const zetPer = p => { if (p !== "jaar" && p !== "maand") return; st.per = p; teken(); };
 // Wagen zelf
@@ -96,6 +99,8 @@ document.addEventListener("click", e => {
 const f = $("wm-form"); if (f) f.addEventListener("reset", () => setTimeout(teken, 0));
 window.WMWagen = {
   data, tekst, pakketNaam,
+  // Bestelpagina in nieuw tabblad: keuzes uit het vorige tabblad overnemen
+  zet: w => { if (!w) return; if (w.pakket === "afmaken" || w.pakket === "pro") st.pakket = w.pakket; if (w.per === "jaar" || w.per === "maand") st.per = w.per; if (Array.isArray(w.addons)) { st.add = new Set(w.addons.filter(k => ADDONS.includes(k))); } teken(); },
   // Na een geslaagde aanvraag: zodra CHECKOUT gezet is, door naar de betaalpagina (de Worker maakt de Mollie-betaling aan)
   naVersturen: async klant => {
     if (!CHECKOUT) return false;

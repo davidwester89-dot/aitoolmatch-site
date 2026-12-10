@@ -160,7 +160,7 @@ let tab = "site";
 const links = () => {
   const basis = bewaardId ? "/website-maken/?bekijk=" + bewaardId : "/website-maken/?demo=1";
   const v = CTA[tab]; $("dm-ctakop").textContent = v[0]; $("dm-ctasub").textContent = v[1]; $("dm-bestel").textContent = v[2]; $("dm-pasaan").textContent = v[3];
-  $("dm-bestel").href = tab === "site" ? basis + "#live" : "/?utm_source=demo#aanvragen"; $("dm-pasaan").href = tab === "site" ? basis : "/wat-kost-een-ai-tool/";
+  $("dm-bestel").href = tab === "site" ? basis + "&bestel=1&utm_source=demo" : "/?utm_source=demo#aanvragen"; $("dm-pasaan").href = tab === "site" ? basis : "/wat-kost-een-ai-tool/";
 };
 const zetTab = t => {
   tab = t; document.querySelectorAll("[data-dm-tab]").forEach(x => { const on = x.dataset.dmTab === t; x.classList.toggle("on", on); x.setAttribute("aria-selected", on); });

@@ -82,7 +82,10 @@ function site(c) {
   const contactHtml = (ct.telefoon || ct.email || adres) ? `<section class="sec" id="contact"><div class="w cg"><div><h2>Contact</h2><p class="lead">${esc(cta)}? We horen graag van u.</p></div><div class="cb">${adres ? `<p><b>Adres</b><br>${adres}</p>` : ""}${ct.telefoon ? `<p><b>Telefoon</b><br>${esc(ct.telefoon)}</p>` : ""}${ct.email ? `<p><b>E-mail</b><br>${esc(ct.email)}</p>` : ""}</div></div></section>` : "";
   const over = sc.over ? `<section class="sec z"><div class="w og"><div><h2>Over ${naam}</h2><p class="lead">${esc(sc.over)}</p></div>${(sc.fotos || [])[4] ? `<div class="of" style="background-image:url('${cssUrl(sc.fotos[4])}')"></div>` : ""}</div></section>` : "";
   const soc = Object.keys(sc.social || {}).map(s => `<span>${esc(s.charAt(0).toUpperCase() + s.slice(1))}</span>`).join("");
-  const menu = (sc.menu && sc.menu.length >= 3 && c.dienstenOngewijzigd ? sc.menu : dl.map(d => d.naam)).filter(x => !/^(home|contact|welkom)$/i.test(x)).slice(0, 4);
+  // Menu van de eigen site alleen gebruiken als het er netjes uitziet: geen namen (reviews), geen kleine letters, minstens 3 echte items
+  const geenMenu = t => { const w = String(t).trim().split(/\s+/); return /^(home|contact|welkom|menu|diensten|over ons|nieuws|blog|reviews?|ervaringen)$/i.test(t.trim()) || /^[a-zà-ÿ]/.test(t.trim()) || (w.length >= 2 && w.length <= 4 && w.every(x => /^[A-Za-zÀ-ÿ'’-]+$/.test(x)) && !/werk|onderhoud|advies|aanleg|ontwerp|installat|verkoop|aankoop|taxat|verhuur|behandel|tuin|keuken|badkamer|reparat|service|zorg|les|huur|kopen|lunch|diner|taart|brood|kleur|knip/i.test(t) && w.slice(1).every(x => /^[A-Z]/.test(x) || /^(van|de|der|den|ter|ten)$/i.test(x))); };
+  const eigenMenu = (sc.menu || []).filter(x => !geenMenu(x));
+  const menu = (eigenMenu.length >= 3 && c.dienstenOngewijzigd ? eigenMenu : dl.map(d => d.naam)).filter(x => !/^(home|contact|welkom)$/i.test(x)).slice(0, 4);
   // Eigen lettertypen van de site (Google Fonts); niet beschikbaar = valt terug op onze standaard
   // Sier- en handschriftletters (logo-fonts) zijn onleesbaar als kop of lopende tekst: die slaan we over
   const fontOk = f => /^[A-Z][A-Za-z0-9 ]{1,39}$/.test(f || "") && !/script|vibes|pacifico|lobster|satisfy|cursive|hand|brush|allura|parisienne|sacramento|tangerine|kaushan|cookie|yellowtail|marck|caveat|amatic|shadows|dancing|courgette|great|petit|pinyon|alex brush|italianno|rouge|kristi|calligraf|signature|bad script|homemade|indie flower|permanent marker|bangers|creepster|monoton|fascinate/i.test(f);
@@ -249,7 +252,7 @@ async function leesSite() {
   try {
     const r = await fetch(DEMO, {method: "POST", credentials: "omit", headers: {"Content-Type": "application/json"}, body: JSON.stringify({modus: "scan", url: u})});
     const j = norm(await r.json()); if (!j.ok) throw new Error(j.fout || r.status);
-    scan = j; logoInfo = await bekijkLogo(j.logo);
+    scan = j; logoInfo = await bekijkLogo(j.logo); gemaakt();
     // Alles wat de scan vond, komt in de velden; wat hij niet vond, maken we leeg (geen voorbeeldtekst laten staan)
     zet("wm-naam", j.naam); $("wm-branche").value = (B[j.branche] ? j.branche : "anders"); zet("wm-plaats", j.plaats);
     zet("wm-diensten", (j.dienstenRijk && j.dienstenRijk.length ? j.dienstenRijk.map(d => d.naam) : j.diensten || []).join(", "));
@@ -292,11 +295,28 @@ $("wm-maak").addEventListener("click", async () => {
   if (window.ktKlik) ktKlik("websitemaker-maak-" + $("wm-branche").value, "aitoolmatch.nl/website-maken/voorbeeld", lees().stijl);
   document.querySelector(".frame").scrollIntoView({behavior: "smooth", block: "center"});
   laadStart(STAP_MAAK); laadLoop(550); toon();
-  try { await laadKlaar(2400); } finally { knop.disabled = false; }
+  try { await laadKlaar(2400); } finally { knop.disabled = false; gemaakt(); const eb = $("wm-eerst"); if (eb) eb.remove(); }
 });
 // Pro of afmaken aanvragen: stuurt de gekozen instellingen mee naar het bestaande aanvraagformulier (Worker /aanvraag)
 const f = $("wm-form"), m = $("wm-msg");
-document.querySelectorAll("[data-wm-pakket]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); $("wm-pakket").value = a.dataset.wmPakket; if (window.ktKlik) ktKlik("websitemaker-" + a.dataset.wmPakket.toLowerCase().replace(/[^a-z0-9]+/g, "-"), "aitoolmatch.nl/website-maken/aanvragen", a.closest(".plan") ? "prijzen" : "voorbeeld"); f.scrollIntoView({behavior: "smooth", block: "center"}); const d = $("wm-fdom"), u = $("wm-site").value.trim().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/.*$/, ""); if (d && !d.value && /\.[a-z]{2,}$/i.test(u)) d.value = u; setTimeout(() => $("wm-fnaam").focus({preventScroll: true}), 600); }));
+// Bestelstap: kopen opent een eigen bestelpagina in een nieuw tabblad (?bestel=1), met de website uit dit tabblad
+const BESTEL = new URLSearchParams(location.search).get("bestel") === "1";
+const naarBestel = (pk) => {
+  const wd = window.WMWagen ? WMWagen.data() : {}; const wagen = {pakket: /afmaken/i.test(pk) ? "afmaken" : "pro", per: /maand/i.test(pk) ? "maand" : /jaar/i.test(pk) ? "jaar" : wd.per || "jaar", addons: wd.addons || []};
+  try { localStorage.setItem("atm-overdracht", JSON.stringify({t: Date.now(), v: pakket(lees()), pakket: pk, wagen, dom: ($("wm-fdom") || {}).value || ""})); } catch (e) { try { const v = pakket(lees()); v.logo = ""; localStorage.setItem("atm-overdracht", JSON.stringify({t: Date.now(), v, pakket: pk, wagen})); } catch (x) { return false; } }
+  location.href = "/website-maken/?overdracht=1&bestel=1&utm_source=websitemaker";
+  return true;
+};
+// Eerst je eigen website maken, dan pas bestellen (Dave 10-12): zonder gemaakte site geen bestelstap
+window.WMGemaakt = false;
+const gemaakt = () => { window.WMGemaakt = true; document.body.classList.add("wm-gemaakt"); };
+const eerstMaken = () => {
+  let b = $("wm-eerst"); if (!b) { b = document.createElement("div"); b.id = "wm-eerst"; b.className = "wm-bekijk"; b.setAttribute("role", "status"); document.querySelector(".wm .chat").prepend(b); }
+  b.textContent = "Maak eerst je eigen website: vul je bedrijfsnaam in of plak het adres van je huidige website, en klik op Maak mijn website. Daarna zet je hem live.";
+  document.querySelector(".wm").scrollIntoView({behavior: "smooth", block: "start"});
+  if (window.ktKlik) ktKlik("websitemaker-eerst-maken", "aitoolmatch.nl/website-maken/eerst-maken", "");
+};
+document.querySelectorAll("[data-wm-pakket]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); if (!BESTEL && !window.WMGemaakt) { e.stopImmediatePropagation(); eerstMaken(); return; } if (!BESTEL && naarBestel(a.dataset.wmPakket)) { if (window.ktKlik) ktKlik("websitemaker-naar-bestellen", "aitoolmatch.nl/website-maken/bestellen", a.dataset.wmPakket); return; } $("wm-pakket").value = a.dataset.wmPakket; if (window.ktKlik) ktKlik("websitemaker-" + a.dataset.wmPakket.toLowerCase().replace(/[^a-z0-9]+/g, "-"), "aitoolmatch.nl/website-maken/aanvragen", a.closest(".plan") ? "prijzen" : "voorbeeld"); f.scrollIntoView({behavior: "smooth", block: "center"}); const d = $("wm-fdom"), u = $("wm-site").value.trim().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/.*$/, ""); if (d && !d.value && /\.[a-z]{2,}$/i.test(u)) d.value = u; setTimeout(() => $("wm-fnaam").focus({preventScroll: true}), 600); }));
 // Factuuradres gaat mee in een vast formaat, zodat de factuur direct bij de bestelbevestiging kan
 const fadres = x => { const sch = v => String(v || "").replace(/[|\s]+/g, " ").trim(); const ad = sch(x.adres), pc = sch(x.postcode).toUpperCase(), pl = sch(x.fplaats); return ad && pc && pl ? `Factuuradres: ${ad} | ${pc} | ${pl}` : ""; };
 f.addEventListener("submit", async e => {
@@ -314,7 +334,11 @@ f.addEventListener("submit", async e => {
     // Weigervinkje: geen nieuws of aanbiedingen (mails over de bestelling zelf blijven komen)
     if (x.geennieuws) fetch("https://mailsync.matchteller.workers.dev/nieuws/af", {method: "POST", credentials: "omit", headers: {"Content-Type": "text/plain"}, body: JSON.stringify({email: x.email}), keepalive: true}).catch(() => {});
     if (window.WMWagen && await WMWagen.naVersturen({naam: x.naam, email: x.email, bedrijf: c.naam || x.naam})) return;
-    f.reset(); m.style.color = "#5be07a"; m.textContent = "Dank je! De bevestiging staat zo in je mail.";
+    ccBewaar(true); f.reset(); m.textContent = "";
+    // Duidelijke bedankt-melding in plaats van het formulier, zodat de klant weet dat het gelukt is en wat er nu komt
+    const dank = document.createElement("div"); dank.className = "wm-dank"; dank.setAttribute("role", "status");
+    dank.innerHTML = `<b>Bedankt, je bestelling is binnen.</b><p>Je krijgt binnen een paar minuten een mail op <b>${esc(x.email)}</b> met je bestelling, de factuur en de knop om te betalen.</p><p>Geen mail gezien? Kijk ook in je spammap of mail ons op <a href="mailto:info@aitoolmatch.nl">info@aitoolmatch.nl</a>.</p>`;
+    f.hidden = true; f.insertAdjacentElement("afterend", dank); dank.scrollIntoView({behavior: "smooth", block: "center"});
   } catch (err) { m.style.color = "#ff8a8a"; m.textContent = "Versturen lukte niet. Probeer het later nog eens."; }
 });
 const vp = document.querySelector(".vp"), fr = $("wm-frame");
@@ -374,13 +398,13 @@ const herstel = v => {
   const w = v.v2 || {};
   const dn = String(v.diensten || "").split(",").map(x => x.trim()).filter(Boolean);
   scan = v.v2 ? Object.assign({}, w) : {kop: v.kop || "", intro: v.intro || "", cta: v.cta || "", dienstenRijk: dn.map((n, i) => ({naam: n, tekst: (v.dt || [])[i] || ""})), contact: {telefoon: v.tel || "", email: v.mail || ""}, usps: (v.kenm || []).length === 3 ? v.kenm.map(k => ({t: k.titel, s: k.sub})) : []};
-  scan.ok = true; scan.fotos = (w.fotos || v.fotos || []).filter(ok).slice(0, 6); scan.logo = ok(v.logo) || dataLogo(v.logo) ? v.logo : ""; scan.kleur = hex2(v.kleur);
+  gemaakt(); scan.ok = true; scan.fotos = (w.fotos || v.fotos || []).filter(ok).slice(0, 6); scan.logo = ok(v.logo) || dataLogo(v.logo) ? v.logo : ""; scan.kleur = hex2(v.kleur);
   logoInfo = {licht: !!v.logoLicht};
   zet("wm-naam", v.naam); $("wm-branche").value = B[v.branche] ? v.branche : "anders"; zet("wm-plaats", v.plaats); zet("wm-diensten", v.diensten); zet("wm-trots", v.trots);
   kopUitScan = v.v2 ? !!v.kopUitScan : !!v.kop; dienstenUitScan = v.v2 && !v.dienstenOngewijzigd ? null : $("wm-diensten").value;
   if (v.url) $("wm-site").value = v.url;
   const st = document.querySelector(`input[name=wm-stijl][value="${v.stijl}"]`); if (st) st.checked = true;
-  $("pane-nieuw").hidden = false; toon(); setTimeout(() => { const live = location.hash === "#live" && $("live"); live ? live.scrollIntoView({block: "start"}) : document.querySelector(".frame").scrollIntoView({block: "center"}); }, 300);
+  $("pane-nieuw").hidden = false; toon(); if (!BESTEL) setTimeout(() => { const live = location.hash === "#live" && $("live"); live ? live.scrollIntoView({block: "start"}) : document.querySelector(".frame").scrollIntoView({block: "center"}); }, 300);
 };
 const melding = (t, fout) => { const b = document.createElement("div"); b.className = "wm-bekijk"; if (fout) b.style.borderColor = "#ff8a8a"; b.textContent = t; document.querySelector(".frame").prepend(b); };
 const GV = "https://mailsync.matchteller.workers.dev/gratis";
@@ -408,9 +432,64 @@ if (!bk && vbSlug) {
   const box = document.createElement("div"); box.className = "wm-bekijk";
   box.innerHTML = `Je bestelt de website van <a href="/voorbeeld/${vbSlug}/" target="_blank" rel="noopener">je voorbeeldpagina</a>${vnaam ? " voor " + esc(vnaam) : ""}. Wij bouwen hem zoals in dat voorbeeld, met je eigen foto's en teksten. Kies je pakket en vul je gegevens in.`;
   const live = $("live"); if (live) live.insertAdjacentElement("afterend", box);
-  window.WMVoorbeeld = vbSlug;
+  window.WMVoorbeeld = vbSlug; gemaakt();
   if (window.ktKlik) ktKlik("websitemaker-uit-voorbeeld", "aitoolmatch.nl/website-maken/uit-voorbeeld", br);
-  setTimeout(() => { if (live) live.scrollIntoView({behavior: "smooth", block: "start"}); }, 300);
+  if (!BESTEL) setTimeout(() => { if (live) live.scrollIntoView({behavior: "smooth", block: "start"}); }, 300);
+}
+// Bestelpagina in een nieuw tabblad: website uit het vorige tabblad overnemen (localStorage, max 2 uur oud)
+if (!bk && new URLSearchParams(location.search).get("overdracht")) { try { const o = JSON.parse(localStorage.getItem("atm-overdracht") || "null"); if (o && o.v && Date.now() - o.t < 72e5) { herstel(o.v); if (o.pakket && $("wm-pakket")) $("wm-pakket").value = o.pakket; if (o.wagen) setTimeout(() => { if (window.WMWagen && WMWagen.zet) WMWagen.zet(o.wagen); }, 60); const d = $("wm-fdom"); if (d && o.dom && !d.value) d.value = o.dom; } } catch (e) {} }
+// Bewaarde bestelling (link uit de herinneringsmail): ?concept=<sleutel>
+const CC = "https://mailsync.matchteller.workers.dev/bestelling/concept/";
+const ccSleutel = (() => { const q = new URLSearchParams(location.search).get("concept"); if (/^[0-9a-f]{32}$/.test(q || "")) return q; try { let k = sessionStorage.getItem("atm-concept"); if (!/^[0-9a-f]{32}$/.test(k || "")) { k = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, "0")).join(""); sessionStorage.setItem("atm-concept", k); } return k; } catch (e) { return ""; } })();
+const velden = ["naam", "email", "telefoon", "domein", "adres", "postcode", "fplaats"];
+if (BESTEL && /^[0-9a-f]{32}$/.test(new URLSearchParams(location.search).get("concept") || "")) {
+  fetch(CC + ccSleutel, {credentials: "omit"}).then(r => r.json()).then(j => {
+    if (!j || !j.ok || !j.data) return;
+    if (j.data.v) herstel(j.data.v);
+    if (j.data.wagen) setTimeout(() => { if (window.WMWagen && WMWagen.zet) WMWagen.zet(j.data.wagen); }, 60);
+    const fv = j.data.velden || {}; velden.forEach(n => { const el = f.querySelector(`[name="${n}"]`); if (el && fv[n] && !el.value) el.value = fv[n]; });
+    if (j.data.voorbeeld && /^[a-z0-9-]{2,80}$/.test(j.data.voorbeeld)) window.WMVoorbeeld = j.data.voorbeeld;
+    gemaakt(); setTimeout(() => scrollTo(0, 0), 400);
+    if (window.ktKlik) ktKlik("bestellen-terug-uit-mail", "aitoolmatch.nl/website-maken/bestellen-terug", "");
+  }).catch(() => {});
+}
+// Afgehaakt? Zodra er een geldig e-mailadres staat, bewaren we de keuzes (zonder logo) voor één herinnering met een link terug
+let ccTimer = 0;
+const ccBewaar = (besteld) => {
+  if (!BESTEL || !ccSleutel) return;
+  const x = Object.fromEntries(new FormData(f)); if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(x.email || "")) return;
+  let v = null; try { v = pakket(lees()); if (v && String(v.logo || "").startsWith("data:")) v.logo = ""; } catch (e) {}
+  const data = {v, wagen: window.WMWagen ? (({pakket, per, addons}) => ({pakket, per, addons}))(WMWagen.data()) : null, velden: Object.fromEntries(velden.filter(n => n !== "email").map(n => [n, String(x[n] || "").slice(0, 120)])), voorbeeld: window.WMVoorbeeld || ""};
+  const test = /[?&]utm_source=intern\b/.test(location.search) || (() => { try { return localStorage.getItem("atmtest") === "1"; } catch (e) { return false; } })();
+  fetch(CC + ccSleutel, {method: "POST", credentials: "omit", keepalive: true, headers: {"Content-Type": "text/plain"}, body: JSON.stringify({email: x.email, naam: x.naam || "", bedrijf: (lees().naam || "").slice(0, 80), data, besteld: besteld ? 1 : 0, test: test ? 1 : 0})}).catch(() => {});
+};
+if (BESTEL) {
+  document.body.classList.add("bestelmodus"); document.title = "Bestellen | AI Tool Match";
+  const kop = document.createElement("div"); kop.className = "bm-kop";
+  kop.innerHTML = '<a class="bm-terug" href="javascript:history.back()">← Terug naar je website</a><ol class="bm-stap"><li class="ok"><span>1</span>Je website</li><li class="on"><span>2</span>Bestellen</li><li><span>3</span>Betalen</li></ol><h1>Bestel je website</h1><p class="bm-wie"><span id="bm-naam"></span> <button type="button" class="bm-bekijk" id="bm-bekijk">Bekijk je website</button></p>';
+  const doc = document.querySelector(".doc"); doc.prepend(kop);
+  $("bm-bekijk").addEventListener("click", () => { if (window.WMVoorbeeld) window.open("/voorbeeld/" + window.WMVoorbeeld + "/", "_blank", "noopener"); else vol(); });
+  const zetNaam = () => { const n = $("wm-naam").value.trim(); $("bm-naam").textContent = n ? "Voor " + n + "." : ""; };
+  setTimeout(zetNaam, 400); setTimeout(zetNaam, 1500);
+  setTimeout(() => scrollTo(0, 0), 350);
+  // Vertrouwen bij de knop: wie we zijn, hoe je betaalt, wat je aangaat
+  const knop = f.querySelector("button[type=submit]"); knop.textContent = "Bestellen en naar betalen";
+  const ver = document.createElement("div"); ver.className = "bm-ver";
+  ver.innerHTML = '<img src="/media/portret-rond-800.webp" alt="" width="56" height="56" loading="lazy"><ul><li>Veilig betalen met iDEAL of creditcard via Mollie</li><li>Opzeggen kan tot 1 maand voor het einde van je jaar</li><li>Vragen? Antwoord op je bevestiging, je krijgt een mens</li></ul>';
+  knop.insertAdjacentElement("beforebegin", ver);
+  const em = $("wm-femail"); const noot = document.createElement("small"); noot.className = "bm-noot"; noot.textContent = "We bewaren je keuzes, zodat je later verder kunt."; em.insertAdjacentElement("afterend", noot);
+  f.addEventListener("input", () => { clearTimeout(ccTimer); ccTimer = setTimeout(() => ccBewaar(false), 1500); });
+  em.addEventListener("change", () => ccBewaar(false));
+  if (window.ktKlik) ktKlik("bestellen-pagina", "aitoolmatch.nl/website-maken/bestellen", "");
+} else {
+  // Op de lange pagina geen tweede formulier: één knop naar de bestelpagina
+  const live = $("live");
+  if (live) {
+    const k = document.createElement("p"); k.className = "bm-naar";
+    k.innerHTML = '<a class="btn" href="/website-maken/?bestel=1" data-wm-pakket="Websitemaker Pro per jaar">Zet je website live</a>';
+    live.nextElementSibling.insertAdjacentElement("afterend", k);
+    k.querySelector("a").addEventListener("click", e => { e.preventDefault(); if (!window.WMGemaakt) { eerstMaken(); return; } naarBestel(k.querySelector("a").dataset.wmPakket); });
+  }
 }
 // Gratis: voorbeeld per mail (link 14 dagen geldig)
 const gf = $("wm-gform");
