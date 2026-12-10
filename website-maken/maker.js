@@ -437,7 +437,7 @@ if (!bk && vbSlug) {
   toon();
   const box = document.createElement("div"); box.className = "wm-bekijk";
   box.innerHTML = `Je bestelt de website van <a href="/voorbeeld/${vbSlug}/" target="_blank" rel="noopener">je voorbeeldpagina</a>${vnaam ? " voor " + esc(vnaam) : ""}. Wij bouwen hem zoals in dat voorbeeld, met je eigen foto's en teksten. Kies je pakket en vul je gegevens in.`;
-  const live = $("live"); if (live) live.insertAdjacentElement("afterend", box);
+  if (!BESTEL) { const live = $("live"); if (live) live.insertAdjacentElement("afterend", box); }
   window.WMVoorbeeld = vbSlug; gemaakt();
   if (window.ktKlik) ktKlik("websitemaker-uit-voorbeeld", "aitoolmatch.nl/website-maken/uit-voorbeeld", br);
   if (!BESTEL) setTimeout(() => { if (live) live.scrollIntoView({behavior: "smooth", block: "start"}); }, 300);
@@ -478,12 +478,12 @@ if (BESTEL) {
   const zetNaam = () => { const n = $("wm-naam").value.trim(); $("bm-naam").textContent = n ? "Voor " + n + "." : ""; };
   setTimeout(zetNaam, 400); setTimeout(zetNaam, 1500);
   setTimeout(() => scrollTo(0, 0), 350);
-  // Vertrouwen bij de knop: wie we zijn, hoe je betaalt, wat je aangaat
+  // Bij de knop alleen de betaallogo's, geen tekst (Dave 10-12)
   const knop = f.querySelector("button[type=submit]"); knop.textContent = "Bestellen";
-  const ver = document.createElement("div"); ver.className = "bm-ver";
-  ver.innerHTML = '<img src="/media/portret-rond-800.webp" alt="" width="56" height="56" loading="lazy"><ul><li>Betalen met iDEAL of creditcard, veilig via Mollie</li><li>Opzeggen kan tot een maand voor het einde</li><li>Vragen? Antwoord op je bevestiging</li></ul>';
-  knop.insertAdjacentElement("beforebegin", ver);
-  const em = $("wm-femail"); const noot = document.createElement("small"); noot.className = "bm-noot"; noot.textContent = "We bewaren je keuzes, zodat je later verder kunt."; em.insertAdjacentElement("afterend", noot);
+  const ver = document.createElement("div"); ver.className = "bm-ver"; ver.setAttribute("aria-label", "Betalen met iDEAL, Visa of Mastercard");
+  ver.innerHTML = '<img src="https://www.mollie.com/external/icons/payment-methods/ideal.svg" alt="iDEAL" width="40" height="30" onerror="this.remove()"><img src="/media/betaal-visa.svg" alt="Visa" width="40" height="30"><img src="/media/betaal-mastercard.svg" alt="Mastercard" width="40" height="30">';
+  knop.insertAdjacentElement("afterend", ver);
+  const em = $("wm-femail");
   f.addEventListener("input", () => { clearTimeout(ccTimer); ccTimer = setTimeout(() => ccBewaar(false), 1500); });
   em.addEventListener("change", () => ccBewaar(false));
   if (window.ktKlik) ktKlik("bestellen-pagina", "aitoolmatch.nl/website-maken/bestellen", "");

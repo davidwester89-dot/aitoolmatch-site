@@ -72,7 +72,7 @@ const teken = () => {
     + (st.per === "jaar" ? `<div class="s"><span>Je bespaart ${eur(spaar)} per jaar ten opzichte van per maand</span></div>` : `<div class="s"><span>Per jaar betalen scheelt ${eur(spaar)}</span></div>`)
     // Vooraf het bedrag dat je echt betaalt (incl. 21% btw) en wat je aangaat: geen verrassingen bij de factuur
     + `<div class="ib"><span>Nu te betalen, incl. 21% btw</span><span>${eur(Math.round((d.eenmalig + d.terugkerend) * 121) / 100)}</span></div>`
-    + `<div class="lt"><span>${st.per === "jaar" ? "Looptijd 12 maanden, daarna steeds een jaar verlengd. Opzeggen kan tot 1 maand voor het einde." : "Per maand, steeds een maand verlengd. Opzeggen kan per het einde van de maand."}${d.regels.some(x => x.periode === "op maat") ? " Koppelingen: prijs op maat, pas na je akkoord." : ""}</span></div>`;
+    + `<div class="lt"><span>${st.per === "jaar" ? "12 maanden, daarna per jaar verlengd. Opzeggen tot 1 maand voor het einde." : "Per maand, maandelijks opzegbaar."}${d.regels.some(x => x.periode === "op maat") ? " Koppelingen: prijs op maat, pas na je akkoord." : ""}</span></div>`;
 };
 const zetPer = p => { if (p !== "jaar" && p !== "maand") return; st.per = p; teken(); };
 // Wagen zelf
