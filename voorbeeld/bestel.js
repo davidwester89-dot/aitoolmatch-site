@@ -18,7 +18,7 @@
   var css = document.createElement("style");
   css.textContent = ".atm-bb{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#0f1411;color:#eef3ef;font:14.5px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;box-shadow:0 -6px 24px rgba(0,0,0,.22);transform:translateY(110%);transition:transform .35s}" +
     ".atm-bb.op{transform:none}.atm-bb .w{max-width:1100px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px}.atm-bb p{margin:0;flex:1;min-width:0}.atm-bb b{color:#fff}" +
-    ".atm-bb a.k{flex:none;background:#5be07a;color:#0b1a10;font-weight:800;border-radius:10px;padding:11px 18px;text-decoration:none;white-space:nowrap}.atm-bb a.k:hover{background:#7aeb93}" +
+    ".atm-bb a.k{flex:none;text-transform:none;letter-spacing:0;font-size:15px;background:#5be07a;color:#0b1a10;font-weight:800;border-radius:10px;padding:11px 18px;text-decoration:none;white-space:nowrap}.atm-bb a.k:hover{background:#7aeb93}" +
     ".atm-bb button{flex:none;background:none;border:0;color:#9fb0a5;font-size:20px;line-height:1;cursor:pointer;padding:4px 6px}" +
     "body.atm-bb-pad{padding-bottom:76px}" +
     "@media(max-width:640px){.atm-bb .w{padding:10px 12px;gap:10px}.atm-bb p{font-size:13px}.atm-bb p span{display:none}.atm-bb a.k{padding:10px 13px;font-size:14px}body.atm-bb-pad{padding-bottom:64px}}";

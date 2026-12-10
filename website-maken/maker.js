@@ -82,7 +82,10 @@ function site(c) {
   const contactHtml = (ct.telefoon || ct.email || adres) ? `<section class="sec" id="contact"><div class="w cg"><div><h2>Contact</h2><p class="lead">${esc(cta)}? We horen graag van u.</p></div><div class="cb">${adres ? `<p><b>Adres</b><br>${adres}</p>` : ""}${ct.telefoon ? `<p><b>Telefoon</b><br>${esc(ct.telefoon)}</p>` : ""}${ct.email ? `<p><b>E-mail</b><br>${esc(ct.email)}</p>` : ""}</div></div></section>` : "";
   const over = sc.over ? `<section class="sec z"><div class="w og"><div><h2>Over ${naam}</h2><p class="lead">${esc(sc.over)}</p></div>${(sc.fotos || [])[4] ? `<div class="of" style="background-image:url('${cssUrl(sc.fotos[4])}')"></div>` : ""}</div></section>` : "";
   const soc = Object.keys(sc.social || {}).map(s => `<span>${esc(s.charAt(0).toUpperCase() + s.slice(1))}</span>`).join("");
-  const menu = (sc.menu && sc.menu.length >= 3 && c.dienstenOngewijzigd ? sc.menu : dl.map(d => d.naam)).filter(x => !/^(home|contact|welkom)$/i.test(x)).slice(0, 4);
+  // Menu van de eigen site alleen gebruiken als het er netjes uitziet: geen namen (reviews), geen kleine letters, minstens 3 echte items
+  const geenMenu = t => { const w = String(t).trim().split(/\s+/); return /^(home|contact|welkom|menu|diensten|over ons|nieuws|blog|reviews?|ervaringen)$/i.test(t.trim()) || /^[a-zà-ÿ]/.test(t.trim()) || (w.length >= 2 && w.length <= 4 && w.every(x => /^[A-Za-zÀ-ÿ'’-]+$/.test(x)) && !/werk|onderhoud|advies|aanleg|ontwerp|installat|verkoop|aankoop|taxat|verhuur|behandel|tuin|keuken|badkamer|reparat|service|zorg|les|huur|kopen|lunch|diner|taart|brood|kleur|knip/i.test(t) && w.slice(1).every(x => /^[A-Z]/.test(x) || /^(van|de|der|den|ter|ten)$/i.test(x))); };
+  const eigenMenu = (sc.menu || []).filter(x => !geenMenu(x));
+  const menu = (eigenMenu.length >= 3 && c.dienstenOngewijzigd ? eigenMenu : dl.map(d => d.naam)).filter(x => !/^(home|contact|welkom)$/i.test(x)).slice(0, 4);
   // Eigen lettertypen van de site (Google Fonts); niet beschikbaar = valt terug op onze standaard
   // Sier- en handschriftletters (logo-fonts) zijn onleesbaar als kop of lopende tekst: die slaan we over
   const fontOk = f => /^[A-Z][A-Za-z0-9 ]{1,39}$/.test(f || "") && !/script|vibes|pacifico|lobster|satisfy|cursive|hand|brush|allura|parisienne|sacramento|tangerine|kaushan|cookie|yellowtail|marck|caveat|amatic|shadows|dancing|courgette|great|petit|pinyon|alex brush|italianno|rouge|kristi|calligraf|signature|bad script|homemade|indie flower|permanent marker|bangers|creepster|monoton|fascinate/i.test(f);
@@ -314,7 +317,11 @@ f.addEventListener("submit", async e => {
     // Weigervinkje: geen nieuws of aanbiedingen (mails over de bestelling zelf blijven komen)
     if (x.geennieuws) fetch("https://mailsync.matchteller.workers.dev/nieuws/af", {method: "POST", credentials: "omit", headers: {"Content-Type": "text/plain"}, body: JSON.stringify({email: x.email}), keepalive: true}).catch(() => {});
     if (window.WMWagen && await WMWagen.naVersturen({naam: x.naam, email: x.email, bedrijf: c.naam || x.naam})) return;
-    f.reset(); m.style.color = "#5be07a"; m.textContent = "Dank je! De bevestiging staat zo in je mail.";
+    f.reset(); m.textContent = "";
+    // Duidelijke bedankt-melding in plaats van het formulier, zodat de klant weet dat het gelukt is en wat er nu komt
+    const dank = document.createElement("div"); dank.className = "wm-dank"; dank.setAttribute("role", "status");
+    dank.innerHTML = `<b>Bedankt, je bestelling is binnen.</b><p>Je krijgt binnen een paar minuten een mail op <b>${esc(x.email)}</b> met je bestelling, de factuur en de knop om te betalen.</p><p>Geen mail gezien? Kijk ook in je spammap of mail ons op <a href="mailto:info@aitoolmatch.nl">info@aitoolmatch.nl</a>.</p>`;
+    f.hidden = true; f.insertAdjacentElement("afterend", dank); dank.scrollIntoView({behavior: "smooth", block: "center"});
   } catch (err) { m.style.color = "#ff8a8a"; m.textContent = "Versturen lukte niet. Probeer het later nog eens."; }
 });
 const vp = document.querySelector(".vp"), fr = $("wm-frame");

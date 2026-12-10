@@ -453,3 +453,4 @@ details.lees .lees-in{padding:0 0 12px;border-top:1px solid var(--line)}
 .orbit-detail{margin-top:18px}.orbit-pane{padding:20px 20px 20px 72px}.orbit-pane>b{left:18px;top:20px;width:38px;height:38px}
 }
 @media(prefers-reduced-motion:reduce){.orbit-ring.r1,.orbit-items li{animation:none}}
+.wm-dank{background:#eafbef;border:1px solid #2fa35a;border-radius:14px;padding:20px 22px;margin:4px 0 18px;font-size:15.5px;line-height:1.55;color:#14231a}.wm-dank b:first-child{display:block;font-size:19px;margin-bottom:6px}.wm-dank p{margin:6px 0 0}.wm-dank a{color:#14231a;text-decoration:underline}
