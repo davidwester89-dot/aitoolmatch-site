@@ -338,7 +338,13 @@ f.addEventListener("submit", async e => {
     // Duidelijke bedankt-melding in plaats van het formulier, zodat de klant weet dat het gelukt is en wat er nu komt
     const dank = document.createElement("div"); dank.className = "wm-dank"; dank.setAttribute("role", "status");
     dank.innerHTML = `<b>Bedankt, je bestelling is binnen.</b><p>Je krijgt binnen een paar minuten een mail op <b>${esc(x.email)}</b> met je bestelling, de factuur en de knop om te betalen.</p><p>Geen mail gezien? Kijk ook in je spammap of mail ons op <a href="mailto:info@aitoolmatch.nl">info@aitoolmatch.nl</a>.</p>`;
-    f.hidden = true; f.insertAdjacentElement("afterend", dank); dank.scrollIntoView({behavior: "smooth", block: "center"});
+    f.hidden = true; f.insertAdjacentElement("afterend", dank);
+    if (document.body.classList.contains("bestelmodus")) { // op de bestelpagina: alleen nog de bedankt-melding, stap 2 afgevinkt
+      const w = $("wm-wagen"); if (w) w.style.display = "none";
+      document.querySelectorAll(".bm-stap li").forEach((li, i) => { li.classList.toggle("ok", i < 2); li.classList.toggle("on", i === 2); });
+      const h = document.querySelector(".bm-kop h1"); if (h) h.textContent = "Bedankt";
+      scrollTo({top: 0, behavior: "smooth"});
+    } else dank.scrollIntoView({behavior: "smooth", block: "center"});
   } catch (err) { m.style.color = "#ff8a8a"; m.textContent = "Versturen lukte niet. Probeer het later nog eens."; }
 });
 const vp = document.querySelector(".vp"), fr = $("wm-frame");
