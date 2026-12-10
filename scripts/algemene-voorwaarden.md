@@ -1,6 +1,6 @@
 # Algemene voorwaarden AI Tool Match
 
-Versie 4, 10 december 2026. Matchcheck (eenmanszaak), KvK 42213411, Nederland.
+Versie 5, 10 december 2026. Matchcheck (eenmanszaak), KvK 42213411, Nederland.
 
 ---
 
@@ -75,6 +75,8 @@ Versie 4, 10 december 2026. Matchcheck (eenmanszaak), KvK 42213411, Nederland.
 - mag AI Tool Match het werk stoppen en de tool offline zetten of de toegang blokkeren, tot alles is betaald.
 
 5.5 AI Tool Match mag de prijzen van onderhoud en hosting één keer per jaar aanpassen. Zij mag de kosten van diensten van derden direct doorberekenen als die leveranciers hun prijzen verhogen.
+
+5.6 Geeft de klant bij de eerste betaling een machtiging af, dan incasseert AI Tool Match de volgende abonnementsbedragen automatisch. Mislukt een incasso of boekt de klant die terug, dan blijft het bedrag verschuldigd. De klant krijgt dan een betaallink en artikel 5.4 is van toepassing.
 
 ## Artikel 6. Correctierondes en meerwerk
 
@@ -210,7 +212,13 @@ Een reeks samenhangende gebeurtenissen telt als één gebeurtenis.
 
 15.2 Een onderhouds- of hostingcontract loopt 12 maanden en wordt daarna steeds met 12 maanden verlengd. Beide partijen kunnen opzeggen met een opzegtermijn van 1 maand voor het einde van de looptijd.
 
-15.3 AI Tool Match streeft naar een goed werkende tool, maar garandeert geen beschikbaarheid, reactietijd of foutloze werking, tenzij dat schriftelijk is afgesproken.
+15.3 Voor abonnementen uit een webbestelling geldt in plaats van artikel 15.2:
+- een abonnement per jaar loopt 12 maanden en wordt daarna steeds met 12 maanden verlengd. Opzeggen kan tot 1 maand voor het einde van de lopende periode;
+- een abonnement per maand loopt per maand door. Opzeggen kan op elk moment en gaat in aan het einde van de betaalde maand.
+
+Opzeggen kan per e-mail. Betaalde bedragen worden niet terugbetaald.
+
+15.4 AI Tool Match streeft naar een goed werkende tool, maar garandeert geen beschikbaarheid, reactietijd of foutloze werking, tenzij dat schriftelijk is afgesproken.
 
 ## Artikel 16. Opschorting en beëindiging
 
