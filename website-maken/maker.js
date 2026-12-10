@@ -465,7 +465,7 @@ const ccBewaar = (besteld) => {
   if (!BESTEL || !ccSleutel) return;
   const x = Object.fromEntries(new FormData(f)); if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(x.email || "")) return;
   let v = null; try { v = pakket(lees()); if (v && String(v.logo || "").startsWith("data:")) v.logo = ""; } catch (e) {}
-  const data = {v, wagen: window.WMWagen ? (({pakket, per, addons}) => ({pakket, per, addons}))(WMWagen.data()) : null, velden: Object.fromEntries(velden.filter(n => n !== "email").map(n => [n, String(x[n] || "").slice(0, 120)])), voorbeeld: window.WMVoorbeeld || ""};
+  const data = {v, wagen: window.WMWagen ? (({pakket, per, addons}) => ({pakket, per, addons}))(WMWagen.data()) : null, velden: Object.fromEntries(velden.map(n => [n, String(x[n] || "").slice(0, 120)])), voorbeeld: window.WMVoorbeeld || ""};
   const test = /[?&]utm_source=intern\b/.test(location.search) || (() => { try { return localStorage.getItem("atmtest") === "1"; } catch (e) { return false; } })();
   fetch(CC + ccSleutel, {method: "POST", credentials: "omit", keepalive: true, headers: {"Content-Type": "text/plain"}, body: JSON.stringify({email: x.email, naam: x.naam || "", bedrijf: (lees().naam || "").slice(0, 80), data, besteld: besteld ? 1 : 0, test: test ? 1 : 0})}).catch(() => {});
 };
