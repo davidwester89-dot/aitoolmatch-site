@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Maakt /betalen/ (doorsturen naar de betaalpagina) en /betaald/ (stand na betalen) op basis van de opmaak van /correcties/."""
+"""Maakt /betalen/ (doorsturen naar de betaalpagina), /betaald/ (stand na betalen) en /afmelden/ (geen nieuws meer) op basis van de opmaak van /correcties/."""
 import re, pathlib
 R = pathlib.Path(__file__).resolve().parent.parent
 basis = (R / "correcties/index.html").read_text(encoding="utf-8")
@@ -28,4 +28,8 @@ pagina("betaald", "Je betaling", "Je betaling", '''  <h1 id="bd-kop">Even kijken
   <p id="bd-opnieuw" hidden><a class="btn" id="bd-link" href="#">Betaal nu</a></p>
   <p id="bd-factuur" hidden><a id="bd-pdf" href="#" target="_blank" rel="noopener">Open je factuur (pdf)</a></p>
   <p id="bd-verder" hidden>Je krijgt een bevestiging per mail. Daarna zetten we je website klaar en krijg je een link om alles rustig te controleren.</p>''', "betaald.js")
-print("geschreven: betalen/index.html, betaald/index.html")
+pagina("afmelden", "Afmelden", "Afmelden", '''  <h1 id="af-kop">Geen nieuws meer ontvangen</h1>
+  <p class="answer" id="af-tekst" aria-live="polite">Met één klik krijg je geen nieuws en aanbiedingen meer van AI Tool Match. Mails over je bestelling, je facturen en je website blijf je wel krijgen.</p>
+  <p id="af-doe"><button class="btn" id="af-knop" type="button">Meld me af</button></p>
+  <p class="cr-msg fout" id="af-fout" hidden>Deze afmeldlink klopt niet. Mail ons op <a href="mailto:info@aitoolmatch.nl">info@aitoolmatch.nl</a>, dan melden wij je af.</p>''', "afmelden.js")
+print("geschreven: betalen/index.html, betaald/index.html, afmelden/index.html")

@@ -297,6 +297,8 @@ f.addEventListener("submit", async e => {
     if (window.ktKlik) ktKlik("aanvraag-" + x.pakket.toLowerCase().replace(/[^a-z0-9]+/g, "-"), "aitoolmatch.nl/aanvraag-verstuurd", c.branche);
     // Bevestiging per mail direct laten versturen (de mail-worker leest de bestelling zelf uit de database)
     fetch("https://mailsync.matchteller.workers.dev/bestelling/bevestig", {method: "POST", credentials: "omit", headers: {"Content-Type": "text/plain"}, body: "{}", keepalive: true}).catch(() => {});
+    // Weigervinkje: geen nieuws of aanbiedingen (mails over de bestelling zelf blijven komen)
+    if (x.geennieuws) fetch("https://mailsync.matchteller.workers.dev/nieuws/af", {method: "POST", credentials: "omit", headers: {"Content-Type": "text/plain"}, body: JSON.stringify({email: x.email}), keepalive: true}).catch(() => {});
     if (window.WMWagen && await WMWagen.naVersturen({naam: x.naam, email: x.email, bedrijf: c.naam || x.naam})) return;
     f.reset(); m.style.color = "#5be07a"; m.textContent = "Dank je! De bevestiging staat zo in je mail.";
   } catch (err) { m.style.color = "#ff8a8a"; m.textContent = "Versturen lukte niet. Probeer het later nog eens."; }
