@@ -270,3 +270,5 @@ if (form) form.addEventListener("submit", async e => {
 })();
 // CRO 9-12: mailadres-klik meten
 document.addEventListener("click", e => { const a = e.target.closest("a[href^='mailto:']"); if (a) ktKlik("mail", "mailto", ""); });
+// Funnelmeting per sessie (10-12): /meet.js
+(function () { if (window.__ktm || document.querySelector("script[src*='meet.js']")) return; var s = document.createElement("script"); s.src = "/meet.js?v=1"; s.defer = true; document.head.appendChild(s); })();
