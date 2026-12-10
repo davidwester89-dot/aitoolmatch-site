@@ -21,6 +21,7 @@
     ".atm-bb a.k{flex:none;text-transform:none;letter-spacing:0;font-size:15px;background:#5be07a;color:#0b1a10;font-weight:800;border-radius:10px;padding:11px 18px;text-decoration:none;white-space:nowrap}.atm-bb a.k:hover{background:#7aeb93}" +
     ".atm-bb button{flex:none;background:none;border:0;color:#9fb0a5;font-size:20px;line-height:1;cursor:pointer;padding:4px 6px}" +
     "body.atm-bb-pad{padding-bottom:76px}" +
+    "@media(max-width:480px){header .btn,.nav .btn,header a.btn{white-space:normal;text-align:center;line-height:1.2;max-width:46vw;padding:9px 12px;font-size:13px}header .wrap,.nav .wrap{gap:10px}header .logo,.nav .logo{min-width:0}.feit{min-width:0}.feit b{overflow-wrap:anywhere}}" +
     "@media(max-width:640px){.atm-bb .w{padding:10px 12px;gap:10px}.atm-bb p{font-size:13px}.atm-bb p span{display:none}.atm-bb a.k{padding:10px 13px;font-size:14px}body.atm-bb-pad{padding-bottom:64px}}";
   document.head.appendChild(css);
   var bar = document.createElement("div"); bar.className = "atm-bb"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Deze website bestellen");
