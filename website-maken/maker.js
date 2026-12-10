@@ -473,9 +473,9 @@ if (BESTEL) {
   setTimeout(zetNaam, 400); setTimeout(zetNaam, 1500);
   setTimeout(() => scrollTo(0, 0), 350);
   // Vertrouwen bij de knop: wie we zijn, hoe je betaalt, wat je aangaat
-  const knop = f.querySelector("button[type=submit]"); knop.textContent = "Bestellen en naar betalen";
+  const knop = f.querySelector("button[type=submit]"); knop.textContent = "Bestellen";
   const ver = document.createElement("div"); ver.className = "bm-ver";
-  ver.innerHTML = '<img src="/media/portret-rond-800.webp" alt="" width="56" height="56" loading="lazy"><ul><li>Veilig betalen met iDEAL of creditcard via Mollie</li><li>Opzeggen kan tot 1 maand voor het einde van je jaar</li><li>Vragen? Antwoord op je bevestiging, je krijgt een mens</li></ul>';
+  ver.innerHTML = '<img src="/media/portret-rond-800.webp" alt="" width="56" height="56" loading="lazy"><ul><li>Betalen met iDEAL of creditcard, veilig via Mollie</li><li>Opzeggen kan tot een maand voor het einde</li><li>Vragen? Antwoord op je bevestiging</li></ul>';
   knop.insertAdjacentElement("beforebegin", ver);
   const em = $("wm-femail"); const noot = document.createElement("small"); noot.className = "bm-noot"; noot.textContent = "We bewaren je keuzes, zodat je later verder kunt."; em.insertAdjacentElement("afterend", noot);
   f.addEventListener("input", () => { clearTimeout(ccTimer); ccTimer = setTimeout(() => ccBewaar(false), 1500); });

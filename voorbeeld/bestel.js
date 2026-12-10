@@ -33,8 +33,8 @@
   bar.querySelector("button").addEventListener("click", function () { bar.classList.remove("op"); document.body.classList.remove("atm-bb-pad"); try { sessionStorage.setItem("atm-bb-dicht", "1"); } catch (x) {} });
   var dicht = false; try { dicht = sessionStorage.getItem("atm-bb-dicht") === "1"; } catch (x) {}
   if (dicht) { document.body.classList.remove("atm-bb-pad"); return; }
-  // pas tonen na wat scrollen (of na 6 seconden), zodat het voorbeeld eerst rustig in beeld is
+  // pas tonen als iemand een flink stuk heeft gekeken, zodat het voorbeeld eerst rustig in beeld is
   var toon = function () { if (!bar.classList.contains("op")) { bar.classList.add("op"); } window.removeEventListener("scroll", sc); };
-  var sc = function () { if (scrollY > 400) toon(); };
-  window.addEventListener("scroll", sc, { passive: true }); setTimeout(toon, 6000);
+  var sc = function () { if (scrollY > Math.max(600, (document.body.scrollHeight - innerHeight) * 0.35)) toon(); };
+  window.addEventListener("scroll", sc, { passive: true });
 })();
