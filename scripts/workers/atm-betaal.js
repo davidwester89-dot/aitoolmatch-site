@@ -4,12 +4,16 @@
 // GET  /status/<sleutel>   status voor aitoolmatch.nl/betaald/
 // POST /mollie/webhook     Mollie meldt een statuswijziging; we halen de betaling zelf op bij Mollie en zetten de bestelling op betaald
 // Stornering (chargeback): Mollie roept dezelfde webhook aan. De bestelling gaat dan weer op open; de mail-worker meldt het en stuurt de klant een nieuwe betaallink.
+// Automatische incasso: bij een abonnement legt de eerste betaling een machtiging vast (alleen als Mollie dat voor iDEAL toelaat, dus zodra SEPA-incasso aanstaat).
+// Een verlenging (rij met soort 'verlenging', gemaakt door de mail-worker) schrijven we op de vervaldag automatisch af. Mislukt dat, dan volgt dezelfde weg als bij een stornering.
+// GET  /incasso/stand      kan een eerste betaling nu een machtiging vastleggen?
+// POST /incasso/ronde      hetzelfde als de cron (elk uur): incasso's starten en lopende incasso's nakijken
 const SITE = "https://aitoolmatch.nl", ZELF = "https://atm-betaal.matchteller.workers.dev";
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json", "cache-control": "no-store", "access-control-allow-origin": SITE } });
 const naar = (u) => new Response(null, { status: 302, headers: { location: u, "cache-control": "no-store", "referrer-policy": "no-referrer" } });
 const bedrag = (c) => (c / 100).toFixed(2);
-async function mollie(env, pad, body) {
-  const r = await fetch("https://api.mollie.com/v2/" + pad, { method: body ? "POST" : "GET", headers: { authorization: "Bearer " + env.MOLLIE_KEY, ...(body ? { "content-type": "application/json" } : {}) }, body: body ? JSON.stringify(body) : undefined });
+async function mollie(env, pad, body, eenmalig) {
+  const r = await fetch("https://api.mollie.com/v2/" + pad, { method: body ? "POST" : "GET", headers: { authorization: "Bearer " + env.MOLLIE_KEY, ...(body ? { "content-type": "application/json" } : {}), ...(eenmalig ? { "idempotency-key": eenmalig } : {}) }, body: body ? JSON.stringify(body) : undefined });
   const j = await r.json().catch(() => ({}));
   return { ok: r.ok, status: r.status, j };
 }
@@ -26,7 +30,7 @@ async function teruggeboekt(env, p) {
 async function verwerk(env, p) {
   const sleutel = p && p.metadata && String(p.metadata.sleutel || "");
   if (!/^[0-9a-f]{32}$/.test(sleutel) || !/^tr_[A-Za-z0-9]+$/.test(String(p.id || ""))) return false;
-  const b = await env.DB.prepare(`SELECT incl, status, mollie_id, storno_id FROM bestelling WHERE sleutel = ?1`).bind(sleutel).first();
+  const b = await env.DB.prepare(`SELECT incl, status, mollie_id, storno_id, incasso_id, incasso_status FROM bestelling WHERE sleutel = ?1`).bind(sleutel).first();
   if (!b || !p.amount || p.amount.currency !== "EUR" || p.amount.value !== bedrag(b.incl)) return false;
   if (p.status === "paid") {
     const cb = await teruggeboekt(env, p);
@@ -39,13 +43,72 @@ async function verwerk(env, p) {
       }
       return b.status === "betaald" ? "betaald" : "open";
     }
-    if (b.status !== "betaald") await env.DB.prepare(`UPDATE bestelling SET status = 'betaald', betaald_op = ?2, mollie_id = ?3, mollie_status = 'paid' WHERE sleutel = ?1 AND status <> 'betaald'`).bind(sleutel, p.paidAt || new Date().toISOString(), p.id).run();
+    if (b.status !== "betaald") await env.DB.prepare(`UPDATE bestelling SET status = 'betaald', betaald_op = ?2, mollie_id = ?3, mollie_status = 'paid', incasso_status = CASE WHEN incasso_id = ?3 THEN 'betaald' ELSE incasso_status END WHERE sleutel = ?1 AND status <> 'betaald'`).bind(sleutel, p.paidAt || new Date().toISOString(), p.id).run();
+    // eerste betaling van een abonnement: de machtiging onthouden voor de verlenging
+    if (p.sequenceType === "first" && /^mdt_[A-Za-z0-9]+$/.test(String(p.mandateId || "")) && /^cst_[A-Za-z0-9]+$/.test(String(p.customerId || ""))) await env.DB.prepare(`UPDATE bestelling SET mandaat = ?2, mollie_klant = ?3 WHERE sleutel = ?1`).bind(sleutel, p.mandateId, p.customerId).run();
     return "betaald";
+  }
+  // een automatische incasso die mislukt: zelfde weg als een stornering (melding, betaallink aan de klant, daarna de herinneringen)
+  if (b.status !== "betaald" && b.incasso_id === p.id && b.incasso_status === "gestart" && ["failed", "canceled", "expired"].includes(p.status)) {
+    const d = p.details || {};
+    await mislukt(env, sleutel, d.bankReason || d.failureMessage || d.failureReason || "Incasso mislukt", p.id, String(p.status));
+    return "open";
   }
   if (b.status !== "betaald") await env.DB.prepare(`UPDATE bestelling SET mollie_status = ?2 WHERE sleutel = ?1 AND status <> 'betaald'`).bind(sleutel, String(p.status || "").slice(0, 20)).run();
   return b.status === "betaald" ? "betaald" : "open";
 }
+const vandaag = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Amsterdam" });
+async function mislukt(env, sleutel, reden, id, stand) {
+  const nu = new Date().toISOString();
+  await env.DB.prepare(`UPDATE bestelling SET incasso_status = 'mislukt', mollie_status = ?6, storno_op = ?2, storno_bedrag = incl, storno_reden = ?3, storno_id = ?4, storno_gemeld = NULL, maan = 0, maan_op = NULL, maan_basis = ?2 WHERE sleutel = ?1 AND status = 'open' AND incasso_status IN ('bezig', 'gestart') AND COALESCE(incasso_id, '') = ?5`)
+    .bind(sleutel, nu, String(reden || "").replace(/[\u0000-\u001f]/g, " ").slice(0, 120), id || null, id || "", String(stand || "mislukt").slice(0, 20)).run();
+}
+// Kan een eerste betaling met iDEAL nu een machtiging vastleggen? Mollie geeft iDEAL hier alleen terug als SEPA-incasso aanstaat.
+async function eerstKan(env) {
+  const r = await mollie(env, "methods?sequenceType=first");
+  if (!r.ok) return null;
+  const ids = ((r.j && r.j._embedded && r.j._embedded.methods) || []).map((m) => String(m.id));
+  return { kan: ids.includes("ideal"), ids };
+}
+// Start de automatische incasso voor één verlenging. Elke verlenging hooguit één keer.
+async function incasso(env, sleutel) {
+  const b = await env.DB.prepare(`SELECT ordernr, incl, status, test, soort, verval, mollie_id, mollie_klant, incasso_status FROM bestelling WHERE sleutel = ?1`).bind(sleutel).first();
+  if (!b || b.status !== "open" || b.soort !== "verlenging" || !/^cst_[A-Za-z0-9]+$/.test(String(b.mollie_klant || "")) || b.incasso_status) return "nee";
+  if (env.MOLLIE_KEY.startsWith("test_") && !b.test) return "nee";
+  if (!b.verval || String(b.verval).slice(0, 10) > vandaag()) return "vroeg";
+  // is de klant net zelf aan het betalen via de betaallink, dan wachten we een ronde
+  if (b.mollie_id) { const l = await mollie(env, "payments/" + b.mollie_id); if (l.ok && ["open", "pending", "authorized"].includes(l.j.status) && Date.now() - new Date(l.j.createdAt).getTime() < 36e5) return "wacht"; if (l.ok && (await verwerk(env, l.j)) === "betaald") return "betaald"; }
+  const nu = new Date().toISOString();
+  const c = await env.DB.prepare(`UPDATE bestelling SET incasso_status = 'bezig', incasso_op = ?2 WHERE sleutel = ?1 AND status = 'open' AND incasso_status IS NULL`).bind(sleutel, nu).run();
+  if (!c.meta || c.meta.changes !== 1) return "nee";
+  const m = await mollie(env, "customers/" + b.mollie_klant + "/mandates?limit=50");
+  if (!m.ok && m.status !== 404 && m.status !== 410) { await env.DB.prepare(`UPDATE bestelling SET incasso_status = NULL, incasso_op = NULL WHERE sleutel = ?1 AND incasso_status = 'bezig'`).bind(sleutel).run(); return "later"; }
+  const md = ((m.j && m.j._embedded && m.j._embedded.mandates) || []).find((x) => x && x.status === "valid" && /^mdt_[A-Za-z0-9]+$/.test(String(x.id)));
+  if (!md) { await mislukt(env, sleutel, "Geen geldige machtiging", null, "geen machtiging"); return "geen machtiging"; }
+  const p = await mollie(env, "payments", { amount: { currency: "EUR", value: bedrag(b.incl) }, description: `AI Tool Match ${b.ordernr}`, customerId: b.mollie_klant, mandateId: md.id, sequenceType: "recurring", webhookUrl: `${ZELF}/mollie/webhook`, metadata: { sleutel, ordernr: b.ordernr } }, "incasso-" + sleutel);
+  if (!p.ok || !/^tr_[A-Za-z0-9]+$/.test(String(p.j.id || ""))) {
+    if (p.status >= 500 || !p.status) { await env.DB.prepare(`UPDATE bestelling SET incasso_status = NULL, incasso_op = NULL WHERE sleutel = ?1 AND incasso_status = 'bezig'`).bind(sleutel).run(); return "later"; }
+    await mislukt(env, sleutel, (p.j && p.j.detail) || "Incasso geweigerd", null, "geweigerd"); return "geweigerd";
+  }
+  await env.DB.prepare(`UPDATE bestelling SET incasso_status = 'gestart', incasso_id = ?2, mollie_id = ?2, mollie_status = ?3 WHERE sleutel = ?1 AND incasso_status = 'bezig'`).bind(sleutel, p.j.id, String(p.j.status || "").slice(0, 20)).run();
+  await verwerk(env, p.j);
+  return "gestart";
+}
+// Elk uur: incasso's van vandaag starten, lopende incasso's nakijken (voor als een melding van Mollie is gemist) en vastgelopen pogingen afmelden.
+async function ronde(env) {
+  const uit = { gestart: 0, nagekeken: 0, vast: 0 };
+  try { const e = await eerstKan(env); if (e) { uit.incasso = e.kan ? "aan" : "uit"; await env.DB.prepare(`INSERT INTO instelling (sleutel, waarde) VALUES ('incasso', ?1) ON CONFLICT(sleutel) DO UPDATE SET waarde = excluded.waarde`).bind(uit.incasso).run(); } } catch (e) {}
+  const toe = (await env.DB.prepare(`SELECT sleutel FROM bestelling WHERE status = 'open' AND soort = 'verlenging' AND mollie_klant IS NOT NULL AND mandaat IS NOT NULL AND incasso_status IS NULL AND verval IS NOT NULL AND substr(verval, 1, 10) <= ?1 AND ordernr NOT LIKE 'ATM-TEST%' ORDER BY verval LIMIT 5`).bind(vandaag()).all()).results || [];
+  for (const r of toe) { try { if ((await incasso(env, r.sleutel)) === "gestart") uit.gestart++; } catch (e) {} }
+  const oud = new Date(Date.now() - 20 * 36e5).toISOString();
+  const loop = (await env.DB.prepare(`SELECT sleutel, incasso_id FROM bestelling WHERE status = 'open' AND incasso_status = 'gestart' AND incasso_id IS NOT NULL AND incasso_op < ?1 ORDER BY incasso_op LIMIT 5`).bind(oud).all()).results || [];
+  for (const r of loop) { try { const l = await mollie(env, "payments/" + r.incasso_id); if (l.ok) { await verwerk(env, l.j); uit.nagekeken++; } } catch (e) {} }
+  const vast = (await env.DB.prepare(`SELECT sleutel FROM bestelling WHERE status = 'open' AND incasso_status = 'bezig' AND incasso_id IS NULL AND incasso_op < ?1 LIMIT 5`).bind(new Date(Date.now() - 2 * 36e5).toISOString()).all()).results || [];
+  for (const r of vast) { try { await mislukt(env, r.sleutel, "Incasso niet gestart", null, "niet gestart"); uit.vast++; } catch (e) {} }
+  return uit;
+}
 export default {
+  async scheduled(ev, env, ctx) { if (env.MOLLIE_KEY && env.DB) ctx.waitUntil(ronde(env).catch(() => {})); },
   async fetch(req, env) {
     const u = new URL(req.url);
     if (!env.MOLLIE_KEY || !env.DB) return json({ ok: false, fout: "nog niet actief" }, 503);
@@ -59,15 +122,17 @@ export default {
       } catch (e) { return new Response("", { status: 503 }); }
       return new Response("", { status: 200 });
     }
+    if (u.pathname === "/incasso/stand" && req.method === "GET") { const e = await eerstKan(env).catch(() => null); return json({ ok: !!e, incasso: e ? (e.kan ? "aan" : "uit") : "onbekend", eerste_betaling: e ? e.ids : [] }); }
+    if (u.pathname === "/incasso/ronde" && req.method === "POST") { try { return json({ ok: true, ...(await ronde(env)) }); } catch (e) { return json({ ok: false }, 500); } }
     const m = u.pathname.match(/^\/(betaal|status)\/([0-9a-f]{32})$/);
     if (!m || req.method !== "GET") return json({ ok: false, fout: "onbekend" }, 404);
     const sleutel = m[2], test = env.MOLLIE_KEY.startsWith("test_");
-    let b = null; try { b = await env.DB.prepare(`SELECT ordernr, incl, status, test, mollie_id, pogingen FROM bestelling WHERE sleutel = ?1`).bind(sleutel).first(); } catch (e) {}
+    let b = null; try { b = await env.DB.prepare(`SELECT ordernr, incl, status, test, mollie_id, pogingen, email, bedrijf, naam, soort, periode_tot, mollie_klant, incasso_status FROM bestelling WHERE sleutel = ?1`).bind(sleutel).first(); } catch (e) {}
     if (m[1] === "status") {
       if (!b) return json({ ok: false, fout: "onbekend" }, 404);
       // nog open: de laatste betaling kort navragen, voor als de klant sneller terug is dan de melding van Mollie
       if (b.status !== "betaald" && b.mollie_id) { try { const r = await mollie(env, "payments/" + b.mollie_id); if (r.ok && (await verwerk(env, r.j)) === "betaald") b.status = "betaald"; } catch (e) {} }
-      return json({ ok: true, ordernr: b.ordernr, bedrag: bedrag(b.incl), status: b.status === "betaald" ? "betaald" : "open" });
+      return json({ ok: true, ordernr: b.ordernr, bedrag: bedrag(b.incl), status: b.status === "betaald" ? "betaald" : "open", ...(b.status !== "betaald" && ["bezig", "gestart"].includes(b.incasso_status) ? { incasso: true } : {}) });
     }
     const terug = `${SITE}/betaald/?o=${sleutel}`;
     if (!b) return naar(`${SITE}/betaald/?s=onbekend`);
@@ -75,7 +140,22 @@ export default {
     // met een testsleutel van Mollie kunnen alleen onze eigen testbestellingen betalen
     if (test && !b.test) return naar(terug + "&s=later");
     if ((b.pogingen || 0) >= 30) return naar(terug + "&s=later");
-    const r = await mollie(env, "payments", { amount: { currency: "EUR", value: bedrag(b.incl) }, description: `AI Tool Match ${b.ordernr}`, redirectUrl: terug, webhookUrl: `${ZELF}/mollie/webhook`, locale: "nl_NL", metadata: { sleutel, ordernr: b.ordernr } });
+    // loopt de automatische incasso al, dan niet ook nog zelf laten betalen
+    if (["bezig", "gestart"].includes(b.incasso_status)) return naar(terug + "&s=incasso");
+    const basis = { amount: { currency: "EUR", value: bedrag(b.incl) }, description: `AI Tool Match ${b.ordernr}`, redirectUrl: terug, webhookUrl: `${ZELF}/mollie/webhook`, locale: "nl_NL", metadata: { sleutel, ordernr: b.ordernr } };
+    let r = null;
+    // abonnement: de eerste betaling legt de machtiging vast, als Mollie dat nu met iDEAL toelaat. Anders een gewone betaling, zodat iDEAL altijd te kiezen blijft.
+    if (b.periode_tot || b.soort === "verlenging") {
+      try {
+        const e = await eerstKan(env);
+        if (e && e.kan) {
+          let klant = /^cst_[A-Za-z0-9]+$/.test(String(b.mollie_klant || "")) ? b.mollie_klant : "";
+          if (!klant) { const k = await mollie(env, "customers", { name: String(b.bedrijf || b.naam || "Klant").slice(0, 100), email: b.email, metadata: { sleutel } }); if (k.ok && /^cst_[A-Za-z0-9]+$/.test(String(k.j.id || ""))) { klant = k.j.id; await env.DB.prepare(`UPDATE bestelling SET mollie_klant = ?2 WHERE sleutel = ?1`).bind(sleutel, klant).run(); } }
+          if (klant) { r = await mollie(env, "payments", { ...basis, description: `AI Tool Match ${b.ordernr}, vervolg via automatische incasso`, customerId: klant, sequenceType: "first" }); if (!r.ok) r = null; }
+        }
+      } catch (e) { r = null; }
+    }
+    if (!r) r = await mollie(env, "payments", basis);
     const link = r.ok && r.j && r.j._links && r.j._links.checkout && r.j._links.checkout.href;
     if (!link || !/^https:\/\/[a-z0-9.-]*mollie\.com\//.test(link)) return naar(terug + "&s=fout");
     await env.DB.prepare(`UPDATE bestelling SET mollie_id = ?2, mollie_status = ?3, pogingen = COALESCE(pogingen, 0) + 1 WHERE sleutel = ?1 AND status <> 'betaald'`).bind(sleutel, r.j.id, String(r.j.status || "open").slice(0, 20)).run();

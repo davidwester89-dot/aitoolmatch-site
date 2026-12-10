@@ -20,6 +20,7 @@
         if (window.ktKlik) ktKlik("bestelling-betaald", "aitoolmatch.nl/betaald/", "");
         return;
       }
+      if (s === "incasso" || j.incasso) { zet("We schrijven dit bedrag automatisch af", "Je hoeft niets te doen. Zodra de afschrijving rond is, staat je betaling hier als ontvangen." + mail); return; }
       if (s === "later") { zet("Online betalen staat nog niet open", "Voor deze bestelling sturen we je de betaallink per mail, binnen één werkdag." + mail); return; }
       if (s === "fout") { zet("De betaalpagina openen lukte nu niet", "Probeer het zo nog eens met de knop hieronder." + mail); opnieuw(); return; }
       // net terug van Mollie: de melding kan een paar tellen later komen
