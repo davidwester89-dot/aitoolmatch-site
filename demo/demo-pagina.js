@@ -111,7 +111,7 @@ const HERKEN = [["makelaar", /makelaar|makelaardij|woning(en)? (verkopen|kopen)|
   ["vakman", /hovenier|tuinaanleg|aannemer|verbouw|schilder|installat|loodgieter|dakdekker|stukadoor|timmer|elektricien|garage|autobedrijf|\bapk\b/i]];
 const UIT_SCAN = {makelaar: "makelaar", salon: "salon", horeca: "horeca", webshop: "webshop", hovenier: "vakman", aannemer: "vakman", schilder: "vakman", installateur: "vakman", garage: "vakman"};
 const herken = c => {
-  const sc = c.scan || {}, bron = [c.naam, sc.kop, sc.intro, c.diensten, (sc.menu || []).join(" "), sc.over].join(" ");
+  const sc = c.scan || {}, bron = [sc.kop, sc.intro].join(" "); // zwakke aanwijzing: alleen kop en intro, niet de lopende tekst
   const sterk = HERKEN.find(([, re]) => re.test(c.naam + " " + c.diensten)); if (sterk) return sterk[0];
   if (UIT_SCAN[c.branche]) return UIT_SCAN[c.branche];
   const zwak = HERKEN.find(([, re]) => re.test(bron)); return zwak ? zwak[0] : "algemeen";
