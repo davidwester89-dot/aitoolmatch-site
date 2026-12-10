@@ -21,6 +21,13 @@
 .cr-form textarea{width:100%;min-height:240px;background:#fff;border:1px solid var(--line2);border-radius:12px;padding:14px;color:var(--txt);font:inherit;font-size:16px;line-height:1.5;resize:vertical}
 .cr-form textarea:focus-visible{outline:2px solid var(--c-acc,#1d7a3a);outline-offset:1px}
 .cr-form .btn{margin-top:14px;min-height:50px;padding:0 22px;font-size:16px;background:var(--g);color:var(--g-ink)}
+.cr-best{margin-top:16px;padding-top:16px;border-top:1px solid var(--line2)}
+.cr-best input[type=file]{display:block;width:100%;font:inherit;font-size:15px;color:var(--mut)}
+.cr-best input[type=file]::file-selector-button{font:inherit;font-size:15px;font-weight:600;margin-right:12px;padding:10px 16px;border-radius:10px;border:1px solid var(--line2);background:#fff;color:var(--txt);cursor:pointer}
+.cr-kies span{font-weight:400;color:var(--mut)}
+.cr-lijst{list-style:none;margin:10px 0 0;padding:0}.cr-lijst li{display:flex;align-items:center;gap:10px;margin:6px 0;padding:8px 8px 8px 12px;border:1px solid var(--line2);border-radius:10px;font-size:14.5px}
+.cr-lijst li b{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cr-lijst li span{color:var(--mut);white-space:nowrap}
+.cr-lijst button{flex:none;width:32px;height:32px;border-radius:8px;border:0;background:var(--line2);color:var(--txt);font-size:18px;line-height:1;cursor:pointer}
 .cr-noot{font-size:14px;color:var(--mut);margin:10px 0 0}
 .cr-msg{font-size:15px;margin:14px 0 0}.cr-msg:empty{display:none}.cr-msg.fout{color:#b42318}.cr-msg.ok{color:#14653a;font-weight:600}
 [hidden]{display:none!important}
@@ -39,6 +46,7 @@
   <p class="answer" id="bd-tekst" aria-live="polite">We halen de stand van je betaling op.</p>
   <div class="cr-stand" id="bd-kaart" hidden><b id="bd-nr"></b><span id="bd-bedrag"></span></div>
   <p id="bd-opnieuw" hidden><a class="btn" id="bd-link" href="#">Betaal nu</a></p>
+  <p id="bd-factuur" hidden><a id="bd-pdf" href="#" target="_blank" rel="noopener">Open je factuur (pdf)</a></p>
   <p id="bd-verder" hidden>Je krijgt een bevestiging per mail. Daarna zetten we je website klaar en krijg je een link om alles rustig te controleren.</p>
 </article>
 </main>
@@ -52,6 +60,6 @@
   <div class="consent-btns"><button type="button" class="btn ghost sm" data-c="no">Alleen essentieel</button><button type="button" class="btn sm" data-c="yes">Accepteren</button></div>
 </section>
 <script src="/app.js" defer></script>
-<script src="/betaald/betaald.js?v=1" defer></script>
+<script src="/betaald/betaald.js?v=2" defer></script>
 </body>
 </html>
