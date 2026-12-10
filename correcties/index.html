@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wijzigingen doorgeven | AI Tool Match</title>
+<meta name="description" content="Geef de wijzigingen op je website of tool in één lijst door.">
+<meta name="robots" content="noindex,nofollow">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('set','ads_data_redaction',true);</script>
+<meta name="theme-color" content="#050505">
+<link rel="preload" href="/fonts/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%23fff'/%3E%3Crect x='10' y='10' width='3' height='3' fill='%23000'/%3E%3C/svg%3E">
+<style>
+.cr-stand{background:#fff;border:1px solid var(--line2);border-radius:16px;padding:18px 20px;margin:22px 0 16px}
+.cr-stand b{display:block;font-size:17px;color:var(--txt)}.cr-stand span{color:var(--mut);font-size:14.5px}
+.cr-balk{display:flex;gap:6px;margin:12px 0 4px}.cr-balk i{flex:1;height:8px;border-radius:99px;background:var(--line2)}.cr-balk i.vol{background:var(--c-acc,#1d7a3a)}
+.cr-eerder{list-style:none;margin:10px 0 0;padding:0;font-size:14px;color:var(--mut)}.cr-eerder li{margin:2px 0;font-size:14px}
+.cr-form{background:#fff;border:1px solid var(--line2);border-radius:20px;padding:22px;box-shadow:0 30px 60px -40px rgba(10,30,60,.35)}
+.cr-form label{display:block;font-weight:600;font-size:14.5px;margin-bottom:8px;color:var(--txt)}
+.cr-form textarea{width:100%;min-height:240px;background:#fff;border:1px solid var(--line2);border-radius:12px;padding:14px;color:var(--txt);font:inherit;font-size:16px;line-height:1.5;resize:vertical}
+.cr-form textarea:focus-visible{outline:2px solid var(--c-acc,#1d7a3a);outline-offset:1px}
+.cr-form .btn{margin-top:14px;min-height:50px;padding:0 22px;font-size:16px;background:var(--g);color:var(--g-ink)}
+.cr-noot{font-size:14px;color:var(--mut);margin:10px 0 0}
+.cr-msg{font-size:15px;margin:14px 0 0}.cr-msg:empty{display:none}.cr-msg.fout{color:#b42318}.cr-msg.ok{color:#14653a;font-weight:600}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Naar de inhoud</a>
+<header class="top"><div class="in">
+  <a class="mini" href="/"><i></i>AI TOOL MATCH</a>
+  <nav><a href="/#branches">Voorbeelden</a><a href="/wat-kost-een-ai-tool/">Prijzen</a><a href="/website-maken/">Website maken</a><a href="/gratis-ai-tool-proberen/">Probeer AI</a><a class="btn sm" href="/demo/">Gratis demo</a></nav>
+</div></header>
+<main id="main" class="page">
+<article class="doc">
+  <nav class="crumbs" aria-label="Kruimelpad"><a href="/">AI Tool Match</a> / <span>Wijzigingen doorgeven</span></nav>
+  <h1>Geef je wijzigingen door</h1>
+  <p class="answer">Zet alles wat je anders wilt in één lijst. Dan verwerken we het in één keer en zie je precies hoeveel correctierondes je nog hebt.</p>
+
+  <p class="cr-msg fout" id="cr-geen" hidden>Deze pagina open je met de link uit je opleveringsmail. Kun je die niet vinden? Mail ons op <a href="mailto:info@aitoolmatch.nl">info@aitoolmatch.nl</a>.</p>
+
+  <div id="cr-blok" hidden>
+    <div class="cr-stand" aria-live="polite">
+      <b id="cr-titel"></b><span id="cr-sub"></span>
+      <div class="cr-balk" id="cr-balk" aria-hidden="true"></div>
+      <ul class="cr-eerder" id="cr-eerder"></ul>
+    </div>
+    <form class="cr-form" id="cr-form" novalidate>
+      <label for="cr-tekst">Je wijzigingen, alles in één lijst</label>
+      <textarea id="cr-tekst" maxlength="6000" placeholder="1. Kop op de homepage: liever 'Vakwerk uit de regio'&#10;2. Foto bij Diensten vervangen door de foto van het nieuwe project&#10;3. Telefoonnummer onderaan klopt niet, moet zijn ..." required></textarea>
+      <input type="text" id="cr-web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <p class="cr-noot" id="cr-noot"></p>
+      <button class="btn" type="submit" id="cr-knop">Verstuur mijn lijst</button>
+      <p class="cr-msg" id="cr-msg" role="status"></p>
+    </form>
+  </div>
+
+  <h2>Zo werkt een correctieronde</h2>
+  <ol>
+    <li><strong>Eén lijst per ronde.</strong> Loop alles rustig na en zet je wijzigingen onder elkaar. Wat je na het versturen nog bedenkt, hoort bij de volgende ronde.</li>
+    <li><strong>Wij verwerken alles in één keer.</strong> Je krijgt een bevestiging per mail en hoort van ons zodra het klaar is.</li>
+    <li><strong>Twee rondes zitten in je pakket.</strong> Wil je daarna nog iets aanpassen, dan krijg je eerst een meerwerkofferte met een vast bedrag. We beginnen pas na je akkoord.</li>
+  </ol>
+  <p>Een fout herstellen we altijd, dat telt niet als correctieronde. Een korte vraag stellen kan gewoon per mail.</p>
+</article>
+</main>
+<footer>
+  <nav class="fnav" aria-label="Onderwerpen"><a href="/ai-voor-installateurs/">AI voor installateurs</a><a href="/ai-voor-aannemers/">AI voor aannemers</a><a href="/ai-voor-webshops/">AI voor webshops</a><a href="/ai-voor-makelaars/">AI voor makelaars</a><a href="/ai-voor-administratiekantoren/">AI voor administratiekantoren</a><a href="/ai-voor-kappers-en-salons/">AI voor kappers en salons</a><a href="/ai-voor-horeca/">AI voor horeca</a><a href="/ai-voor-autobedrijven/">AI voor autobedrijven</a><a href="/ai-voor-schoonmaakbedrijven/">AI voor schoonmaakbedrijven</a><a href="/ai-voor-transportbedrijven/">AI voor transportbedrijven</a><a href="/ai-chatbot-laten-maken/">AI-chatbot laten maken</a><a href="/ai-agent-laten-maken/">AI-agent laten maken</a><a href="/offertes-automatiseren-met-ai/">Offertes automatiseren</a><a href="/klantenservice-automatiseren-met-ai/">Klantenservice automatiseren</a><a href="/ai-automatisering-mkb/">AI-automatisering mkb</a><a href="/wat-kost-een-ai-tool/">Wat kost een AI-tool</a><a href="/gratis-ai-tool-proberen/">Gratis AI-tool proberen</a><a href="/prijscalculator-website/">Prijscalculator op je website</a><a href="/klantportaal-laten-maken/">Klantportaal laten maken</a><a href="/social-media-posts-maken/">Social media posts maken</a><a href="/website-maken/">Website maken met AI</a><a href="/demo/">Gratis demo</a></nav>
+  <nav><a href="/privacy.html">Privacy</a><a href="#cookies" data-consent-open>Cookie-instellingen</a><a href="/over-ons/">Over ons</a><a href="/contact/">Contact</a><a href="mailto:info@aitoolmatch.nl">info@aitoolmatch.nl</a></nav>
+  <p>© 2026 AI Tool Match, een handelsnaam van Matchcheck · Uit Nederland · KvK 42213411</p>
+</footer>
+<section id="consent" class="consent" hidden aria-labelledby="consent-title" aria-describedby="consent-text">
+  <p id="consent-text"><strong id="consent-title">Cookies</strong> Mogen we bezoeken meten met Google Analytics? Zonder toestemming plaatsen we geen statistiekcookies. <a href="/privacy.html#cookies">Privacy en cookies</a></p>
+  <div class="consent-btns"><button type="button" class="btn ghost sm" data-c="no">Alleen essentieel</button><button type="button" class="btn sm" data-c="yes">Accepteren</button></div>
+</section>
+<script src="/app.js" defer></script>
+<script src="/correcties/correcties.js?v=1" defer></script>
+</body>
+</html>
