@@ -1,7 +1,7 @@
 // Prijscalculator + online akkoord (demo). Rekent in de browser; de offertetekst komt van de AI-demo-worker. Niets wordt opgeslagen.
 (function () {
   const f = document.getElementById("calc"); if (!f) return;
-  const API = "https://atm-demo.matchteller.workers.dev/";
+  const API = "https://tool.aitoolmatch.nl/";
   const eur = n => "€ " + n.toLocaleString("nl-NL", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const B = {
     schoonmaak: { naam: "Schoonmaakbedrijf", velden: [

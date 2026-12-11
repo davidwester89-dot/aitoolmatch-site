@@ -8,7 +8,7 @@
 // Een verlenging (rij met soort 'verlenging', gemaakt door de mail-worker) schrijven we op de vervaldag automatisch af. Mislukt dat, dan volgt dezelfde weg als bij een stornering.
 // GET  /incasso/stand      kan een eerste betaling nu een machtiging vastleggen?
 // POST /incasso/ronde      hetzelfde als de cron (elk uur): incasso's starten en lopende incasso's nakijken
-const SITE = "https://aitoolmatch.nl", ZELF = "https://atm-betaal.matchteller.workers.dev";
+const SITE = "https://aitoolmatch.nl", ZELF = "https://betalen.aitoolmatch.nl";
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json", "cache-control": "no-store", "access-control-allow-origin": SITE } });
 const naar = (u) => new Response(null, { status: 302, headers: { location: u, "cache-control": "no-store", "referrer-policy": "no-referrer" } });
 const bedrag = (c) => (c / 100).toFixed(2);

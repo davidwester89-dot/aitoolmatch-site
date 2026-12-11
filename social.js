@@ -1,7 +1,7 @@
 // Social-posts-demo: AI schrijft drie posts, de browser zet ze in de huisstijl. Niets wordt opgeslagen.
 (function () {
   const f = document.getElementById("soc"); if (!f) return;
-  const API = "https://atm-demo.matchteller.workers.dev/";
+  const API = "https://tool.aitoolmatch.nl/";
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const VB = {
     bakker: ["Bakkerij De Korenschoof", "Bakkerij", "Vanaf zaterdag weer kerststol met amandelspijs, ook in een halve maat. Bestellen kan in de winkel of telefonisch.", "Vriendelijk", "#b4441f"],

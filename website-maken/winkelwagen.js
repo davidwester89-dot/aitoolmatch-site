@@ -3,7 +3,7 @@
 (() => {
 const $ = id => document.getElementById(id);
 const doos = $("wm-wagen"); if (!doos) return;
-const CHECKOUT = null; // bijv. "https://klikteller.matchteller.workers.dev/checkout" zodra Mollie actief is
+const CHECKOUT = null; // bijv. "https://meten.aitoolmatch.nl/checkout" zodra Mollie actief is
 // Prijzen excl. btw. Per jaar in één keer is voordeliger dan per maand.
 const PRIJS = {
   pro: {naam: "Websitemaker Pro", jaar: 179, maand: 19},

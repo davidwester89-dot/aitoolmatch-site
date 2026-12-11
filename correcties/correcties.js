@@ -2,7 +2,7 @@
 (() => {
   const $ = id => document.getElementById(id);
   const sleutel = (new URLSearchParams(location.search).get("o") || "").trim();
-  const API = "https://mailsync.matchteller.workers.dev/correctie/";
+  const API = "https://post.aitoolmatch.nl/correctie/";
   const SOORT = /\.(jpe?g|png|webp|gif|heic|pdf|docx?|xlsx?|txt)$/i, MAX = 5 * 1024 * 1024, STUK = 300000, AANTAL = 5;
   const datum = d => new Date(d + "T12:00:00").toLocaleDateString("nl-NL", {day: "numeric", month: "long"});
   const geen = () => { $("cr-geen").hidden = false; $("cr-blok").hidden = true; };

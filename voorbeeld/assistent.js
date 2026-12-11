@@ -2,7 +2,7 @@
    Gebruik: <div id="assistent" data-b="makelaar" data-naam="Bedrijf B.V." data-tel="0612345678"></div>
    + <script src="/voorbeeld/assistent.js" defer></script>. Kleuren uit --k/--a van de pagina, logo uit .eigenlogo. */
 (function () {
-  var API = "https://atm-demo.matchteller.workers.dev/";
+  var API = "https://tool.aitoolmatch.nl/";
   // per branche: tabs [modus, label, uitleg], voorbeeldinvoer per modus, vooraf gemaakte uitkomst van de eerste tab (echte uitvoer van dezelfde AI)
   var BR = {
     makelaar: { tabs: [["tekst", "Woningtekst"], ["mail", "Klantvraag"]], vb: {"tekst": "Jaren 30 tussenwoning, 118 m2 woonoppervlak, perceel 142 m2, 4 slaapkamers, diepe tuin op het zuiden, nieuwe keuken 2023, energielabel B, rustige straat vlak bij centrum en basisschool", "mail": "Goedemiddag, wij willen ons huis in het voorjaar verkopen. Wat kost een waardebepaling bij jullie en wanneer kunnen jullie langskomen? Groet, Sanne"}, uit: "Ontdek deze charmante jaren 30 tussenwoning met een woonoppervlakte van 118 m2 en een perceel van 142 m2. De woning beschikt over vier slaapkamers en een gloednieuwe keuken uit 2023. Dankzij het energielabel B geniet u van een gunstig energieverbruik. De diepe tuin ligt op het zuiden, wat zorgt voor veel zonlicht. Deze woning bevindt zich in een rustige straat, maar ligt toch vlak bij het centrum en de basisschool.\n\nEen karakteristieke jaren 30 tussenwoning met een diepe zuidtuin en een nieuwe keuken, gelegen in een rustige straat nabij het centrum." },
@@ -72,7 +72,7 @@
     if (m === b.tabs[0][0] && b.uit) vul(b.uit); else tx.textContent = "Klik op de knop, dan verschijnt hier het concept.";
   };
   el.querySelectorAll("[data-m]").forEach(function (x) { x.addEventListener("click", function () { zet(x.dataset.m); }); });
-  var tel1 = function (l) { try { fetch("https://klikteller.matchteller.workers.dev/", { method: "POST", keepalive: true, credentials: "omit", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ s: "atm", p: location.pathname, l: l, t: "aitoolmatch.nl" + location.pathname, b: "assistent", d: innerWidth < 768 ? "mobiel" : "desktop", k: modus }) }).catch(function () {}); } catch (x) {} };
+  var tel1 = function (l) { try { fetch("https://meten.aitoolmatch.nl/", { method: "POST", keepalive: true, credentials: "omit", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ s: "atm", p: location.pathname, l: l, t: "aitoolmatch.nl" + location.pathname, b: "assistent", d: innerWidth < 768 ? "mobiel" : "desktop", k: modus }) }).catch(function () {}); } catch (x) {} };
   go.addEventListener("click", function () {
     var v = ta.value.trim(); fout.hidden = true;
     var q = new URLSearchParams(location.search), bron = q.get("utm_source") || "", test = bron === "intern" || (function () { try { return localStorage.getItem("atmtest") === "1"; } catch (x) { return false; } })();

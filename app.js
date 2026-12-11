@@ -200,7 +200,7 @@ document.querySelectorAll("[data-consent-open]").forEach(a => a.addEventListener
 const track = (n, p) => { if (keuze === "ja") gtag("event", n, p || {}); };
 
 // Anonieme klikteller (zelfde Worker als de matchsites; geen cookies, geen IP, geen ID's)
-const KT = "https://klikteller.matchteller.workers.dev/";
+const KT = "https://meten.aitoolmatch.nl/";
 const ktBron = (() => {
   const K = "kt_bron"; let bron = null, op = null;
   try { op = sessionStorage.getItem(K); } catch (e) {}

@@ -252,7 +252,7 @@ function laadStop(direct) {
 }
 
 let scan = {}, logoInfo = {};
-const DEMO = "https://atm-demo.matchteller.workers.dev/";
+const DEMO = "https://tool.aitoolmatch.nl/";
 const zet = (id, v) => { $(id).value = v || ""; };
 const norm = j => {
   if (j.versie >= 2) return j;
@@ -352,13 +352,13 @@ f.addEventListener("submit", async e => {
   const data = {naam: x.naam, bedrijf: c.naam || x.naam, email: x.email, telefoon: x.telefoon || "", branche: (B[c.branche] || B.anders).w, pakket: x.pakket, taak: `Websitemaker: ${x.pakket}. Plaats: ${c.plaats}. Diensten: ${c.diensten}. Trots op: ${c.trots}. Stijl: ${c.stijl}. Huidige site: ${c.url || "-"}${scan.ok ? " (ingelezen: logo " + (scan.logo ? "ja" : "nee") + ", kleur " + (c.kleur || "-") + ", " + (scan.fotos || []).length + " foto's)" : ""}. Domein: ${x.domein || "-"}${window.WMVoorbeeld ? ". Voorbeeldpagina: /voorbeeld/" + window.WMVoorbeeld + "/" : ""}${window.WMWagen ? ". Bestelling: " + WMWagen.tekst() : ""}`, software: fadres(x), website: x.website || "", bestelling: window.WMWagen ? WMWagen.data() : null};
   m.style.color = ""; m.textContent = "Versturen…";
   try {
-    const r = await fetch("https://klikteller.matchteller.workers.dev/aanvraag", {method: "POST", credentials: "omit", headers: {"Content-Type": "text/plain"}, body: JSON.stringify(data)});
+    const r = await fetch("https://meten.aitoolmatch.nl/aanvraag", {method: "POST", credentials: "omit", headers: {"Content-Type": "text/plain"}, body: JSON.stringify(data)});
     if (!r.ok) throw new Error(r.status);
     if (window.ktKlik) ktKlik("aanvraag-" + x.pakket.toLowerCase().replace(/[^a-z0-9]+/g, "-"), "aitoolmatch.nl/aanvraag-verstuurd", c.branche);
     // Bevestiging per mail direct laten versturen (de mail-worker leest de bestelling zelf uit de database)
-    fetch("https://mailsync.matchteller.workers.dev/bestelling/bevestig", {method: "POST", credentials: "omit", headers: {"Content-Type": "text/plain"}, body: "{}", keepalive: true}).catch(() => {});
+    fetch("https://post.aitoolmatch.nl/bestelling/bevestig", {method: "POST", credentials: "omit", headers: {"Content-Type": "text/plain"}, body: "{}", keepalive: true}).catch(() => {});
     // Weigervinkje: geen nieuws of aanbiedingen (mails over de bestelling zelf blijven komen)
-    if (x.geennieuws) fetch("https://mailsync.matchteller.workers.dev/nieuws/af", {method: "POST", credentials: "omit", headers: {"Content-Type": "text/plain"}, body: JSON.stringify({email: x.email}), keepalive: true}).catch(() => {});
+    if (x.geennieuws) fetch("https://post.aitoolmatch.nl/nieuws/af", {method: "POST", credentials: "omit", headers: {"Content-Type": "text/plain"}, body: JSON.stringify({email: x.email}), keepalive: true}).catch(() => {});
     if (window.WMWagen && await WMWagen.naVersturen({naam: x.naam, email: x.email, bedrijf: c.naam || x.naam})) return;
     ccBewaar(true); f.reset(); m.textContent = "";
     // Duidelijke bedankt-melding in plaats van het formulier, zodat de klant weet dat het gelukt is en wat er nu komt
@@ -439,7 +439,7 @@ const herstel = v => {
   $("pane-nieuw").hidden = false; toon(); if (!BESTEL) setTimeout(() => { const live = location.hash === "#live" && $("live"); live ? live.scrollIntoView({block: "start"}) : document.querySelector(".frame").scrollIntoView({block: "center"}); }, 300);
 };
 const melding = (t, fout) => { const b = document.createElement("div"); b.className = "wm-bekijk"; if (fout) b.style.borderColor = "#ff8a8a"; b.textContent = t; document.querySelector(".frame").prepend(b); };
-const GV = "https://mailsync.matchteller.workers.dev/gratis";
+const GV = "https://post.aitoolmatch.nl/gratis";
 const bk = new URLSearchParams(location.search).get("bekijk");
 if (bk && /^[a-f0-9]{32}$/.test(bk)) fetch(GV + "/" + bk, {credentials: "omit"}).then(r => r.json()).then(j => {
   if (!j.ok) { melding("Dit voorbeeld is verlopen en automatisch gewist. Maak hieronder in een minuut een nieuw voorbeeld.", true); return; }
@@ -471,7 +471,7 @@ if (!bk && vbSlug) {
 // Bestelpagina in een nieuw tabblad: website uit het vorige tabblad overnemen (localStorage, max 2 uur oud)
 if (!bk && new URLSearchParams(location.search).get("overdracht")) { try { const o = JSON.parse(localStorage.getItem("atm-overdracht") || "null"); if (o && o.v && Date.now() - o.t < 72e5) { herstel(o.v); if (o.pakket && $("wm-pakket")) $("wm-pakket").value = o.pakket; if (o.wagen) setTimeout(() => { if (window.WMWagen && WMWagen.zet) WMWagen.zet(o.wagen); }, 60); const d = $("wm-fdom"); if (d && o.dom && !d.value) d.value = o.dom; } } catch (e) {} }
 // Bewaarde bestelling (link uit de herinneringsmail): ?concept=<sleutel>
-const CC = "https://mailsync.matchteller.workers.dev/bestelling/concept/";
+const CC = "https://post.aitoolmatch.nl/bestelling/concept/";
 const ccSleutel = (() => { const q = new URLSearchParams(location.search).get("concept"); if (/^[0-9a-f]{32}$/.test(q || "")) return q; try { let k = sessionStorage.getItem("atm-concept"); if (!/^[0-9a-f]{32}$/.test(k || "")) { k = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, "0")).join(""); sessionStorage.setItem("atm-concept", k); } return k; } catch (e) { return ""; } })();
 const velden = ["naam", "email", "telefoon", "domein", "adres", "postcode", "fplaats"];
 if (BESTEL && /^[0-9a-f]{32}$/.test(new URLSearchParams(location.search).get("concept") || "")) {
