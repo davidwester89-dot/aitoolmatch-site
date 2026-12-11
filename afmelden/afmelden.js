@@ -1,6 +1,6 @@
 // Afmelden voor nieuws over AI Tool Match. De link in de mail bevat alleen de sleutel van de bestelling, geen e-mailadres.
 (() => {
-  const o = new URLSearchParams(location.search).get("o") || "", $ = id => document.getElementById(id), W = "https://mailsync.matchteller.workers.dev/afmelden/";
+  const o = new URLSearchParams(location.search).get("o") || "", $ = id => document.getElementById(id), W = "https://post.aitoolmatch.nl/afmelden/";
   const fout = () => { $("af-tekst").hidden = true; $("af-doe").hidden = true; $("af-fout").hidden = false; };
   const klaar = () => { $("af-kop").textContent = "Je bent afgemeld"; $("af-tekst").textContent = "Je krijgt geen nieuws en aanbiedingen meer van ons. Mails over je bestelling, je facturen en je website blijf je wel krijgen."; $("af-doe").hidden = true; };
   if (!/^[0-9a-f]{32}$/.test(o)) { fout(); return; }

@@ -2,7 +2,7 @@
 (() => {
   const $ = id => document.getElementById(id);
   const sleutel = (new URLSearchParams(location.search).get("o") || "").trim();
-  const API = "https://mailsync.matchteller.workers.dev/koppeling/";
+  const API = "https://post.aitoolmatch.nl/koppeling/";
   const geen = () => { $("kp-geen").hidden = false; $("kp-blok").hidden = true; };
   if (!/^[0-9a-f]{32}$/.test(sleutel)) return geen();
   let keuzes = {};

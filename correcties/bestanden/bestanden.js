@@ -2,7 +2,7 @@
 (() => {
   const $ = id => document.getElementById(id);
   const sleutel = (new URLSearchParams(location.search).get("b") || "").trim();
-  const API = "https://mailsync.matchteller.workers.dev/correctie/bestanden/";
+  const API = "https://post.aitoolmatch.nl/correctie/bestanden/";
   const geen = () => { $("cb-geen").hidden = false; $("cb-sub").hidden = true; };
   if (!/^[0-9a-f]{32}$/.test(sleutel)) return geen();
   const maat = b => b < 1048576 ? Math.max(1, Math.round(b / 1024)) + " kB" : (b / 1048576).toFixed(1).replace(".", ",") + " MB";

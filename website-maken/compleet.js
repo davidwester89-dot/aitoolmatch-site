@@ -3,7 +3,7 @@
 // Draait in een afgeschermd frame (alleen scripts); vragen aan de AI lopen via deze pagina naar Worker atm-demo. Niets wordt bewaard.
 window.WMCompleet = (() => {
 if (typeof WMSite === "undefined") return null;
-const API = "https://atm-demo.matchteller.workers.dev/";
+const API = "https://tool.aitoolmatch.nl/";
 const esc = WMSite.esc;
 let actief = null, laatst = 0;
 const kort = (s, n) => { s = String(s || "").replace(/\s+/g, " ").trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : s; };

@@ -5,7 +5,7 @@
 const $ = id => document.getElementById(id);
 if (typeof WMSite === "undefined" || !$("dm-form")) return;
 const {site, B, hex2, bekijkLogo} = WMSite;
-const SCAN = "https://atm-demo.matchteller.workers.dev/", GV = "https://mailsync.matchteller.workers.dev/gratis";
+const SCAN = "https://tool.aitoolmatch.nl/", GV = "https://post.aitoolmatch.nl/gratis";
 const kt = (label, pad, pos) => { if (window.ktKlik) ktKlik(label, "aitoolmatch.nl/demo/" + (pad || ""), pos || ""); };
 const okUrl = u => typeof u === "string" && /^https:\/\/[^\s"'()<>\\]+$/.test(u);
 const okLogo = u => okUrl(u) || (typeof u === "string" && /^data:image\/(png|jpeg|webp|gif|svg\+xml)[;,]/.test(u));

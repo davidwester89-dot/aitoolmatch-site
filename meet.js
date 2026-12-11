@@ -4,7 +4,7 @@
    dan hoort de slug bij de stappen in dit tabblad. Eigen bezoeken: open eenmalig ?eigen=1 (uit: ?eigen=0). */
 (function () {
   if (window.__ktm) return; window.__ktm = 1;
-  var KT = "https://klikteller.matchteller.workers.dev/stap";
+  var KT = "https://meten.aitoolmatch.nl/stap";
   var q = new URLSearchParams(location.search), ss = window.sessionStorage, ls = window.localStorage;
   var get = function (st, k) { try { return st.getItem(k); } catch (e) { return null; } };
   var put = function (st, k, v) { try { if (v === null) st.removeItem(k); else st.setItem(k, v); } catch (e) {} };

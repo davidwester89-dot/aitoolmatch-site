@@ -1,6 +1,6 @@
 // Gratis AI-tool. Tekst gaat alleen naar de AI en wordt niet bewaard.
 (function () {
-  const API = "https://atm-demo.matchteller.workers.dev/";
+  const API = "https://tool.aitoolmatch.nl/";
   const EN = document.documentElement.lang === "en";
   const VB_EN = {
     installateur: ["offerte", "Jansen family, Arnhem. Install hybrid heat pump 5 kW, 1 day with 2 fitters. Replace thermostat. Heat pump € 3,480, thermostat € 210, hourly rate € 60."],

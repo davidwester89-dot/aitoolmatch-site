@@ -10,13 +10,13 @@
   const kijk = async () => {
     keer++;
     try {
-      const r = await fetch("https://atm-betaal.matchteller.workers.dev/status/" + o, {credentials: "omit", cache: "no-store"}), j = await r.json();
+      const r = await fetch("https://betalen.aitoolmatch.nl/status/" + o, {credentials: "omit", cache: "no-store"}), j = await r.json();
       if (!j.ok) { zet("Deze betaallink klopt niet", "Gebruik de knop uit je bestelmail of de link in je factuur." + mail); return; }
       $("bd-nr").textContent = "Bestelling " + j.ordernr; $("bd-bedrag").textContent = eur(j.bedrag) + " incl. btw"; $("bd-kaart").hidden = false;
-      $("bd-pdf").href = "https://mailsync.matchteller.workers.dev/bestelling/factuur/" + o; $("bd-factuur").hidden = false;
+      $("bd-pdf").href = "https://post.aitoolmatch.nl/bestelling/factuur/" + o; $("bd-factuur").hidden = false;
       if (j.status === "betaald") {
         zet("Bedankt, je betaling is binnen", "We gaan voor je aan de slag."); $("bd-verder").hidden = false; $("bd-opnieuw").hidden = true;
-        fetch("https://mailsync.matchteller.workers.dev/bestelling/betaald", {method: "POST", credentials: "omit", headers: {"Content-Type": "text/plain"}, body: "{}", keepalive: true}).catch(() => {});
+        fetch("https://post.aitoolmatch.nl/bestelling/betaald", {method: "POST", credentials: "omit", headers: {"Content-Type": "text/plain"}, body: "{}", keepalive: true}).catch(() => {});
         if (window.ktKlik) ktKlik("bestelling-betaald", "aitoolmatch.nl/betaald/", "");
         return;
       }
