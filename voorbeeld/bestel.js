@@ -7,6 +7,8 @@
   var br = (as && as.getAttribute("data-b")) || "";
   var slug = (location.pathname.match(/^\/voorbeeld\/([a-z0-9-]+)\/?/) || [])[1] || "";
   if (!slug) return;
+  // chat-popup "Dave" (AI-assistent) op elke voorbeeldpagina
+  if (!document.querySelector("script[src^='/voorbeeld/chat.js']")) { var sc0 = document.createElement("script"); sc0.src = "/voorbeeld/chat.js?v=1"; sc0.defer = true; document.body.appendChild(sc0); }
   // huidige website van het bedrijf: host van de eerste foto die niet van ons komt
   var site = "";
   var imgs = document.querySelectorAll("img[src^='https://']");

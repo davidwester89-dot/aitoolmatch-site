@@ -51,6 +51,7 @@
     else { t0 = Date.now(); weg = false; }
   });
   addEventListener("pagehide", verlaat);
+  window.ktStap = function (st, x) { stuur(String(st || "").slice(0, 50), String(x || "").slice(0, 60), true); };
   stuur("bekeken");
   setTimeout(meetScroll, 1500);
   document.addEventListener("click", function (e) {
