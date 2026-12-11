@@ -42,8 +42,9 @@
     "Rol: u bent de AI-assistent namens Dave, in een chat op een voorbeeldpagina voor " + wieNaam + ". Antwoord concreet met de feiten hieronder, ook met prijzen. Staat het antwoord hier niet, zeg dan dat Dave er zelf op terugkomt via de knop Bel mij terug in deze chat. U-vorm, rustig, zonder druk.\n";
   var CTX = site ?
     ALG + "Pagina: een nieuwe homepage voor " + wieNaam + ", gemaakt met teksten en foto's van hun huidige site.\n" +
-    "Prijzen excl. btw: Pro €179 per jaar (of €19 per maand, maandelijks opzegbaar): site live op eigen domein, eigen logo, kleuren en foto's, werkend contactformulier, aangemeld bij Google, zelf aanpassen via chat. Laat ons het afmaken: €695 eenmalig plus Pro: wij schrijven alle teksten en zetten foto's en projecten erin, 2 correctierondes, live in 5 werkdagen. AI-chatbot of offertetool erbij: €29 per maand. Koppelingen op aanvraag.\n" +
-    "Zekerheid: u ziet het voorbeeld voordat u bestelt, de prijs staat vast. Een jaarabonnement verlengt per jaar, opzeggen tot 1 maand voor het einde.\n" +
+    "Prijzen excl. btw: Pro €179 per jaar, of €19 per maand: site live op eigen domein, eigen logo, kleuren en foto's, werkend contactformulier, aangemeld bij Google, zelf aanpassen via chat. Laat ons het afmaken: €695 eenmalig plus Pro: wij schrijven alle teksten en zetten foto's en projecten erin, 2 correctierondes, live in 5 werkdagen. AI-chatbot of offertetool erbij: €29 per maand. Koppelingen op aanvraag.\n" +
+    "Opzeggen: Pro per maand is maandelijks opzegbaar. Pro per jaar loopt 12 maanden en verlengt daarna per jaar; opzeggen tot 1 maand voor het einde.\n" +
+    "Zekerheid: u ziet het voorbeeld voordat u bestelt en de prijs staat vast.\n" +
     "Bestellen: knop Ik wil bestellen in deze chat, afronden op de bestelpagina in hetzelfde tabblad. Contact: info@aitoolmatch.nl."
     :
     ALG + "Pagina: " + kop + ", een voorbeeld van een AI-tool op maat voor " + wieNaam + ".\n" +
@@ -93,6 +94,7 @@
     ".atc-pak>span{white-space:nowrap;margin-left:10px;font-size:13.5px}.atc-pak b{font-weight:600}.atc-pak small{display:block;font-size:13px;color:#55605a}.atc-pak em{font-style:normal;font-size:11.5px;color:#1d7a3a;font-weight:600;margin-left:6px}",
     ".atc-go{display:block;width:100%;text-align:center;background:#141614;color:#fff;text-decoration:none;border:0;border-radius:12px;padding:11px;font:600 15px Inter,sans-serif;margin-top:4px;cursor:pointer}",
     ".atc-go:disabled{opacity:.6}",
+    ".atc-go.atc-licht{background:#fff;color:#141614;border:1px solid #dfe5e0}",
     ".atc-fm input{width:100%;border:1px solid #dfe5e0;border-radius:10px;padding:9px 11px;font:16px Inter,sans-serif;margin:0 0 7px;color:#141614;background:#fff}",
     ".atc-fm input:focus{outline:0;border-color:#1d7a3a}",
     ".atc-fm .atc-fout{color:#b3261e;font-size:13px;margin:0 0 6px}",
@@ -190,8 +192,9 @@
       '<div class="atc-klein">Per jaar betalen is voordeliger.</div>' +
       '<button type="button" class="atc-go" data-a="bestel">Ik wil bestellen</button>');
   }
-  function bestel() {
+  function bestel(direct) {
     meet("chat-bestel-kaart", site ? "website" : "aitool");
+    if (site && direct) { meet("chat-bestel-klik", "website"); location.href = bestelLink; return; }
     if (site) {
       zeg("bot", "Mooi! U rondt af op de bestelpagina, in dit tabblad. Daar kiest u Pro of laat u ons het afmaken.");
       blok('<a class="atc-go" href="' + e(bestelLink) + '" data-a="naar-bestel">Bestellen</a>' +
@@ -273,7 +276,7 @@
       .then(function (r) { return r.json(); })
       .then(function (r) {
         d.remove();
-        if (r && r.ok && r.tekst) { var a = String(r.tekst).replace(/\*\*/g, "").trim(); zeg("bot", a); hist.push({ v: t, a: a }); return; }
+        if (r && r.ok && r.tekst) { var a = String(r.tekst).replace(/\*\*/g, "").trim(); antwoord(a); hist.push({ v: t, a: a }); return; }
         if (r && r.fout === "limiet") { zeg("bot", "Ik kan even geen nieuwe vragen aannemen. Dave helpt u graag zelf verder."); meet("chat-mislukt", "limiet"); return bel(); }
         throw new Error("fout");
       })
@@ -286,10 +289,26 @@
       .then(function () { clearTimeout(tm); bezig = false; sendBtn.disabled = false; });
   }
 
+  // AI-antwoord tonen; zinnen die naar een knop verwijzen ("via de knop Bel mij terug") worden een echte knop onder het antwoord
+  function antwoord(a) {
+    var zinnen = a.match(/[^.!?]+[.!?]*/g) || [a], rest = [], bel = false, best = false;
+    zinnen.forEach(function (z) {
+      if (/bel mij terug/i.test(z)) { bel = true; return; }
+      if (/knop ik wil bestellen|via de knop ik wil/i.test(z)) { best = true; return; }
+      if (/(heeft u|hebt u) (verder )?(nog )?(andere )?vragen/i.test(z)) return;
+      rest.push(z.trim());
+    });
+    var tekst = rest.join(" ").trim();
+    if (tekst.length < 40) tekst = bel ? (tekst ? tekst + " " : "") + "Dave komt hier graag zelf op terug." : a;
+    zeg("bot", tekst);
+    if (bel || best) blok((best ? '<button type="button" class="atc-go" data-a="bestel">Ik wil bestellen</button>' : "") +
+      (bel ? '<button type="button" class="atc-go' + (best ? ' atc-licht' : '') + '" data-a="bel">Laat Dave mij terugbellen</button>' : ""));
+  }
+
   function actie(a) {
     if (a === "prijs") { zeg("ik", "Wat kost dit?"); meet("chat-chip", "prijs"); return prijs(); }
     if (a === "verder") { zeg("ik", "Hoe gaat het verder?"); meet("chat-chip", "verder"); zeg("bot", VERDER); return; }
-    if (a === "bestel") { zeg("ik", "Ik wil bestellen"); return bestel(); }
+    if (a === "bestel") { if (site) return bestel(true); zeg("ik", "Ik wil bestellen"); return bestel(); }
     if (a === "bel") { zeg("ik", "Bel mij terug"); meet("chat-chip", "bel"); return bel(); }
   }
 
