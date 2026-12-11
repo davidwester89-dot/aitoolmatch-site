@@ -37,22 +37,23 @@
       "&bestel=1&utm_source=" + encodeURIComponent(utm ? "chat-" + utm.slice(0, 30) : "chat");
   })();
 
-  // kennis voor de AI (bedrijfsinformatie in de invoer van modus chat)
-  var ALG = "Bedrijf: AI Tool Match (aitoolmatch.nl), uit Nederland. Maakt websites en AI-tools op maat voor Nederlandse mkb-bedrijven. De maker heet Dave.\n" +
-    "Rol: u bent de AI-assistent namens Dave, in een chat op een voorbeeldpagina die AI Tool Match speciaal voor " + wieNaam + " maakte. Dave leest de gesprekken. Beantwoord vragen zo concreet mogelijk met de informatie hieronder, inclusief prijzen. Verwijs alleen naar Dave (knop Bel mij terug in deze chat) als het antwoord echt niet hieronder staat. Spreek in de u-vorm, rustig en zonder druk.\n" +
-    "Garantie of risico: er is geen geld-terug-garantie (noem die niet), maar wel zekerheid vooraf: " + (site ? "u ziet het voorbeeld al voordat u bestelt, de prijs staat vast en Pro per maand is maandelijks opzegbaar." : "eerst een gratis demo zonder verplichting, betalen pas na akkoord, een vaste prijs en twee correctierondes inbegrepen.") + "\n";
+  // kennis voor de AI (bedrijfsinformatie in de invoer van modus chat; kort houden, max. ~1.700 tekens)
+  var ALG = "AI Tool Match (aitoolmatch.nl, uit Nederland) maakt websites en AI-tools op maat voor het mkb. De maker heet Dave.\n" +
+    "Rol: u bent de AI-assistent namens Dave, in een chat op een voorbeeldpagina voor " + wieNaam + ". Antwoord concreet met de feiten hieronder, ook met prijzen. Staat het antwoord hier niet, zeg dan dat Dave er zelf op terugkomt via de knop Bel mij terug in deze chat. U-vorm, rustig, zonder druk.\n";
   var CTX = site ?
-    ALG + "Deze pagina: een nieuwe homepage voor " + wieNaam + ", gemaakt met de teksten en foto's van hun huidige website.\n" +
-    "Prijzen (excl. btw): Pro €179 per jaar, in één keer (of €19 per maand, maandelijks opzegbaar): de website live op het eigen domein, eigen logo, kleuren en foto's, werkend contactformulier, aangemeld bij Google, zelf aanpassen via chat. Laat ons het afmaken: €695 eenmalig plus Pro: wij schrijven en controleren alle teksten en zetten foto's en projecten erin, 2 correctierondes, live in 5 werkdagen. Extra: AI-chatbot of offertetool erbij voor €29 per maand. Koppelingen met eigen systemen op aanvraag.\n" +
-    "Bestellen: met de knop Ik wil bestellen in deze chat; afronden op de bestelpagina in hetzelfde tabblad, betalen via een betaallink. Een abonnement per jaar loopt 12 maanden en verlengt daarna per jaar, opzeggen tot 1 maand voor het einde.\n" +
-    "Contact: info@aitoolmatch.nl."
+    ALG + "Pagina: een nieuwe homepage voor " + wieNaam + ", gemaakt met teksten en foto's van hun huidige site.\n" +
+    "Prijzen excl. btw: Pro €179 per jaar (of €19 per maand, maandelijks opzegbaar): site live op eigen domein, eigen logo, kleuren en foto's, werkend contactformulier, aangemeld bij Google, zelf aanpassen via chat. Laat ons het afmaken: €695 eenmalig plus Pro: wij schrijven alle teksten en zetten foto's en projecten erin, 2 correctierondes, live in 5 werkdagen. AI-chatbot of offertetool erbij: €29 per maand. Koppelingen op aanvraag.\n" +
+    "Zekerheid: u ziet het voorbeeld voordat u bestelt, de prijs staat vast. Een jaarabonnement verlengt per jaar, opzeggen tot 1 maand voor het einde.\n" +
+    "Bestellen: knop Ik wil bestellen in deze chat, afronden op de bestelpagina in hetzelfde tabblad. Contact: info@aitoolmatch.nl."
     :
-    ALG + "Deze pagina: " + kop + ". Een voorbeeld van wat een AI-tool op maat voor " + wieNaam + " doet, gemaakt op basis van hun website.\n" +
-    "Werkwijze: eerst binnen 48 uur een gratis werkende demo met eigen voorbeelden, zonder verplichting; past hij niet, dan stopt het daar. Daarna één vaste prijs die niet meer verandert. Start en Pro: 50% bij akkoord, 50% bij oplevering. Ultra: 60% bij akkoord, 20% bij een tussenmijlpaal, 20% bij oplevering. Twee correctierondes inbegrepen. Het AI-account staat op naam van de klant, gegevens blijven van de klant en staan in de EU, met verwerkersovereenkomst. De tool maakt concepten; een mens leest altijd mee voor gebruik.\n" +
-    "Pakketten (excl. btw): Start €895 eenmalig + €45 per maand of €450 per jaar: één tool voor één taak (offertes, teksten of mails), live in 5 werkdagen. Pro (aanbevolen) €1.895 eenmalig + €139 per maand of €1.390 per jaar: chatbot op de eigen site met eigen kennis, of koppeling met één pakket, live in 10 werkdagen. Ultra vanaf €4.950 + vanaf €279 per maand of vanaf €2.790 per jaar: assistent voor meerdere taken, meerdere gebruikers, dashboard, live in 3 tot 6 weken. Per jaar is voordeliger. Het onderhouds- en hostingcontract loopt 12 maanden.\n" +
-    "Welk pakket: een tool zoals op deze pagina (één taak, zoals mails samenvatten of concepten maken) is Start. Met een koppeling aan een eigen systeem (bijvoorbeeld dossier-, boekhoud- of agendapakket) of een chatbot op de site is het Pro. Of een specifiek pakket te koppelen is, bekijkt Dave vooraf bij de demo.\n" +
-    "Bestellen: met de knop Ik wil bestellen in deze chat kiest de bezoeker een pakket en vraagt de gratis demo aan.\n" +
-    "Contact: info@aitoolmatch.nl.";
+    ALG + "Pagina: " + kop + ", een voorbeeld van een AI-tool op maat voor " + wieNaam + ".\n" +
+    "Pakketten excl. btw: Start €895 eenmalig + €45 per maand (of €450 per jaar): één tool voor één taak, zoals op deze pagina, live in 5 werkdagen. Pro €1.895 + €139 per maand (of €1.390 per jaar): chatbot op de eigen site of koppeling met één eigen systeem (zoals dossier-, boekhoud- of agendapakket), live in 10 werkdagen. Ultra vanaf €4.950 + vanaf €279 per maand: meerdere taken, gebruikers, dashboard, 3 tot 6 weken. Of een specifiek systeem te koppelen is, bekijkt Dave bij de demo.\n" +
+    "Werkwijze: binnen 48 uur een gratis werkende demo met eigen voorbeelden, zonder verplichting. Daarna een vaste prijs. Start en Pro: 50% bij akkoord, 50% bij oplevering; Ultra 60/20/20. Twee correctierondes inbegrepen. Hostingcontract 12 maanden.\n" +
+    "Privacy: AI-account op naam van de klant, gegevens in de EU, verwerkersovereenkomst. De tool maakt concepten; een mens leest altijd mee.\n" +
+    "Bestellen: knop Ik wil bestellen in deze chat (pakket kiezen, demo aanvragen). Contact: info@aitoolmatch.nl.";
+  var GARANTIE = "Een geld-terug-garantie hebben we niet; we staan achter wat we maken. " + (site ?
+    "U loopt wel geen risico vooraf: u ziet het voorbeeld al voordat u bestelt, de prijs staat vast en per maand is Pro maandelijks opzegbaar." :
+    "U loopt wel geen risico vooraf: eerst een gratis demo met uw eigen voorbeelden, zonder verplichting. U betaalt pas na akkoord, de prijs staat vast en twee correctierondes zijn inbegrepen.");
 
   var OPEN = "Wat vindt u van het voorbeeld voor " + wieNaam + "? Stel gerust een vraag, ik help u verder.";
   var VERDER = site ?
@@ -261,11 +262,12 @@
     meet("chat-vraag", String(hist.length + 1));
     if (BESTEL.test(t) && !/\?/.test(t)) { hist.push({ v: t, a: "(bestelkaart getoond)" }); return bestel(); }
     if (BEL.test(t) && /\b(mij|me|ons)\b/i.test(t)) { hist.push({ v: t, a: "(terugbelformulier getoond)" }); return bel(); }
+    if (/garantie|geld terug|geld-terug|niet goed,? geld/i.test(t)) { zeg("bot", GARANTIE); hist.push({ v: t, a: GARANTIE }); return; }
     bezig = true; sendBtn.disabled = true;
     var d = dots();
-    var h = hist.slice(-3).map(function (x) { return "Bezoeker: " + x.v.slice(0, 200) + "\nAssistent: " + x.a.slice(0, 320); }).join("\n");
+    var h = hist.slice(-2).map(function (x) { return "Bezoeker: " + x.v.slice(0, 160) + "\nAssistent: " + x.a.slice(0, 260); }).join("\n");
     var staart = (h ? "\n\nEerdere berichten:\n" + h : "") + "\n\nVraag van de bezoeker: " + t;
-    var invoer = (CTX.slice(0, Math.max(500, 2700 - staart.length)) + staart).slice(0, 2700);
+    var invoer = (CTX.slice(0, Math.max(1200, 2750 - staart.length)) + staart).slice(0, 2780);
     var ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ctl) ctl.abort(); }, 30000);
     fetch(API, { method: "POST", credentials: "omit", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ modus: "chat", invoer: invoer, pagina: location.pathname, bron: ("chat-" + utm).slice(0, 60), test: test ? 1 : 0, branche: "chat-popup" }), signal: ctl ? ctl.signal : undefined })
       .then(function (r) { return r.json(); })
