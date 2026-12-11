@@ -345,18 +345,46 @@ const eerstMaken = () => {
 document.querySelectorAll("[data-wm-pakket]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); if (!BESTEL && !window.WMGemaakt) { e.stopImmediatePropagation(); eerstMaken(); return; } if (!BESTEL && naarBestel(a.dataset.wmPakket)) { if (window.ktKlik) ktKlik("websitemaker-naar-bestellen", "aitoolmatch.nl/website-maken/bestellen", a.dataset.wmPakket); return; } $("wm-pakket").value = a.dataset.wmPakket; if (window.ktKlik) ktKlik("websitemaker-" + a.dataset.wmPakket.toLowerCase().replace(/[^a-z0-9]+/g, "-"), "aitoolmatch.nl/website-maken/aanvragen", a.closest(".plan") ? "prijzen" : "voorbeeld"); f.scrollIntoView({behavior: "smooth", block: "center"}); const d = $("wm-fdom"), u = $("wm-site").value.trim().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/.*$/, ""); if (d && !d.value && /\.[a-z]{2,}$/i.test(u)) d.value = u; setTimeout(() => $("wm-fnaam").focus({preventScroll: true}), 600); }));
 // Factuuradres gaat mee in een vast formaat, zodat de factuur direct bij de bestelbevestiging kan
 const fadres = x => { const sch = v => String(v || "").replace(/[|\s]+/g, " ").trim(); const ad = sch(x.adres), pc = sch(x.postcode).toUpperCase(), pl = sch(x.fplaats); return ad && pc && pl ? `Factuuradres: ${ad} | ${pc} | ${pl}` : ""; };
+// Betaalknop op de bedankpagina (Dave 11-12): zodra de mail-worker bestelling + factuur heeft gemaakt, direct betalen in hetzelfde tabblad. Lukt het opzoeken niet, dan blijft alleen de knop in de mail.
+const betaalKnop = async (dank, ref, bevestigd) => {
+  const kop = dank.querySelector("b"), p = dank.querySelector("p");
+  const wacht = document.createElement("p"); wacht.className = "wm-dank-wacht"; wacht.textContent = "Je betaallink wordt klaargezet…"; kop.insertAdjacentElement("afterend", wacht);
+  await Promise.race([bevestigd, new Promise(r => setTimeout(r, 8000))]);
+  for (let i = 0; i < 12; i++) {
+    try {
+      const j = await (await fetch("https://betalen.aitoolmatch.nl/zoek/" + ref, {credentials: "omit", cache: "no-store"})).json();
+      if (j && j.klaar && /^[0-9a-f]{32}$/.test(j.sleutel || "")) {
+        wacht.remove();
+        if (j.status === "betaald") return;
+        const a = document.createElement("a"); a.className = "wm-betaal"; a.href = "https://betalen.aitoolmatch.nl/betaal/" + j.sleutel;
+        a.textContent = "Betaal nu € " + String(j.bedrag).replace(".", ",");
+        a.addEventListener("click", () => { if (window.ktKlik) ktKlik("bedankt-betaal-nu", "aitoolmatch.nl/website-maken/betalen", j.ordernr || ""); });
+        const ver = document.createElement("div"); ver.className = "bm-ver"; ver.setAttribute("aria-label", "Betalen met iDEAL, Visa of Mastercard");
+        ver.innerHTML = '<img src="https://www.mollie.com/external/icons/payment-methods/ideal.svg" alt="iDEAL" width="40" height="30" onerror="this.remove()"><img src="/media/betaal-visa.svg" alt="Visa" width="40" height="30"><img src="/media/betaal-mastercard.svg" alt="Mastercard" width="40" height="30">';
+        if (p) p.textContent = "Bestelnummer " + (j.ordernr || "") + ". De factuur staat ook in je mail.";
+        kop.insertAdjacentElement("afterend", a); a.insertAdjacentElement("afterend", ver);
+        if (window.ktKlik) ktKlik("bedankt-betaalknop", "aitoolmatch.nl/website-maken/bedankt", j.ordernr || "");
+        return;
+      }
+    } catch (er) {}
+    await new Promise(r => setTimeout(r, 2500));
+  }
+  wacht.remove();
+};
 f.addEventListener("submit", async e => {
   e.preventDefault();
   if (!f.checkValidity()) { m.textContent = "Vul je naam, e-mail en factuuradres in en vink de voorwaarden aan."; m.style.color = "#ff8a8a"; return; }
   const c = lees(), x = Object.fromEntries(new FormData(f));
-  const data = {naam: x.naam, bedrijf: c.naam || x.naam, email: x.email, telefoon: x.telefoon || "", branche: (B[c.branche] || B.anders).w, pakket: x.pakket, taak: `Websitemaker: ${x.pakket}. Plaats: ${c.plaats}. Diensten: ${c.diensten}. Trots op: ${c.trots}. Stijl: ${c.stijl}. Huidige site: ${c.url || "-"}${scan.ok ? " (ingelezen: logo " + (scan.logo ? "ja" : "nee") + ", kleur " + (c.kleur || "-") + ", " + (scan.fotos || []).length + " foto's)" : ""}. Domein: ${x.domein || "-"}${window.WMVoorbeeld ? ". Voorbeeldpagina: /voorbeeld/" + window.WMVoorbeeld + "/" : ""}${window.WMWagen ? ". Bestelling: " + WMWagen.tekst() : ""}`, software: fadres(x), website: x.website || "", bestelling: window.WMWagen ? WMWagen.data() : null};
+  // eenmalige referentie: daarmee zoekt de bedankpagina straks de betaallink op (Worker atm-betaal /zoek/<ref>)
+  const ref = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, "0")).join("");
+  const data = {naam: x.naam, bedrijf: c.naam || x.naam, email: x.email, telefoon: x.telefoon || "", branche: (B[c.branche] || B.anders).w, pakket: x.pakket, taak: `Ref ${ref}. Websitemaker: ${x.pakket}. Plaats: ${c.plaats}. Diensten: ${c.diensten}. Trots op: ${c.trots}. Stijl: ${c.stijl}. Huidige site: ${c.url || "-"}${scan.ok ? " (ingelezen: logo " + (scan.logo ? "ja" : "nee") + ", kleur " + (c.kleur || "-") + ", " + (scan.fotos || []).length + " foto's)" : ""}. Domein: ${x.domein || "-"}${window.WMVoorbeeld ? ". Voorbeeldpagina: /voorbeeld/" + window.WMVoorbeeld + "/" : ""}${window.WMWagen ? ". Bestelling: " + WMWagen.tekst() : ""}`, software: fadres(x), website: x.website || "", bestelling: window.WMWagen ? WMWagen.data() : null};
   m.style.color = ""; m.textContent = "Versturen…";
   try {
     const r = await fetch("https://meten.aitoolmatch.nl/aanvraag", {method: "POST", credentials: "omit", headers: {"Content-Type": "text/plain"}, body: JSON.stringify(data)});
     if (!r.ok) throw new Error(r.status);
     if (window.ktKlik) ktKlik("aanvraag-" + x.pakket.toLowerCase().replace(/[^a-z0-9]+/g, "-"), "aitoolmatch.nl/aanvraag-verstuurd", c.branche);
     // Bevestiging per mail direct laten versturen (de mail-worker leest de bestelling zelf uit de database)
-    fetch("https://post.aitoolmatch.nl/bestelling/bevestig", {method: "POST", credentials: "omit", headers: {"Content-Type": "text/plain"}, body: "{}", keepalive: true}).catch(() => {});
+    const bevestigd = fetch("https://post.aitoolmatch.nl/bestelling/bevestig", {method: "POST", credentials: "omit", headers: {"Content-Type": "text/plain"}, body: "{}", keepalive: true}).catch(() => {});
     // Weigervinkje: geen nieuws of aanbiedingen (mails over de bestelling zelf blijven komen)
     if (x.geennieuws) fetch("https://post.aitoolmatch.nl/nieuws/af", {method: "POST", credentials: "omit", headers: {"Content-Type": "text/plain"}, body: JSON.stringify({email: x.email}), keepalive: true}).catch(() => {});
     if (window.WMWagen && await WMWagen.naVersturen({naam: x.naam, email: x.email, bedrijf: c.naam || x.naam})) return;
@@ -365,6 +393,7 @@ f.addEventListener("submit", async e => {
     const dank = document.createElement("div"); dank.className = "wm-dank"; dank.setAttribute("role", "status");
     dank.innerHTML = `<b>Bedankt, je bestelling is binnen.</b><p>Je krijgt binnen een paar minuten een mail op <b>${esc(x.email)}</b> met je bestelling, de factuur en de knop om te betalen.</p><p>Geen mail gezien? Kijk ook in je spammap of mail ons op <a href="mailto:info@aitoolmatch.nl">info@aitoolmatch.nl</a>.</p>`;
     f.hidden = true; f.insertAdjacentElement("afterend", dank);
+    betaalKnop(dank, ref, bevestigd);
     if (document.body.classList.contains("bestelmodus")) { // op de bestelpagina: alleen nog de bedankt-melding, stap 2 afgevinkt
       const w = $("wm-wagen"); if (w) w.style.display = "none";
       document.querySelectorAll(".bm-stap li").forEach((li, i) => { li.classList.toggle("ok", i < 2); li.classList.toggle("on", i === 2); });

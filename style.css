@@ -524,3 +524,4 @@ body.bestelmodus #wm-form button[type=submit]{width:100%;font-size:17px;padding:
 .bw-gal{gap:10px}.bw-kaart img{height:200px}.bw-kaart figcaption{font-size:13px}
 .bw-demo{padding:18px}.bw-pills a{font-size:13.5px;padding:6px 12px}
 .bw-check{flex-direction:column;align-items:flex-start;max-width:340px}}
+.wm-dank .wm-betaal{display:block;text-align:center;background:#141614;color:#fff;text-decoration:none;border-radius:12px;padding:14px;font-weight:600;font-size:16.5px;margin:14px 0 0}.wm-dank .wm-betaal:hover{background:#000}.wm-dank .bm-ver{margin:10px 0 2px}.wm-dank-wacht{color:#55605a;font-size:14px}
