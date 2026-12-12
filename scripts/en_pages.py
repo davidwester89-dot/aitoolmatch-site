@@ -2,9 +2,9 @@
 """Engelse versie aitoolmatch.nl (/en/). Draai vanuit repo-root: python3 scripts/en_pages.py"""
 import json, os, re, html
 
-D = "2026-12-09"; DL = "9 December 2026"
+D = "2026-12-12"; DL = "12 December 2026"
 BASE = "https://aitoolmatch.nl"
-PAIRS = {"/en/": "/", "/en/ai-tool-pricing/": "/wat-kost-een-ai-tool/", "/en/website-builder/": "/website-maken/", "/en/try-ai-free/": "/gratis-ai-tool-proberen/", "/en/assistant/": "/assistent/"}
+PAIRS = {"/en/": "/", "/en/ai-tool-pricing/": "/wat-kost-een-ai-tool/", "/en/website-builder/": "/website-maken/", "/en/try-ai-free/": "/gratis-ai-tool-proberen/", "/en/assistant/": "/assistent/", "/en/ai-chatbot-for-business/": "/ai-chatbot-laten-maken/", "/en/automate-quotes-with-ai/": "/offertes-automatiseren-met-ai/", "/en/automate-customer-service-with-ai/": "/klantenservice-automatiseren-met-ai/"}
 ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%23fff'/%3E%3Crect x='10' y='10' width='3' height='3' fill='%23000'/%3E%3C/svg%3E"
 
 def author(path):
@@ -55,7 +55,7 @@ def header(path, home=False):
 """
 
 FOOT = """<footer>
-  <nav class="fnav" aria-label="Topics"><a href="/en/">AI tools for small businesses</a><a href="/en/ai-tool-pricing/">What does a custom AI tool cost</a><a href="/en/try-ai-free/">Try a free AI tool</a><a href="/en/website-builder/">Business website with AI</a><a href="/en/assistant/">AI assistant for your website</a><a href="/">Nederlands</a></nav>
+  <nav class="fnav" aria-label="Topics"><a href="/en/">AI tools for small businesses</a><a href="/en/ai-tool-pricing/">What does a custom AI tool cost</a><a href="/en/try-ai-free/">Try a free AI tool</a><a href="/en/website-builder/">Business website with AI</a><a href="/en/assistant/">AI assistant for your website</a><a href="/en/ai-chatbot-for-business/">AI chatbot for business</a><a href="/en/automate-quotes-with-ai/">Automate quotes with AI</a><a href="/en/automate-customer-service-with-ai/">Automate customer service</a><a href="/">Nederlands</a></nav>
   <nav><a href="/privacy.html">Privacy</a><a href="/en/ai-tool-pricing/">Pricing</a><a href="#cookies" data-consent-open>Cookie settings</a></nav>
   <p>© 2026 AI Tool Match, a trade name of Matchcheck · From the Netherlands · KvK 42213411</p>
 </footer>
@@ -260,7 +260,7 @@ def article(path, crumb, title, desc, h1, answer, body, faq, ldtype, extra_ld=No
     <p>A working demo with your own example within 48 hours. Free and without obligation.</p>
     <div class="pcta"><a class="btn" href="/en/#request">Request a free custom demo</a><a class="btn ghost" href="/en/ai-tool-pricing/">See pricing</a></div>
   </div>
-  <nav class="meer" aria-label="More topics"><h2>Read more</h2><ul><li><a href="/en/">AI tools by industry</a></li><li><a href="/en/ai-tool-pricing/">Pricing</a></li><li><a href="/en/try-ai-free/">Free AI demo</a></li><li><a href="/en/website-builder/">Website with AI</a></li><li><a href="/en/assistant/">AI assistant for your website</a></li></ul></nav>
+  <nav class="meer" aria-label="More topics"><h2>Read more</h2><ul><li><a href="/en/">AI tools by industry</a></li><li><a href="/en/ai-tool-pricing/">Pricing</a></li><li><a href="/en/try-ai-free/">Free AI demo</a></li><li><a href="/en/website-builder/">Website with AI</a></li><li><a href="/en/assistant/">AI assistant for your website</a></li><li><a href="/en/ai-chatbot-for-business/">AI chatbot</a></li><li><a href="/en/automate-quotes-with-ai/">Quotes with AI</a></li><li><a href="/en/automate-customer-service-with-ai/">Customer service with AI</a></li></ul></nav>
 </article>
 </main>
 """
@@ -480,3 +480,67 @@ def assistant():
     write(path, s)
 
 home(); pricing(); demo(); website(); assistant()
+
+# ---------------- SEO-dienstpagina's EN (12-12) ----------------
+def svc(path, crumb, title, desc, h1, answer, body, faq, service_type, offers):
+    ld = {"@type": "Service", "serviceType": service_type, "provider": {"@type": "Organization", "name": "AI Tool Match", "url": BASE + "/en/"}, "areaServed": "Worldwide",
+          "offers": [{"@type": "Offer", "name": n, "price": p, "priceCurrency": "USD"} for n, p in offers]}
+    article(path, crumb, title, desc, h1, answer, body, faq, "article", extra_ld=ld,
+            top_cta='<div class="pcta"><a class="btn" href="/en/#request">Request a free demo</a><a class="btn ghost" href="/en/try-ai-free/">Try the free AI tool</a></div>')
+
+STEPS_EN = """<h2>From free demo to live in four steps</h2><ol class="stappen"><li><strong>Free demo.</strong> Send a few examples of your own work. Within 48 hours you see the tool working on your situation.</li><li><strong>Fixed price.</strong> Happy with the demo? You get a fixed price and pay 50% up front and 50% on delivery.</li><li><strong>Live.</strong> Start is live within 5 working days, Pro within 10. The AI account is in your name.</li><li><strong>Fine-tuning.</strong> Two rounds of changes are included. After that the monthly fee keeps the tool up to date.</li></ol>"""
+
+def chatbot():
+    faq = [("How much does an AI chatbot for a small business cost?", "Ready-made: the <a href=\"/en/assistant/\">AI assistant</a> from $49 per month, set up in a minute from your website. Custom: Pro at $1,895 one-off plus $139 per month, with integrations and your own workflow. Prices exclude tax."),
+           ("Where does the chatbot get its answers?", "Only from your own content: your website, price list, terms and FAQs. If the answer isn't there, it says so and refers the visitor to you or your team."),
+           ("Will the chatbot make up prices?", "No. It only quotes prices that are in your own information. If a price is missing, it offers to have someone get back to the visitor."),
+           ("Does it work on any website?", "Yes. You add one line of code, or we do it for you. It works with WordPress, Shopify, Wix, Squarespace, Webflow and custom sites."),
+           ("Can it answer in my customers' language?", "Yes. The chatbot replies in the language the visitor writes in, using the same information you provided."),
+           ("Do visitors know they are talking to AI?", "Yes. That is required in many countries and simply fairer. The chatbot introduces itself as a digital assistant and always offers a way to reach a person.")]
+    body = """  <h2>What is the difference with a standard chatbot?</h2><p>Old-style chatbots follow a fixed script with buttons. As soon as a visitor asks something slightly different, they get stuck. An AI chatbot understands the question in plain language and answers with your own information, the way a well-informed colleague would.</p>
+  <h2>Ready-made assistant or custom chatbot?</h2><div class="tabel"><table><thead><tr><th></th><th>AI assistant</th><th>Custom chatbot (Pro)</th></tr></thead><tbody><tr><td>Set-up</td><td>Enter your web address, live in minutes</td><td>Built with you in 10 working days</td></tr><tr><td>Knowledge</td><td>Your website, refreshed automatically</td><td>Website, documents, price lists and internal knowledge</td></tr><tr><td>Integrations</td><td>Leads by email</td><td>Booking system, CRM, order status and more</td></tr><tr><td>Price</td><td>From $49 per month</td><td>$1,895 one-off + $139 per month</td></tr></tbody></table></div><p>Most businesses start with the <a href="/en/assistant/">AI assistant</a>. Need integrations or several tasks? Then a custom chatbot fits better.</p>
+  <h2>Who is an AI chatbot right for?</h2><ul><li><strong>Webshops</strong> with many questions about delivery, returns and sizes.</li><li><strong>Appointment businesses</strong> such as salons, clinics and garages that answer the same price and availability questions every day.</li><li><strong>Service businesses</strong> such as cleaners, contractors and agencies that want warm leads, also at night.</li><li><strong>Hospitality</strong> with questions about opening hours, groups and dietary needs.</li></ul>
+  <h2>How much time does it save?</h2><p>Say you get 40 questions a week through your site, email and chat, and half of them are the same questions about price, delivery or how you work. If the chatbot handles those, you save around 3 hours a week. And visitors get an answer in the evening and at weekends too.</p>
+""" + STEPS_EN
+    svc("/en/ai-chatbot-for-business/", "AI chatbot", "AI chatbot for your business: cost and how it works | AI Tool Match",
+        "Get an AI chatbot for your business website that answers with your own information. Ready-made from $49 per month or custom from $1,895. Free demo.",
+        "An AI chatbot for your business",
+        "An AI chatbot answers your visitors' questions with your own information, day and night, and passes leads on to you. With AI Tool Match you choose a ready-made assistant from $49 per month or a custom chatbot with integrations for $1,895 one-off plus $139 per month.",
+        body, faq, "AI chatbot development", [("AI assistant Basic", "49"), ("Custom chatbot Pro", "1895")])
+
+def quotes():
+    faq = [("Will the AI make up prices?", "No. The tool calculates only with your own price list, hourly rate and materials. If a price is missing, it writes [fill in price] so you see at once what's left."),
+           ("Do I need new quoting software?", "No. The tool writes the quote as a PDF in your house style or prepares it in the software you already use, for example QuickBooks, Xero or your CRM, if it has an integration."),
+           ("Can I still edit the quote?", "Yes. The tool makes a draft. You read it, change what you want and send it yourself."),
+           ("Can I dictate a quote on my phone?", "Yes. Speak or type a few lines after a site visit. The tool turns it into a neat quote with line items, terms and your prices."),
+           ("What does a quote tool cost?", "Start: $895 one-off plus $45 per month. Integration with your accounting or CRM: Pro, $1,895 plus $139 per month. Prices exclude tax."),
+           ("How fast is it live?", "A Start tool is live within 5 working days after you approve the demo.")]
+    body = """  <h2>How does writing quotes with AI work?</h2><ol class="stappen"><li><strong>Your notes in.</strong> Type or dictate the job: customer, work, hours, materials.</li><li><strong>Draft quote out.</strong> Within seconds you get a quote with line items, your prices, terms and a friendly closing.</li><li><strong>Check and send.</strong> You read it, adjust if needed and send it from your own email or software.</li></ol>
+  <h2>Who is it for?</h2><p>Any business that writes the same kind of quote over and over: installers, contractors, cleaning companies, landscapers, painters, movers, event caterers and agencies. The more quotes you write, the faster it pays off.</p>
+  <h2>How much time does it save?</h2><p>Say you write 8 quotes a week and each one takes 45 minutes. With the tool you check a draft in about 10 minutes. That saves almost 5 hours a week, over 200 hours a year. And because you reply faster, you win more jobs.</p>
+  <div class="tabel"><table><thead><tr><th>Industry</th><th>Example</th></tr></thead><tbody><tr><td>HVAC and plumbing</td><td>Heat pump or boiler replacement from site visit notes</td></tr><tr><td>Construction</td><td>Renovation quote or change order with materials and labour</td></tr><tr><td>Cleaning</td><td>Office cleaning per square foot and frequency</td></tr><tr><td>Events</td><td>Catering quote with menu and price per person</td></tr><tr><td>Agencies</td><td>Project proposal with phases and fixed fee</td></tr></tbody></table></div>
+""" + STEPS_EN
+    svc("/en/automate-quotes-with-ai/", "Quotes", "Automate quotes with AI: notes to quote in minutes | AI Tool Match",
+        "Turn job notes into a professional quote with your own prices in minutes. Custom AI quote tool from $895 one-off. Try it free, no account needed.",
+        "Automate your quotes with AI",
+        "With an AI quote tool you turn loose notes into a professional quote with your own prices, terms and house style in a few minutes. You check and send it yourself. A custom quote tool from AI Tool Match costs $895 one-off plus $45 per month.",
+        body, faq, "AI quote automation", [("Start", "895"), ("Pro", "1895")])
+
+def support():
+    faq = [("Does it work with Gmail and Outlook?", "Yes. The tool prepares draft replies in your own inbox. You or your team read them and press send."),
+           ("Can it look up order status?", "Yes, with Pro we connect the tool to your shop or system, for example Shopify or WooCommerce, so the right status and tracking link go into the draft."),
+           ("What happens to my customers' data?", "The AI account is in your name and you get a data processing agreement. The tool only receives what it needs to write the reply."),
+           ("Won't the replies sound robotic?", "No. We train the tool on your own replies, so it writes in your tone. You can always adjust a draft before sending."),
+           ("What if a customer is angry?", "The tool writes a calm, personal draft and flags the message, so you read it yourself before anything goes out."),
+           ("What does it cost?", "Draft replies for one inbox: Start, $895 one-off plus $45 per month. A chatbot or integration: Pro, $1,895 plus $139 per month. Only a chatbot on your site? The <a href=\"/en/assistant/\">AI assistant</a> starts at $49 per month.")]
+    body = """  <h2>Which questions can AI answer?</h2><ul><li><strong>Where is my order?</strong> With the status and tracking link from your system.</li><li><strong>Returns and exchanges.</strong> According to your own return policy.</li><li><strong>Prices, availability and opening hours.</strong> From your own information.</li><li><strong>Booking and rescheduling.</strong> With a link to your booking page.</li><li><strong>Complaints.</strong> A careful draft that you always check yourself.</li></ul>
+  <h2>Draft replies or a chatbot?</h2><p>Draft replies help your team answer email faster without losing control: every reply is checked by a person. A chatbot answers visitors on your website directly, day and night. Many businesses start with one and add the other later.</p>
+  <h2>How much time does it save?</h2><p>Say you get 50 customer emails a week and each reply takes 6 minutes. With a draft ready, you spend about 2 minutes reading and sending. That saves over 3 hours a week, around 170 hours a year.</p>
+""" + STEPS_EN
+    svc("/en/automate-customer-service-with-ai/", "Customer service", "Automate customer service with AI | AI Tool Match",
+        "Answer customer emails faster with AI drafts in your own tone, or add a chatbot to your site. Custom from $895, ready-made assistant from $49 per month.",
+        "Automate customer service with AI",
+        "AI writes draft replies to customer emails in your own tone, with the right order status and your own policies. You check and send. A custom customer service tool from AI Tool Match costs $895 one-off plus $45 per month; a chatbot on your site starts at $49 per month.",
+        body, faq, "AI customer service automation", [("Start", "895"), ("Pro", "1895"), ("AI assistant Basic", "49")])
+
+chatbot(); quotes(); support()

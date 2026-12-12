@@ -10,8 +10,11 @@ Kernfeiten:
 - AI-gebruik loopt via een account op naam van de klant, meestal €1 tot €30 per maand. Verwerkersovereenkomst inbegrepen.
 - De tools maken concepten die een mens controleert. Geen tools voor sollicitanten- of kredietbeoordeling of medisch, juridisch of financieel advies.
 - Website met AI: Pro €179 per jaar of €19 per maand; volledig verzorgd €695 eenmalig.
+- AI-assistent voor je website (kant-en-klaar, webadres invullen, binnen minuten klaar): Basis €49, Plus €89, Pro €129 per maand, of €490 / €890 / €1.290 per jaar (jaar: eerste maand gratis). Antwoordt alleen met informatie van je eigen site en verzint geen prijzen.
+- Engelse versie (/en/): zelfde aanbod wereldwijd in US-dollars, bijvoorbeeld Start $895 + $45 per maand, AI-assistent vanaf $49 per maand.
 
 ## Diensten
+- [AI-assistent voor je website](https://aitoolmatch.nl/assistent/): kant-en-klare AI-chatbot vanaf €49 per maand
 - [AI-chatbot laten maken](https://aitoolmatch.nl/ai-chatbot-laten-maken/): chatbot die antwoordt met de eigen teksten van het bedrijf
 - [AI-agent laten maken](https://aitoolmatch.nl/ai-agent-laten-maken/): agent die terugkerende taken in stappen voorbereidt
 - [Offertes automatiseren met AI](https://aitoolmatch.nl/offertes-automatiseren-met-ai/): van notities naar een offerte met eigen prijzen
@@ -40,10 +43,14 @@ Kernfeiten:
 - [Demo met je eigen website](https://aitoolmatch.nl/demo/)
 
 ## English
-- [AI Tool Match in English](https://aitoolmatch.nl/en/): custom AI tools for small businesses
+- [AI Tool Match in English](https://aitoolmatch.nl/en/): custom AI tools for small businesses worldwide, prices in USD
 - [What does a custom AI tool cost](https://aitoolmatch.nl/en/ai-tool-pricing/)
 - [Try a free AI tool](https://aitoolmatch.nl/en/try-ai-free/)
 - [Business website built with AI](https://aitoolmatch.nl/en/website-builder/)
+- [AI assistant for your website](https://aitoolmatch.nl/en/assistant/): ready-made, from $49 per month
+- [AI chatbot for your business](https://aitoolmatch.nl/en/ai-chatbot-for-business/)
+- [Automate quotes with AI](https://aitoolmatch.nl/en/automate-quotes-with-ai/)
+- [Automate customer service with AI](https://aitoolmatch.nl/en/automate-customer-service-with-ai/)
 
 ## Bedrijf
 - [Over ons](https://aitoolmatch.nl/over-ons/)
