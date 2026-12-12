@@ -8,7 +8,7 @@ const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const EIGEN = { "https://aitoolmatch.nl": 1, "https://www.aitoolmatch.nl": 1 };
 const UA = "Mozilla/5.0 (compatible; AIToolMatch-assistent/1.0; +https://aitoolmatch.nl/assistent/)";
 const PRIVE = /^(localhost|127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|0\.|\[?::1\]?|.*\.local$|.*\.internal$)/i;
-const MAX_PAGINAS = 50, PER_RONDE = 5, MAX_STUKKEN = 700, STUK = 900;
+const MAX_PAGINAS = 50, PER_RONDE = 6, MAX_STUKKEN = 700, STUK = 900;
 const PAKKET = { proef: 50, basis: 300, plus: 1000, pro: 3000 };
 
 // ---------- kleine hulpjes ----------
@@ -130,7 +130,8 @@ function rang(u, tekst) {
   const diep = pad.split("/").filter(Boolean).length;
   return Math.max(1, r - Math.max(0, diep - 1));
 }
-const normUrl = u => { try { const x = new URL(u); x.hash = ""; x.hostname = x.hostname.toLowerCase(); for (const k of [...x.searchParams.keys()]) if (/^(utm_|fbclid|gclid|ref$)/i.test(k)) x.searchParams.delete(k); let s = x.toString(); if (x.pathname !== "/" && s.endsWith("/")) s = s.slice(0, -1); return s; } catch (e) { return ""; } };
+const sleutelUrl = u => String(u).replace(/\/(?=$|\?)/, "");
+const normUrl = u => { try { const x = new URL(u); x.hash = ""; x.hostname = x.hostname.toLowerCase(); for (const k of [...x.searchParams.keys()]) if (/^(utm_|fbclid|gclid|ref$)/i.test(k)) x.searchParams.delete(k); return x.toString(); } catch (e) { return ""; } };
 
 // Huisstijl: hoofdkleur en logo, zo eenvoudig en veilig mogelijk.
 function hsl(h) { const r = parseInt(h.slice(1, 3), 16) / 255, g = parseInt(h.slice(3, 5), 16) / 255, b = parseInt(h.slice(5, 7), 16) / 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn; return { s: d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1)), l }; }
@@ -300,8 +301,10 @@ async function leesRonde(env, bot) {
   const rij = ruimte > 0 && nStuk < MAX_STUKKEN ? ((await db.prepare("SELECT url FROM pagina WHERE bot = ?1 AND status = 'wacht' ORDER BY rang DESC, rowid LIMIT ?2").bind(bot.id, ruimte).all()).results || []) : [];
   if (!rij.length) { await db.prepare("DELETE FROM pagina WHERE bot = ?1 AND status = 'wacht'").bind(bot.id).run(); return { klaar: true, paginas: al, stukken: nStuk }; }
   const gezien = new Set(JSON.parse(bot.gezien || "[]"));
-  const gehaald = await Promise.all(rij.map(r => haal(r.url, 8000, 900000)));
-  const stmts = [], nieuwStuk = [], bekend = new Set(((await db.prepare("SELECT url FROM pagina WHERE bot = ?1").bind(bot.id).all()).results || []).map(r => r.url));
+  // Max. 3 tegelijk: kleine sites (vaak WordPress op gedeelde hosting) worden anders traag of blokkeren
+  const gehaald = [];
+  for (let i = 0; i < rij.length; i += 3) gehaald.push(...await Promise.all(rij.slice(i, i + 3).map(r => haal(r.url, 15000, 900000))));
+  const stmts = [], nieuwStuk = [], bekend = new Set(((await db.prepare("SELECT url FROM pagina WHERE bot = ?1").bind(bot.id).all()).results || []).map(r => sleutelUrl(r.url)));
   let goed = 0;
   for (let i = 0; i < rij.length; i++) {
     const p = gehaald[i], u = rij[i].url;
@@ -310,7 +313,7 @@ async function leesRonde(env, bot) {
     stmts.push(db.prepare("UPDATE pagina SET status = ?3, titel = ?4, hash = ?5, tekens = ?6, tijd = ?7 WHERE bot = ?1 AND url = ?2").bind(bot.id, u, v.stukken.length ? "ok" : "leeg", v.info.titel, v.hash, v.tekens, nu()));
     if (v.stukken.length) goed++;
     for (const s of v.stukken) nieuwStuk.push({ url: p.url, titel: v.info.titel, tekst: s });
-    for (const l of v.info.links) { const n = normUrl(l.url); if (!n || bekend.has(n) || SLA_OVER.test(n) || bekend.size > 400) continue; bekend.add(n); stmts.push(db.prepare("INSERT OR IGNORE INTO pagina (bot, url, status, rang) VALUES (?1, ?2, 'wacht', ?3)").bind(bot.id, n, rang(n, l.tekst))); }
+    for (const l of v.info.links) { const n = normUrl(l.url); if (!n || bekend.has(sleutelUrl(n)) || SLA_OVER.test(n) || bekend.size > 400) continue; bekend.add(sleutelUrl(n)); stmts.push(db.prepare("INSERT OR IGNORE INTO pagina (bot, url, status, rang) VALUES (?1, ?2, 'wacht', ?3)").bind(bot.id, n, rang(n, l.tekst))); }
   }
   if (nieuwStuk.length) { const vec = await embed(env, nieuwStuk.map(s => (s.titel ? s.titel + "\n" : "") + s.tekst)); nieuwStuk.forEach((s, i) => stmts.push(db.prepare("INSERT INTO stuk (bot, url, titel, tekst, vec) VALUES (?1, ?2, ?3, ?4, ?5)").bind(bot.id, s.url, s.titel, s.tekst, vec[i].buffer))); }
   stmts.push(db.prepare("UPDATE bot SET gezien = ?2 WHERE id = ?1").bind(bot.id, JSON.stringify([...gezien].slice(0, 6000))));
@@ -369,8 +372,8 @@ async function maakBot(env, b, ipHash) {
     db.prepare("INSERT INTO bot (id, sleutel, url, host, naam, taal, kleur, logo, tel, mail, email, status, pakket, limiet, aangemaakt, inlijst, gezien, bron, test, iph) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, 'leest', 'proef', ?12, ?13, ?14, ?15, ?16, ?17, ?18)").bind(id, sleutel, home.url, host, naam, taal, kleur, logo, tel, mail, schoon(b.email, 120).toLowerCase(), PAKKET.proef, nu(), inlijst ? 1 : 0, JSON.stringify([...gezien]), schoon(b.bron, 60), b.test ? 1 : 0, ipHash),
     db.prepare("INSERT INTO pagina (bot, url, status, rang, titel, hash, tekens, tijd) VALUES (?1, ?2, ?3, 10, ?4, ?5, ?6, ?7)").bind(id, normUrl(home.url), v.stukken.length ? "ok" : "leeg", v.info.titel, v.hash, v.tekens, nu()),
   ];
-  const bekend = new Set([normUrl(home.url)]);
-  const voegToe = (u, tekst, extra) => { const n = normUrl(u); if (!n || bekend.has(n) || SLA_OVER.test(n) || bekend.size > 300) return; try { if (kaal(new URL(n).hostname) !== host) return; } catch (e) { return; } bekend.add(n); stmts.push(db.prepare("INSERT OR IGNORE INTO pagina (bot, url, status, rang) VALUES (?1, ?2, 'wacht', ?3)").bind(id, n, rang(n, tekst) + (extra || 0))); };
+  const bekend = new Set([sleutelUrl(normUrl(home.url))]);
+  const voegToe = (u, tekst, extra) => { const n = normUrl(u); if (!n || bekend.has(sleutelUrl(n)) || SLA_OVER.test(n) || bekend.size > 300) return; try { if (kaal(new URL(n).hostname) !== host) return; } catch (e) { return; } bekend.add(sleutelUrl(n)); stmts.push(db.prepare("INSERT OR IGNORE INTO pagina (bot, url, status, rang) VALUES (?1, ?2, 'wacht', ?3)").bind(id, n, rang(n, tekst) + (extra || 0))); };
   for (const l of info.links) voegToe(l.url, l.tekst, 1);
   if (sm && sm.status === 200 && /<urlset|<sitemapindex/i.test(sm.tekst)) for (const m of [...sm.tekst.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/gi)].slice(0, 250)) if (!/\.xml(\?|$)/i.test(m[1])) voegToe(decode(m[1]), "", 0);
   if (v.stukken.length) { const vec = await embed(env, v.stukken.map(s => v.info.titel + "\n" + s)); v.stukken.forEach((s, i) => stmts.push(db.prepare("INSERT INTO stuk (bot, url, titel, tekst, vec) VALUES (?1, ?2, ?3, ?4, ?5)").bind(id, home.url, v.info.titel, s, vec[i].buffer))); }
