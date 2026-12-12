@@ -272,3 +272,6 @@ if (form) form.addEventListener("submit", async e => {
 document.addEventListener("click", e => { const a = e.target.closest("a[href^='mailto:']"); if (a) ktKlik("mail", "mailto", ""); });
 // Funnelmeting per sessie (10-12): /meet.js
 (function () { if (window.__ktm || document.querySelector("script[src*='meet.js']")) return; var s = document.createElement("script"); s.src = "/meet.js?v=1"; s.defer = true; document.head.appendChild(s); })();
+
+// 12-12 (Dave): chat-popup "Dave" ook op de gewone pagina's (zonder belafspraak); chat.js bepaalt zelf op welke pagina's niet. ?u= wisselt elk uur.
+try { if (!document.querySelector("script[src^='/voorbeeld/chat.js']")) { const sc = document.createElement("script"); sc.src = "/voorbeeld/chat.js?u=" + Math.floor(Date.now() / 36e5); sc.defer = true; document.body.appendChild(sc); } } catch (e) {}
