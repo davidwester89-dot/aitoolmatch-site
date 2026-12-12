@@ -3,17 +3,17 @@
   const API = "https://tool.aitoolmatch.nl/";
   const EN = document.documentElement.lang === "en";
   const VB_EN = {
-    installateur: ["offerte", "Jansen family, Arnhem. Install hybrid heat pump 5 kW, 1 day with 2 fitters. Replace thermostat. Heat pump € 3,480, thermostat € 210, hourly rate € 60."],
-    aannemer: ["offerte", "Mr de Boer, Breda. Rear extension 3x4 m, foundation, frames with sliding door, flat roof with bitumen. Lead time 4 weeks. Sliding door € 4,200."],
-    schoonmaak: ["offerte", "Office Bakker Advies, 320 m², cleaning twice a week: desks, 2 toilets and pantry. 20 hours a month at € 34 excl. VAT. Windows once a month € 85."],
-    webshop: ["mail", "Hi, I ordered a sofa last week (order 10482) but haven't heard anything about delivery. Could you let me know when it arrives? Thanks, Sanne"],
-    horeca: ["mail", "Good afternoon, we'd like to come for dinner with 24 colleagues on Friday 19 December for our Christmas drinks, around 18:30. Do you have a group menu, and is there a vegetarian option? Kind regards, Linda"],
-    garage: ["tekst", "Volkswagen Golf 1.5 TSI Life, 2021, 48,000 km, petrol, automatic, adaptive cruise control, Apple CarPlay, parking sensors front and rear, dealer maintained, first owner."],
-    makelaar: ["tekst", "Terraced house 1985, 112 m², energy label A, 3 bedrooms, solar panels, south-facing garden, new kitchen 2023, quiet street in Houten."],
-    administratie: ["mail", "Hi, I haven't sent in my receipts for the third quarter yet. Until when can I still do that for the VAT return, and do you need the bank statements too? Regards, Mark"],
-    transport: ["offerte", "Peters Building Materials, Zwolle. 6 pallets weekly from Zwolle to Utrecht, loading Tuesday at 07:00, delivery before 12:00. Truck with trailer, trip approx. 2 hours, loading and unloading 1 hour. Rate € 95 per hour."],
-    uitzend: ["tekst", "Vacancy order picker, distribution centre Tilburg, 3 shifts, 38 hours, € 15.20 per hour plus shift allowance, start immediately, prospect of a permanent contract, forklift certificate is a plus."],
-    juridisch: ["mail", "Good afternoon, we would like to update our will now that we have a second child. Roughly what does that cost, which documents should we bring and how soon can we come in? Kind regards, Eva and Mark"]
+    installateur: ["offerte", "Miller family, Denver. Install a 3-ton heat pump, 1 day with 2 techs. Replace thermostat. Heat pump $6,450, thermostat $240, hourly rate $80."],
+    aannemer: ["offerte", "Mr Davis, Phoenix. Rear extension 10x13 ft, foundation, sliding patio door, flat roof. Lead time 4 weeks. Sliding door $4,800."],
+    schoonmaak: ["offerte", "Office Baker Consulting, 3,400 sq ft, cleaning twice a week: desks, 2 restrooms and kitchen. 20 hours a month at $38 excl. tax. Windows once a month $110."],
+    webshop: ["mail", "Hi, I ordered a sofa last week (order 10482) but haven't heard anything about delivery. Could you let me know when it arrives? Thanks, Sarah"],
+    horeca: ["mail", "Good afternoon, we'd like to come for dinner with 24 colleagues on Friday 18 December for our holiday party, around 6:30 pm. Do you have a group menu, and is there a vegetarian option? Kind regards, Linda"],
+    garage: ["tekst", "Toyota RAV4 Hybrid XLE, 2021, 30,000 miles, automatic, adaptive cruise control, Apple CarPlay, front and rear parking sensors, dealer maintained, one owner."],
+    makelaar: ["tekst", "Townhouse 1985, 1,200 sq ft, 3 bedrooms, 2 bathrooms, solar panels, south-facing yard, new kitchen 2023, quiet street in Portland."],
+    administratie: ["mail", "Hi, I haven't sent in my receipts for the third quarter yet. Until when can I still do that for the quarterly tax filing, and do you need the bank statements too? Regards, Mark"],
+    transport: ["offerte", "Peterson Building Supply, Dallas. 6 pallets weekly from Dallas to Fort Worth, loading Tuesday at 7 am, delivery before noon. Box truck, trip approx. 1 hour, loading and unloading 1 hour. Rate $95 per hour."],
+    uitzend: ["tekst", "Vacancy warehouse associate, distribution center Columbus, 3 shifts, 40 hours, $19.50 per hour plus shift differential, start immediately, path to a permanent role, forklift certification is a plus."],
+    juridisch: ["mail", "Good afternoon, we would like to update our will now that we have a second child. Roughly what does that cost, which documents should we bring and how soon can we come in? Kind regards, Emma and Mark"]
   };
   const VB_NL = {
     installateur: ["offerte", "Fam. Jansen, Arnhem. Hybride warmtepomp 5 kW plaatsen, 1 dag met 2 man. Thermostaat vervangen. Warmtepomp € 3.480, thermostaat € 210, uurtarief € 60."],
