@@ -42,14 +42,17 @@
     var bf = $("#as-bestel"); if (bf) bf.hidden = false;
     vb.scrollIntoView({ behavior: "smooth", block: "start" });
   }
-  function lees(r, ronde) {
+  // Eerste ronde: daarna staat de preview er al. De rest leest door terwijl de bezoeker vragen stelt.
+  function lees(r, ronde, eersteKlaar) {
     return post("/lees", { id: r.id, sleutel: r.sleutel }).then(function (x) {
       if (!x || !x.ok) throw new Error("lees");
       var n = x.paginas || 1, tot = Math.max(n + (x.wacht || 0), n);
       balk.style.width = Math.min(96, Math.round(n / Math.min(tot, 50) * 100)) + "%";
       vtekst.textContent = T.pag(n);
-      if (x.klaar || ronde > 14) return x;
-      return lees(r, ronde + 1);
+      var vs = $("#as-vstand"); if (vs) vs.textContent = x.klaar ? T.pag(n) : T.pag(n) + " · " + (EN ? "still reading…" : "nog bezig…");
+      if (ronde === 0 && eersteKlaar) eersteKlaar();
+      if (x.klaar || ronde > 14) { if (vs) vs.textContent = T.pag(n); return x; }
+      return lees(r, ronde + 1, null);
     });
   }
   form.addEventListener("submit", function (e) {
@@ -64,12 +67,12 @@
       if (!r || !r.ok) { var f = r && r.fout; zet(f === "limiet" || f === "druk" ? T.limiet : f === "url" ? T.url : f === "bereik" ? T.bereik : T.fout, true); voort.hidden = true; knop.disabled = false; stap("mislukt", f || "fout"); return; }
       huidig = { id: r.id, sleutel: r.sleutel, host: r.host, naam: r.naam, url: r.url, inlijst: r.inlijst };
       try { ls.setItem(LK, JSON.stringify(huidig)); } catch (e) {}
-      return lees(r, 0).then(function () {
+      return lees(r, 0, function () {
         balk.style.width = "100%"; vtekst.textContent = T.klaar; knop.disabled = false;
         stap("klaar", r.host);
         if (window.gtag) try { gtag("event", "assistent_klaar", { taal: EN ? "en" : "nl" }); } catch (e) {}
         toon(huidig);
-      });
+      }).then(function () { return post("/klaar", { id: r.id, sleutel: r.sleutel }); }).catch(function () {});
     }).catch(function () { zet(T.fout, true); voort.hidden = true; knop.disabled = false; stap("mislukt", "netwerk"); });
   });
   // Eerder gemaakt in deze browser: meteen weer tonen
@@ -78,7 +81,7 @@
   // Bestellen
   var bf = $("#as-bestel-form"), bmsg = $("#as-bmsg");
   if (bf) {
-    var prijs = { basis: [19, 190], plus: [39, 390], pro: [79, 790] };
+    var prijs = { basis: [49, 490], plus: [89, 890], pro: [129, 1290] };
     var som = function () {
       var p = (bf.querySelector("input[name=pakket]:checked") || {}).value || "plus", per = (bf.querySelector("input[name=periode]:checked") || {}).value || "jaar";
       var x = prijs[p], el = $("#as-som");

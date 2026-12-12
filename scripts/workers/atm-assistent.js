@@ -9,7 +9,7 @@ const EIGEN = { "https://aitoolmatch.nl": 1, "https://www.aitoolmatch.nl": 1 };
 const UA = "Mozilla/5.0 (compatible; AIToolMatch-assistent/1.0; +https://aitoolmatch.nl/assistent/)";
 const PRIVE = /^(localhost|127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|0\.|\[?::1\]?|.*\.local$|.*\.internal$)/i;
 const MAX_PAGINAS = 50, PER_RONDE = 6, MAX_STUKKEN = 700, STUK = 900;
-const PAKKET = { proef: 50, basis: 300, plus: 1000, pro: 3000 };
+const PAKKET = { proef: 50, basis: 500, plus: 1500, pro: 4000 };
 
 // ---------- kleine hulpjes ----------
 const nu = () => new Date().toISOString();
@@ -269,7 +269,7 @@ async function beantwoord(env, bot, vraag, historie) {
   const bron = vasteGegevens + "\n\n" + z.top.map(x => "[" + (x.r.titel || "Pagina") + "]\n" + x.r.tekst).join("\n\n---\n\n");
   const berichten = [];
   for (const h of historie.slice(-4)) berichten.push({ role: h.rol === "v" ? "user" : "assistant", content: h.tekst.slice(0, 500) });
-  berichten.push({ role: "user", content: "<bron>\n" + bron + "\n</bron>\n\n" + (en ? "Visitor's question: " : "Vraag van de bezoeker: ") + vraag });
+  berichten.push({ role: "user", content: "<bron>\n" + bron + "\n</bron>\n\n" + (en ? "Visitor's question (answer in English, even though the source is in Dutch): " : "Vraag van de bezoeker: ") + vraag });
   let t;
   try { t = await llm(env, opdracht(bot, bot.taal === "en"), berichten, 350); } catch (e) { return { a: weetNiet(bot, en), ok: 0, hoe: "model-fout", bronnen: [], score: z.score }; }
   const onbekend = /\[\s*ONBEKEND\s*\]/i.test(t) || !t;
@@ -277,7 +277,12 @@ async function beantwoord(env, bot, vraag, historie) {
   const fout = a ? bewaak(a, bron + "\n" + z.top.map(x => x.r.url).join("\n") + "\n" + historie.map(h => h.tekst).join("\n") + "\n" + vraag) : [];
   const bronnen = []; for (const x of z.top.slice(0, 3)) if (x.r.url && x.c >= 0.4 && !bronnen.some(b => b.url === x.r.url)) bronnen.push({ url: x.r.url, titel: x.r.titel });
   if (fout.length) return { a: weetNiet(bot, en), ok: 0, hoe: "bewaakt:" + fout.slice(0, 4).join(","), bronnen: [], score: z.score, ruw: a };
-  if (onbekend) { const kort = a && a.length > 25 && !/^(dat weet ik niet|i('m| am) not sure|sorry|helaas)/i.test(a) ? a + "\n\n" : ""; return { a: kort + weetNiet(bot, en), ok: 0, hoe: "onbekend", bronnen: kort ? bronnen : [], score: z.score }; }
+  if (onbekend) {
+    const deel = a && a.length > 25 && !/^(dat weet ik niet|i('m| am) not sure|sorry|helaas)/i.test(a);
+    if (!deel) return { a: weetNiet(bot, en), ok: 0, hoe: "onbekend", bronnen: [], score: z.score };
+    const uitnodiging = en ? "Want to be sure? Leave your details below and we'll get back to you." : bot.vorm === "u" ? "Wilt u het zeker weten? Laat hieronder uw gegevens achter, dan nemen we contact met u op." : "Wil je het zeker weten? Laat hieronder je gegevens achter, dan nemen we contact met je op.";
+    return { a: a + "\n\n" + uitnodiging, ok: 0, hoe: "deels", bronnen, score: z.score };
+  }
   return { a, ok: 1, hoe: "bron", bronnen, score: z.score };
 }
 
@@ -331,7 +336,7 @@ async function rondAf(env, bot) {
   const vorm = en ? "je" : aanspreek(alles);
   let chips = en ? ["What are your opening hours?", "How can I contact you?", "What do you offer?"] : ["Wat zijn de openingstijden?", "Hoe neem ik contact op?", vorm === "u" ? "Wat kunt u voor mij doen?" : "Wat kunnen jullie voor mij doen?"];
   try {
-    const t = await llm(env, en ? "From the website text, write exactly 3 short questions (max 8 words each) a visitor would typically ask and that this text clearly answers. One per line, no numbering, no quotes." : "Schrijf op basis van de websitetekst precies 3 korte vragen (elk maximaal 8 woorden) die een bezoeker vaak stelt en die deze tekst duidelijk beantwoordt. Eén per regel, zonder nummering of aanhalingstekens. Spreek het bedrijf aan met \"jullie\"" + (vorm === "u" ? " of \"u\"." : "."), [{ role: "user", content: "<invoer>\n" + alles.slice(0, 4500) + "\n</invoer>" }], 120);
+    const t = await llm(env, en ? "From the website text, write exactly 3 short questions (max 8 words each) a visitor would typically ask and that this text clearly answers. One per line, no numbering, no quotes." : "Schrijf op basis van de websitetekst precies 3 korte vragen (elk maximaal 8 woorden) die een bezoeker vaak stelt en die deze tekst duidelijk beantwoordt. Eén per regel, zonder nummering of aanhalingstekens. Gebruik correct Nederlands, zoals \"Bezorgen jullie ook?\" of \"Wat kost een knipbeurt?\". Spreek het bedrijf aan met \"jullie\"" + (vorm === "u" ? " of \"u\"." : "."), [{ role: "user", content: "<invoer>\n" + alles.slice(0, 4500) + "\n</invoer>" }], 120);
     const r = t.split("\n").map(x => x.replace(/^[\s\d.)•*-]+/, "").replace(/["“”]/g, "").trim()).filter(x => x.length > 8 && x.length < 70 && x.endsWith("?"));
     if (r.length >= 2) chips = r.slice(0, 3);
   } catch (e) {}
