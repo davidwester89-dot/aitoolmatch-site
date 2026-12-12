@@ -1,6 +1,6 @@
 # Algemene voorwaarden AI Tool Match
 
-Versie 7, 12 december 2026. Matchcheck (eenmanszaak), KvK 42213411, Nederland.
+Versie 8, 12 december 2026. Matchcheck (eenmanszaak), KvK 42213411, Nederland.
 
 ---
 
@@ -220,7 +220,14 @@ Een reeks samenhangende gebeurtenissen telt als één gebeurtenis.
 
 Opzeggen kan per e-mail. Betaalde bedragen worden niet terugbetaald.
 
-15.4 AI Tool Match streeft naar een goed werkende tool, maar garandeert geen beschikbaarheid, reactietijd of foutloze werking, tenzij dat schriftelijk is afgesproken.
+15.4 **AI-assistent voor de website.** Voor een abonnement op de AI-assistent geldt, naast artikel 15.3:
+- Bij een abonnement per jaar is de eerste maand gratis (proefmaand). AI Tool Match stuurt 7 dagen voor het einde van de proefmaand een herinnering. De klant kan tijdens de proefmaand kosteloos opzeggen per e-mail of in zijn account; het abonnement eindigt dan direct en de klant betaalt niets. Zegt de klant niet op, dan begint na de proefmaand de betaalde periode van 12 maanden. Het jaarbedrag wordt bij de start van die periode in rekening gebracht of geïncasseerd. Daarna wordt het abonnement steeds met 12 maanden verlengd, zoals in artikel 15.3.
+- Een abonnement per maand heeft geen proefmaand. De klant betaalt de eerste maand bij het afsluiten.
+- De proefmaand geldt één keer per bedrijf en komt niet bovenop de gratis maand uit artikel 5.7.
+- Het aantal gesprekken per maand hangt af van het pakket. Is dat aantal bereikt, dan laat AI Tool Match het de klant weten en antwoordt de assistent pas weer in de volgende maand of na een overstap naar een groter pakket.
+- De assistent antwoordt op basis van wat de klant aanlevert en wat op zijn website staat. Artikel 9 is van toepassing: de klant controleert de antwoorden en blijft verantwoordelijk voor de informatie op zijn website. In het chatvenster staat dat de bezoeker met een AI-assistent chat.
+
+15.5 AI Tool Match streeft naar een goed werkende tool, maar garandeert geen beschikbaarheid, reactietijd of foutloze werking, tenzij dat schriftelijk is afgesproken.
 
 ## Artikel 16. Opschorting en beëindiging
 
