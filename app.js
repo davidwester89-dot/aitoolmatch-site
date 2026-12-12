@@ -245,6 +245,7 @@ if (form) form.addEventListener("submit", async e => {
   if (!form.checkValidity()) { msg.textContent = EN ? "Please fill in name, company, email and the task, and tick the privacy box." : "Vul naam, bedrijf, e-mail en de taak in, en vink de privacyverklaring aan."; msg.style.color = "#ff8a8a"; return; }
   const data = Object.fromEntries(new FormData(form));
   if (EN) data.taak = "[EN] " + (data.taak || "");
+  if (data.via) { data.taak = (data.taak || "") + " | Aangebracht door: " + String(data.via).slice(0, 80); delete data.via; }
   msg.style.color = ""; msg.textContent = EN ? "Sending…" : "Versturen…";
   try {
     const r = await fetch(KT + "aanvraag", {method: "POST", credentials: "omit", headers: {"Content-Type": "text/plain"}, body: JSON.stringify(data)});
@@ -275,3 +276,16 @@ document.addEventListener("click", e => { const a = e.target.closest("a[href^='m
 
 // 12-12 (Dave): chat-popup "Dave" ook op de gewone pagina's (zonder belafspraak); chat.js bepaalt zelf op welke pagina's niet. ?u= wisselt elk uur.
 try { if (!document.querySelector("script[src^='/voorbeeld/chat.js']")) { const sc = document.createElement("script"); sc.src = "/voorbeeld/chat.js?u=" + Math.floor(Date.now() / 36e5); sc.defer = true; document.body.appendChild(sc); } } catch (e) {}
+
+// 12-12 klant werft klant: optioneel veld "Aangeraden door een klant van ons?" in het aanvraagformulier; ?via=<naam> vult het in
+try {
+  const v = new URLSearchParams(location.search).get("via");
+  if (form && !EN && !form.querySelector("[name=via]") && (v || form.querySelector("#software"))) {
+    const knop = form.querySelector("button[type=submit], .btn[type=submit]");
+    const d = document.createElement("div"); d.className = "f";
+    d.innerHTML = '<label for="via">Aangeraden door een klant van ons?</label><input id="via" name="via" maxlength="80" placeholder="Naam of bedrijf (mag leeg)">';
+    const plek = form.querySelector("#software")?.closest(".f") || form.querySelector("#taak")?.closest(".f");
+    if (plek) plek.after(d); else if (knop) knop.before(d);
+    if (v) d.querySelector("input").value = v.slice(0, 80);
+  }
+} catch (e) {}
