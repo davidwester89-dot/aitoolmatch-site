@@ -16,6 +16,9 @@ const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, header
 const naar = (u) => new Response(null, { status: 302, headers: { location: u, "cache-control": "no-store", "referrer-policy": "no-referrer" } });
 const bedrag = (c) => (c / 100).toFixed(2);
 const munt = (b) => (b && ["USD", "GBP"].includes(b.valuta) ? b.valuta : "EUR");
+// Live-sleutel staat als secret MOLLIE_KEY_LIVE (Dave 12-12); MOLLIE_KEY blijft als terugval.
+const sleutelEnv = (env) => (env.MOLLIE_KEY_LIVE ? { ...env, MOLLIE_KEY: env.MOLLIE_KEY_LIVE } : env);
+
 async function mollie(env, pad, body, eenmalig) {
   const r = await fetch("https://api.mollie.com/v2/" + pad, { method: body ? "POST" : "GET", headers: { authorization: "Bearer " + env.MOLLIE_KEY, ...(body ? { "content-type": "application/json" } : {}), ...(eenmalig ? { "idempotency-key": eenmalig } : {}) }, body: body ? JSON.stringify(body) : undefined });
   const j = await r.json().catch(() => ({}));
@@ -114,8 +117,9 @@ async function ronde(env) {
   return uit;
 }
 export default {
-  async scheduled(ev, env, ctx) { if (env.MOLLIE_KEY && env.DB) ctx.waitUntil(ronde(env).catch(() => {})); },
+  async scheduled(ev, env, ctx) { env = sleutelEnv(env); if (env.MOLLIE_KEY && env.DB) ctx.waitUntil(ronde(env).catch(() => {})); },
   async fetch(req, env) {
+    env = sleutelEnv(env);
     const u = new URL(req.url);
     if (!env.MOLLIE_KEY || !env.DB) return json({ ok: false, fout: "nog niet actief" }, 503);
     if (u.pathname === "/mollie/webhook") {
