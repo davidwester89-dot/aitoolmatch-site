@@ -1,6 +1,6 @@
 # Algemene voorwaarden AI Tool Match
 
-Versie 5, 10 december 2026. Matchcheck (eenmanszaak), KvK 42213411, Nederland.
+Versie 6, 12 december 2026. Matchcheck (eenmanszaak), KvK 42213411, Nederland.
 
 ---
 
@@ -77,6 +77,8 @@ Versie 5, 10 december 2026. Matchcheck (eenmanszaak), KvK 42213411, Nederland.
 5.5 AI Tool Match mag de prijzen van onderhoud en hosting één keer per jaar aanpassen. Zij mag de kosten van diensten van derden direct doorberekenen als die leveranciers hun prijzen verhogen.
 
 5.6 Geeft de klant bij de eerste betaling een machtiging af, dan incasseert AI Tool Match de volgende abonnementsbedragen automatisch. Mislukt een incasso of boekt de klant die terug, dan blijft het bedrag verschuldigd. De klant krijgt dan een betaallink en artikel 5.4 is van toepassing.
+
+5.7 **Klant werft klant.** Brengt de klant een nieuwe klant aan die een tool of website met abonnement afneemt en de eerste factuur betaalt, dan krijgt de klant één maand abonnement gratis. Dat is één maandbedrag van zijn eigen pakket, verrekend met de eerstvolgende abonnementsfactuur. Per aangebrachte klant geldt dit één keer. De nieuwe klant noemt bij de bestelling de naam van de klant die hem aanbracht. De beloning is niet in geld op te nemen en vervalt als de overeenkomst van de klant eindigt.
 
 ## Artikel 6. Correctierondes en meerwerk
 
