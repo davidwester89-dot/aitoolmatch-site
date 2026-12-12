@@ -444,7 +444,8 @@ async function portaal(env, ctx, actie, b, iph) {
       await db.prepare("INSERT INTO sessie (id, email, soort, tot) VALUES (?1, ?2, 'link', ?3)").bind(t, email, new Date(Date.now() + 30 * 6e4).toISOString()).run();
       const url = PORTAAL + "#t=" + t;
       const tekst = ["Klik op de knop om in te loggen in het portaal van je AI-assistent. De link werkt 30 minuten en één keer.", "Heb je niet om deze link gevraagd? Dan kun je deze mail negeren."];
-      ctx.waitUntil(stuurMail(env, email, "Je inloglink voor de AI-assistent", tekst.join("\n\n") + "\n\n" + url, mailHtml("Inloggen bij je AI-assistent", tekst, { url, tekst: "Inloggen" })).catch(() => {}));
+      // Direct versturen (niet in waitUntil: daar viel de mail weg)
+      await stuurMail(env, email, "Je inloglink voor de AI-assistent", tekst.join("\n\n") + "\n\n" + url, mailHtml("Inloggen bij je AI-assistent", tekst, { url, tekst: "Inloggen" })).catch(() => {});
     }
     return [{ ok: true }, 200]; // zelfde antwoord, ook als het adres onbekend is
   }
@@ -678,7 +679,7 @@ export default {
           db.prepare("INSERT INTO lead (bot, gesprek, naam, contact, vraag, tijd, voorbeeld) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)").bind(bot.id, schoon(b.g, 16), naam, contact, schoon(b.vraag, 500), nu(), eigen ? 1 : 0),
           db.prepare("UPDATE gesprek SET lead = 1 WHERE id = ?1 AND bot = ?2").bind(schoon(b.g, 16), bot.id),
         ]);
-        if (!eigen && bot.email && ACTIEF.includes(bot.status)) ctx.waitUntil(leadMail(env, bot, { naam, contact, vraag: schoon(b.vraag, 500), g: schoon(b.g, 16) }).catch(() => {}));
+        if (!eigen && bot.email && ACTIEF.includes(bot.status)) await leadMail(env, bot, { naam, contact, vraag: schoon(b.vraag, 500), g: schoon(b.g, 16) }).catch(() => {});
         return json({ ok: true });
       }
       if (pad === "/diag/mail" && req.method === "POST" && eigen && env.DEBUG) return json(await stuurMail(env, "info@aitoolmatch.nl", "Test AI-assistent mail", "Test", mailHtml("Test", ["Test"], null)));
