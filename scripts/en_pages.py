@@ -478,7 +478,7 @@ def assistant():
 </article>
 </main>
 """
-    s += FOOT + '<script src="/app.js?v=en2" defer></script>\n<script src="/assistent/maak.js?v=3" defer></script>\n</body>\n</html>\n'
+    s += FOOT + '<script src="/app.js?v=en2" defer></script>\n<script src="/assistent/maak.js?v=4" defer></script>\n</body>\n</html>\n'
     write(path, s)
 
 home(); pricing(); demo(); website(); assistant()

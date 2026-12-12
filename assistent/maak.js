@@ -98,8 +98,8 @@
       var land = landSel ? landSel.value : "NL", eu = EU.indexOf(land) >= 0;
       if (btwVeld) btwVeld.hidden = !eu || land === "NL";
       var x = prijs[p], el = $("#as-som");
-      var btw = EN ? (land === "NL" || eu ? " excl. VAT" : "") : " excl. btw";
-      if (el) el.textContent = EN ? (per === "jaar" ? "First month free, then $" + x[1].toLocaleString("en-US") + " per year" + btw + "." : "$" + x[0] + " per month" + btw + ", cancel monthly.") + (eu ? "" : " No VAT for businesses outside the EU.") : (per === "jaar" ? "Eerste maand gratis, daarna € " + x[1] + " per jaar" + btw + "." : "€ " + x[0] + " per maand" + btw + ", maandelijks opzegbaar.");
+      var btw = EN ? (land === "NL" || eu ? " excl. VAT" : "") : " excl. btw", m = EN && eu ? "€" : "$";
+      if (el) el.textContent = EN ? (per === "jaar" ? "First month free, then " + m + x[1].toLocaleString("en-US") + " per year" + btw + "." : m + x[0] + " per month" + btw + ", cancel monthly.") + (eu ? " EU customers pay in euros." : " No VAT for businesses outside the EU.") : (per === "jaar" ? "Eerste maand gratis, daarna € " + x[1] + " per jaar" + btw + "." : "€ " + x[0] + " per maand" + btw + ", maandelijks opzegbaar.");
     };
     bf.addEventListener("change", som); som();
     document.querySelectorAll("[data-kies]").forEach(function (a) { a.addEventListener("click", function () { var r = bf.querySelector("input[name=pakket][value=" + a.getAttribute("data-kies") + "]"); if (r) { r.checked = true; som(); } stap("pakket", a.getAttribute("data-kies")); }); });
@@ -108,7 +108,7 @@
       if (!bf.checkValidity()) { bmsg.textContent = T.bestFout; bmsg.className = "as-msg fout"; return; }
       var d = Object.fromEntries(new FormData(bf));
       var pk = { basis: "Basis", plus: "Plus", pro: "Pro" }[d.pakket] || "Plus", jaar = d.periode !== "maand", land = d.land || "NL";
-      var btwnr = EU.indexOf(land) >= 0 && land !== "NL" ? String(d.btwnr || "").trim() : "";
+      var btwnr = EU.indexOf(land) >= 0 && land !== "NL" ? String(d.btwnr || "").trim() : "", usd = EN && EU.indexOf(land) < 0;
       bmsg.textContent = T.best; bmsg.className = "as-msg";
       var knop = bf.querySelector("button[type=submit]"); knop.disabled = true;
       // nog geen assistent in deze browser: eerst maken van het opgegeven adres (inlezen gaat daarna vanzelf door)
@@ -121,9 +121,9 @@
       });
       eerst.then(function (h) {
         var site = h.url || d.site || "";
-        var data = { naam: d.naam, bedrijf: d.bedrijf, email: d.email, telefoon: d.telefoon || "", branche: "assistent", pakket: "AI-assistent " + pk + (jaar ? " (jaar, 1e maand gratis)" : " (maand)") + (EN ? " USD" : ""),
+        var data = { naam: d.naam, bedrijf: d.bedrijf, email: d.email, telefoon: d.telefoon || "", branche: "assistent", pakket: "AI-assistent " + pk + (jaar ? " (jaar, 1e maand gratis)" : " (maand)") + (usd ? " USD" : ""),
           taak: (EN ? "[EN] " : "") + "Bestelling AI-assistent " + pk + ", " + (jaar ? "jaarabonnement met proefmaand" : "maandabonnement") + ". Website: " + site + " | Assistent-id: " + h.id + (d.via ? " | Aangebracht door: " + String(d.via).slice(0, 80) : "") + ". Factuur en betaling gaan automatisch.",
-          software: "Valuta: " + (EN ? "USD $" : "EUR € ") + prijs[d.pakket || "plus"][jaar ? 1 : 0] + (jaar ? "/jaar" : "/maand") + " | Land: " + land + (btwnr ? " | Btw-nummer: " + btwnr : "") + " | Factuuradres: " + [d.straat, d.postcode, d.plaats].map(function (x) { return String(x || "").trim(); }).join(" | ") };
+          software: "Valuta: " + (usd ? "USD $" : "EUR € ") + prijs[d.pakket || "plus"][jaar ? 1 : 0] + (jaar ? "/jaar" : "/maand") + " | Land: " + land + (btwnr ? " | Btw-nummer: " + btwnr : "") + " | Factuuradres: " + [d.straat, d.postcode, d.plaats].map(function (x) { return String(x || "").trim(); }).join(" | ") };
         var p1 = fetch(KT + "aanvraag", { method: "POST", credentials: "omit", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(data) }).catch(function () { return { ok: false }; });
         var p2 = post("/bestel", { id: h.id, sleutel: h.sleutel, pakket: d.pakket, periode: jaar ? "jaar" : "maand", email: d.email, bedrijf: d.bedrijf, naam: d.naam, straat: d.straat, postcode: d.postcode, plaats: d.plaats, land: land, btwnr: btwnr, taal: EN ? "en" : "nl", test: test() ? 1 : 0 });
         return Promise.all([p1, p2]).then(function (rs) {

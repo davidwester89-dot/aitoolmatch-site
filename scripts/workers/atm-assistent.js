@@ -487,6 +487,8 @@ async function leadMail(env, bot, l) {
 // Verlenging: maand 5 dagen, jaar 14 dagen voor het einde van de betaalde periode. Open factuur met 3e stap (dag 30): assistent op pauze tot betaald.
 // Opzeggen: bestelling.opgezegd zetten (JSON op de bot). Dan geen nieuwe factuur meer en aan het einde van de betaalde periode (of de proefmaand) gestopt.
 const PRIJS = { basis: [49, 490], plus: [89, 890], pro: [129, 1290] };
+// Klanten uit de EU betalen altijd in euro (ook via de Engelse site); daarbuiten via de Engelse site in dollars (Dave 12-12)
+const EU_LANDEN = "AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE".split(" ");
 const PK_NAAM = { basis: ["Basis", "Basic"], plus: ["Plus", "Plus"], pro: ["Pro", "Pro"] };
 const dagNu = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Amsterdam" });
 const plusDag = (ymd, n) => new Date(Date.parse(ymd.slice(0, 10) + "T12:00:00Z") + n * 864e5).toISOString().slice(0, 10);
@@ -789,7 +791,7 @@ export default {
           const oud = leesBest(bot);
           if (oud.land && ACTIEF.concat("gepauzeerd").includes(bot.status)) return json({ ok: true, al: true, proef_tot: bot.proef_tot });
           const proefTot = jaar ? plusDag(dagNu(), 30) : null;
-          const bs = { pakket: pk, periode: jaar ? "jaar" : "maand", bedrijf: schoon(b.bedrijf, 120), naam: schoon(b.naam, 80), adres: schoon(b.straat, 80), postcode: schoon(b.postcode, 12), plaats: schoon(b.plaats, 60), land, btwnr: schoon(b.btwnr, 20).toUpperCase().replace(/[^A-Z0-9]/g, ""), taal: en ? "en" : "nl", valuta: en ? "USD" : "EUR", test: b.test ? 1 : 0, op: nu() };
+          const bs = { pakket: pk, periode: jaar ? "jaar" : "maand", bedrijf: schoon(b.bedrijf, 120), naam: schoon(b.naam, 80), adres: schoon(b.straat, 80), postcode: schoon(b.postcode, 12), plaats: schoon(b.plaats, 60), land, btwnr: schoon(b.btwnr, 20).toUpperCase().replace(/[^A-Z0-9]/g, ""), taal: en ? "en" : "nl", valuta: en && !EU_LANDEN.includes(land) ? "USD" : "EUR", test: b.test ? 1 : 0, op: nu() };
           await db.prepare("UPDATE bot SET pakket = ?2, limiet = ?3, status = ?4, proef_tot = ?5, email = ?6, bestelling = ?7 WHERE id = ?1").bind(bot.id, pk, PAKKET[pk], jaar ? "proef" : "besteld", proefTot, email, JSON.stringify(bs)).run();
           const nieuw = await db.prepare("SELECT * FROM bot WHERE id = ?1").bind(bot.id).first();
           const w = await welkomMail(env, nieuw, bs).catch(e => ({ fout: String(e) }));
