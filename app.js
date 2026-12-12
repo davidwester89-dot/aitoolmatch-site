@@ -16,44 +16,44 @@ const APPS = EN ? {
 };
 const DEMOS_EN = {
   installateur: [
-    {q: "De Vries family, Amersfoort. Hybrid heat pump 5 kW, boiler stays. 1 day, 2 fitters. Replace thermostat.",
-     a: "QUOTE 2026-118\nHybrid heat pump 5 kW\n\n• Heat pump: €3,480\n• Thermostat: €210\n• Installation (2 fitters): €960\n• Materials: €145\n\nTotal incl. VAT: €4,795\nISDE grant: approx. €1,850 back\n\n✓ Ready to send"},
-    {q: "Bathroom Baker, Zwolle. Move the shower, new drain, 2 days 1 fitter, client supplies the tiles.",
-     a: "QUOTE 2026-121\nBathroom alterations\n\n• Drain + pipework: €640\n• Built-in thermostat: €385\n• Labour (2 days): €1,120\n• Rubble removal: €95\n\nTotal incl. VAT: €2,240\nTiles: supplied by client\n\n✓ Ready to send"},
-    {q: "Mrs Smit, Tilburg. Boiler 15 years old, replace with HR combi CW4. Flue can stay.",
-     a: "QUOTE 2026-124\nBoiler replacement\n\n• HR combi boiler CW4: €1,690\n• Installation + commissioning: €545\n• Removal of old boiler: €65\n\nTotal incl. VAT: €2,300\nTip: ask about a hybrid option (grant available)\n\n✓ Ready to send"}
+    {q: "Miller family, Denver. Replace old furnace with a 3-ton heat pump, 1 day, 2 techs. New smart thermostat.",
+     a: "QUOTE 2026-118\nHeat pump 3 ton\n\n• Heat pump unit: $6,450\n• Smart thermostat: $240\n• Installation (2 techs): $1,280\n• Materials: $185\n\nTotal: $8,155\nTax credit: info included\n\n✓ Ready to send"},
+    {q: "Bathroom, Baker residence, Austin. Move the shower, new drain, 2 days 1 plumber, client supplies the tiles.",
+     a: "QUOTE 2026-121\nBathroom alterations\n\n• Drain + pipework: $780\n• Shower valve: $395\n• Labor (2 days): $1,360\n• Debris removal: $120\n\nTotal: $2,655\nTiles: supplied by client\n\n✓ Ready to send"},
+    {q: "Mrs Clarke, Leeds. Boiler 15 years old, replace with a new combi boiler. Flue can stay.",
+     a: "QUOTE 2026-124\nBoiler replacement\n\n• Combi boiler: $2,150\n• Installation + commissioning: $690\n• Removal of old boiler: $85\n\nTotal: $2,925\nTip: ask about a heat pump option\n\n✓ Ready to send"}
   ],
   webshop: [
     {q: "Hi, I ordered last week (#10482) but haven't received anything yet?",
-     a: "Draft reply:\n\nHi Sanne,\n\nYour order #10482 was shipped yesterday with PostNL and will be delivered tomorrow between 14:00 and 17:00.\n\nTrack & trace: 3SABCD1234567\n\nBest, Team Lumo\n\n✓ Order found"},
-    {q: "Can I still swap the sneakers in size 43 for a 44? Only worn them indoors once.",
-     a: "Draft reply:\n\nHi Mark,\n\nOf course! You can exchange for free within 30 days. Size 44 is in stock and I've reserved a pair for you.\n\nThe return label is in your inbox.\n\nBest, Team Lumo\n\n✓ Exchange policy applied"},
+     a: "Draft reply:\n\nHi Sarah,\n\nYour order #10482 shipped yesterday with UPS and will be delivered tomorrow between 2 and 5 pm.\n\nTracking: 1Z999AA10123456784\n\nBest, Team Lumo\n\n✓ Order found"},
+    {q: "Can I still swap the sneakers in size 9 for a 10? Only worn them indoors once.",
+     a: "Draft reply:\n\nHi Mark,\n\nOf course! You can exchange for free within 30 days. Size 10 is in stock and I've reserved a pair for you.\n\nThe return label is in your inbox.\n\nBest, Team Lumo\n\n✓ Exchange policy applied"},
     {q: "My parcel arrived damaged, the vase is broken 😞",
-     a: "Draft reply:\n\nHi Fatima,\n\nSo sorry to hear that! Could you send us a photo of the damage? We'll ship a new vase free of charge, no need to return anything.\n\nBest, Team Lumo\n\n⚠ Label: damage · high priority"}
+     a: "Draft reply:\n\nHi Priya,\n\nSo sorry to hear that! Could you send us a photo of the damage? We'll ship a new vase free of charge, no need to return anything.\n\nBest, Team Lumo\n\n⚠ Label: damage · high priority"}
   ],
   makelaar: [
-    {q: "Terraced house 1985, 112 m², label A, 3 bedrooms, solar panels, south-facing garden, new kitchen 2023, quiet street in Houten.",
-     a: "Bright, sustainable and ready to move into!\n\nOn a quiet street in Houten you'll find this spacious terraced house (112 m²) with energy label A. Solar panels keep the energy bill low. The modern 2023 kitchen and sunny south-facing garden make it complete…\n\n✓ Long text, teaser and social post"},
-    {q: "Upper-floor flat, Utrecht centre, 68 m², 2 bedrooms, roof terrace 20 m², HOA €95, label C, needs work.",
-     a: "Live above the city, with your own roof terrace!\n\nRight in the centre of Utrecht, this 68 m² apartment comes with no less than 20 m² of roof terrace. Two bedrooms and a healthy owners' association (€95 p/m): a great chance to make it your own…\n\n✓ Long text, teaser and social post"},
-    {q: "Detached 1932, 165 m², 5 bedrooms, plot 640 m², garage, edge of Zeist, partly renovated.",
-     a: "Character, space and calm on the edge of Zeist\n\nThis detached 1930s home (165 m²) on a 640 m² plot combines original details with modern comfort. Five bedrooms, a garage and the woods within walking distance…\n\n✓ Long text, teaser and social post"}
+    {q: "Townhouse 1985, 1,200 sq ft, 3 bed, 2 bath, solar panels, south-facing yard, new kitchen 2023, quiet street in Portland.",
+     a: "Bright, efficient and move-in ready!\n\nOn a quiet street in Portland you'll find this spacious townhouse (1,200 sq ft). Solar panels keep the energy bill low. The modern 2023 kitchen and sunny south-facing yard make it complete…\n\n✓ Long text, teaser and social post"},
+    {q: "Top-floor condo, downtown Chicago, 750 sq ft, 2 bed, rooftop terrace, HOA $310, needs some updating.",
+     a: "Live above the city, with your own rooftop!\n\nRight in downtown Chicago, this 750 sq ft condo comes with a private rooftop terrace. Two bedrooms and a well-run HOA ($310 p/m): a great chance to make it your own…\n\n✓ Long text, teaser and social post"},
+    {q: "Detached 1932, 2,400 sq ft, 5 bed, half-acre lot, garage, edge of town, partly renovated.",
+     a: "Character, space and calm on the edge of town\n\nThis detached 1930s home (2,400 sq ft) on a half-acre lot combines original details with modern comfort. Five bedrooms, a garage and the woods within walking distance…\n\n✓ Long text, teaser and social post"}
   ],
   administratie: [
-    {q: "📷 receipt_gamma_0312.jpg",
-     a: "Recognised:\nSupplier: Gamma\nDate: 3-12-2026\nAmount: €84.70\nVAT 21%: €14.70\n\nSuggested ledger:\n4500 Small materials\n\n✓ Ready to book"},
-    {q: "📨 Email from client Jansen Bouw: 'Attached the documents for Q4, the van rental will follow.'",
-     a: "Summary:\nClient: Jansen Bouw\nSubject: VAT return Q4\n\nReceived: 23 receipts, 4 invoices\nStill needed:\n• Invoice van rental Nov.\n• Bank statement December\n\n✓ Reminder ready"},
+    {q: "📷 receipt_homedepot_0312.jpg",
+     a: "Recognized:\nSupplier: Home Depot\nDate: 12/03/2026\nAmount: $84.70\nSales tax: $5.88\n\nSuggested category:\nSupplies & small tools\n\n✓ Ready to book"},
+    {q: "📨 Email from client Carter Builders: 'Attached the documents for Q4, the van rental will follow.'",
+     a: "Summary:\nClient: Carter Builders\nSubject: Q4 bookkeeping\n\nReceived: 23 receipts, 4 invoices\nStill needed:\n• Invoice van rental Nov.\n• Bank statement December\n\n✓ Reminder ready"},
     {q: "📷 fuel_receipt_shell_2811.pdf",
-     a: "Recognised:\nSupplier: Shell\nDate: 28-11-2026\nAmount: €96.40\nVAT 21%: €16.73\n\nSuggested ledger:\n4310 Car fuel\nNumber plate: XK-123-B\n\n✓ Ready to book"}
+     a: "Recognized:\nSupplier: Shell\nDate: 11/28/2026\nAmount: $96.40\n\nSuggested category:\nVehicle fuel\nVehicle: Ford Transit\n\n✓ Ready to book"}
   ],
   salon: [
     {q: "Hi! How much is balayage and can I still come in on Saturday?",
-     a: "Hi! 👋 I'm the digital assistant of Studio Noor.\n\nBalayage starts at €145 (incl. cut and blow-dry, approx. 3 hours).\n\nSaturday still has slots at 9:30 and 13:00. 👉 Book via the calendar\n\nRather talk to someone? Noor will call you back."},
+     a: "Hi! 👋 I'm the digital assistant of Studio Nora.\n\nBalayage starts at $185 (incl. cut and blow-dry, approx. 3 hours).\n\nSaturday still has slots at 9:30 and 1:00 pm. 👉 Book via the calendar\n\nRather talk to someone? Nora will call you back."},
     {q: "Do you also do gel polish? And how long does it last?",
-     a: "Hi! 💅 Yes, gel polish is €35 (approx. 45 min).\n\nIt usually lasts 2 to 3 weeks. Removal is free when you book a new set.\n\nThis week there's still a slot on Thursday at 16:00. 👉 Book via the calendar"},
+     a: "Hi! 💅 Yes, gel polish is $45 (approx. 45 min).\n\nIt usually lasts 2 to 3 weeks. Removal is free when you book a new set.\n\nThis week there's still a slot on Thursday at 4:00 pm. 👉 Book via the calendar"},
     {q: "I need to move my appointment tomorrow at 11:00, is that possible?",
-     a: "No problem! 😊\n\nYour appointment tomorrow at 11:00 (women's cut) can move to:\n• Friday 10:00\n• Friday 15:30\n• Saturday 12:00\n\nWhich one suits you? I'll change it right away."}
+     a: "No problem! 😊\n\nYour appointment tomorrow at 11:00 am (women's cut) can move to:\n• Friday 10:00 am\n• Friday 3:30 pm\n• Saturday 12:00 pm\n\nWhich one suits you? I'll change it right away."}
   ]
 };
 const DEMOS_NL = {

@@ -398,7 +398,8 @@ const publiek = bot => ({ id: bot.id, naam: bot.naam, host: bot.host, kleur: bot
 
 // ---------- mail (via service binding naar mailsync, vanaf info@aitoolmatch.nl) ----------
 const ACTIEF = ["proef", "besteld", "actief"];
-const PORTAAL = "https://aitoolmatch.nl/assistent/portaal/";
+const PORTAAL = "https://aitoolmatch.nl/assistent/portaal/", PORTAAL_EN = "https://aitoolmatch.nl/en/assistant/portal/";
+const portaalUrl = (en) => en ? PORTAAL_EN : PORTAAL;
 const escH = t => String(t == null ? "" : t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 function mailHtml(titel, alineas, knop) {
   const p = alineas.map(a => a.startsWith("<") ? a : '<p style="margin:0 0 14px;font-size:15px;line-height:1.55;color:#1a1a1a">' + escH(a).replace(/\n/g, "<br>") + "</p>").join("");
@@ -426,7 +427,7 @@ async function leadMail(env, bot, l) {
     ? ["A visitor to " + bot.host + " left their details because the assistant couldn't fully answer.", "Name: " + (l.naam || "-") + "\nContact: " + l.contact + "\nQuestion: " + (l.vraag || "-"), verloop ? "Conversation:\n" + verloop : "", mailtje ? "Reply to this e-mail to answer them directly." : "Call or text them to follow up.", "Tip: add the answer as a fixed answer in your portal, then the assistant will know it next time."]
     : ["Een bezoeker van " + bot.host + " liet gegevens achter, omdat de assistent de vraag niet helemaal kon beantwoorden.", "Naam: " + (l.naam || "-") + "\nContact: " + l.contact + "\nVraag: " + (l.vraag || "-"), verloop ? "Gesprek:\n" + verloop : "", mailtje ? "Beantwoord deze mail om direct te reageren." : "Bel of app om op te volgen.", "Tip: zet het antwoord als vast antwoord in je portaal, dan weet de assistent het de volgende keer zelf."];
   const r = regels.filter(Boolean);
-  await stuurMail(env, bot.email, onderwerp, r.join("\n\n") + "\n\n" + PORTAAL, mailHtml(onderwerp, r, { url: PORTAAL, tekst: en ? "Open your portal" : "Open je portaal" }), mailtje);
+  await stuurMail(env, bot.email, onderwerp, r.join("\n\n") + "\n\n" + portaalUrl(en), mailHtml(onderwerp, r, { url: portaalUrl(en), tekst: en ? "Open your portal" : "Open je portaal" }), mailtje);
   await env.DB.prepare("UPDATE lead SET gemeld = ?2 WHERE bot = ?1 AND gesprek = ?3 AND gemeld IS NULL").bind(bot.id, nu(), l.g).run();
 }
 
@@ -438,14 +439,15 @@ async function portaal(env, ctx, actie, b, iph) {
     const email = schoon(b.email, 120).toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) return [{ ok: false, fout: "email" }, 400];
     if (await tel(db, "pl/" + iph, 3600) > 5 || await tel(db, "pm/" + email, 3600) > 3) return [{ ok: false, fout: "limiet" }, 429];
-    const n = (await db.prepare("SELECT COUNT(*) n FROM bot WHERE email = ?1 AND status IN ('proef','besteld','actief','gepauzeerd')").bind(email).first()).n;
+    const rij = await db.prepare("SELECT COUNT(*) n, MAX(taal = 'en') en FROM bot WHERE email = ?1 AND status IN ('proef','besteld','actief','gepauzeerd')").bind(email).first();
+    const n = rij.n, en = b.taal === "en" || (b.taal !== "nl" && rij.en === 1);
     if (n) {
       const t = hex(20);
       await db.prepare("INSERT INTO sessie (id, email, soort, tot) VALUES (?1, ?2, 'link', ?3)").bind(t, email, new Date(Date.now() + 30 * 6e4).toISOString()).run();
-      const url = PORTAAL + "#t=" + t;
-      const tekst = ["Klik op de knop om in te loggen in het portaal van je AI-assistent. De link werkt 30 minuten en één keer.", "Heb je niet om deze link gevraagd? Dan kun je deze mail negeren."];
+      const url = portaalUrl(en) + "#t=" + t;
+      const tekst = en ? ["Click the button to log in to your AI assistant's portal. The link works once, for 30 minutes.", "Didn't ask for this link? Then you can ignore this email."] : ["Klik op de knop om in te loggen in het portaal van je AI-assistent. De link werkt 30 minuten en één keer.", "Heb je niet om deze link gevraagd? Dan kun je deze mail negeren."];
       // Direct versturen (niet in waitUntil: daar viel de mail weg)
-      await stuurMail(env, email, "Je inloglink voor de AI-assistent", tekst.join("\n\n") + "\n\n" + url, mailHtml("Inloggen bij je AI-assistent", tekst, { url, tekst: "Inloggen" })).catch(() => {});
+      await stuurMail(env, email, en ? "Your login link for the AI assistant" : "Je inloglink voor de AI-assistent", tekst.join("\n\n") + "\n\n" + url, mailHtml(en ? "Log in to your AI assistant" : "Inloggen bij je AI-assistent", tekst, { url, tekst: en ? "Log in" : "Inloggen" })).catch(() => {});
     }
     return [{ ok: true }, 200]; // zelfde antwoord, ook als het adres onbekend is
   }
@@ -570,7 +572,7 @@ async function weekMail(env, bot) {
     ? ["This week your assistant on " + bot.host + " had " + st.g + " conversations" + (st.leads ? " and " + st.leads + " visitors left their details." : "."), lijst.length ? "Questions it couldn't answer yet:\n• " + lijst.join("\n• ") : "", lijst.length ? "Fill in the answer once in your portal and the assistant will know it from now on." : ""]
     : ["Deze week voerde je assistent op " + bot.host + " " + st.g + (st.g === 1 ? " gesprek" : " gesprekken") + (st.leads ? " en lieten " + st.leads + " bezoekers hun gegevens achter." : "."), lijst.length ? "Vragen die hij nog niet kon beantwoorden:\n• " + lijst.join("\n• ") : "", lijst.length ? "Vul het antwoord één keer in je portaal in, dan weet de assistent het voortaan." : ""];
   const r = regels.filter(Boolean);
-  await stuurMail(env, bot.email, onderwerp, r.join("\n\n") + "\n\n" + PORTAAL, mailHtml(onderwerp, r, { url: PORTAAL, tekst: en ? "Add answers" : "Antwoorden toevoegen" }));
+  await stuurMail(env, bot.email, onderwerp, r.join("\n\n") + "\n\n" + portaalUrl(en), mailHtml(onderwerp, r, { url: portaalUrl(en), tekst: en ? "Add answers" : "Antwoorden toevoegen" }));
 }
 
 async function maandMail(env, bot) {
@@ -583,7 +585,7 @@ async function maandMail(env, bot) {
   const regels = en
     ? [st.g + " conversations, " + (st.goed || 0) + " answered completely by the assistant.", (st.leads || 0) + " visitors left their details.", (st.avond || 0) + " conversations happened outside office hours.", "Estimated time saved: about " + String(uren).replace(".", ",") + " hours (3 minutes per answered question)."]
     : [st.g + " gesprekken, waarvan " + (st.goed || 0) + " helemaal door de assistent beantwoord.", (st.leads || 0) + " bezoekers lieten hun gegevens achter.", (st.avond || 0) + " gesprekken vonden plaats buiten kantoortijd.", "Geschatte tijdwinst: ongeveer " + String(uren).replace(".", ",") + " uur (3 minuten per beantwoorde vraag)."];
-  await stuurMail(env, bot.email, onderwerp, regels.join("\n") + "\n\n" + PORTAAL, mailHtml(onderwerp, regels, { url: PORTAAL, tekst: en ? "View conversations" : "Bekijk de gesprekken" }));
+  await stuurMail(env, bot.email, onderwerp, regels.join("\n") + "\n\n" + portaalUrl(en), mailHtml(onderwerp, regels, { url: portaalUrl(en), tekst: en ? "View conversations" : "Bekijk de gesprekken" }));
 }
 
 export default {

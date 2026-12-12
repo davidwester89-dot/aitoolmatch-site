@@ -85,7 +85,7 @@
     var som = function () {
       var p = (bf.querySelector("input[name=pakket]:checked") || {}).value || "plus", per = (bf.querySelector("input[name=periode]:checked") || {}).value || "jaar";
       var x = prijs[p], el = $("#as-som");
-      if (el) el.textContent = EN ? (per === "jaar" ? "First month free, then €" + x[1] + " per year (excl. VAT)." : "€" + x[0] + " per month (excl. VAT), cancel monthly.") : (per === "jaar" ? "Eerste maand gratis, daarna € " + x[1] + " per jaar (excl. btw)." : "€ " + x[0] + " per maand (excl. btw), maandelijks opzegbaar.");
+      if (el) el.textContent = EN ? (per === "jaar" ? "First month free, then $" + x[1].toLocaleString("en-US") + " per year (excl. sales tax/VAT)." : "$" + x[0] + " per month (excl. sales tax/VAT), cancel monthly.") : (per === "jaar" ? "Eerste maand gratis, daarna € " + x[1] + " per jaar (excl. btw)." : "€ " + x[0] + " per maand (excl. btw), maandelijks opzegbaar.");
     };
     bf.addEventListener("change", som); som();
     document.querySelectorAll("[data-kies]").forEach(function (a) { a.addEventListener("click", function () { var r = bf.querySelector("input[name=pakket][value=" + a.getAttribute("data-kies") + "]"); if (r) { r.checked = true; som(); } stap("pakket", a.getAttribute("data-kies")); }); });
@@ -95,9 +95,9 @@
       var d = Object.fromEntries(new FormData(bf));
       var pk = { basis: "Basis", plus: "Plus", pro: "Pro" }[d.pakket] || "Plus", jaar = d.periode !== "maand";
       var site = huidig ? huidig.url : (d.site || "");
-      var data = { naam: d.naam, bedrijf: d.bedrijf, email: d.email, telefoon: d.telefoon || "", branche: "assistent", pakket: "AI-assistent " + pk + (jaar ? " (jaar, 1e maand gratis)" : " (maand)"),
+      var data = { naam: d.naam, bedrijf: d.bedrijf, email: d.email, telefoon: d.telefoon || "", branche: "assistent", pakket: "AI-assistent " + pk + (jaar ? " (jaar, 1e maand gratis)" : " (maand)") + (EN ? " USD" : ""),
         taak: (EN ? "[EN] " : "") + "Bestelling AI-assistent " + pk + ", " + (jaar ? "jaarabonnement met proefmaand" : "maandabonnement") + ". Website: " + site + (huidig ? " | Assistent-id: " + huidig.id : "") + (d.via ? " | Aangebracht door: " + String(d.via).slice(0, 80) : ""),
-        software: "Factuuradres: " + [d.straat, d.postcode, d.plaats].map(function (x) { return String(x || "").trim(); }).join(" | ") };
+        software: (EN ? "Valuta: USD $" + prijs[d.pakket || "plus"][jaar ? 1 : 0] + (jaar ? "/jaar" : "/maand") + " | Land: " + String(d.land || "").trim() + " | " : "") + "Factuuradres: " + [d.straat, d.postcode, d.plaats].map(function (x) { return String(x || "").trim(); }).join(" | ") };
       bmsg.textContent = T.best; bmsg.className = "as-msg";
       var knop = bf.querySelector("button[type=submit]"); knop.disabled = true;
       var p1 = fetch(KT + "aanvraag", { method: "POST", credentials: "omit", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(data) });

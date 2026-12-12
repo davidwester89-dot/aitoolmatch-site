@@ -135,7 +135,7 @@ bouw('/assistent/', 'AI-assistent voor je website',
      'Vul het adres van je website in en zie binnen een minuut een AI-assistent die vragen van je klanten beantwoordt. Met jouw eigen informatie, in jouw huisstijl, en hij verzint niets.',
      DEMO, BODY + BESTEL, FAQ,
      'Probeer het met je eigen website', 'Binnen een minuut zie je wat de assistent je klanten antwoordt. Gratis en zonder account.',
-     '/assistent/maak.js?v=1', css=CSS,
+     '/assistent/maak.js?v=2', css=CSS,
      app_ld={"@type": "SoftwareApplication", "name": "AI-assistent voor je website", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": [{"@type": "Offer", "price": p, "priceCurrency": "EUR", "name": n} for n, p in [("Basis", "49"), ("Plus", "89"), ("Pro", "129")]]})
 
 # Eind-CTA naar het invulveld in plaats van het aanvraagformulier

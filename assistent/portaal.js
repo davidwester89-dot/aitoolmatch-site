@@ -37,7 +37,7 @@
     f.onsubmit = function (e) {
       e.preventDefault(); var m = f.querySelector("input").value.trim(); if (!m) return;
       f.querySelector("button").disabled = true; app.querySelector(".pt-msg").textContent = T.bezig;
-      post("link", { email: m }).then(function (r) { app.querySelector(".pt-msg").textContent = r && r.ok ? T.verstuurd : T.fout; f.querySelector("button").disabled = false; });
+      post("link", { email: m, taal: EN ? "en" : "nl" }).then(function (r) { app.querySelector(".pt-msg").textContent = r && r.ok ? T.verstuurd : T.fout; f.querySelector("button").disabled = false; });
     };
   }
 
