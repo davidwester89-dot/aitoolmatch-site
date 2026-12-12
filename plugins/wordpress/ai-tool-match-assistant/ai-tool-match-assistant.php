@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:       AI Tool Match Assistant
+ * Plugin Name:       AI Chatbot by AI Tool Match
  * Plugin URI:        https://aitoolmatch.nl/en/assistant/wordpress/
- * Description:       Adds the AI Tool Match AI assistant to your site: a chat window that answers visitor questions using only the content of your own website, and passes leads to you by email.
- * Version:           1.0.0
+ * Description:       AI chatbot that answers visitors 24/7 using only your own website content. No API key, no training, no made-up prices. Leads go straight to your inbox.
+ * Version:           1.0.1
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            AI Tool Match
@@ -11,13 +11,14 @@
  * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       ai-tool-match-assistant
+ * Domain Path:       /languages
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ATMA_VERSION', '1.0.0' );
+define( 'ATMA_VERSION', '1.0.1' );
 define( 'ATMA_OPTION', 'atma_settings' );
 define( 'ATMA_SCRIPT', 'https://aitoolmatch.nl/assistent/w.js' );
 
@@ -49,6 +50,12 @@ function atma_clean_id( $id ) {
 		$id = strtolower( $m[1] );
 	}
 	return preg_match( '/^[a-f0-9]{10}$/', $id ) ? $id : '';
+}
+
+/* Bundled translations (for zip installs; WordPress.org language packs take priority). */
+add_action( 'init', 'atma_load_textdomain' );
+function atma_load_textdomain() {
+	load_plugin_textdomain( 'ai-tool-match-assistant', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 }
 
 /* ------------------------------------------------------------------ */

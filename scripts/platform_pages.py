@@ -93,7 +93,7 @@ NL_PRIJS = """  <h2>Wat kost het?</h2><div class="tabel"><table><thead><tr><th>P
 
 wp_steps = [("Maak je assistent.", 'Vul je webadres in op <a href="/assistent/">de assistentpagina</a>. Binnen een minuut kun je hem op je eigen site uitproberen. Kies daarna een pakket en je krijgt je assistentcode van 10 tekens.'),
             ("Installeer de plugin.", f'Download <a href="{ZIP}">de WordPress-plugin</a>. Ga in WordPress naar Plugins &gt; Nieuwe plugin &gt; Plugin uploaden, kies het zip-bestand en klik op Nu installeren en daarna Activeren.'),
-            ("Plak je code.", "Ga naar Instellingen &gt; AI Assistant, plak je assistentcode (of de hele regel uit je portaal) en klik op Opslaan."),
+            ("Plak je code.", "Ga naar Instellingen &gt; AI-assistent, plak je assistentcode (of de hele regel uit je portaal) en klik op Opslaan."),
             ("Controleer het.", "Open je site in een privévenster. Rechtsonder staat de assistent. Stel een vraag zoals een klant dat zou doen.")]
 page("nl", "/assistent/wordpress/", "/en/assistant/wordpress/", "WordPress",
      "AI-chatbot voor WordPress: plugin, in 5 minuten live | AI Tool Match",
@@ -104,7 +104,8 @@ page("nl", "/assistent/wordpress/", "/en/assistant/wordpress/", "WordPress",
   <h2>Liever zonder plugin?</h2><p>Dat kan ook. Plak deze ene regel in de footer van je site, bijvoorbeeld met een plugin voor kop- en voettekstcode of in je thema onder Weergave &gt; Thema-editor, vlak voor <code>&lt;/body&gt;</code>:</p><pre><code>{SNIP}</code></pre><p>Vervang JOUWCODE door je eigen assistentcode. De plugin doet precies hetzelfde, maar dan zonder code en met een paar handige opties: automatisch openen en verbergen op mobiel.</p>
   <h2>Werkt het met WooCommerce?</h2><p>Ja. Voor webshops is de assistent juist handig: vragen over levertijden, verzendkosten, retourneren en maten worden direct beantwoord met wat in je winkel en voorwaarden staat. Bezoekers die afhaken omdat ze een vraag hebben, houd je zo vast.</p>
 """ + NL_PRIJS,
-     [("Is de plugin gratis?", "Ja. De plugin zelf is gratis. Je betaalt alleen voor de assistent: vanaf €49 per maand, of €490 per jaar met de eerste maand gratis."),
+     [("Heb ik een OpenAI- of ChatGPT-API-sleutel nodig?", "Nee. De AI, hosting en het gebruik zitten in je pakket. Je hebt geen eigen API-sleutel nodig en betaalt geen tokenkosten."),
+      ("Is de plugin gratis?", "Ja. De plugin zelf is gratis. Je betaalt alleen voor de assistent: vanaf €49 per maand, of €490 per jaar met de eerste maand gratis."),
       ("Maakt de plugin mijn site trager?", "Nee. Het script laadt asynchroon na je pagina, is ongeveer 15 KB en draait in een eigen afgeschermde laag, zodat het je thema niet raakt."),
       ("Werkt het met Elementor, Divi of een ander thema?", "Ja. De assistent werkt los van je thema en paginabouwer en verschijnt op elke pagina."),
       ("Moet ik de assistent trainen?", "Nee. Hij leest zelf de openbare pagina's van je site en leest ze opnieuw als je iets verandert. Elke week krijg je een mail met vragen die hij niet kon beantwoorden, zodat je die kunt aanvullen."),
@@ -168,7 +169,8 @@ page("en", "/en/assistant/wordpress/", "/assistent/wordpress/", "WordPress",
   <h2>Prefer no plugin?</h2><p>That works too. Paste this single line into your site's footer, for example with a header and footer code plugin or in your theme just before <code>&lt;/body&gt;</code>:</p><pre><code>{SNIP_EN}</code></pre><p>Replace YOURCODE with your own assistant code. The plugin does exactly the same without touching code, plus a couple of handy options: open automatically and hide on mobile.</p>
   <h2>Does it work with WooCommerce?</h2><p>Yes, and that's where it shines: questions about delivery times, shipping costs, returns and sizes are answered right away with what's in your store and policies. Shoppers who would leave because of an unanswered question stay.</p>
 """ + EN_PRIJS,
-     [("Is the plugin free?", "Yes. The plugin itself is free. You only pay for the assistant: from $49 per month, or $490 per year with the first month free."),
+     [("Do I need an OpenAI or ChatGPT API key?", "No. The AI, hosting and usage are included in your plan. You don't need your own API key and there are no token costs."),
+      ("Is the plugin free?", "Yes. The plugin itself is free. You only pay for the assistant: from $49 per month, or $490 per year with the first month free."),
       ("Will it slow down my site?", "No. The script loads asynchronously after your page, is about 15 KB and runs in its own isolated layer, so it doesn't touch your theme."),
       ("Does it work with Elementor, Divi or my theme?", "Yes. The assistant works independently of your theme and page builder and shows on every page."),
       ("Do I need to train the assistant?", "No. It reads the public pages of your site itself and reads them again when you change something. A weekly email lists the questions it couldn't answer so you can fill them in."),
