@@ -15,6 +15,9 @@ Kernfeiten:
 
 ## Diensten
 - [AI-assistent voor je website](https://aitoolmatch.nl/assistent/): kant-en-klare AI-chatbot vanaf €49 per maand
+- [AI-chatbot voor WordPress](https://aitoolmatch.nl/assistent/wordpress/): gratis plugin, installatie in 5 minuten
+- [AI-chatbot voor Shopify](https://aitoolmatch.nl/assistent/shopify/): installatie in je thema
+- [AI-chatbot voor Wix](https://aitoolmatch.nl/assistent/wix/): via Aangepaste code
 - [AI-chatbot laten maken](https://aitoolmatch.nl/ai-chatbot-laten-maken/): chatbot die antwoordt met de eigen teksten van het bedrijf
 - [AI-agent laten maken](https://aitoolmatch.nl/ai-agent-laten-maken/): agent die terugkerende taken in stappen voorbereidt
 - [Offertes automatiseren met AI](https://aitoolmatch.nl/offertes-automatiseren-met-ai/): van notities naar een offerte met eigen prijzen
@@ -48,6 +51,9 @@ Kernfeiten:
 - [Try a free AI tool](https://aitoolmatch.nl/en/try-ai-free/)
 - [Business website built with AI](https://aitoolmatch.nl/en/website-builder/)
 - [AI assistant for your website](https://aitoolmatch.nl/en/assistant/): ready-made, from $49 per month
+- [AI chatbot for WordPress](https://aitoolmatch.nl/en/assistant/wordpress/): free plugin, live in 5 minutes
+- [AI chatbot for Shopify](https://aitoolmatch.nl/en/assistant/shopify/): add to your theme
+- [AI chatbot for Wix](https://aitoolmatch.nl/en/assistant/wix/): via Custom Code
 - [AI chatbot for your business](https://aitoolmatch.nl/en/ai-chatbot-for-business/)
 - [Automate quotes with AI](https://aitoolmatch.nl/en/automate-quotes-with-ai/)
 - [Automate customer service with AI](https://aitoolmatch.nl/en/automate-customer-service-with-ai/)

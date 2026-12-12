@@ -101,7 +101,7 @@ BODY = '''<h2>Wat doet de AI-assistent?</h2>
 <ol class="stappen">
 <li><strong>Vul het adres van je website in.</strong> Binnen een minuut staat er een werkende assistent die je kunt uitproberen.</li>
 <li><strong>Kies een pakket.</strong> Bij een jaarabonnement is de eerste maand gratis.</li>
-<li><strong>Plak één regel code in je site.</strong> Werkt met WordPress, Wix, Shopify, Lightspeed, JouwWeb en elk ander systeem. Lukt dat niet zelf, stuur de code dan met één klik naar je webbouwer.</li>
+<li><strong>Plak één regel code in je site.</strong> Werkt met <a href="/assistent/wordpress/">WordPress</a> (met gratis plugin), <a href="/assistent/wix/">Wix</a>, <a href="/assistent/shopify/">Shopify</a>, Lightspeed, JouwWeb en elk ander systeem. Lukt dat niet zelf, stuur de code dan met één klik naar je webbouwer.</li>
 </ol>
 <h2>Voor wie is de assistent?</h2>
 <ul>
