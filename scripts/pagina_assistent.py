@@ -29,7 +29,7 @@ CSS = '''<style>
 .as-bestel fieldset{border:0;padding:0;margin:0 0 14px}.as-bestel legend{font:600 14px Inter,sans-serif;margin-bottom:6px}
 .as-keus{display:flex;flex-wrap:wrap;gap:8px}.as-keus label{display:flex;align-items:center;gap:6px;border:1px solid var(--line2);border-radius:12px;padding:10px 14px;cursor:pointer;font-size:14px}
 .as-keus input:checked+span{font-weight:700}
-.as-velden{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.as-velden input{min-height:46px;border:1px solid var(--line2);border-radius:10px;padding:0 12px;font:400 15px Inter,sans-serif;width:100%}
+.as-velden{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.as-velden input,.as-velden select{min-height:46px;background:#fff;color:inherit;border:1px solid var(--line2);border-radius:10px;padding:0 12px;font:400 15px Inter,sans-serif;width:100%}
 .as-som{font-weight:600;margin:12px 0}.as-akk{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:10px 0}
 .as-ok{font-weight:600;color:var(--green-ink,#1d7a3a)}
 @media (max-width:640px){.as-browser iframe{height:420px}}
@@ -79,6 +79,9 @@ BESTEL = '''<section class="as-bestel" id="bestellen">
 <input name="straat" required autocomplete="street-address" placeholder="Straat en huisnummer" aria-label="Straat en huisnummer">
 <input name="postcode" required autocomplete="postal-code" placeholder="Postcode" aria-label="Postcode">
 <input name="plaats" required autocomplete="address-level2" placeholder="Plaats" aria-label="Plaats">
+<select name="land" required autocomplete="country" aria-label="Land"><option value="NL" selected>Nederland</option></select>
+<input name="btwnr" data-btw hidden autocomplete="off" placeholder="Btw-nummer (EU-bedrijf, voor btw verlegd)" aria-label="Btw-nummer">
+<input name="site" hidden autocomplete="url" placeholder="Je website, bijvoorbeeld jouwbedrijf.nl" aria-label="Je website">
 <input name="via" placeholder="Aangeraden door een klant? (mag leeg)" aria-label="Aangeraden door">
 </div>
 <p class="as-som" id="as-som"></p>
@@ -135,7 +138,7 @@ bouw('/assistent/', 'AI-assistent voor je website',
      'Vul het adres van je website in en zie binnen een minuut een AI-assistent die vragen van je klanten beantwoordt. Met jouw eigen informatie, in jouw huisstijl, en hij verzint niets.',
      DEMO, BODY + BESTEL, FAQ,
      'Probeer het met je eigen website', 'Binnen een minuut zie je wat de assistent je klanten antwoordt. Gratis en zonder account.',
-     '/assistent/maak.js?v=2', css=CSS,
+     '/assistent/maak.js?v=3', css=CSS,
      app_ld={"@type": "SoftwareApplication", "name": "AI-assistent voor je website", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": [{"@type": "Offer", "price": p, "priceCurrency": "EUR", "name": n} for n, p in [("Basis", "49"), ("Plus", "89"), ("Pro", "129")]]})
 
 # Eind-CTA naar het invulveld in plaats van het aanvraagformulier

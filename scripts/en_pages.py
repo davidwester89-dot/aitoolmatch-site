@@ -411,7 +411,9 @@ def assistant():
 <input name="straat" required autocomplete="street-address" placeholder="Street address" aria-label="Street address">
 <input name="postcode" required autocomplete="postal-code" placeholder="ZIP / postal code" aria-label="ZIP or postal code">
 <input name="plaats" required autocomplete="address-level2" placeholder="City" aria-label="City">
-<input name="land" required autocomplete="country-name" placeholder="Country" aria-label="Country">
+<select name="land" required autocomplete="country" aria-label="Country"><option value="US" selected>United States</option></select>
+<input name="btwnr" data-btw hidden autocomplete="off" placeholder="EU VAT number (for reverse charge)" aria-label="EU VAT number">
+<input name="site" hidden autocomplete="url" placeholder="Your website, e.g. yourbusiness.com" aria-label="Your website">
 <input name="via" placeholder="Referred by a customer? (optional)" aria-label="Referred by">
 </div>
 <p class="as-som" id="as-som"></p>
@@ -476,7 +478,7 @@ def assistant():
 </article>
 </main>
 """
-    s += FOOT + '<script src="/app.js?v=en2" defer></script>\n<script src="/assistent/maak.js?v=2" defer></script>\n</body>\n</html>\n'
+    s += FOOT + '<script src="/app.js?v=en2" defer></script>\n<script src="/assistent/maak.js?v=3" defer></script>\n</body>\n</html>\n'
     write(path, s)
 
 home(); pricing(); demo(); website(); assistant()
