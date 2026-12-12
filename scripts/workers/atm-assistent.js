@@ -395,7 +395,195 @@ async function tel(db, k, sec) {
 
 const publiek = bot => ({ id: bot.id, naam: bot.naam, host: bot.host, kleur: bot.kleur, logo: bot.logo, taal: bot.taal, vorm: bot.vorm, begroeting: bot.begroeting || "", chips: JSON.parse(bot.chips || "[]"), status: bot.status, merk: bot.pakket !== "pro" });
 
+
+// ---------- mail (via service binding naar mailsync, vanaf info@aitoolmatch.nl) ----------
+const ACTIEF = ["proef", "besteld", "actief"];
+const PORTAAL = "https://aitoolmatch.nl/assistent/portaal/";
+const escH = t => String(t == null ? "" : t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function mailHtml(titel, alineas, knop) {
+  const p = alineas.map(a => a.startsWith("<") ? a : '<p style="margin:0 0 14px;font-size:15px;line-height:1.55;color:#1a1a1a">' + escH(a).replace(/\n/g, "<br>") + "</p>").join("");
+  const k = knop ? '<p style="margin:22px 0"><a href="' + escH(knop.url) + '" style="background:#1d7a3a;color:#fff;text-decoration:none;padding:12px 20px;border-radius:10px;font-weight:600;font-size:15px;display:inline-block">' + escH(knop.tekst) + "</a></p>" : "";
+  return '<!doctype html><html><body style="margin:0;background:#f6f8fb;padding:24px 12px;font-family:-apple-system,Segoe UI,Inter,Arial,sans-serif"><div style="max-width:560px;margin:0 auto;background:#fff;border-radius:14px;padding:28px 26px;border:1px solid #e6eaf0">'
+    + '<p style="margin:0 0 18px"><img src="https://aitoolmatch.nl/brand/logo-mail.png" alt="AI Tool Match" height="28" style="height:28px"></p>'
+    + '<h1 style="font-size:20px;margin:0 0 16px;color:#0b1220">' + escH(titel) + "</h1>" + p + k
+    + '<p style="margin:26px 0 0;font-size:12.5px;color:#718096">AI Tool Match · Uit Nederland · <a href="https://aitoolmatch.nl/assistent/" style="color:#718096">aitoolmatch.nl</a></p></div></body></html>';
+}
+async function stuurMail(env, aan, onderwerp, tekst, html, reply) {
+  if (!env.MAIL) return { fout: "geen mailkoppeling" };
+  const r = await env.MAIL.fetch("https://assistent.intern/mail", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ aan, onderwerp, tekst, html, reply: reply || "", vanNaam: "AI Tool Match" }) });
+  return r.json().catch(() => ({ fout: "antwoord" }));
+}
+async function leadMail(env, bot, l) {
+  const en = bot.taal === "en";
+  const gesprek = l.g ? ((await env.DB.prepare("SELECT rol, tekst FROM bericht WHERE gesprek = ?1 ORDER BY id LIMIT 12").bind(l.g).all()).results || []) : [];
+  const verloop = gesprek.map(x => (x.rol === "v" ? (en ? "Visitor: " : "Bezoeker: ") : (en ? "Assistant: " : "Assistent: ")) + x.tekst.replace(/\s+/g, " ").slice(0, 400)).join("\n");
+  const mailtje = /@/.test(l.contact) ? l.contact : "";
+  const onderwerp = en ? "New question via your AI assistant: " + (l.naam || l.contact) : "Nieuwe vraag via je AI-assistent: " + (l.naam || l.contact);
+  const regels = en
+    ? ["A visitor to " + bot.host + " left their details because the assistant couldn't fully answer.", "Name: " + (l.naam || "-") + "\nContact: " + l.contact + "\nQuestion: " + (l.vraag || "-"), verloop ? "Conversation:\n" + verloop : "", mailtje ? "Reply to this e-mail to answer them directly." : "Call or text them to follow up.", "Tip: add the answer as a fixed answer in your portal, then the assistant will know it next time."]
+    : ["Een bezoeker van " + bot.host + " liet gegevens achter, omdat de assistent de vraag niet helemaal kon beantwoorden.", "Naam: " + (l.naam || "-") + "\nContact: " + l.contact + "\nVraag: " + (l.vraag || "-"), verloop ? "Gesprek:\n" + verloop : "", mailtje ? "Beantwoord deze mail om direct te reageren." : "Bel of app om op te volgen.", "Tip: zet het antwoord als vast antwoord in je portaal, dan weet de assistent het de volgende keer zelf."];
+  const r = regels.filter(Boolean);
+  await stuurMail(env, bot.email, onderwerp, r.join("\n\n") + "\n\n" + PORTAAL, mailHtml(onderwerp, r, { url: PORTAAL, tekst: en ? "Open your portal" : "Open je portaal" }), mailtje);
+  await env.DB.prepare("UPDATE lead SET gemeld = ?2 WHERE bot = ?1 AND gesprek = ?3 AND gemeld IS NULL").bind(bot.id, nu(), l.g).run();
+}
+
+// ---------- portaal (inloggen met een link per mail) ----------
+async function portaal(env, ctx, actie, b, iph) {
+  const db = env.DB;
+  await db.prepare("CREATE TABLE IF NOT EXISTS sessie (id TEXT PRIMARY KEY, email TEXT, soort TEXT, tot TEXT)").run();
+  if (actie === "link") {
+    const email = schoon(b.email, 120).toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) return [{ ok: false, fout: "email" }, 400];
+    if (await tel(db, "pl/" + iph, 3600) > 5 || await tel(db, "pm/" + email, 3600) > 3) return [{ ok: false, fout: "limiet" }, 429];
+    const n = (await db.prepare("SELECT COUNT(*) n FROM bot WHERE email = ?1 AND status IN ('proef','besteld','actief','gepauzeerd')").bind(email).first()).n;
+    if (n) {
+      const t = hex(20);
+      await db.prepare("INSERT INTO sessie (id, email, soort, tot) VALUES (?1, ?2, 'link', ?3)").bind(t, email, new Date(Date.now() + 30 * 6e4).toISOString()).run();
+      const url = PORTAAL + "#t=" + t;
+      const tekst = ["Klik op de knop om in te loggen in het portaal van je AI-assistent. De link werkt 30 minuten en één keer.", "Heb je niet om deze link gevraagd? Dan kun je deze mail negeren."];
+      ctx.waitUntil(stuurMail(env, email, "Je inloglink voor de AI-assistent", tekst.join("\n\n") + "\n\n" + url, mailHtml("Inloggen bij je AI-assistent", tekst, { url, tekst: "Inloggen" })).catch(() => {}));
+    }
+    return [{ ok: true }, 200]; // zelfde antwoord, ook als het adres onbekend is
+  }
+  if (actie === "in") {
+    const r = await db.prepare("SELECT email, tot FROM sessie WHERE id = ?1 AND soort = 'link'").bind(schoon(b.t, 40)).first();
+    if (!r || r.tot < nu()) return [{ ok: false, fout: "verlopen" }, 401];
+    const sid = hex(24);
+    await db.batch([db.prepare("DELETE FROM sessie WHERE id = ?1").bind(schoon(b.t, 40)), db.prepare("INSERT INTO sessie (id, email, soort, tot) VALUES (?1, ?2, 'sessie', ?3)").bind(sid, r.email, new Date(Date.now() + 30 * 864e5).toISOString())]);
+    return [{ ok: true, s: sid }, 200];
+  }
+  const ses = await db.prepare("SELECT email FROM sessie WHERE id = ?1 AND soort = 'sessie' AND tot > ?2").bind(schoon(b.s, 50), nu()).first();
+  if (!ses) return [{ ok: false, fout: "uit" }, 401];
+  if (actie === "uit") { await db.prepare("DELETE FROM sessie WHERE id = ?1").bind(schoon(b.s, 50)).run(); return [{ ok: true }, 200]; }
+  const bots = (await db.prepare("SELECT * FROM bot WHERE email = ?1 AND status IN ('proef','besteld','actief','gepauzeerd') ORDER BY aangemaakt").bind(ses.email).all()).results || [];
+  if (actie === "data") {
+    const maand = new Date().toISOString().slice(0, 7) + "-01", week = new Date(Date.now() - 7 * 864e5).toISOString();
+    const uit = [];
+    for (const bot of bots) {
+      const st = await db.prepare("SELECT COUNT(*) g, SUM(CASE WHEN open = 0 THEN 1 ELSE 0 END) goed, SUM(lead) leads FROM gesprek WHERE bot = ?1 AND voorbeeld = 0 AND begin >= ?2").bind(bot.id, maand).first();
+      const open = (await db.prepare("SELECT a.id, v.tekst vraag, a.tekst antwoord, a.tijd FROM bericht a JOIN bericht v ON v.gesprek = a.gesprek AND v.id = (SELECT MAX(id) FROM bericht WHERE gesprek = a.gesprek AND id < a.id AND rol = 'v') WHERE a.bot = ?1 AND a.rol = 'a' AND a.ok = 0 AND a.beoordeeld IS NULL AND a.tijd >= ?2 ORDER BY a.id DESC LIMIT 20").bind(bot.id, new Date(Date.now() - 30 * 864e5).toISOString()).all()).results || [];
+      const leads = (await db.prepare("SELECT naam, contact, vraag, tijd FROM lead WHERE bot = ?1 AND voorbeeld = 0 ORDER BY id DESC LIMIT 20").bind(bot.id).all()).results || [];
+      const vast = (await db.prepare("SELECT id, vraag, antwoord FROM vast WHERE bot = ?1 ORDER BY id DESC").bind(bot.id).all()).results || [];
+      const pg = (await db.prepare("SELECT COUNT(*) n FROM pagina WHERE bot = ?1 AND status = 'ok'").bind(bot.id).first()).n;
+      uit.push({ id: bot.id, naam: bot.naam, host: bot.host, kleur: bot.kleur, pakket: bot.pakket, limiet: bot.limiet, status: bot.status, proef_tot: bot.proef_tot, live_op: bot.live_op, ingelezen_op: bot.ingelezen_op, paginas: pg, gesprekken: st.g || 0, beantwoord: st.goed || 0, leadsMaand: st.leads || 0, open, leads, vast, begroeting: bot.begroeting, week });
+    }
+    return [{ ok: true, email: ses.email, bots: uit }, 200];
+  }
+  const bot = bots.find(x => x.id === schoon(b.bot, 10));
+  if (!bot) return [{ ok: false }, 404];
+  if (actie === "gesprekken") {
+    const g = (await db.prepare("SELECT id, begin, berichten, lead, open FROM gesprek WHERE bot = ?1 AND voorbeeld = 0 ORDER BY begin DESC LIMIT 30 OFFSET ?2").bind(bot.id, Math.max(0, +b.van || 0)).all()).results || [];
+    const ids = g.map(x => x.id);
+    const msgs = ids.length ? ((await db.prepare("SELECT gesprek, rol, tekst, ok FROM bericht WHERE gesprek IN (" + ids.map(() => "?").join(",") + ") ORDER BY id").bind(...ids).all()).results || []) : [];
+    for (const x of g) x.m = msgs.filter(m => m.gesprek === x.id).map(m => ({ r: m.rol, t: m.tekst, ok: m.ok }));
+    return [{ ok: true, gesprekken: g }, 200];
+  }
+  if (actie === "vast") {
+    const vraag = schoon(b.vraag, 300), antwoord = String(b.antwoord || "").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").trim().slice(0, 1200);
+    if (vraag.length < 4 || antwoord.length < 2) return [{ ok: false, fout: "invoer" }, 400];
+    if ((await db.prepare("SELECT COUNT(*) n FROM vast WHERE bot = ?1").bind(bot.id).first()).n >= 200) return [{ ok: false, fout: "vol" }, 400];
+    const [v] = await embed(env, [vraag]);
+    await db.prepare("INSERT INTO vast (bot, vraag, antwoord, vec, tijd) VALUES (?1, ?2, ?3, ?4, ?5)").bind(bot.id, vraag, antwoord, v.buffer, nu()).run();
+    if (+b.bericht) await db.prepare("UPDATE bericht SET beoordeeld = 'vast' WHERE id = ?1 AND bot = ?2").bind(+b.bericht, bot.id).run();
+    return [{ ok: true }, 200];
+  }
+  if (actie === "vast-weg") { await db.prepare("DELETE FROM vast WHERE id = ?1 AND bot = ?2").bind(+b.id, bot.id).run(); return [{ ok: true }, 200]; }
+  if (actie === "negeer") { await db.prepare("UPDATE bericht SET beoordeeld = 'genegeerd' WHERE id = ?1 AND bot = ?2").bind(+b.bericht, bot.id).run(); return [{ ok: true }, 200]; }
+  if (actie === "begroeting") { const t = schoon(b.tekst, 200); if (t.length < 3) return [{ ok: false }, 400]; await db.prepare("UPDATE bot SET begroeting = ?2 WHERE id = ?1").bind(bot.id, t).run(); return [{ ok: true }, 200]; }
+  if (actie === "lees") {
+    // Opnieuw inlezen: alle pagina's opnieuw in de wachtrij; het portaal roept dit herhaald aan tot klaar
+    if (b.start) await db.prepare("UPDATE pagina SET status = 'ververs' WHERE bot = ?1 AND status IN ('ok','leeg','fout')").bind(bot.id).run();
+    const r = await ververs(env, bot, 6);
+    return [{ ok: true, ...r }, 200];
+  }
+  return [{ ok: false }, 404];
+}
+
+// Pagina's opnieuw ophalen; alleen bij gewijzigde inhoud de stukken vervangen.
+async function ververs(env, bot, max) {
+  const db = env.DB;
+  const rij = (await db.prepare("SELECT url, hash FROM pagina WHERE bot = ?1 AND status = 'ververs' ORDER BY rang DESC LIMIT ?2").bind(bot.id, max).all()).results || [];
+  if (!rij.length) { await db.prepare("UPDATE bot SET ingelezen_op = ?2 WHERE id = ?1").bind(bot.id, nu()).run(); return { klaar: true, gewijzigd: 0 }; }
+  const gehaald = [];
+  for (let i = 0; i < rij.length; i += 3) gehaald.push(...await Promise.all(rij.slice(i, i + 3).map(r => haal(r.url, 15000, 900000))));
+  const stmts = []; let gewijzigd = 0;
+  for (let i = 0; i < rij.length; i++) {
+    const p = gehaald[i], u = rij[i].url;
+    if (!p || p.status !== 200 || !/html/i.test(p.type)) { stmts.push(db.prepare("UPDATE pagina SET status = ?3, tijd = ?4 WHERE bot = ?1 AND url = ?2").bind(bot.id, u, p && (p.status === 404 || p.status === 410) ? "weg" : "ok", nu())); if (p && (p.status === 404 || p.status === 410)) stmts.push(db.prepare("DELETE FROM stuk WHERE bot = ?1 AND (url = ?2 OR url = ?3)").bind(bot.id, u, p.url)); continue; }
+    const v = await verwerk(env, bot, p, new Set(), false);
+    if (v.hash === rij[i].hash) { stmts.push(db.prepare("UPDATE pagina SET status = 'ok', tijd = ?3 WHERE bot = ?1 AND url = ?2").bind(bot.id, u, nu())); continue; }
+    gewijzigd++;
+    stmts.push(db.prepare("DELETE FROM stuk WHERE bot = ?1 AND (url = ?2 OR url = ?3)").bind(bot.id, u, p.url));
+    if (v.stukken.length) { const vec = await embed(env, v.stukken.map(x => v.info.titel + "\n" + x)); v.stukken.forEach((x, j) => stmts.push(db.prepare("INSERT INTO stuk (bot, url, titel, tekst, vec) VALUES (?1, ?2, ?3, ?4, ?5)").bind(bot.id, p.url, v.info.titel, x, vec[j].buffer))); }
+    stmts.push(db.prepare("UPDATE pagina SET status = ?3, titel = ?4, hash = ?5, tekens = ?6, tijd = ?7 WHERE bot = ?1 AND url = ?2").bind(bot.id, u, v.stukken.length ? "ok" : "leeg", v.info.titel, v.hash, v.tekens, nu()));
+  }
+  for (let i = 0; i < stmts.length; i += 80) await db.batch(stmts.slice(i, i + 80));
+  const rest = (await db.prepare("SELECT COUNT(*) n FROM pagina WHERE bot = ?1 AND status = 'ververs'").bind(bot.id).first()).n;
+  if (!rest) await db.prepare("UPDATE bot SET ingelezen_op = ?2 WHERE id = ?1").bind(bot.id, nu()).run();
+  return { klaar: !rest, gewijzigd, rest };
+}
+
+// ---------- onderhoud (cron, elk uur) ----------
+async function onderhoud(env, cron) {
+  const db = env.DB, d = new Date(), uurNL = +new Intl.DateTimeFormat("nl-NL", { timeZone: "Europe/Amsterdam", hour: "numeric", hour12: false }).format(d);
+  const dagNL = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Amsterdam", weekday: "short" }).format(d), datumNL = +new Intl.DateTimeFormat("nl-NL", { timeZone: "Europe/Amsterdam", day: "numeric" }).format(d);
+  // 1. Wekelijks verversen: elke actieve assistent één keer per week, een paar pagina's per uur
+  const oud = await db.prepare("SELECT * FROM bot WHERE status IN ('proef','besteld','actief') AND (ingelezen_op IS NULL OR ingelezen_op < ?1) ORDER BY ingelezen_op LIMIT 1").bind(new Date(Date.now() - 7 * 864e5).toISOString()).first();
+  if (oud) {
+    const bezig = (await db.prepare("SELECT COUNT(*) n FROM pagina WHERE bot = ?1 AND status = 'ververs'").bind(oud.id).first()).n;
+    if (!bezig) await db.prepare("UPDATE pagina SET status = 'ververs' WHERE bot = ?1 AND status IN ('ok','leeg')").bind(oud.id).run();
+    await ververs(env, oud, 6);
+  }
+  // 2. Opruimen: gesprekken na 12 maanden, niet-bestelde voorbeelden na 14 dagen, oude tellers en sessies
+  if (uurNL === 3) {
+    const jaar = new Date(Date.now() - 365 * 864e5).toISOString(), twee = new Date(Date.now() - 14 * 864e5).toISOString();
+    await db.batch([
+      db.prepare("DELETE FROM bericht WHERE tijd < ?1").bind(jaar), db.prepare("DELETE FROM gesprek WHERE begin < ?1").bind(jaar), db.prepare("DELETE FROM lead WHERE tijd < ?1").bind(jaar),
+      db.prepare("DELETE FROM teller WHERE tot < ?1").bind(Math.floor(Date.now() / 1000) - 86400), db.prepare("DELETE FROM sessie WHERE tot < ?1").bind(nu()),
+    ]);
+    const weg = ((await db.prepare("SELECT id FROM bot WHERE status IN ('leest','voorbeeld') AND aangemaakt < ?1 LIMIT 40").bind(twee).all()).results || []).map(r => r.id);
+    for (const id of weg) await db.batch(["stuk", "pagina", "vast", "bericht", "gesprek", "lead"].map(t => db.prepare("DELETE FROM " + t + " WHERE bot = ?1").bind(id)).concat([db.prepare("DELETE FROM bot WHERE id = ?1").bind(id)]));
+  }
+  // 3. Weekmail op maandag 9 uur, maandrapport op de 1e om 9 uur
+  if (uurNL === 9 && (dagNL === "Mon" || datumNL === 1)) {
+    const bots = (await db.prepare("SELECT * FROM bot WHERE status IN ('proef','besteld','actief') AND email IS NOT NULL AND email <> ''").all()).results || [];
+    for (const bot of bots) {
+      try {
+        if (datumNL === 1) await maandMail(env, bot); else await weekMail(env, bot);
+      } catch (e) {}
+    }
+  }
+}
+
+async function weekMail(env, bot) {
+  const db = env.DB, en = bot.taal === "en", week = new Date(Date.now() - 7 * 864e5).toISOString();
+  const st = await db.prepare("SELECT COUNT(*) g, SUM(lead) leads FROM gesprek WHERE bot = ?1 AND voorbeeld = 0 AND begin >= ?2").bind(bot.id, week).first();
+  const open = (await db.prepare("SELECT v.tekst vraag FROM bericht a JOIN bericht v ON v.gesprek = a.gesprek AND v.id = (SELECT MAX(id) FROM bericht WHERE gesprek = a.gesprek AND id < a.id AND rol = 'v') WHERE a.bot = ?1 AND a.rol = 'a' AND a.ok = 0 AND a.beoordeeld IS NULL AND a.tijd >= ?2 ORDER BY a.id DESC LIMIT 8").bind(bot.id, week).all()).results || [];
+  if (!st.g) return;
+  const lijst = [...new Set(open.map(o => o.vraag.slice(0, 160)))].slice(0, 5);
+  const onderwerp = en ? (lijst.length ? lijst.length + " questions your assistant couldn't answer this week" : "Your assistant answered every question this week") : (lijst.length ? lijst.length + (lijst.length === 1 ? " vraag" : " vragen") + " die je assistent deze week niet wist" : "Je assistent beantwoordde deze week elke vraag");
+  const regels = en
+    ? ["This week your assistant on " + bot.host + " had " + st.g + " conversations" + (st.leads ? " and " + st.leads + " visitors left their details." : "."), lijst.length ? "Questions it couldn't answer yet:\n• " + lijst.join("\n• ") : "", lijst.length ? "Fill in the answer once in your portal and the assistant will know it from now on." : ""]
+    : ["Deze week voerde je assistent op " + bot.host + " " + st.g + (st.g === 1 ? " gesprek" : " gesprekken") + (st.leads ? " en lieten " + st.leads + " bezoekers hun gegevens achter." : "."), lijst.length ? "Vragen die hij nog niet kon beantwoorden:\n• " + lijst.join("\n• ") : "", lijst.length ? "Vul het antwoord één keer in je portaal in, dan weet de assistent het voortaan." : ""];
+  const r = regels.filter(Boolean);
+  await stuurMail(env, bot.email, onderwerp, r.join("\n\n") + "\n\n" + PORTAAL, mailHtml(onderwerp, r, { url: PORTAAL, tekst: en ? "Add answers" : "Antwoorden toevoegen" }));
+}
+
+async function maandMail(env, bot) {
+  const db = env.DB, en = bot.taal === "en", d = new Date(), van = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - 1, 1)).toISOString(), tot = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1)).toISOString();
+  const st = await db.prepare("SELECT COUNT(*) g, SUM(CASE WHEN open = 0 THEN 1 ELSE 0 END) goed, SUM(lead) leads, SUM(CASE WHEN CAST(strftime('%H', begin) AS INTEGER) >= 17 OR CAST(strftime('%H', begin) AS INTEGER) < 7 THEN 1 ELSE 0 END) avond FROM gesprek WHERE bot = ?1 AND voorbeeld = 0 AND begin >= ?2 AND begin < ?3").bind(bot.id, van, tot).first();
+  if (!st.g) return;
+  const minuten = (st.goed || 0) * 3, uren = Math.round(minuten / 6) / 10;
+  const maand = new Intl.DateTimeFormat(en ? "en-GB" : "nl-NL", { month: "long", timeZone: "Europe/Amsterdam" }).format(new Date(van));
+  const onderwerp = en ? "Your AI assistant in " + maand + ": " + st.g + " conversations" : "Je AI-assistent in " + maand + ": " + st.g + " gesprekken";
+  const regels = en
+    ? [st.g + " conversations, " + (st.goed || 0) + " answered completely by the assistant.", (st.leads || 0) + " visitors left their details.", (st.avond || 0) + " conversations happened outside office hours.", "Estimated time saved: about " + String(uren).replace(".", ",") + " hours (3 minutes per answered question)."]
+    : [st.g + " gesprekken, waarvan " + (st.goed || 0) + " helemaal door de assistent beantwoord.", (st.leads || 0) + " bezoekers lieten hun gegevens achter.", (st.avond || 0) + " gesprekken vonden plaats buiten kantoortijd.", "Geschatte tijdwinst: ongeveer " + String(uren).replace(".", ",") + " uur (3 minuten per beantwoorde vraag)."];
+  await stuurMail(env, bot.email, onderwerp, regels.join("\n") + "\n\n" + PORTAAL, mailHtml(onderwerp, regels, { url: PORTAAL, tekst: en ? "View conversations" : "Bekijk de gesprekken" }));
+}
+
 export default {
+  async scheduled(ev, env, ctx) { if (env.DB) ctx.waitUntil(onderhoud(env, ev.cron).catch(() => {})); },
   async fetch(req, env, ctx) {
     const url = new URL(req.url), pad = url.pathname, o = req.headers.get("Origin") || "";
     const cors = { "Access-Control-Allow-Origin": o || "*", "Access-Control-Allow-Methods": "GET, POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "86400", "Vary": "Origin" };
@@ -477,7 +665,7 @@ export default {
 
       // Bezoeker laat gegevens achter
       if (pad === "/lead" && req.method === "POST") {
-        const bot = await db.prepare("SELECT id, host FROM bot WHERE id = ?1").bind(schoon(b.b, 10)).first();
+        const bot = await db.prepare("SELECT * FROM bot WHERE id = ?1").bind(schoon(b.b, 10)).first();
         if (!bot) return json({ ok: false }, 404);
         if (!eigen && oHost !== bot.host) return json({ ok: false, fout: "domein" }, 403);
         const contact = schoon(b.contact, 120), naam = schoon(b.naam, 80);
@@ -487,7 +675,12 @@ export default {
           db.prepare("INSERT INTO lead (bot, gesprek, naam, contact, vraag, tijd, voorbeeld) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)").bind(bot.id, schoon(b.g, 16), naam, contact, schoon(b.vraag, 500), nu(), eigen ? 1 : 0),
           db.prepare("UPDATE gesprek SET lead = 1 WHERE id = ?1 AND bot = ?2").bind(schoon(b.g, 16), bot.id),
         ]);
+        if (!eigen && bot.email && ACTIEF.includes(bot.status)) ctx.waitUntil(leadMail(env, bot, { naam, contact, vraag: schoon(b.vraag, 500), g: schoon(b.g, 16) }).catch(() => {}));
         return json({ ok: true });
+      }
+      if (pad.startsWith("/portaal/") && req.method === "POST") {
+        if (!eigen) return json({ ok: false }, 403);
+        return json(...(await portaal(env, ctx, pad.slice(9), b, iph)));
       }
       return json({ ok: false }, 404);
     } catch (e) {
