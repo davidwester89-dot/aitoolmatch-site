@@ -137,7 +137,8 @@ function hsl(h) { const r = parseInt(h.slice(1, 3), 16) / 255, g = parseInt(h.sl
 const hex6 = c => { c = c.toLowerCase(); return c.length === 4 ? "#" + c[1] + c[1] + c[2] + c[2] + c[3] + c[3] : c.slice(0, 7); };
 function merkKleur(css, thema) {
   const tel = {};
-  const plus = (c, w) => { c = hex6(c); if (!/^#[0-9a-f]{6}$/.test(c)) return; const x = hsl(c); if (x.s < 0.25 || x.l < 0.12 || x.l > 0.82) return; tel[c] = (tel[c] || 0) + w; };
+  const STANDAARD = /^#(2ea3f2|0073aa|007cba|21759b|0274be|1e73be|0693e3|00a0d2|3a87ad|337ab7|0d6efd|007bff|428bca|e74c3c|3498db|2271b1|135e96|96588a|7f54b3|ff0000|0000ff|00ff00)$/;
+  const plus = (c, w) => { c = hex6(c); if (!/^#[0-9a-f]{6}$/.test(c) || STANDAARD.test(c)) return; const x = hsl(c); if (x.s < 0.25 || x.l < 0.12 || x.l > 0.82) return; tel[c] = (tel[c] || 0) + w; };
   for (const m of String(css || "").matchAll(/(--[\w-]*(?:primary|brand|accent|main|hoofd|theme|global-color)[\w-]*)\s*:\s*(#[0-9a-fA-F]{3,8})\b/g)) plus(m[2], 6);
   for (const m of String(css || "").matchAll(/(background(?:-color)?|border(?:-color)?|color|fill)\s*:\s*(#[0-9a-fA-F]{3,8})\b/g)) plus(m[2], /background/.test(m[1]) ? 2 : 1);
   if (thema && /^#[0-9a-fA-F]{3,8}$/.test(thema)) plus(thema, 8);
@@ -304,7 +305,7 @@ async function leesRonde(env, bot) {
   let goed = 0;
   for (let i = 0; i < rij.length; i++) {
     const p = gehaald[i], u = rij[i].url;
-    if (!p || p.status !== 200 || !/html/i.test(p.type) || kaal(new URL(p.url).hostname) !== bot.host) { stmts.push(db.prepare("UPDATE pagina SET status = 'fout', tijd = ?3 WHERE bot = ?1 AND url = ?2").bind(bot.id, u, nu())); continue; }
+    if (!p || p.status !== 200 || !/html/i.test(p.type) || kaal(new URL(p.url).hostname) !== bot.host) { stmts.push(db.prepare("UPDATE pagina SET status = 'fout', tekens = ?4, titel = ?5, tijd = ?3 WHERE bot = ?1 AND url = ?2").bind(bot.id, u, nu(), p ? p.status : 0, p ? (p.url + " " + p.type).slice(0, 140) : "geen antwoord")); continue; }
     const v = await verwerk(env, bot, p, gezien, false);
     stmts.push(db.prepare("UPDATE pagina SET status = ?3, titel = ?4, hash = ?5, tekens = ?6, tijd = ?7 WHERE bot = ?1 AND url = ?2").bind(bot.id, u, v.stukken.length ? "ok" : "leeg", v.info.titel, v.hash, v.tekens, nu()));
     if (v.stukken.length) goed++;
