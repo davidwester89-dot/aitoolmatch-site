@@ -51,3 +51,39 @@ def maak(src, doel, titel, h1):
 maak('assistent/index.html', 'assistent/portaal/index.html', 'Portaal AI-assistent | AI Tool Match', 'Portaal AI-assistent')
 if os.path.exists('en/assistant/index.html'):
     maak('en/assistant/index.html', 'en/assistant/portal/index.html', 'AI assistant portal | AI Tool Match', 'AI assistant portal')
+
+# Engelse betaalstand na Mollie: /en/paid/ (zelfde betaald.js, herkent lang="en")
+def betaald_en():
+    s = open('betaald/index.html').read()
+    stijl = s[s.index('<style>'):s.index('</style>') + 8]
+    t = open('en/assistant/index.html').read()
+    hp, rest = t.split('</head>', 1)
+    hp = re.sub(r'<title>.*?</title>', '<title>Your payment | AI Tool Match</title>', hp)
+    hp = re.sub(r'<meta name="description"[^>]*>\n?', '', hp)
+    hp = re.sub(r'<link rel="(canonical|alternate)"[^>]*>\n?', '', hp)
+    hp = re.sub(r'<meta property="og:[^>]*>\n?', '', hp)
+    hp = re.sub(r'<script type="application/ld\+json">.*?</script>', '', hp, flags=re.S)
+    hp = re.sub(r'<style>.*?</style>\n?', '', hp, flags=re.S)
+    hp = hp.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex,nofollow">', 1) + stijl + '\n'
+    top = rest[:rest.index('<main')]
+    na = rest[rest.index('</main>') + 7:]
+    na = re.sub(r'<script src="/assistent/maak\.js[^"]*" defer></script>\n?', '', na)
+    na = re.sub(r'<script src="/demo\.js[^"]*" defer></script>\n?', '', na)
+    na = na.replace('</body>', '<script src="/betaald/betaald.js?v=5" defer></script>\n</body>')
+    main = '''<main id="main" class="page">
+<article class="doc">
+  <h1 id="bd-kop">Checking your payment</h1>
+  <p class="answer" id="bd-tekst" aria-live="polite">We're fetching the status of your payment.</p>
+  <div class="cr-stand" id="bd-kaart" hidden><b id="bd-nr"></b><span id="bd-bedrag"></span></div>
+  <p id="bd-opnieuw" hidden><a class="btn" id="bd-link" href="#">Pay now</a></p>
+  <p id="bd-factuur" hidden><a id="bd-pdf" href="#" target="_blank" rel="noopener">Open your invoice (PDF)</a></p>
+  <div id="bd-deel" hidden></div>
+  <p id="bd-verder" hidden>You'll get a confirmation by email. Your AI assistant keeps working as usual.</p>
+</article>
+</main>'''
+    os.makedirs('en/paid', exist_ok=True)
+    open('en/paid/index.html', 'w').write(hp + '</head>' + top + main + na)
+    print('schreef en/paid/index.html')
+
+if os.path.exists('en/assistant/index.html'):
+    betaald_en()

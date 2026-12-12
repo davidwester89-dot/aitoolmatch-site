@@ -10,11 +10,11 @@
   var T = EN ? {
     bezig: "Reading your website…", pag: function (n) { return n + (n === 1 ? " page" : " pages") + " read"; }, klaar: "Done! Your assistant is ready.",
     url: "Enter your website address, for example yourbusiness.com.", bereik: "We couldn't reach that website. Check the address and try again.", limiet: "You've tried a few times already. Please try again tomorrow, or contact us.", fout: "Something went wrong. Please try again.",
-    best: "Sending…", bestOk: "Thank you! Your order has been received. You'll get a confirmation by e-mail shortly with the code for your website.", bestFout: "Please fill in all fields and accept the terms."
+    best: "Sending…", bestOk: "Thank you! Your order has been received. Check your inbox: you'll find the code for your website there. Your first month is free.", bestOkMaand: "Thank you! Your order has been received. Check your inbox: you'll find the code for your website and the invoice for the first month there.", bestFout: "Please fill in all fields and accept the terms."
   } : {
     bezig: "Je website wordt ingelezen…", pag: function (n) { return n + (n === 1 ? " pagina" : " pagina's") + " gelezen"; }, klaar: "Klaar! Je assistent staat klaar.",
     url: "Vul het adres van je website in, bijvoorbeeld jouwbedrijf.nl.", bereik: "We konden die website niet bereiken. Controleer het adres en probeer het nog eens.", limiet: "Je hebt het vandaag al een paar keer geprobeerd. Probeer het morgen opnieuw, of neem contact met ons op.", fout: "Er ging iets mis. Probeer het nog eens.",
-    best: "Versturen…", bestOk: "Dank je! Je bestelling is binnen. Je krijgt zo een bevestiging per mail met de code voor je website.", bestFout: "Vul alle velden in en ga akkoord met de voorwaarden."
+    best: "Versturen…", bestOk: "Dank je! Je bestelling is binnen. Kijk in je mail: daar staat de code voor je website. Je eerste maand is gratis.", bestOkMaand: "Dank je! Je bestelling is binnen. Kijk in je mail: daar staan de code voor je website en de factuur voor de eerste maand.", bestFout: "Vul alle velden in en ga akkoord met de voorwaarden."
   };
   var form = $("#as-form"), inp = $("#as-url"), mail = $("#as-mail"), msg = $("#as-msg"), voort = $("#as-voort"), balk = $("#as-balk"), vtekst = $("#as-vtekst");
   var vb = $("#as-voorbeeld"), frame = $("#as-frame"), adres = $("#as-adres"), geenFrame = $("#as-geenframe");
@@ -82,10 +82,24 @@
   var bf = $("#as-bestel-form"), bmsg = $("#as-bmsg");
   if (bf) {
     var prijs = { basis: [49, 490], plus: [89, 890], pro: [129, 1290] };
+    var EU = "AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE".split(" ");
+    var LANDEN = "AD AE AF AG AI AL AM AO AR AT AU AW AZ BA BB BD BE BF BG BH BI BJ BM BN BO BR BS BT BW BY BZ CA CD CF CG CH CI CL CM CN CO CR CU CV CW CY CZ DE DJ DK DM DO DZ EC EE EG ER ES ET FI FJ FO FR GA GB GD GE GG GH GI GL GM GN GP GQ GR GT GU GW GY HK HN HR HT HU ID IE IL IM IN IQ IR IS IT JE JM JO JP KE KG KH KM KN KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MG MK ML MM MN MO MQ MR MT MU MV MW MX MY MZ NA NC NE NG NI NL NO NP NZ OM PA PE PF PG PH PK PL PR PS PT PY QA RE RO RS RU RW SA SB SC SD SE SG SI SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TG TH TJ TL TM TN TO TR TT TW TZ UA UG US UY UZ VC VE VG VI VN VU WS XK YE ZA ZM ZW".split(" ");
+    var landSel = bf.querySelector("select[name=land]"), btwVeld = bf.querySelector("[data-btw]"), siteVeld = bf.querySelector("input[name=site]");
+    if (landSel) {
+      var namen = null; try { namen = new Intl.DisplayNames([EN ? "en" : "nl"], { type: "region" }); } catch (e) {}
+      var lijst = LANDEN.map(function (c) { return [c, namen ? namen.of(c) : c]; }).sort(function (x, y) { return x[1].localeCompare(y[1], EN ? "en" : "nl"); });
+      var gok = "NL"; if (EN) { gok = "US"; try { var rg = (navigator.language || "").split("-")[1]; if (rg && LANDEN.indexOf(rg.toUpperCase()) >= 0) gok = rg.toUpperCase(); } catch (e) {} }
+      landSel.innerHTML = lijst.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === gok ? " selected" : "") + ">" + x[1] + "</option>"; }).join("");
+    }
+    // site alleen vragen als er in deze browser nog geen assistent is gemaakt
+    if (siteVeld) { if (huidig && huidig.id) { siteVeld.hidden = true; siteVeld.required = false; siteVeld.value = huidig.url || ""; } else { siteVeld.hidden = false; siteVeld.required = true; if (q.get("url")) siteVeld.value = q.get("url"); } }
     var som = function () {
       var p = (bf.querySelector("input[name=pakket]:checked") || {}).value || "plus", per = (bf.querySelector("input[name=periode]:checked") || {}).value || "jaar";
+      var land = landSel ? landSel.value : "NL", eu = EU.indexOf(land) >= 0;
+      if (btwVeld) btwVeld.hidden = !eu || land === "NL";
       var x = prijs[p], el = $("#as-som");
-      if (el) el.textContent = EN ? (per === "jaar" ? "First month free, then $" + x[1].toLocaleString("en-US") + " per year (excl. sales tax/VAT)." : "$" + x[0] + " per month (excl. sales tax/VAT), cancel monthly.") : (per === "jaar" ? "Eerste maand gratis, daarna € " + x[1] + " per jaar (excl. btw)." : "€ " + x[0] + " per maand (excl. btw), maandelijks opzegbaar.");
+      var btw = EN ? (land === "NL" || eu ? " excl. VAT" : "") : " excl. btw";
+      if (el) el.textContent = EN ? (per === "jaar" ? "First month free, then $" + x[1].toLocaleString("en-US") + " per year" + btw + "." : "$" + x[0] + " per month" + btw + ", cancel monthly.") + (eu ? "" : " No VAT for businesses outside the EU.") : (per === "jaar" ? "Eerste maand gratis, daarna € " + x[1] + " per jaar" + btw + "." : "€ " + x[0] + " per maand" + btw + ", maandelijks opzegbaar.");
     };
     bf.addEventListener("change", som); som();
     document.querySelectorAll("[data-kies]").forEach(function (a) { a.addEventListener("click", function () { var r = bf.querySelector("input[name=pakket][value=" + a.getAttribute("data-kies") + "]"); if (r) { r.checked = true; som(); } stap("pakket", a.getAttribute("data-kies")); }); });
@@ -93,21 +107,34 @@
       e.preventDefault();
       if (!bf.checkValidity()) { bmsg.textContent = T.bestFout; bmsg.className = "as-msg fout"; return; }
       var d = Object.fromEntries(new FormData(bf));
-      var pk = { basis: "Basis", plus: "Plus", pro: "Pro" }[d.pakket] || "Plus", jaar = d.periode !== "maand";
-      var site = huidig ? huidig.url : (d.site || "");
-      var data = { naam: d.naam, bedrijf: d.bedrijf, email: d.email, telefoon: d.telefoon || "", branche: "assistent", pakket: "AI-assistent " + pk + (jaar ? " (jaar, 1e maand gratis)" : " (maand)") + (EN ? " USD" : ""),
-        taak: (EN ? "[EN] " : "") + "Bestelling AI-assistent " + pk + ", " + (jaar ? "jaarabonnement met proefmaand" : "maandabonnement") + ". Website: " + site + (huidig ? " | Assistent-id: " + huidig.id : "") + (d.via ? " | Aangebracht door: " + String(d.via).slice(0, 80) : ""),
-        software: (EN ? "Valuta: USD $" + prijs[d.pakket || "plus"][jaar ? 1 : 0] + (jaar ? "/jaar" : "/maand") + " | Land: " + String(d.land || "").trim() + " | " : "") + "Factuuradres: " + [d.straat, d.postcode, d.plaats].map(function (x) { return String(x || "").trim(); }).join(" | ") };
+      var pk = { basis: "Basis", plus: "Plus", pro: "Pro" }[d.pakket] || "Plus", jaar = d.periode !== "maand", land = d.land || "NL";
+      var btwnr = EU.indexOf(land) >= 0 && land !== "NL" ? String(d.btwnr || "").trim() : "";
       bmsg.textContent = T.best; bmsg.className = "as-msg";
       var knop = bf.querySelector("button[type=submit]"); knop.disabled = true;
-      var p1 = fetch(KT + "aanvraag", { method: "POST", credentials: "omit", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(data) });
-      var p2 = huidig ? post("/bestel", { id: huidig.id, sleutel: huidig.sleutel, pakket: d.pakket, periode: jaar ? "jaar" : "maand", email: d.email, bedrijf: d.bedrijf }) : Promise.resolve({ ok: true });
-      Promise.all([p1, p2]).then(function (rs) {
-        if (!rs[0].ok) throw new Error("aanvraag");
-        bf.innerHTML = '<p class="as-ok">' + T.bestOk + "</p>";
-        stap("besteld", d.pakket + "-" + (jaar ? "jaar" : "maand"));
-        if (window.gtag) try { gtag("event", "generate_lead", { pakket: "assistent-" + d.pakket, periode: jaar ? "jaar" : "maand", taal: EN ? "en" : "nl" }); } catch (e) {}
-      }).catch(function () { bmsg.textContent = T.fout; bmsg.className = "as-msg fout"; knop.disabled = false; });
+      // nog geen assistent in deze browser: eerst maken van het opgegeven adres (inlezen gaat daarna vanzelf door)
+      var vers = !(huidig && huidig.id);
+      var eerst = !vers ? Promise.resolve(huidig) : post("/maak", { url: String(d.site || "").trim(), email: d.email, taal: EN ? "en" : "nl", bron: "bestel", test: test() ? 1 : 0 }).then(function (r) {
+        if (!r || !r.ok) { var f = r && r.fout; throw new Error(f === "url" || f === "bereik" ? "site" : "maak"); }
+        huidig = { id: r.id, sleutel: r.sleutel, host: r.host, naam: r.naam, url: r.url, inlijst: r.inlijst };
+        try { ls.setItem(LK, JSON.stringify(huidig)); } catch (e) {}
+        return huidig;
+      });
+      eerst.then(function (h) {
+        var site = h.url || d.site || "";
+        var data = { naam: d.naam, bedrijf: d.bedrijf, email: d.email, telefoon: d.telefoon || "", branche: "assistent", pakket: "AI-assistent " + pk + (jaar ? " (jaar, 1e maand gratis)" : " (maand)") + (EN ? " USD" : ""),
+          taak: (EN ? "[EN] " : "") + "Bestelling AI-assistent " + pk + ", " + (jaar ? "jaarabonnement met proefmaand" : "maandabonnement") + ". Website: " + site + " | Assistent-id: " + h.id + (d.via ? " | Aangebracht door: " + String(d.via).slice(0, 80) : "") + ". Factuur en betaling gaan automatisch.",
+          software: "Valuta: " + (EN ? "USD $" : "EUR € ") + prijs[d.pakket || "plus"][jaar ? 1 : 0] + (jaar ? "/jaar" : "/maand") + " | Land: " + land + (btwnr ? " | Btw-nummer: " + btwnr : "") + " | Factuuradres: " + [d.straat, d.postcode, d.plaats].map(function (x) { return String(x || "").trim(); }).join(" | ") };
+        var p1 = fetch(KT + "aanvraag", { method: "POST", credentials: "omit", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(data) }).catch(function () { return { ok: false }; });
+        var p2 = post("/bestel", { id: h.id, sleutel: h.sleutel, pakket: d.pakket, periode: jaar ? "jaar" : "maand", email: d.email, bedrijf: d.bedrijf, naam: d.naam, straat: d.straat, postcode: d.postcode, plaats: d.plaats, land: land, btwnr: btwnr, taal: EN ? "en" : "nl", test: test() ? 1 : 0 });
+        return Promise.all([p1, p2]).then(function (rs) {
+          if (!rs[1] || !rs[1].ok) throw new Error("bestel");
+          bf.innerHTML = '<p class="as-ok">' + (jaar ? T.bestOk : T.bestOkMaand) + "</p>";
+          stap("besteld", d.pakket + "-" + (jaar ? "jaar" : "maand") + "-" + land);
+          if (window.gtag) try { gtag("event", "generate_lead", { pakket: "assistent-" + d.pakket, periode: jaar ? "jaar" : "maand", taal: EN ? "en" : "nl", land: land }); } catch (e) {}
+          // lezen nog niet klaar (besteld zonder eerst te proberen): hier doorlezen, de server maakt het anders zelf af
+          if (vers) lees(h, 0, null).then(function () { return post("/klaar", { id: h.id, sleutel: h.sleutel }); }).catch(function () {});
+        });
+      }).catch(function (err) { bmsg.textContent = err && err.message === "site" ? T.url : T.fout; bmsg.className = "as-msg fout"; knop.disabled = false; stap("bestel-mislukt", err && err.message || ""); });
     });
   }
 })();

@@ -2,7 +2,7 @@
 // Leest een site in vanaf de URL, bewaart de tekst in stukken met zoekvectoren (D1 "assistent") en beantwoordt
 // vragen van bezoekers alleen met wat op die site staat. Prijzen, tijden, nummers en adressen die niet letterlijk
 // in de bron staan, komen er niet door (zie bewaak). Bindings: DB (D1 assistent), AI (Workers AI).
-const VERSIE = "1.0";
+const VERSIE = "1.1";
 const EMBED = "@cf/baai/bge-m3";
 const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const EIGEN = { "https://aitoolmatch.nl": 1, "https://www.aitoolmatch.nl": 1 };
@@ -482,6 +482,101 @@ async function leadMail(env, bot, l) {
   await env.DB.prepare("UPDATE lead SET gemeld = ?2 WHERE bot = ?1 AND gesprek = ?3 AND gemeld IS NULL").bind(bot.id, nu(), l.g).run();
 }
 
+// ---------- abonnement: welkomstmail, proefmaand, facturen (facturen zelf via mailsync: assistent.intern/factuur en /stand) ----------
+// Jaar: 1e maand gratis (proef_tot), herinnering 7 dagen vooraf, factuur op proef_tot. Maand: factuur direct bij bestellen.
+// Verlenging: maand 5 dagen, jaar 14 dagen voor het einde van de betaalde periode. Open factuur met 3e stap (dag 30): assistent op pauze tot betaald.
+// Opzeggen: bestelling.opgezegd zetten (JSON op de bot). Dan geen nieuwe factuur meer en aan het einde van de betaalde periode (of de proefmaand) gestopt.
+const PRIJS = { basis: [49, 490], plus: [89, 890], pro: [129, 1290] };
+const PK_NAAM = { basis: ["Basis", "Basic"], plus: ["Plus", "Plus"], pro: ["Pro", "Pro"] };
+const dagNu = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Amsterdam" });
+const plusDag = (ymd, n) => new Date(Date.parse(ymd.slice(0, 10) + "T12:00:00Z") + n * 864e5).toISOString().slice(0, 10);
+const datumT = (ymd, en) => new Date(ymd.slice(0, 10) + "T12:00:00Z").toLocaleDateString(en ? "en-GB" : "nl-NL", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const geldT = (n, usd, en) => usd ? "$" + n.toLocaleString("en-US") : en ? "€" + n.toLocaleString("en-US") : "€ " + n.toLocaleString("nl-NL");
+const embedCode = id => '<script src="https://aitoolmatch.nl/assistent/w.js" data-id="' + id + '" async></' + "script>";
+async function intern(env, pad, body) {
+  if (!env.MAIL) return { fout: "geen mailkoppeling" };
+  try { const r = await env.MAIL.fetch("https://assistent.intern/" + pad, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }); return { http: r.status, ...(await r.json().catch(() => ({ fout: "antwoord " + r.status }))) }; }
+  catch (e) { return { fout: String(e && e.message || e).slice(0, 200) }; }
+}
+async function factuurSchema(db) { await db.prepare("CREATE TABLE IF NOT EXISTS factuur (sleutel TEXT PRIMARY KEY, bot TEXT, ordernr TEXT, soort TEXT, van TEXT, tot TEXT, valuta TEXT, incl INTEGER, status TEXT DEFAULT 'open', maan INTEGER DEFAULT 0, tijd TEXT, betaald_op TEXT)").run(); }
+const leesBest = bot => { try { return JSON.parse(bot.bestelling || "{}") || {}; } catch (e) { return {}; } };
+const zetBest = (db, bot, bs) => db.prepare("UPDATE bot SET bestelling = ?2 WHERE id = ?1").bind(bot.id, JSON.stringify(bs)).run();
+
+async function welkomMail(env, bot, bs) {
+  const en = bs.taal === "en", usd = bs.valuta === "USD", pk = PK_NAAM[bs.pakket][en ? 1 : 0], jaar = bs.periode === "jaar", p = PRIJS[bs.pakket];
+  const onderwerp = en ? "Your AI assistant is ready: put it on your site" : "Je AI-assistent staat klaar: zo zet je hem op je site";
+  const prijs = en ? (jaar ? `Your first month is free, until ${datumT(bot.proef_tot, true)}. We'll send you a reminder a week before. After that your yearly plan starts at ${geldT(p[1], usd, true)} per year (excl. VAT, 12 months for the price of 10). Cancelling during the free month costs nothing: just reply to this email.` : `You'll receive a separate email with the invoice for the first month (${geldT(p[0], usd, true)} excl. VAT). You can cancel every month.`)
+    : (jaar ? `Je eerste maand is gratis, tot en met ${datumT(bot.proef_tot, false)}. Een week van tevoren krijg je een herinnering. Daarna start je jaarabonnement van ${geldT(p[1], usd, false)} per jaar (excl. btw, 12 maanden voor de prijs van 10). Opzeggen in de gratis maand kost niets: antwoord gewoon op deze mail.` : `Je krijgt zo een aparte mail met de factuur voor de eerste maand (${geldT(p[0], usd, false)} excl. btw). Je kunt elke maand opzeggen.`);
+  const code = '<pre style="margin:0 0 14px;padding:12px 14px;background:#f3f5f8;border:1px solid #e1e6ee;border-radius:8px;font:13px/1.5 Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-all">' + escH(embedCode(bot.id)) + "</pre>";
+  const r = en
+    ? [`Thanks for your order of the AI assistant ${pk} (${jaar ? "yearly plan" : "monthly plan"}) for ${bot.host}.`, "Paste this one line of code into your website, just before </body>:", code, "Using WordPress, Shopify, Wix or Squarespace? Your portal shows exactly where to paste it. In the portal you can also read conversations and add fixed answers.", prijs]
+    : [`Bedankt voor je bestelling van de AI-assistent ${pk} (${jaar ? "jaarabonnement" : "maandabonnement"}) voor ${bot.host}.`, "Plak deze ene regel code in je website, vlak voor </body>:", code, "Werk je met WordPress, Shopify, Wix of Squarespace? In je portaal staat precies waar je hem plakt. Daar lees je ook de gesprekken terug en zet je vaste antwoorden.", prijs];
+  const tekst = r.map(x => x === code ? embedCode(bot.id) : x).join("\n\n") + "\n\n" + portaalUrl(en);
+  return stuurMail(env, bot.email, onderwerp, tekst, mailHtml(onderwerp, r, { url: portaalUrl(en), tekst: en ? "Open your portal" : "Open je portaal" }));
+}
+async function proefMail(env, bot, bs) {
+  const en = bs.taal === "en", usd = bs.valuta === "USD", pk = PK_NAAM[bs.pakket][en ? 1 : 0], p = PRIJS[bs.pakket];
+  const g = (await env.DB.prepare("SELECT COUNT(*) n FROM gesprek WHERE bot = ?1 AND voorbeeld = 0").bind(bot.id).first()).n;
+  const eind = datumT(bot.proef_tot, en);
+  const onderwerp = en ? "Your free month ends in 7 days" : "Over 7 dagen eindigt je gratis maand";
+  const r = en
+    ? [`Your free month with the AI assistant on ${bot.host} runs until ${eind}.` + (g ? ` So far it has handled ${g} conversation${g === 1 ? "" : "s"}.` : ""), `Happy with it? Then you don't need to do anything. On ${eind} your yearly plan starts: AI assistant ${pk} for ${geldT(p[1], usd, true)} per year (excl. VAT, 12 months for the price of 10), and you'll receive the invoice.`, `Want to stop? Reply to this email before ${eind} and it won't cost you anything.`]
+    : [`Je gratis maand met de AI-assistent op ${bot.host} loopt tot en met ${eind}.` + (g ? ` Tot nu toe voerde hij ${g} ${g === 1 ? "gesprek" : "gesprekken"}.` : ""), `Tevreden? Dan hoef je niets te doen. Op ${eind} start je jaarabonnement: AI-assistent ${pk} voor ${geldT(p[1], usd, false)} per jaar (excl. btw, 12 maanden voor de prijs van 10), en krijg je de factuur.`, `Wil je stoppen? Antwoord vóór ${eind} op deze mail, dan kost het je niets.`];
+  return stuurMail(env, bot.email, onderwerp, r.join("\n\n") + "\n\n" + portaalUrl(en), mailHtml(onderwerp, r, { url: portaalUrl(en), tekst: en ? "Open your portal" : "Open je portaal" }));
+}
+// Facturen maken en de stand bijwerken. Met een bot: alleen die (direct na bestellen). Geeft een kort verslag.
+async function facturatie(env, alleen) {
+  const db = env.DB, vandaag = dagNu(), uit = { facturen: 0, herinnerd: 0, gestopt: 0, fouten: [] };
+  await factuurSchema(db);
+  const bots = alleen ? [alleen] : ((await db.prepare("SELECT * FROM bot WHERE status IN ('proef','besteld','actief','gepauzeerd') AND bestelling LIKE '%\"land\"%' LIMIT 200").all()).results || []);
+  for (const bot of bots) {
+    const bs = leesBest(bot);
+    if (!bs.land || !PRIJS[bs.pakket] || !bot.email) continue;
+    try {
+      const laatste = await db.prepare("SELECT * FROM factuur WHERE bot = ?1 ORDER BY van DESC LIMIT 1").bind(bot.id).first();
+      // opgezegd: geen nieuwe factuur; aan het einde van de betaalde periode of de proefmaand stoppen
+      if (bs.opgezegd) {
+        const eind = laatste ? (laatste.status === "betaald" ? laatste.tot : null) : (bot.proef_tot ? plusDag(bot.proef_tot, -1) : null);
+        if (eind && vandaag > eind) { await db.prepare("UPDATE bot SET status = 'gestopt' WHERE id = ?1").bind(bot.id).run(); uit.gestopt++; }
+        continue;
+      }
+      if (bs.periode === "jaar" && bot.proef_tot && !laatste && !bs.herinnerd && vandaag >= plusDag(bot.proef_tot, -7)) {
+        bs.herinnerd = nu(); await zetBest(db, bot, bs);
+        const m = await proefMail(env, bot, bs); if (!m || !m.ok) { delete bs.herinnerd; await zetBest(db, bot, bs); uit.fouten.push(bot.id + ": proefmail"); } else uit.herinnerd++;
+      }
+      let nodig = null;
+      if (!laatste) {
+        if (bs.periode === "maand") nodig = { van: String(bs.op || nu()).slice(0, 10), soort: "eerste" };
+        else if (bot.proef_tot && vandaag >= bot.proef_tot) nodig = { van: bot.proef_tot, soort: "na-proef" };
+      } else if (laatste.status === "betaald" && laatste.tot && vandaag >= plusDag(laatste.tot, bs.periode === "jaar" ? -14 : -5)) nodig = { van: plusDag(laatste.tot, 1), soort: "verlenging", volgt_op: laatste.sleutel };
+      if (nodig) {
+        const test = !!(bot.test || bs.test || /@(aitoolmatch|matchcheck)\.nl$/.test(bot.email));
+        const r = await intern(env, "factuur", { bot: bot.id, pakket: bs.pakket, per: bs.periode, valuta: bs.valuta, taal: bs.taal, email: bot.email, bedrijf: bs.bedrijf, naam: bs.naam, adres: bs.adres, postcode: bs.postcode, plaats: bs.plaats, land: bs.land, btwnr: bs.btwnr || "", site: bot.host, van: nodig.van, soort: nodig.soort, volgt_op: nodig.volgt_op || null, test });
+        if (r.ok && r.sleutel) {
+          await db.prepare("INSERT OR IGNORE INTO factuur (sleutel, bot, ordernr, soort, van, tot, valuta, incl, status, tijd) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, 'open', ?9)").bind(r.sleutel, bot.id, r.ordernr, nodig.soort, r.periode_van || nodig.van, r.periode_tot || null, r.valuta || bs.valuta, r.incl || 0, nu()).run();
+          if (bs.fout) { delete bs.fout; await zetBest(db, bot, bs); }
+          uit.facturen++;
+        } else { const f = String(r.fout || "onbekend").slice(0, 80); if (bs.fout !== f) { bs.fout = f; await zetBest(db, bot, bs); } uit.fouten.push(bot.id + ": " + f); }
+      }
+    } catch (e) { uit.fouten.push(bot.id + ": " + String(e && e.message || e).slice(0, 80)); }
+  }
+  // stand van open facturen (betaald, herinneringen) en de status van de assistent
+  const open = ((await db.prepare("SELECT sleutel FROM factuur WHERE status = 'open'" + (alleen ? " AND bot = ?1" : "") + " LIMIT 50").bind(...(alleen ? [alleen.id] : [])).all()).results || []).map(r => r.sleutel);
+  if (open.length) {
+    const r = await intern(env, "stand", { sleutels: open });
+    for (const s of (r.rijen || [])) await db.prepare("UPDATE factuur SET status = ?2, maan = ?3, betaald_op = ?4, tot = COALESCE(?5, tot) WHERE sleutel = ?1").bind(s.sleutel, s.status === "betaald" ? "betaald" : "open", s.maan || 0, s.betaald_op || null, s.periode_tot || null).run();
+  }
+  const ids = alleen ? [alleen.id] : [...new Set(((await db.prepare("SELECT DISTINCT bot FROM factuur WHERE tijd >= ?1 OR status = 'open'").bind(new Date(Date.now() - 400 * 864e5).toISOString()).all()).results || []).map(r => r.bot))];
+  for (const id of ids) {
+    const f = (await db.prepare("SELECT status, maan, van FROM factuur WHERE bot = ?1 ORDER BY van DESC").bind(id).all()).results || [];
+    if (!f.length) continue;
+    const pauze = f.some(x => x.status === "open" && x.maan >= 3), betaald = f[0].status === "betaald" || (f[1] && f[1].status === "betaald" && f[0].status === "open" && !pauze);
+    if (pauze) await db.prepare("UPDATE bot SET status = 'gepauzeerd' WHERE id = ?1 AND status IN ('proef','besteld','actief')").bind(id).run();
+    else if (betaald) await db.prepare("UPDATE bot SET status = 'actief' WHERE id = ?1 AND status IN ('proef','besteld','gepauzeerd')").bind(id).run();
+  }
+  return uit;
+}
+
 // ---------- portaal (inloggen met een link per mail) ----------
 async function portaal(env, ctx, actie, b, iph) {
   const db = env.DB;
@@ -591,6 +686,11 @@ async function onderhoud(env, cron) {
     if (!bezig) await db.prepare("UPDATE pagina SET status = 'ververs' WHERE bot = ?1 AND status IN ('ok','leeg')").bind(oud.id).run();
     await ververs(env, oud, 6);
   }
+  // 1a. Besteld zonder eerst te proberen en de bezoeker ging weg voordat alles gelezen was: hier verder lezen
+  const half = await db.prepare("SELECT b.* FROM bot b WHERE b.status IN ('proef','besteld','actief') AND EXISTS (SELECT 1 FROM pagina p WHERE p.bot = b.id AND p.status = 'wacht') LIMIT 1").first();
+  if (half) { try { const r = await leesRonde(env, half); if (r.klaar) await rondAf(env, half); } catch (e) {} }
+  // 1b. Abonnementen: herinnering proefmaand, facturen, stand van betalingen (overdag)
+  if (uurNL >= 8 && uurNL <= 21) await facturatie(env).catch(() => {});
   // 2. Opruimen: gesprekken na 12 maanden, niet-bestelde voorbeelden na 14 dagen, oude tellers en sessies
   if (uurNL === 3) {
     const jaar = new Date(Date.now() - 365 * 864e5).toISOString(), twee = new Date(Date.now() - 14 * 864e5).toISOString();
@@ -661,7 +761,7 @@ export default {
       let m = pad.match(/^\/c\/([a-f0-9]{10})$/);
       if (m && req.method === "GET") {
         const bot = await db.prepare("SELECT * FROM bot WHERE id = ?1").bind(m[1]).first();
-        if (!bot || bot.status === "gestopt") return json({ ok: false }, 404);
+        if (!bot || bot.status === "gestopt" || (bot.status === "gepauzeerd" && !eigen)) return json({ ok: false }, 404);
         if (oHost && oHost === bot.host && !bot.live_op) ctx.waitUntil(db.prepare("UPDATE bot SET live_op = ?2 WHERE id = ?1 AND live_op IS NULL").bind(bot.id, nu()).run());
         return json({ ok: true, ...publiek(bot) }, 200, "public, max-age=300");
       }
@@ -684,9 +784,17 @@ export default {
         if (pad === "/klaar") return json({ ok: true, ...(await rondAf(env, bot)) });
         if (pad === "/bestel") {
           const pk = PAKKET[b.pakket] && b.pakket !== "proef" ? b.pakket : "plus", jaar = b.periode !== "maand";
-          const proefTot = jaar ? new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10) : null;
-          await db.prepare("UPDATE bot SET pakket = ?2, limiet = ?3, status = ?4, proef_tot = ?5, email = COALESCE(NULLIF(?6, ''), email), bestelling = ?7 WHERE id = ?1").bind(bot.id, pk, PAKKET[pk], jaar ? "proef" : "besteld", proefTot, schoon(b.email, 120).toLowerCase(), JSON.stringify({ pakket: pk, periode: jaar ? "jaar" : "maand", bedrijf: schoon(b.bedrijf, 120), op: nu() })).run();
-          return json({ ok: true, proef_tot: proefTot });
+          const email = schoon(b.email, 120).toLowerCase(), land = schoon(b.land, 2).toUpperCase(), en = b.taal === "en";
+          if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email) || !/^[A-Z]{2}$/.test(land) || !schoon(b.bedrijf, 120) || !schoon(b.straat, 80) || !schoon(b.plaats, 60)) return json({ ok: false, fout: "velden" }, 422);
+          const oud = leesBest(bot);
+          if (oud.land && ACTIEF.concat("gepauzeerd").includes(bot.status)) return json({ ok: true, al: true, proef_tot: bot.proef_tot });
+          const proefTot = jaar ? plusDag(dagNu(), 30) : null;
+          const bs = { pakket: pk, periode: jaar ? "jaar" : "maand", bedrijf: schoon(b.bedrijf, 120), naam: schoon(b.naam, 80), adres: schoon(b.straat, 80), postcode: schoon(b.postcode, 12), plaats: schoon(b.plaats, 60), land, btwnr: schoon(b.btwnr, 20).toUpperCase().replace(/[^A-Z0-9]/g, ""), taal: en ? "en" : "nl", valuta: en ? "USD" : "EUR", test: b.test ? 1 : 0, op: nu() };
+          await db.prepare("UPDATE bot SET pakket = ?2, limiet = ?3, status = ?4, proef_tot = ?5, email = ?6, bestelling = ?7 WHERE id = ?1").bind(bot.id, pk, PAKKET[pk], jaar ? "proef" : "besteld", proefTot, email, JSON.stringify(bs)).run();
+          const nieuw = await db.prepare("SELECT * FROM bot WHERE id = ?1").bind(bot.id).first();
+          const w = await welkomMail(env, nieuw, bs).catch(e => ({ fout: String(e) }));
+          const f = jaar ? null : await facturatie(env, nieuw).catch(e => ({ fouten: [String(e)] }));
+          return json({ ok: true, proef_tot: proefTot, welkom: !!(w && w.ok), factuur: f ? f.facturen === 1 : null, fout: f && f.fouten && f.fouten.length ? f.fouten[0] : undefined });
         }
         const pg = (await db.prepare("SELECT url, titel, status FROM pagina WHERE bot = ?1 AND status IN ('ok','leeg','fout') ORDER BY rowid LIMIT 60").bind(bot.id).all()).results || [];
         return json({ ok: true, ...publiek(bot), inlijst: !!bot.inlijst, url: bot.url, paginas: pg });
@@ -695,7 +803,7 @@ export default {
       // Vraag van een bezoeker
       if (pad === "/vraag" && req.method === "POST") {
         const bot = await db.prepare("SELECT * FROM bot WHERE id = ?1").bind(schoon(b.b, 10)).first();
-        if (!bot || bot.status === "gestopt") return json({ ok: false }, 404);
+        if (!bot || bot.status === "gestopt" || (bot.status === "gepauzeerd" && !eigen)) return json({ ok: false }, 404);
         if (!eigen && oHost !== bot.host) return json({ ok: false, fout: "domein" }, 403);
         const vraag = schoon(b.v, 500), g = /^[a-f0-9]{16}$/.test(String(b.g)) ? b.g : "";
         if (vraag.length < 2 || !g) return json({ ok: false, fout: "invoer" }, 400);
@@ -735,6 +843,8 @@ export default {
         if (!eigen && bot.email && ACTIEF.includes(bot.status)) await leadMail(env, bot, { naam, contact, vraag: schoon(b.vraag, 500), g: schoon(b.g, 16) }).catch(() => {});
         return json({ ok: true });
       }
+      if (pad === "/diag/facturatie" && req.method === "POST" && eigen && env.DEBUG) { const bot = b.id ? await db.prepare("SELECT * FROM bot WHERE id = ?1 AND sleutel = ?2").bind(schoon(b.id, 10), schoon(b.sleutel, 32)).first() : null; return json(await facturatie(env, bot || undefined)); }
+      if (pad === "/diag/btw" && req.method === "POST" && eigen && env.DEBUG) return json(await intern(env, "btw", { land: schoon(b.land, 2), btwnr: schoon(b.btwnr, 20), valuta: b.valuta }));
       if (pad === "/diag/mail" && req.method === "POST" && eigen && env.DEBUG) return json(await stuurMail(env, "info@aitoolmatch.nl", "Test AI-assistent mail", "Test", mailHtml("Test", ["Test"], null)));
       if (pad.startsWith("/portaal/") && req.method === "POST") {
         if (!eigen) return json({ ok: false }, 403);
