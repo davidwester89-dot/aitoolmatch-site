@@ -16,6 +16,15 @@
       $("bd-pdf").href = "https://post.aitoolmatch.nl/bestelling/factuur/" + o; $("bd-factuur").hidden = false;
       if (j.status === "betaald") {
         zet("Bedankt, je betaling is binnen", "We gaan voor je aan de slag."); $("bd-verder").hidden = false; $("bd-opnieuw").hidden = true;
+        // 12-12 klant werft klant: eigen deellink (code = ordernummer), allebei een maand gratis
+        try {
+          const link = "https://aitoolmatch.nl/?via=" + encodeURIComponent(j.ordernr), tekst = "Ik werk met AI Tool Match. Via deze link krijg je je eerste maand gratis: " + link;
+          $("bd-deellink").value = link; $("bd-deel").hidden = false;
+          $("bd-wa").href = "https://wa.me/?text=" + encodeURIComponent(tekst);
+          $("bd-mail").href = "mailto:?subject=" + encodeURIComponent("Een maand gratis bij AI Tool Match") + "&body=" + encodeURIComponent(tekst);
+          $("bd-kopieer").addEventListener("click", () => { (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).catch(() => { $("bd-deellink").select(); document.execCommand("copy"); }); $("bd-kopieer").textContent = "Gekopieerd"; if (window.ktKlik) ktKlik("deellink", "aitoolmatch.nl/betaald/", "kopieer"); });
+          [["bd-wa", "whatsapp"], ["bd-mail", "mail"]].forEach(([id, l]) => $(id).addEventListener("click", () => { if (window.ktKlik) ktKlik("deellink", "aitoolmatch.nl/betaald/", l); }));
+        } catch (e) {}
         fetch("https://post.aitoolmatch.nl/bestelling/betaald", {method: "POST", credentials: "omit", headers: {"Content-Type": "text/plain"}, body: "{}", keepalive: true}).catch(() => {});
         if (window.ktKlik) ktKlik("bestelling-betaald", "aitoolmatch.nl/betaald/", "");
         return;

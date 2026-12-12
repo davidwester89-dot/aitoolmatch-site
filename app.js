@@ -283,7 +283,7 @@ try {
   if (form && !EN && !form.querySelector("[name=via]") && (v || form.querySelector("#software"))) {
     const knop = form.querySelector("button[type=submit], .btn[type=submit]");
     const d = document.createElement("div"); d.className = "f";
-    d.innerHTML = '<label for="via">Aangeraden door een klant van ons?</label><input id="via" name="via" maxlength="80" placeholder="Naam of bedrijf (mag leeg)">';
+    d.innerHTML = '<label for="via">Aangeraden door een klant van ons? Dan is je eerste maand gratis.</label><input id="via" name="via" maxlength="80" placeholder="Naam of bedrijf (mag leeg)">';
     const plek = form.querySelector("#software")?.closest(".f") || form.querySelector("#taak")?.closest(".f");
     if (plek) plek.after(d); else if (knop) knop.before(d);
     if (v) d.querySelector("input").value = v.slice(0, 80);
