@@ -409,9 +409,9 @@ function mailHtml(titel, alineas, knop) {
     + '<p style="margin:26px 0 0;font-size:12.5px;color:#718096">AI Tool Match · Uit Nederland · <a href="https://aitoolmatch.nl/assistent/" style="color:#718096">aitoolmatch.nl</a></p></div></body></html>';
 }
 async function stuurMail(env, aan, onderwerp, tekst, html, reply) {
-  if (!env.MAIL) return { fout: "geen mailkoppeling" };
   let uit;
-  try { const r = await env.MAIL.fetch("https://assistent.intern/mail", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ aan, onderwerp, tekst, html, reply: reply || "", vanNaam: "AI Tool Match" }) }); uit = await r.json().catch(() => ({ fout: "antwoord " + r.status })); }
+  if (!env.MAIL) uit = { fout: "geen mailkoppeling" };
+  else try { const r = await env.MAIL.fetch("https://assistent.intern/mail", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ aan, onderwerp, tekst, html, reply: reply || "", vanNaam: "AI Tool Match" }) }); uit = await r.json().catch(() => ({ fout: "antwoord " + r.status })); }
   catch (e) { uit = { fout: String(e && e.message || e).slice(0, 200) }; }
   try { await env.DB.prepare("CREATE TABLE IF NOT EXISTS maillog (id INTEGER PRIMARY KEY AUTOINCREMENT, tijd TEXT, aan TEXT, onderwerp TEXT, ok INTEGER, fout TEXT)").run(); await env.DB.prepare("INSERT INTO maillog (tijd, aan, onderwerp, ok, fout) VALUES (?1, ?2, ?3, ?4, ?5)").bind(nu(), aan, onderwerp.slice(0, 200), uit && uit.ok ? 1 : 0, uit && uit.fout ? String(uit.fout).slice(0, 300) : null).run(); } catch (e) {}
   return uit;
@@ -681,6 +681,7 @@ export default {
         if (!eigen && bot.email && ACTIEF.includes(bot.status)) ctx.waitUntil(leadMail(env, bot, { naam, contact, vraag: schoon(b.vraag, 500), g: schoon(b.g, 16) }).catch(() => {}));
         return json({ ok: true });
       }
+      if (pad === "/diag/mail" && req.method === "POST" && eigen && env.DEBUG) return json(await stuurMail(env, "info@aitoolmatch.nl", "Test AI-assistent mail", "Test", mailHtml("Test", ["Test"], null)));
       if (pad.startsWith("/portaal/") && req.method === "POST") {
         if (!eigen) return json({ ok: false }, 403);
         return json(...(await portaal(env, ctx, pad.slice(9), b, iph)));
