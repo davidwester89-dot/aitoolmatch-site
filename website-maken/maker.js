@@ -377,7 +377,7 @@ f.addEventListener("submit", async e => {
   const c = lees(), x = Object.fromEntries(new FormData(f));
   // eenmalige referentie: daarmee zoekt de bedankpagina straks de betaallink op (Worker atm-betaal /zoek/<ref>)
   const ref = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, "0")).join("");
-  const data = {naam: x.naam, bedrijf: c.naam || x.naam, email: x.email, telefoon: x.telefoon || "", branche: (B[c.branche] || B.anders).w, pakket: x.pakket, taak: `Ref ${ref}. Websitemaker: ${x.pakket}. Plaats: ${c.plaats}. Diensten: ${c.diensten}. Trots op: ${c.trots}. Stijl: ${c.stijl}. Huidige site: ${c.url || "-"}${scan.ok ? " (ingelezen: logo " + (scan.logo ? "ja" : "nee") + ", kleur " + (c.kleur || "-") + ", " + (scan.fotos || []).length + " foto's)" : ""}. Domein: ${x.domein || "-"}${window.WMVoorbeeld ? ". Voorbeeldpagina: /voorbeeld/" + window.WMVoorbeeld + "/" : ""}${window.WMWagen ? ". Bestelling: " + WMWagen.tekst() : ""}`, software: fadres(x), website: x.website || "", bestelling: window.WMWagen ? WMWagen.data() : null};
+  const data = {naam: x.naam, bedrijf: c.naam || x.naam, email: x.email, telefoon: x.telefoon || "", branche: (B[c.branche] || B.anders).w, pakket: x.pakket, taak: `Ref ${ref}. Websitemaker: ${x.pakket}. Plaats: ${c.plaats}. Diensten: ${c.diensten}. Trots op: ${c.trots}. Stijl: ${c.stijl}. Huidige site: ${c.url || "-"}${scan.ok ? " (ingelezen: logo " + (scan.logo ? "ja" : "nee") + ", kleur " + (c.kleur || "-") + ", " + (scan.fotos || []).length + " foto's)" : ""}. Domein: ${x.domein || "-"}${window.WMVoorbeeld ? ". Voorbeeldpagina: /voorbeeld/" + window.WMVoorbeeld + "/" : ""}${window.WMWagen ? ". Bestelling: " + WMWagen.tekst() : ""}${x.via ? ". Aangebracht door: " + String(x.via).slice(0, 80) : ""}`, software: fadres(x), website: x.website || "", bestelling: window.WMWagen ? WMWagen.data() : null};
   m.style.color = ""; m.textContent = "Versturen…";
   try {
     const r = await fetch("https://meten.aitoolmatch.nl/aanvraag", {method: "POST", credentials: "omit", headers: {"Content-Type": "text/plain"}, body: JSON.stringify(data)});
@@ -573,3 +573,6 @@ toon();
 // Voor testen zonder netwerk: window.__wmToon(scanResultaat)
 window.__wmToon = async j => { j = norm(j); scan = j; logoInfo = await bekijkLogo(j.logo); zet("wm-naam", j.naam); $("wm-branche").value = B[j.branche] ? j.branche : "anders"; zet("wm-plaats", j.plaats); zet("wm-diensten", (j.dienstenRijk || []).map(d => d.naam).join(", ")); zet("wm-trots", ""); dienstenUitScan = $("wm-diensten").value; kopUitScan = true; toon(); return lees(); };
 })();
+
+// 12-12 klant werft klant: ?via=<naam> vult het veld "Aangeraden door" alvast in
+try { const v = new URLSearchParams(location.search).get("via"); const el = document.getElementById("wm-fvia"); if (v && el) el.value = v.slice(0, 80); } catch (e) {}
