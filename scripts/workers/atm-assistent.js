@@ -138,7 +138,7 @@ function hsl(h) { const r = parseInt(h.slice(1, 3), 16) / 255, g = parseInt(h.sl
 const hex6 = c => { c = c.toLowerCase(); return c.length === 4 ? "#" + c[1] + c[1] + c[2] + c[2] + c[3] + c[3] : c.slice(0, 7); };
 function merkKleur(css, thema) {
   const tel = {};
-  const STANDAARD = /^#(2ea3f2|0073aa|007cba|21759b|0274be|1e73be|0693e3|00a0d2|3a87ad|337ab7|0d6efd|007bff|428bca|e74c3c|3498db|2271b1|135e96|96588a|7f54b3|ff0000|0000ff|00ff00)$/;
+  const STANDAARD = /^#(2ea3f2|0073aa|007cba|006ba1|3858e9|1e1e1e|32373c|21759b|0274be|1e73be|0693e3|00a0d2|3a87ad|337ab7|0d6efd|007bff|428bca|e74c3c|3498db|2271b1|135e96|96588a|7f54b3|ff0000|0000ff|00ff00)$/;
   const plus = (c, w) => { c = hex6(c); if (!/^#[0-9a-f]{6}$/.test(c) || STANDAARD.test(c)) return; const x = hsl(c); if (x.s < 0.25 || x.l < 0.12 || x.l > 0.82) return; tel[c] = (tel[c] || 0) + w; };
   for (const m of String(css || "").matchAll(/(--[\w-]*(?:primary|brand|accent|main|hoofd|theme|global-color)[\w-]*)\s*:\s*(#[0-9a-fA-F]{3,8})\b/g)) plus(m[2], 6);
   for (const m of String(css || "").matchAll(/(background(?:-color)?|border(?:-color)?|color|fill)\s*:\s*(#[0-9a-fA-F]{3,8})\b/g)) plus(m[2], /background/.test(m[1]) ? 2 : 1);
@@ -346,6 +346,24 @@ async function rondAf(env, bot) {
   return { vorm, chips, begroeting: groet };
 }
 
+// Bedrijfsnaam uit og:site_name en <title>: voorkeur voor het deel dat op de domeinnaam lijkt, zonder "Home"/"Welkom bij".
+function bedrijfsnaam(site, titel, host) {
+  const n = x => x.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
+  const kern = n(host.split(".").slice(0, -1).filter(x => !/^(www|nl|shop)$/.test(x)).join(""));
+  const delen = [];
+  for (const t of [site || "", titel || ""]) for (let d of t.split(/\s[|\-–—·:»]\s|\s[|–—·»]|[|–—·»]\s/)) {
+    d = d.replace(/^\s*(home(page)?|welkom( bij| op)?|startpagina)\b\s*[-|:,]?\s*/i, "").replace(/\s*[-|:]?\s*(home(page)?|startpagina)\s*$/i, "").trim();
+    if (d.length > 2 && d.length < 50 && !/^(home|welkom|homepage|contact)$/i.test(d)) delen.push(d);
+  }
+  const score = d => { const x = n(d); if (!x || !kern) return 0; if (x === kern) return 100; if (x.includes(kern)) return 90 - Math.min(40, x.length - kern.length); if (kern.includes(x) && x.length >= 4) return 50 + x.length; return 0; };
+  const best = delen.map(d => [d, score(d)]).sort((a, c) => c[1] - a[1])[0];
+  if (best && best[1] > 0) return best[0];
+  if (site && delen.length && delen[0] !== titel) return delen[0];
+  const kort = delen.slice().sort((a, c) => a.length - c.length)[0];
+  if (kort) return kort;
+  return host.split(".")[0].replace(/^www$/, "").split("-").filter(Boolean).map(w => w[0].toUpperCase() + w.slice(1)).join(" ") || host;
+}
+
 async function maakBot(env, b, ipHash) {
   const db = env.DB;
   let url; try { url = new URL(/^https?:\/\//i.test(b.url) ? b.url : "https://" + b.url); } catch (e) { return { fout: "url" }; }
@@ -365,7 +383,7 @@ async function maakBot(env, b, ipHash) {
   const xfo = (home.kop.get("x-frame-options") || "").toLowerCase(), csp = (home.kop.get("content-security-policy") || "").toLowerCase();
   const inlijst = !(xfo || /frame-ancestors/.test(csp)) && home.url.startsWith("https://");
   const ld = ldRegels(home.tekst).join("\n");
-  const naam = schoon(info.site || (info.titel.split(/\s[|\-–—·:]\s/).sort((a, c) => a.length - c.length).find(x => x.length > 2 && x.length < 50 && !/^(home|welkom|homepage)$/i.test(x.trim())) || host), 60);
+  const naam = schoon(bedrijfsnaam(info.site, info.titel, host), 60);
   const id = hex(5), sleutel = hex(16);
   const taal = b.taal === "en" ? "en" : (info.taal === "en" && b.taal !== "nl" ? "en" : "nl");
   const tel = (ld.match(/Telefoon: (.+)/) || [0, ""])[1] || schoon(decodeURIComponent(((home.tekst.match(/href\s*=\s*["']tel:([^"']+)/i) || [0, ""])[1])).replace(/[^\d+\s()-]/g, ""), 20);
@@ -696,4 +714,4 @@ export default {
   },
 };
 
-export { leesTekst, ldRegels, ontdubbel, maakStukken, paginaInfo, rang, normUrl, merkKleur, vindLogo, aanspreek, feiten, bewaak, kwant, cos, alsInt8, woorden, isEngels, SLA_OVER, netjes, opdracht, weetNiet };
+export { bedrijfsnaam, leesTekst, ldRegels, ontdubbel, maakStukken, paginaInfo, rang, normUrl, merkKleur, vindLogo, aanspreek, feiten, bewaak, kwant, cos, alsInt8, woorden, isEngels, SLA_OVER, netjes, opdracht, weetNiet };
