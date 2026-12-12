@@ -81,7 +81,7 @@
   // Bestellen
   var bf = $("#as-bestel-form"), bmsg = $("#as-bmsg");
   if (bf) {
-    var prijs = { basis: [49, 490], plus: [89, 890], pro: [129, 1290] };
+    var prijs = { basis: [49, 490], plus: [89, 890], pro: [129, 1290] }, prijsGbp = { basis: [39, 390], plus: [69, 690], pro: [99, 990] }, GB = ["GB", "GG", "JE", "IM"];
     var EU = "AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE".split(" ");
     var LANDEN = "AD AE AF AG AI AL AM AO AR AT AU AW AZ BA BB BD BE BF BG BH BI BJ BM BN BO BR BS BT BW BY BZ CA CD CF CG CH CI CL CM CN CO CR CU CV CW CY CZ DE DJ DK DM DO DZ EC EE EG ER ES ET FI FJ FO FR GA GB GD GE GG GH GI GL GM GN GP GQ GR GT GU GW GY HK HN HR HT HU ID IE IL IM IN IQ IR IS IT JE JM JO JP KE KG KH KM KN KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MG MK ML MM MN MO MQ MR MT MU MV MW MX MY MZ NA NC NE NG NI NL NO NP NZ OM PA PE PF PG PH PK PL PR PS PT PY QA RE RO RS RU RW SA SB SC SD SE SG SI SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TG TH TJ TL TM TN TO TR TT TW TZ UA UG US UY UZ VC VE VG VI VN VU WS XK YE ZA ZM ZW".split(" ");
     var landSel = bf.querySelector("select[name=land]"), btwVeld = bf.querySelector("[data-btw]"), siteVeld = bf.querySelector("input[name=site]");
@@ -97,9 +97,9 @@
       var p = (bf.querySelector("input[name=pakket]:checked") || {}).value || "plus", per = (bf.querySelector("input[name=periode]:checked") || {}).value || "jaar";
       var land = landSel ? landSel.value : "NL", eu = EU.indexOf(land) >= 0;
       if (btwVeld) btwVeld.hidden = !eu || land === "NL";
-      var x = prijs[p], el = $("#as-som");
-      var btw = EN ? (land === "NL" || eu ? " excl. VAT" : "") : " excl. btw", m = EN && eu ? "€" : "$";
-      if (el) el.textContent = EN ? (per === "jaar" ? "First month free, then " + m + x[1].toLocaleString("en-US") + " per year" + btw + "." : m + x[0] + " per month" + btw + ", cancel monthly.") + (eu ? " EU customers pay in euros." : " No VAT for businesses outside the EU.") : (per === "jaar" ? "Eerste maand gratis, daarna € " + x[1] + " per jaar" + btw + "." : "€ " + x[0] + " per maand" + btw + ", maandelijks opzegbaar.");
+      var gb = GB.indexOf(land) >= 0, x = (gb ? prijsGbp : prijs)[p], el = $("#as-som");
+      var btw = EN ? (land === "NL" || eu ? " excl. VAT" : "") : " excl. btw", m = gb ? "£" : EN && eu ? "€" : "$";
+      if (el) el.textContent = EN ? (per === "jaar" ? "First month free, then " + m + x[1].toLocaleString("en-US") + " per year" + btw + "." : m + x[0] + " per month" + btw + ", cancel monthly.") + (eu ? " EU customers pay in euros." : gb ? " UK customers pay in pounds, no VAT charged." : " No VAT for businesses outside the EU.") : (per === "jaar" ? "Eerste maand gratis, daarna € " + x[1] + " per jaar" + btw + "." : "€ " + x[0] + " per maand" + btw + ", maandelijks opzegbaar.");
     };
     bf.addEventListener("change", som); som();
     document.querySelectorAll("[data-kies]").forEach(function (a) { a.addEventListener("click", function () { var r = bf.querySelector("input[name=pakket][value=" + a.getAttribute("data-kies") + "]"); if (r) { r.checked = true; som(); } stap("pakket", a.getAttribute("data-kies")); }); });
@@ -108,7 +108,7 @@
       if (!bf.checkValidity()) { bmsg.textContent = T.bestFout; bmsg.className = "as-msg fout"; return; }
       var d = Object.fromEntries(new FormData(bf));
       var pk = { basis: "Basis", plus: "Plus", pro: "Pro" }[d.pakket] || "Plus", jaar = d.periode !== "maand", land = d.land || "NL";
-      var btwnr = EU.indexOf(land) >= 0 && land !== "NL" ? String(d.btwnr || "").trim() : "", usd = EN && EU.indexOf(land) < 0;
+      var btwnr = EU.indexOf(land) >= 0 && land !== "NL" ? String(d.btwnr || "").trim() : "", gbp = GB.indexOf(land) >= 0, usd = EN && EU.indexOf(land) < 0 && !gbp;
       bmsg.textContent = T.best; bmsg.className = "as-msg";
       var knop = bf.querySelector("button[type=submit]"); knop.disabled = true;
       // nog geen assistent in deze browser: eerst maken van het opgegeven adres (inlezen gaat daarna vanzelf door)
@@ -121,9 +121,9 @@
       });
       eerst.then(function (h) {
         var site = h.url || d.site || "";
-        var data = { naam: d.naam, bedrijf: d.bedrijf, email: d.email, telefoon: d.telefoon || "", branche: "assistent", pakket: "AI-assistent " + pk + (jaar ? " (jaar, 1e maand gratis)" : " (maand)") + (usd ? " USD" : ""),
+        var data = { naam: d.naam, bedrijf: d.bedrijf, email: d.email, telefoon: d.telefoon || "", branche: "assistent", pakket: "AI-assistent " + pk + (jaar ? " (jaar, 1e maand gratis)" : " (maand)") + (usd ? " USD" : gbp ? " GBP" : ""),
           taak: (EN ? "[EN] " : "") + "Bestelling AI-assistent " + pk + ", " + (jaar ? "jaarabonnement met proefmaand" : "maandabonnement") + ". Website: " + site + " | Assistent-id: " + h.id + (d.via ? " | Aangebracht door: " + String(d.via).slice(0, 80) : "") + ". Factuur en betaling gaan automatisch.",
-          software: "Valuta: " + (usd ? "USD $" : "EUR € ") + prijs[d.pakket || "plus"][jaar ? 1 : 0] + (jaar ? "/jaar" : "/maand") + " | Land: " + land + (btwnr ? " | Btw-nummer: " + btwnr : "") + " | Factuuradres: " + [d.straat, d.postcode, d.plaats].map(function (x) { return String(x || "").trim(); }).join(" | ") };
+          software: "Valuta: " + (usd ? "USD $" : gbp ? "GBP £" : "EUR € ") + (gbp ? prijsGbp : prijs)[d.pakket || "plus"][jaar ? 1 : 0] + (jaar ? "/jaar" : "/maand") + " | Land: " + land + (btwnr ? " | Btw-nummer: " + btwnr : "") + " | Factuuradres: " + [d.straat, d.postcode, d.plaats].map(function (x) { return String(x || "").trim(); }).join(" | ") };
         var p1 = fetch(KT + "aanvraag", { method: "POST", credentials: "omit", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(data) }).catch(function () { return { ok: false }; });
         var p2 = post("/bestel", { id: h.id, sleutel: h.sleutel, pakket: d.pakket, periode: jaar ? "jaar" : "maand", email: d.email, bedrijf: d.bedrijf, naam: d.naam, straat: d.straat, postcode: d.postcode, plaats: d.plaats, land: land, btwnr: btwnr, taal: EN ? "en" : "nl", test: test() ? 1 : 0 });
         return Promise.all([p1, p2]).then(function (rs) {

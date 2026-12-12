@@ -15,7 +15,7 @@ const SITE = "https://aitoolmatch.nl", ZELF = "https://atm-betaal.matchteller.wo
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json", "cache-control": "no-store", "access-control-allow-origin": SITE } });
 const naar = (u) => new Response(null, { status: 302, headers: { location: u, "cache-control": "no-store", "referrer-policy": "no-referrer" } });
 const bedrag = (c) => (c / 100).toFixed(2);
-const munt = (b) => (b && b.valuta === "USD" ? "USD" : "EUR");
+const munt = (b) => (b && ["USD", "GBP"].includes(b.valuta) ? b.valuta : "EUR");
 async function mollie(env, pad, body, eenmalig) {
   const r = await fetch("https://api.mollie.com/v2/" + pad, { method: body ? "POST" : "GET", headers: { authorization: "Bearer " + env.MOLLIE_KEY, ...(body ? { "content-type": "application/json" } : {}), ...(eenmalig ? { "idempotency-key": eenmalig } : {}) }, body: body ? JSON.stringify(body) : undefined });
   const j = await r.json().catch(() => ({}));
@@ -128,7 +128,7 @@ export default {
       } catch (e) { return new Response("", { status: 503 }); }
       return new Response("", { status: 200 });
     }
-    if (u.pathname === "/methodes" && req.method === "GET") { const v = u.searchParams.get("valuta") === "USD" ? "USD" : "EUR"; const r = await mollie(env, `methods?amount[currency]=${v}&amount[value]=49.00`).catch(() => null); return json({ ok: !!(r && r.ok), valuta: v, methodes: ((r && r.j && r.j._embedded && r.j._embedded.methods) || []).map((m) => String(m.id)) }); }
+    if (u.pathname === "/methodes" && req.method === "GET") { const v = ["USD", "GBP"].includes(u.searchParams.get("valuta")) ? u.searchParams.get("valuta") : "EUR"; const r = await mollie(env, `methods?amount[currency]=${v}&amount[value]=49.00`).catch(() => null); return json({ ok: !!(r && r.ok), valuta: v, methodes: ((r && r.j && r.j._embedded && r.j._embedded.methods) || []).map((m) => String(m.id)) }); }
     if (u.pathname === "/incasso/stand" && req.method === "GET") { const e = await eerstKan(env).catch(() => null); return json({ ok: !!e, incasso: e ? (e.kan ? "aan" : "uit") : "onbekend", eerste_betaling: e ? e.ids : [] }); }
     if (u.pathname === "/incasso/ronde" && req.method === "POST") { try { return json({ ok: true, ...(await ronde(env)) }); } catch (e) { return json({ ok: false }, 500); } }
     // bedankpagina na bestellen: met de eenmalige referentie uit het bestelformulier (taak begint met "Ref <32 hex>.") de betaallink opzoeken, alleen de laatste 2 uur
@@ -152,7 +152,7 @@ export default {
     if ((b.pogingen || 0) >= 30) return naar(terug + "&s=later");
     // loopt de automatische incasso al, dan niet ook nog zelf laten betalen
     if (["bezig", "gestart"].includes(b.incasso_status)) return naar(terug + "&s=incasso");
-    const basis = { amount: { currency: munt(b), value: bedrag(b.incl) }, description: `AI Tool Match ${b.ordernr}`, redirectUrl: terug, webhookUrl: `${ZELF}/mollie/webhook`, locale: en ? "en_US" : "nl_NL", metadata: { sleutel, ordernr: b.ordernr } };
+    const basis = { amount: { currency: munt(b), value: bedrag(b.incl) }, description: `AI Tool Match ${b.ordernr}`, redirectUrl: terug, webhookUrl: `${ZELF}/mollie/webhook`, locale: en ? (munt(b) === "GBP" ? "en_GB" : "en_US") : "nl_NL", metadata: { sleutel, ordernr: b.ordernr } };
     let r = null;
     // abonnement: de eerste betaling legt de machtiging vast, als Mollie dat nu met iDEAL toelaat. Anders een gewone betaling, zodat iDEAL altijd te kiezen blijft.
     if ((b.periode_tot || b.soort === "verlenging") && munt(b) === "EUR") {

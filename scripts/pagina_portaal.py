@@ -69,7 +69,7 @@ def betaald_en():
     na = rest[rest.index('</main>') + 7:]
     na = re.sub(r'<script src="/assistent/maak\.js[^"]*" defer></script>\n?', '', na)
     na = re.sub(r'<script src="/demo\.js[^"]*" defer></script>\n?', '', na)
-    na = na.replace('</body>', '<script src="/betaald/betaald.js?v=5" defer></script>\n</body>')
+    na = na.replace('</body>', '<script src="/betaald/betaald.js?v=6" defer></script>\n</body>')
     main = '''<main id="main" class="page">
 <article class="doc">
   <h1 id="bd-kop">Checking your payment</h1>

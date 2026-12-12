@@ -489,11 +489,14 @@ async function leadMail(env, bot, l) {
 const PRIJS = { basis: [49, 490], plus: [89, 890], pro: [129, 1290] };
 // Klanten uit de EU betalen altijd in euro (ook via de Engelse site); daarbuiten via de Engelse site in dollars (Dave 12-12)
 const EU_LANDEN = "AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE".split(" ");
+// Verenigd Koninkrijk (en Kanaaleilanden, Man) in ponden, eigen prijzen (Dave 12-12)
+const GB_LANDEN = ["GB", "GG", "JE", "IM"], PRIJS_GBP = { basis: [39, 390], plus: [69, 690], pro: [99, 990] };
+const valutaVoor = (land, en) => EU_LANDEN.includes(land) ? "EUR" : GB_LANDEN.includes(land) ? "GBP" : en ? "USD" : "EUR";
 const PK_NAAM = { basis: ["Basis", "Basic"], plus: ["Plus", "Plus"], pro: ["Pro", "Pro"] };
 const dagNu = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Amsterdam" });
 const plusDag = (ymd, n) => new Date(Date.parse(ymd.slice(0, 10) + "T12:00:00Z") + n * 864e5).toISOString().slice(0, 10);
 const datumT = (ymd, en) => new Date(ymd.slice(0, 10) + "T12:00:00Z").toLocaleDateString(en ? "en-GB" : "nl-NL", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-const geldT = (n, usd, en) => usd ? "$" + n.toLocaleString("en-US") : en ? "€" + n.toLocaleString("en-US") : "€ " + n.toLocaleString("nl-NL");
+const geldT = (n, v, en) => v === "USD" ? "$" + n.toLocaleString("en-US") : v === "GBP" ? "£" + n.toLocaleString("en-GB") : en ? "€" + n.toLocaleString("en-US") : "€ " + n.toLocaleString("nl-NL");
 const embedCode = id => '<script src="https://aitoolmatch.nl/assistent/w.js" data-id="' + id + '" async></' + "script>";
 async function intern(env, pad, body) {
   if (!env.MAIL) return { fout: "geen mailkoppeling" };
@@ -505,7 +508,7 @@ const leesBest = bot => { try { return JSON.parse(bot.bestelling || "{}") || {};
 const zetBest = (db, bot, bs) => db.prepare("UPDATE bot SET bestelling = ?2 WHERE id = ?1").bind(bot.id, JSON.stringify(bs)).run();
 
 async function welkomMail(env, bot, bs) {
-  const en = bs.taal === "en", usd = bs.valuta === "USD", pk = PK_NAAM[bs.pakket][en ? 1 : 0], jaar = bs.periode === "jaar", p = PRIJS[bs.pakket];
+  const en = bs.taal === "en", usd = bs.valuta, pk = PK_NAAM[bs.pakket][en ? 1 : 0], jaar = bs.periode === "jaar", p = (bs.valuta === "GBP" ? PRIJS_GBP : PRIJS)[bs.pakket];
   const onderwerp = en ? "Your AI assistant is ready: put it on your site" : "Je AI-assistent staat klaar: zo zet je hem op je site";
   const prijs = en ? (jaar ? `Your first month is free, until ${datumT(bot.proef_tot, true)}. We'll send you a reminder a week before. After that your yearly plan starts at ${geldT(p[1], usd, true)} per year (excl. VAT, 12 months for the price of 10). Cancelling during the free month costs nothing: just reply to this email.` : `You'll receive a separate email with the invoice for the first month (${geldT(p[0], usd, true)} excl. VAT). You can cancel every month.`)
     : (jaar ? `Je eerste maand is gratis, tot en met ${datumT(bot.proef_tot, false)}. Een week van tevoren krijg je een herinnering. Daarna start je jaarabonnement van ${geldT(p[1], usd, false)} per jaar (excl. btw, 12 maanden voor de prijs van 10). Opzeggen in de gratis maand kost niets: antwoord gewoon op deze mail.` : `Je krijgt zo een aparte mail met de factuur voor de eerste maand (${geldT(p[0], usd, false)} excl. btw). Je kunt elke maand opzeggen.`);
@@ -517,7 +520,7 @@ async function welkomMail(env, bot, bs) {
   return stuurMail(env, bot.email, onderwerp, tekst, mailHtml(onderwerp, r, { url: portaalUrl(en), tekst: en ? "Open your portal" : "Open je portaal" }));
 }
 async function proefMail(env, bot, bs) {
-  const en = bs.taal === "en", usd = bs.valuta === "USD", pk = PK_NAAM[bs.pakket][en ? 1 : 0], p = PRIJS[bs.pakket];
+  const en = bs.taal === "en", usd = bs.valuta, pk = PK_NAAM[bs.pakket][en ? 1 : 0], p = (bs.valuta === "GBP" ? PRIJS_GBP : PRIJS)[bs.pakket];
   const g = (await env.DB.prepare("SELECT COUNT(*) n FROM gesprek WHERE bot = ?1 AND voorbeeld = 0").bind(bot.id).first()).n;
   const eind = datumT(bot.proef_tot, en);
   const onderwerp = en ? "Your free month ends in 7 days" : "Over 7 dagen eindigt je gratis maand";
@@ -791,7 +794,7 @@ export default {
           const oud = leesBest(bot);
           if (oud.land && ACTIEF.concat("gepauzeerd").includes(bot.status)) return json({ ok: true, al: true, proef_tot: bot.proef_tot });
           const proefTot = jaar ? plusDag(dagNu(), 30) : null;
-          const bs = { pakket: pk, periode: jaar ? "jaar" : "maand", bedrijf: schoon(b.bedrijf, 120), naam: schoon(b.naam, 80), adres: schoon(b.straat, 80), postcode: schoon(b.postcode, 12), plaats: schoon(b.plaats, 60), land, btwnr: schoon(b.btwnr, 20).toUpperCase().replace(/[^A-Z0-9]/g, ""), taal: en ? "en" : "nl", valuta: en && !EU_LANDEN.includes(land) ? "USD" : "EUR", test: b.test ? 1 : 0, op: nu() };
+          const bs = { pakket: pk, periode: jaar ? "jaar" : "maand", bedrijf: schoon(b.bedrijf, 120), naam: schoon(b.naam, 80), adres: schoon(b.straat, 80), postcode: schoon(b.postcode, 12), plaats: schoon(b.plaats, 60), land, btwnr: schoon(b.btwnr, 20).toUpperCase().replace(/[^A-Z0-9]/g, ""), taal: en ? "en" : "nl", valuta: valutaVoor(land, en), test: b.test ? 1 : 0, op: nu() };
           await db.prepare("UPDATE bot SET pakket = ?2, limiet = ?3, status = ?4, proef_tot = ?5, email = ?6, bestelling = ?7 WHERE id = ?1").bind(bot.id, pk, PAKKET[pk], jaar ? "proef" : "besteld", proefTot, email, JSON.stringify(bs)).run();
           const nieuw = await db.prepare("SELECT * FROM bot WHERE id = ?1").bind(bot.id).first();
           const w = await welkomMail(env, nieuw, bs).catch(e => ({ fout: String(e) }));
