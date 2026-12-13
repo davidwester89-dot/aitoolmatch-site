@@ -267,6 +267,22 @@ def article(path, crumb, title, desc, h1, answer, body, faq, ldtype, extra_ld=No
     s += FOOT + '<script src="/app.js?v=en2" defer></script>\n' + scripts + "</body>\n</html>\n"
     write(path, s)
 
+def try_box(src, topic, head="Just want a chatbot on your website?"):
+    """Inline 'try the AI assistant' box (13-12-2026): form goes to /en/assistant/?url=...&start=1, maak.js starts at once."""
+    css = ("<style>.asblok{margin:28px 0;padding:22px 22px 20px;border:1px solid var(--line2,#dfe5e1);border-radius:var(--r,16px);background:var(--panel,#f6f8f6)}"
+           ".asblok h2{margin:0 0 6px;font-size:1.25rem;color:var(--txt,#121315)}.asblok p{margin:0 0 12px}.asblok form{display:flex;gap:10px;flex-wrap:wrap}"
+           ".asblok input{flex:1 1 220px;min-width:0;padding:12px 14px;border:1px solid var(--line2,#cfd8d2);border-radius:10px;font:inherit;background:#fff}"
+           ".asblok button{flex:none;padding:12px 18px;border:0;border-radius:10px;background:var(--g,#5be07a);color:var(--g-ink,#0b1a10);font:inherit;font-weight:700;cursor:pointer}"
+           ".asblok .asmini{display:block;font-size:14px;letter-spacing:0;text-transform:none;color:var(--mut,#5f6b63);margin:10px 0 0}</style>")
+    return (f'<!--assistent-blok-1-->\n  <section class="asblok" aria-label="Try the AI assistant">{css}<h2>{head}</h2>'
+            f'<p>With the AI assistant your website answers customer questions about {topic} by itself, using the information already on your site. '
+            f'Enter your address and try it within a minute, free and without an account.</p>'
+            f'<form action="/en/assistant/#probeer" method="get"><label for="asb-url" style="position:absolute;left:-9999px">Your website address</label>'
+            f'<input id="asb-url" name="url" inputmode="url" autocomplete="url" placeholder="yourbusiness.com" required>'
+            f'<input type="hidden" name="start" value="1"><input type="hidden" name="utm_source" value="blok-{src}">'
+            f'<button type="submit">Create my assistant</button></form>'
+            f'<p class="asmini">Then from $49 per month, or $490 per year with the first month free. <a href="/en/assistant/">How the assistant works</a></p></section>\n')
+
 def pricing():
     faq = [("Is the demo really free?", "Yes. Within 48 hours you get a working demo with one of your own examples, without obligation."),
            ("When do I pay?", "50% when you agree after the demo and 50% on delivery. The monthly fee starts once the tool is live. Pay it a year in advance and you pay for 10 months instead of 12."),
@@ -274,14 +290,14 @@ def pricing():
            ("Can I cancel the monthly fee?", "Yes. After three months it can be cancelled monthly. You keep your own AI account and your texts."),
            ("Do prices include tax?", "No, all prices are in US dollars, excluding sales tax or VAT. Business customers in the EU are invoiced with VAT reverse-charged.")]
     body = """  <h2>All prices at a glance</h2><div class="plans"><div class="plan"><h3>Start</h3><div class="price">$895 <small>one-off</small></div><div class="mo">+ $45 per month<br>or $450 per year</div><ul><li>One task: quotes, texts or emails</li><li>Live in 5 working days</li></ul><a class="btn ghost" href="/en/?pakket=Start#request" data-pakket="Start">Choose Start</a></div><div class="plan hot"><span class="pill">Recommended</span><h3>Pro</h3><div class="price">$1,895 <small>one-off</small></div><div class="mo">+ $139 per month<br>or $1,390 per year</div><ul><li>AI chatbot or integration</li><li>Live in 10 working days</li></ul><a class="btn" href="/en/?pakket=Pro#request" data-pakket="Pro">Choose Pro</a></div><div class="plan"><h3>Ultra</h3><div class="price">$4,950 <small>from</small></div><div class="mo">+ from $279 per month<br>or from $2,790 per year</div><ul><li>Multiple tasks and integrations</li><li>Live in 3 to 6 weeks</li></ul><a class="btn ghost" href="/en/?pakket=Ultra#request" data-pakket="Ultra">Choose Ultra</a></div></div><p>In US dollars, excl. sales tax/VAT. After the free demo you get a fixed price.</p>
-  <h2>What do you pay the monthly fee for?</h2><p>An AI tool is not a file you receive once. It has to run, be updated when AI models change and be adjusted to your work now and then. The monthly fee covers hosting, maintenance, small changes and support.</p>
+""" + try_box("pricing", "prices, opening hours and delivery") + """  <h2>What do you pay the monthly fee for?</h2><p>An AI tool is not a file you receive once. It has to run, be updated when AI models change and be adjusted to your work now and then. The monthly fee covers hosting, maintenance, small changes and support.</p>
   <h2>What determines the price?</h2><ul><li><strong>Number of tasks.</strong> One task, such as writing quotes, is Start. Several steps in a row is Ultra.</li><li><strong>Integrations.</strong> If the tool has to read or write data in another package, it is at least Pro.</li><li><strong>Users.</strong> One user, or a whole team with permissions and an overview.</li><li><strong>Knowledge.</strong> A chatbot that knows dozens of pages takes more work than a tool with one price list.</li><li><strong>Languages.</strong> A tool that writes in several languages costs the same. We test it in each language.</li></ul>
   <h2>Examples per package</h2><div class="tabel"><table><thead><tr><th>Package</th><th>Typical tool</th><th>For example</th></tr></thead><tbody><tr><td>Start</td><td>Quote generator from notes</td><td>An installer dictates the job, the tool writes the quote</td></tr><tr><td>Start</td><td>Listing writer</td><td>A real estate agent gets a long listing, a teaser and a social post in one go</td></tr><tr><td>Pro</td><td>Website chatbot with your knowledge</td><td>A salon answers price and booking questions 24/7</td></tr><tr><td>Pro</td><td>Integration with one package</td><td>A webshop links order status from Shopify to its reply drafts</td></tr><tr><td>Ultra</td><td>Assistant for several tasks</td><td>An accounting firm reads receipts, suggests ledgers and chases missing documents</td></tr></tbody></table></div>
   <h2>What does the AI usage itself cost?</h2><p>You pay for AI usage directly to the provider, through an account in your name. For a small business that is usually $1 to $30 per month, depending on how much you use the tool. That way you know exactly what you pay and your data stays yours.</p>
   <h2>How does that compare to an agency?</h2><p>Agencies often quote by the hour and start with a long discovery phase. We work with fixed packages and a free working demo first, so you see the result before you commit. Most small businesses start with one tool for one task and expand once it pays off.</p>
   <div class="pcta"><a class="btn" href="/en/#request">Request a free demo</a><a class="btn ghost" href="/en/try-ai-free/">Try the free AI tool</a></div>"""
     article("/en/ai-tool-pricing/", "Pricing", "What does a custom AI tool cost? Pricing 2026 | AI Tool Match",
-            "What does it cost to have an AI tool or AI chatbot built for your business? Start $895, Pro $1,895, Ultra from $4,950, plus a fixed monthly fee. All costs explained.",
+            "What does a custom AI tool or AI chatbot cost for your business? Start $895, Pro $1,895, Ultra from $4,950, plus a fixed monthly fee. All costs explained.",
             "What does a custom AI tool cost?",
             "A custom AI tool from AI Tool Match costs $895 one-off plus $45 per month for one task, $1,895 plus $139 per month for a chatbot or integration, and from $4,950 plus $279 per month for Ultra. On top of that comes AI usage through an account in your name, usually $1 to $30 per month.",
             body, faq, "article", top_cta='<div class="pcta"><a class="btn" href="/en/try-ai-free/">Try the free demo</a><a class="btn ghost" href="/en/#request">Request a custom demo</a></div>')
@@ -348,8 +364,8 @@ def website():
     <button class="btn" type="submit">Send</button>
     <p class="msg" id="msg" role="status"></p>
   </form>"""
-    article("/en/website-builder/", "Website", "Business website built with AI, from $179 per year | AI Tool Match",
-            "Get a professional business website built with AI, in English or several languages. Live on your own domain with Pro from $179 per year, or done for you for $695.",
+    article("/en/website-builder/", "Website", "Business website built with AI, from $179/year | AI Tool Match",
+            "A professional business website built with AI, in English or several languages. Live on your own domain from $179 per year, or done for you for $695.",
             "A business website built with AI",
             "We build a complete website for your business in English or several languages, with texts for your industry and the real photos from your current site. Live on your own domain with Pro for $179 per year, or let us do everything for $695 one-off.",
             body, faq, "article", top_cta='<div class="pcta"><a class="btn" href="#live">Get your website</a><a class="btn ghost" href="#website-pricing">See pricing</a></div>',
@@ -368,6 +384,7 @@ def assistant():
            ("Can I cancel?", "Yes. A monthly plan can be cancelled every month. With a yearly plan you can cancel free of charge during the free first month. After that it runs per year."),
            ("Does it work with my website?", "Yes, with any website where you can paste a line of code: WordPress, WooCommerce, Shopify, Wix, Squarespace, Webflow and custom sites."),
            ("What happens when a question can't be answered?", "The assistant says so honestly and the visitor can leave their name and contact details. You get them by email straight away, and the question shows up in your weekly email so you can add the answer."),
+           ("How is it different from Chatbase?", "Chatbase is a strong platform to configure yourself. Our assistant reads your site by itself, never makes up prices and emails you the questions it couldn't answer every week. <a href=\"/en/assistant/chatbase-alternative/\">See the comparison</a>."),
            ("Which languages does it speak?", "It answers in the language the visitor writes in, such as English, Spanish, German or French, using the information on your site."),
            ("What happens to the conversations?", "You can read them back in your portal. They are stored in the EU and deleted after 12 months. We don't use them to train AI models.")]
     demo = """<div class="as-tool" id="probeer">
@@ -478,7 +495,7 @@ def assistant():
 </article>
 </main>
 """
-    s += FOOT + '<script src="/app.js?v=en2" defer></script>\n<script src="/assistent/maak.js?v=5" defer></script>\n</body>\n</html>\n'
+    s += FOOT + '<script src="/app.js?v=en2" defer></script>\n<script src="/assistent/maak.js?v=6" defer></script>\n</body>\n</html>\n'
     write(path, s)
 
 home(); pricing(); demo(); website(); assistant()
@@ -503,8 +520,8 @@ def chatbot():
   <h2>Ready-made assistant or custom chatbot?</h2><div class="tabel"><table><thead><tr><th></th><th>AI assistant</th><th>Custom chatbot (Pro)</th></tr></thead><tbody><tr><td>Set-up</td><td>Enter your web address, live in minutes</td><td>Built with you in 10 working days</td></tr><tr><td>Knowledge</td><td>Your website, refreshed automatically</td><td>Website, documents, price lists and internal knowledge</td></tr><tr><td>Integrations</td><td>Leads by email</td><td>Booking system, CRM, order status and more</td></tr><tr><td>Price</td><td>From $49 per month</td><td>$1,895 one-off + $139 per month</td></tr></tbody></table></div><p>Most businesses start with the <a href="/en/assistant/">AI assistant</a>. Need integrations or several tasks? Then a custom chatbot fits better.</p>
   <h2>Who is an AI chatbot right for?</h2><ul><li><strong>Webshops</strong> with many questions about delivery, returns and sizes.</li><li><strong>Appointment businesses</strong> such as salons, clinics and garages that answer the same price and availability questions every day.</li><li><strong>Service businesses</strong> such as cleaners, contractors and agencies that want warm leads, also at night.</li><li><strong>Hospitality</strong> with questions about opening hours, groups and dietary needs.</li></ul>
   <h2>How much time does it save?</h2><p>Say you get 40 questions a week through your site, email and chat, and half of them are the same questions about price, delivery or how you work. If the chatbot handles those, you save around 3 hours a week. And visitors get an answer in the evening and at weekends too.</p>
-""" + STEPS_EN
-    svc("/en/ai-chatbot-for-business/", "AI chatbot", "AI chatbot for your business: cost and how it works | AI Tool Match",
+""" + try_box("chatbot", "prices, opening hours and delivery") + """""" + STEPS_EN
+    svc("/en/ai-chatbot-for-business/", "AI chatbot", "AI chatbot for your business: cost and how it works",
         "Get an AI chatbot for your business website that answers with your own information. Ready-made from $49 per month or custom from $1,895. Free demo.",
         "An AI chatbot for your business",
         "An AI chatbot answers your visitors' questions with your own information, day and night, and passes leads on to you. With AI Tool Match you choose a ready-made assistant from $49 per month or a custom chatbot with integrations for $1,895 one-off plus $139 per month.",
@@ -522,7 +539,7 @@ def quotes():
   <h2>How much time does it save?</h2><p>Say you write 8 quotes a week and each one takes 45 minutes. With the tool you check a draft in about 10 minutes. That saves almost 5 hours a week, over 200 hours a year. And because you reply faster, you win more jobs.</p>
   <div class="tabel"><table><thead><tr><th>Industry</th><th>Example</th></tr></thead><tbody><tr><td>HVAC and plumbing</td><td>Heat pump or boiler replacement from site visit notes</td></tr><tr><td>Construction</td><td>Renovation quote or change order with materials and labour</td></tr><tr><td>Cleaning</td><td>Office cleaning per square foot and frequency</td></tr><tr><td>Events</td><td>Catering quote with menu and price per person</td></tr><tr><td>Agencies</td><td>Project proposal with phases and fixed fee</td></tr></tbody></table></div>
 """ + STEPS_EN
-    svc("/en/automate-quotes-with-ai/", "Quotes", "Automate quotes with AI: notes to quote in minutes | AI Tool Match",
+    svc("/en/automate-quotes-with-ai/", "Quotes", "Automate quotes with AI: notes to quote | AI Tool Match",
         "Turn job notes into a professional quote with your own prices in minutes. Custom AI quote tool from $895 one-off. Try it free, no account needed.",
         "Automate your quotes with AI",
         "With an AI quote tool you turn loose notes into a professional quote with your own prices, terms and house style in a few minutes. You check and send it yourself. A custom quote tool from AI Tool Match costs $895 one-off plus $45 per month.",
@@ -538,7 +555,7 @@ def support():
     body = """  <h2>Which questions can AI answer?</h2><ul><li><strong>Where is my order?</strong> With the status and tracking link from your system.</li><li><strong>Returns and exchanges.</strong> According to your own return policy.</li><li><strong>Prices, availability and opening hours.</strong> From your own information.</li><li><strong>Booking and rescheduling.</strong> With a link to your booking page.</li><li><strong>Complaints.</strong> A careful draft that you always check yourself.</li></ul>
   <h2>Draft replies or a chatbot?</h2><p>Draft replies help your team answer email faster without losing control: every reply is checked by a person. A chatbot answers visitors on your website directly, day and night. Many businesses start with one and add the other later.</p>
   <h2>How much time does it save?</h2><p>Say you get 50 customer emails a week and each reply takes 6 minutes. With a draft ready, you spend about 2 minutes reading and sending. That saves over 3 hours a week, around 170 hours a year.</p>
-""" + STEPS_EN
+""" + try_box("support", "delivery, returns and opening hours") + """""" + STEPS_EN
     svc("/en/automate-customer-service-with-ai/", "Customer service", "Automate customer service with AI | AI Tool Match",
         "Answer customer emails faster with AI drafts in your own tone, or add a chatbot to your site. Custom from $895, ready-made assistant from $49 per month.",
         "Automate customer service with AI",
