@@ -240,6 +240,9 @@
 <section class="plain" id="prijzen">
   <p class="kicker">Prijzen</p>
   <h2 class="mid">Vaste prijs.<br>Geen verrassingen.</h2>
+  <!--prijskeuze-1-->
+<div class="pkeuze"><style>.pkeuze{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0 8px}.pkeuze .pk{background:#fff;border:1px solid var(--line2,#dfe5e1);border-radius:18px;padding:24px 22px;display:flex;flex-direction:column}.pkeuze .pk-kop{font-weight:800;font-size:1.2rem;margin:0 0 6px;color:var(--txt,#121315)}.pkeuze .pk p{margin:0 0 12px}.pkeuze .pk-prijs{font-size:1.9rem;font-weight:800;line-height:1.1;margin:4px 0 2px;color:var(--txt,#121315)}.pkeuze .pk-prijs small{font-size:.9rem;font-weight:600;color:var(--mut,#5f6b63)}.pkeuze .pk-sub{font-size:14px;color:var(--mut,#5f6b63)}.pkeuze form{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}.pkeuze input{flex:1 1 160px;min-width:0;padding:11px 13px;border:1px solid var(--line2,#cfd8d2);border-radius:10px;font:inherit;background:#fff}.pkeuze button,.pkeuze a.pk-knop{flex:none;padding:11px 16px;border:0;border-radius:10px;background:var(--g,#5be07a);color:var(--g-ink,#0b1a10);font:inherit;font-weight:700;cursor:pointer;text-decoration:none;text-align:center}.pkeuze a.pk-knop{margin-top:auto;background:none;border:1.5px solid var(--txt,#121315);color:var(--txt,#121315)}.pk-tussen{margin:30px 0 0;font-weight:800;font-size:1.15rem;color:var(--txt,#121315)}@media(max-width:760px){.pkeuze{grid-template-columns:1fr}}</style><div class="pk"><p class="pk-kop">Een chatbot op je website</p><p>Beantwoordt vragen van je klanten met wat op je eigen site staat. Je zet hem zelf live, binnen een paar minuten.</p><div class="pk-prijs">€49 <small>per maand</small></div><p class="pk-sub">of €490 per jaar, eerste maand gratis</p><form action="/assistent/#probeer" method="get"><label for="pk-url" style="position:absolute;left:-9999px">Adres van je website</label><input id="pk-url" name="url" inputmode="url" autocomplete="url" placeholder="jouwbedrijf.nl" required><input type="hidden" name="start" value="1"><input type="hidden" name="utm_source" value="keuze-home"><button type="submit">Probeer op mijn site</button></form></div><div class="pk"><p class="pk-kop">Een AI-tool op maat voor je werk</p><p>Voor offertes, mails, teksten of een koppeling met je systemen. Wij bouwen hem met jouw voorbeelden en je ziet eerst een gratis demo.</p><div class="pk-prijs">€895 <small>eenmalig, vanaf</small></div><p class="pk-sub">plus een vast maandbedrag, zie de pakketten</p><a class="pk-knop" href="#pakketten">Bekijk de pakketten</a></div></div>
+  <p class="pk-tussen" id="pakketten">AI-tools op maat</p>
   <div class="plans">
     <div class="plan">
       <h3>Start</h3><div class="price">€895 <small>eenmalig</small></div><div class="mo">+ €450 per jaar<br>of €45 per maand</div>
@@ -250,8 +253,8 @@
     <div class="plan hot">
       <span class="pill">Aanbevolen</span>
       <h3>Pro</h3><div class="price">€1.895 <small>eenmalig</small></div><div class="mo">+ €1.390 per jaar<br>of €139 per maand</div>
-      <p class="ex">Chatbot of koppeling</p>
-      <ul><li>Chatbot op je site met jouw kennis</li><li>Of koppeling met 1 pakket</li><li>2 correctierondes</li><li>Live in 10 werkdagen</li></ul>
+      <p class="ex">Koppeling of chatbot op maat</p>
+      <ul><li>Chatbot die ook in je systemen kijkt</li><li>Of koppeling met 1 pakket</li><li>2 correctierondes</li><li>Live in 10 werkdagen</li></ul>
       <a class="btn" href="#aanvragen" data-pakket="Pro">Start met een gratis demo</a>
     </div>
     <div class="plan">
@@ -311,7 +314,7 @@
       <div class="f"><label for="email">E-mail *</label><input id="email" name="email" type="email" required autocomplete="email"></div>
       <div class="f"><label for="tel">Telefoon</label><input id="tel" name="telefoon" type="tel" autocomplete="tel"></div>
       <div class="f"><label for="branche">Branche</label><select id="branche" name="branche"><option>Installateur</option><option>Webshop</option><option>Makelaar</option><option>Administratiekantoor</option><option>Salon / kapper</option><option>Aannemer / bouw</option><option>Horeca</option><option>Autobedrijf / garage</option><option>Schoonmaakbedrijf</option><option>Transport / logistiek</option><option>Anders</option></select></div>
-      <div class="f"><label for="pakket">Pakket</label><select id="pakket" name="pakket"><option>Weet ik nog niet</option><option>Start</option><option selected>Pro</option><option>Ultra</option><option>Websitemaker Pro</option><option>Website afmaken</option></select></div>
+      <div class="f"><label for="pakket">Pakket</label><select id="pakket" name="pakket"><option>Weet ik nog niet</option><option>Start</option><option selected>Pro</option><option>Ultra</option><option value="Websitemaker Pro">Website Zelf</option><option value="Website afmaken">Website Compleet</option></select></div>
     </div>
     <div class="f"><label for="taak">Welke taak kost je nu de meeste tijd? *</label><textarea id="taak" name="taak" required placeholder="Bijv. offertes uittypen uit mijn notities"></textarea></div>
     <div class="f"><label for="software">Welke software gebruik je?</label><input id="software" name="software" placeholder="Bijv. Moneybird, Shopify"></div>

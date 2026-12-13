@@ -28,7 +28,7 @@ Ideaal voor
 - Dienstverleners: aannemers, schoonmaak, makelaars, bureaus. Maak van bezoekers offerteaanvragen.
 - Webbureaus: zet in een paar minuten een AI-assistent op de WordPress-sites van je klanten.
 
-Prijzen: eerst gratis uitproberen op je eigen site. Basis €49 per maand (500 gesprekken), Plus €89 (1.500 gesprekken, vaste antwoorden, maandrapport), Pro €129 (4.000 gesprekken, zonder vermelding, voorrang bij support). Jaarbetaling = 10 maanden, eerste maand gratis. Bedragen excl. btw. https://aitoolmatch.nl/assistent/
+Prijzen: eerst gratis uitproberen op je eigen site. Basis €49 per maand (500 gesprekken), Plus €89 (1.500 gesprekken, vaste antwoorden, maandrapport), Premium €129 (4.000 gesprekken, zonder vermelding, voorrang bij support). Jaarbetaling = 10 maanden, eerste maand gratis. Bedragen excl. btw. https://aitoolmatch.nl/assistent/
 
 FAQ
 - Heb ik een OpenAI- of ChatGPT-API-sleutel nodig? Nee. AI, hosting en gebruik zitten in je pakket. Geen tokenkosten.

@@ -51,7 +51,7 @@ Try it free on your own website first. Plans include all features, hosting and A
 
 * **Basic:** $49 / €49 per month, 500 conversations
 * **Plus:** $89 / €89 per month, 1,500 conversations, fixed answers and a monthly report
-* **Pro:** $129 / €129 per month, 4,000 conversations, no branding and priority support
+* **Premium:** $129 / €129 per month, 4,000 conversations, no branding and priority support
 
 Pay yearly and you pay for 10 months, and the first month is free. Excl. VAT/sales tax. See [aitoolmatch.nl/en/assistant](https://aitoolmatch.nl/en/assistant/?utm_source=wordpress.org&utm_medium=readme).
 
