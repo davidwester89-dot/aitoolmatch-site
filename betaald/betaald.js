@@ -7,7 +7,7 @@
   const fout = EN ? ["This payment link isn't valid", "Please use the button in your email or the link on your invoice."] : ["Deze betaallink klopt niet", "Gebruik de knop uit je bestelmail of de link in je factuur."];
   if (s === "onbekend" || !/^[0-9a-f]{32}$/.test(o)) { zet(fout[0], fout[1] + mail); return; }
   // bedrag in de valuta van de factuur (de AI-assistent kan in dollars), Nederlandse opmaak alleen voor euro op de Nederlandse pagina
-  const geld = (b, v) => { const n = Number(b).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); return v === "USD" ? "$" + n : EN ? "€" + n : "€ " + String(b).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, "."); };
+  const geld = (b, v) => { const n = Number(b).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); return v === "USD" ? "$" + n : v === "GBP" ? "£" + n : EN ? "€" + n : "€ " + String(b).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, "."); };
   const opnieuw = () => { $("bd-link").href = EN ? "https://betalen.aitoolmatch.nl/betaal/" + o : "/betalen/?o=" + o; $("bd-opnieuw").hidden = false; };
   let keer = 0;
   const kijk = async () => {

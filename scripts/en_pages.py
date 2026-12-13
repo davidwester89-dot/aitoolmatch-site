@@ -364,7 +364,7 @@ def assistant():
     css = css[:css.index(q3)]
     faq = [("How quickly is the assistant live on my site?", "You can try it right away: enter your website address and within a minute you can ask questions. After ordering you paste one line of code into your site and it's live."),
            ("Does the assistant make up answers?", "No. It only uses what's on your own website. Amounts, times, phone numbers and addresses that aren't literally on your site are left out. If it doesn't know something, it asks the visitor to leave their details."),
-           ("How much does the AI assistant cost?", "Basic is $49, Plus $89 and Pro $129 per month, excl. sales tax/VAT. Pay yearly and you pay for 10 months: $490, $890 or $1,290. With a yearly plan the first month is free."),
+           ("How much does the AI assistant cost?", "Basic is $49, Plus $89 and Pro $129 per month, excl. sales tax/VAT. Pay yearly and you pay for 10 months: $490, $890 or $1,290. With a yearly plan the first month is free. Customers in the EU pay the same amounts in euros, customers in the UK pay £39, £69 or £99 per month."),
            ("Can I cancel?", "Yes. A monthly plan can be cancelled every month. With a yearly plan you can cancel free of charge during the free first month. After that it runs per year."),
            ("Does it work with my website?", "Yes, with any website where you can paste a line of code: WordPress, WooCommerce, Shopify, Wix, Squarespace, Webflow and custom sites."),
            ("What happens when a question can't be answered?", "The assistant says so honestly and the visitor can leave their name and contact details. You get them by email straight away, and the question shows up in your weekly email so you can add the answer."),
@@ -392,7 +392,7 @@ def assistant():
 <div class="as-plan hot"><span class="pill">Most popular</span><h3>Plus</h3><div class="p">$74<small> /mo</small></div><p class="j">$890 per year, or $89 per month</p><ul><li>1,500 conversations per month</li><li>Set fixed answers</li><li>Monthly report with time saved</li><li>Everything in Basic</li></ul><a class="btn" href="#order" data-kies="plus">Choose Plus</a></div>
 <div class="as-plan"><h3>Pro</h3><div class="p">$108<small> /mo</small></div><p class="j">$1,290 per year, or $129 per month</p><ul><li>4,000 conversations per month</li><li>No AI Tool Match branding</li><li>Priority support</li><li>Everything in Plus</li></ul><a class="btn ghost" href="#order" data-kies="pro">Choose Pro</a></div>
 </div>
-<p class="as-klein">Monthly amounts when paid yearly, in US dollars, excl. sales tax/VAT. With a yearly plan the first month is free and you can cancel free of charge during that month.</p>"""
+<p class="as-klein">Monthly amounts when paid yearly, in US dollars, excl. sales tax/VAT. EU customers pay in euros, UK customers in pounds. With a yearly plan the first month is free and you can cancel free of charge during that month.</p>"""
     order = """<section class="as-bestel" id="order">
 <h2>Put the assistant on your site</h2>
 <form id="as-bestel-form">
@@ -455,7 +455,7 @@ def assistant():
              {"@type": "SoftwareApplication", "name": "AI assistant for your website", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "en", "offers": [{"@type": "Offer", "price": p, "priceCurrency": "USD", "name": n} for n, p in [("Basic", "49"), ("Plus", "89"), ("Pro", "129")]]},
              faq_ld(faq), crumbs_ld(path, "AI assistant")]
     s = head(path, "AI assistant for your website: live in 2 minutes | AI Tool Match",
-             "An AI assistant on your website that answers customer questions with your own information. Enter your website address and try it right away. First month free on yearly plans.",
+             "An AI assistant for your website that answers customer questions with your own info. Enter your web address and try it now. First month free on yearly plans.",
              "article", {"@context": "https://schema.org", "@graph": graph}, extra="\n" + css.strip())
     s += header(path)
     s += f"""<main id="main" class="page">
@@ -478,7 +478,7 @@ def assistant():
 </article>
 </main>
 """
-    s += FOOT + '<script src="/app.js?v=en2" defer></script>\n<script src="/assistent/maak.js?v=3" defer></script>\n</body>\n</html>\n'
+    s += FOOT + '<script src="/app.js?v=en2" defer></script>\n<script src="/assistent/maak.js?v=5" defer></script>\n</body>\n</html>\n'
     write(path, s)
 
 home(); pricing(); demo(); website(); assistant()

@@ -69,7 +69,7 @@ def betaald_en():
     na = rest[rest.index('</main>') + 7:]
     na = re.sub(r'<script src="/assistent/maak\.js[^"]*" defer></script>\n?', '', na)
     na = re.sub(r'<script src="/demo\.js[^"]*" defer></script>\n?', '', na)
-    na = na.replace('</body>', '<script src="/betaald/betaald.js?v=5" defer></script>\n</body>')
+    na = na.replace('</body>', '<script src="/betaald/betaald.js?v=6" defer></script>\n</body>')
     main = '''<main id="main" class="page">
 <article class="doc">
   <h1 id="bd-kop">Checking your payment</h1>
@@ -78,7 +78,7 @@ def betaald_en():
   <p id="bd-opnieuw" hidden><a class="btn" id="bd-link" href="#">Pay now</a></p>
   <p id="bd-factuur" hidden><a id="bd-pdf" href="#" target="_blank" rel="noopener">Open your invoice (PDF)</a></p>
   <div id="bd-deel" hidden></div>
-  <p id="bd-verder" hidden>You'll get a confirmation by email. Your AI assistant keeps working as usual.</p>
+  <p id="bd-verder" hidden>You'll get a confirmation by email.</p>
 </article>
 </main>'''
     os.makedirs('en/paid', exist_ok=True)
