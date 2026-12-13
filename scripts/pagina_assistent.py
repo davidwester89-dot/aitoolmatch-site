@@ -126,6 +126,7 @@ FAQ = [
     ("Kan ik opzeggen?", "Ja. Een maandabonnement zeg je per maand op. Bij een jaarabonnement kun je in de gratis eerste maand kosteloos opzeggen. Daarna loopt het per jaar."),
     ("Werkt het met mijn website?", "Ja, met elke website waar je een regel code in kunt plakken: WordPress, WooCommerce, Shopify, Wix, Squarespace, Lightspeed, JouwWeb en maatwerk."),
     ("Wat gebeurt er als een vraag niet beantwoord kan worden?", "Dan zegt de assistent dat eerlijk en kan de bezoeker naam en contactgegevens achterlaten. Jij krijgt dat meteen per mail, en de vraag komt in je weekmail zodat je het antwoord kunt toevoegen."),
+    ("Wat is het verschil met Chatbase?", "Chatbase is een sterk platform om zelf in te stellen, in het Engels en in dollars. Onze assistent leest je site zelf in, werkt in het Nederlands, factureert in euro en verzint geen prijzen. <a href=\"/assistent/chatbase-alternatief/\">Bekijk de vergelijking</a>."),
     ("Spreekt de assistent ook Engels?", "Ja. Stelt een bezoeker zijn vraag in het Engels, dan antwoordt de assistent in het Engels."),
     ("Wat gebeurt er met de gesprekken?", "Je leest ze terug in je portaal. Ze worden in de EU bewaard en na 12 maanden gewist. We gebruiken ze niet om AI-modellen te trainen."),
 ]
@@ -138,7 +139,7 @@ bouw('/assistent/', 'AI-assistent voor je website',
      'Vul het adres van je website in en zie binnen een minuut een AI-assistent die vragen van je klanten beantwoordt. Met jouw eigen informatie, in jouw huisstijl, en hij verzint niets.',
      DEMO, BODY + BESTEL, FAQ,
      'Probeer het met je eigen website', 'Binnen een minuut zie je wat de assistent je klanten antwoordt. Gratis en zonder account.',
-     '/assistent/maak.js?v=5', css=CSS,
+     '/assistent/maak.js?v=6', css=CSS,
      app_ld={"@type": "SoftwareApplication", "name": "AI-assistent voor je website", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": [{"@type": "Offer", "price": p, "priceCurrency": "EUR", "name": n} for n, p in [("Basis", "49"), ("Plus", "89"), ("Pro", "129")]]})
 
 # Eind-CTA naar het invulveld in plaats van het aanvraagformulier

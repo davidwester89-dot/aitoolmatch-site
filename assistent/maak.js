@@ -75,6 +75,8 @@
       }).then(function () { return post("/klaar", { id: r.id, sleutel: r.sleutel }); }).catch(function () {});
     }).catch(function () { zet(T.fout, true); voort.hidden = true; knop.disabled = false; stap("mislukt", "netwerk"); });
   });
+  // Komt van het blok "Probeer de assistent" op een andere pagina (?url=...&start=1): meteen beginnen
+  if (q.get("url") && q.get("start") === "1") { stap("blok", (q.get("utm_source") || "").slice(0, 40)); setTimeout(function () { var p = document.getElementById("probeer"); if (p && p.scrollIntoView) p.scrollIntoView({ block: "start" }); if (form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event("submit", { cancelable: true })); }, 250); }
   // Eerder gemaakt in deze browser: meteen weer tonen
   if (huidig && huidig.id && !q.get("url")) { inp.value = huidig.host || ""; var w = $("#as-weer"); if (w) { w.hidden = false; w.querySelector("button").onclick = function () { toon(huidig); w.hidden = true; }; } }
 

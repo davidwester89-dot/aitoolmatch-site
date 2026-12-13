@@ -60,8 +60,8 @@ faq = [("Kan ik met AI gratis social media posts maken?", "Ja. Met deze demo maa
        ("Kan de tool ook beelden maken?", "Ja. In de versie op maat zet de tool je eigen foto's en logo in een vast sjabloon in je huisstijl. Zo blijft alles herkenbaar."),
        ("Worden de posts automatisch geplaatst?", "Alleen als jij dat wilt. Standaard keur je elke post eerst goed. Automatisch inplannen kan met een koppeling naar je kanalen."),
        ("Wordt mijn tekst bewaard?", "Nee. Je onderwerp gaat alleen naar het AI-model om de posts te maken en wordt daarna niet opgeslagen.")]
-bouw('/social-media-posts-maken/', 'Social-media-posts', 'Social media posts maken met AI, in je eigen huisstijl | AI Tool Match', 'Social media posts maken met AI, in je eigen huisstijl',
-     'Maak gratis social media posts met AI voor Facebook, Instagram en je Google Bedrijfsprofiel, in de kleuren van je bedrijf. Typ een onderwerp en zie direct drie posts.',
+bouw('/social-media-posts-maken/', 'Social-media-posts', 'Social media posts maken met AI in je huisstijl | AI Tool Match', 'Social media posts maken met AI, in je eigen huisstijl',
+     'Maak gratis social media posts met AI voor Facebook, Instagram en Google Bedrijfsprofiel, in je eigen kleuren. Typ een onderwerp en zie direct drie posts.',
      'Social media posts maken met AI, in je eigen huisstijl',
      'Typ in een paar woorden waar je post over gaat. De AI schrijft er drie posts van: voor Facebook, Instagram en je Google Bedrijfsprofiel, in de toon en kleuren van je bedrijf. Gratis, zonder account, en we bewaren niets.',
      demo, body, faq, 'Elke week posts zonder gedoe?', 'Binnen 48 uur een werkende demo met jouw huisstijl en onderwerpen. Gratis en zonder verplichting.', '/social.js?v=2', css,
