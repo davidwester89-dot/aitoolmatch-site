@@ -96,8 +96,8 @@ wp_steps = [("Maak je assistent.", 'Vul je webadres in op <a href="/assistent/">
             ("Plak je code.", "Ga naar Instellingen &gt; AI Assistant, plak je assistentcode (of de hele regel uit je portaal) en klik op Opslaan."),
             ("Controleer het.", "Open je site in een privévenster. Rechtsonder staat de assistent. Stel een vraag zoals een klant dat zou doen.")]
 page("nl", "/assistent/wordpress/", "/en/assistant/wordpress/", "WordPress",
-     "AI-chatbot voor WordPress: plugin, in 5 minuten live | AI Tool Match",
-     "Zet een AI-chatbot op je WordPress-site met onze gratis plugin. Antwoordt met je eigen website, verzint geen prijzen. Vanaf €49 per maand, eerst gratis proberen.",
+     "AI-chatbot voor WordPress: in 5 minuten live | AI Tool Match",
+     "Zet een AI-chatbot op je WordPress-site met onze gratis plugin. Antwoordt met je eigen website, verzint geen prijzen. Vanaf €49 per maand, eerst proberen.",
      "AI-chatbot voor WordPress, in 5 minuten op je site", "Joris Veenstra",
      "Met de gratis plugin van AI Tool Match zet je een AI-chatbot op je WordPress-site die vragen van bezoekers beantwoordt met de inhoud van je eigen website. Installeren, assistentcode plakken, klaar. Werkt met elk thema, WooCommerce, Elementor en Divi. De assistent kost vanaf €49 per maand en je probeert hem eerst gratis op je eigen site.",
      NL_WAT + "\n  <h2>Zo installeer je de assistent in WordPress</h2>" + ol(wp_steps) + f"""
@@ -116,8 +116,8 @@ sh_steps = [("Maak je assistent.", 'Vul het adres van je winkel in op <a href="/
             ("Plak de regel.", f"Open <code>layout/theme.liquid</code> en plak deze regel vlak boven <code>&lt;/body&gt;</code>: <code>{SNIP}</code> Vervang JOUWCODE door je code en klik op Opslaan."),
             ("Controleer het.", "Open je winkel in een privévenster en stel een vraag over verzending of retourneren.")]
 page("nl", "/assistent/shopify/", "/en/assistant/shopify/", "Shopify",
-     "AI-chatbot voor Shopify: vragen over levering en retour | AI Tool Match",
-     "AI-chatbot voor je Shopify-winkel die vragen over levertijd, verzending, retour en maten beantwoordt met je eigen winkelinfo. Vanaf €49 per maand, eerst gratis proberen.",
+     "AI-chatbot voor Shopify: levering en retour | AI Tool Match",
+     "AI-chatbot voor je Shopify-winkel: beantwoordt vragen over levertijd, verzending, retour en maten met je eigen winkelinfo. Vanaf €49 per maand.",
      "AI-chatbot voor Shopify, live in 5 minuten", "Eva Dijkstra",
      "Een AI-chatbot voor Shopify beantwoordt vragen van shoppers over levertijden, verzendkosten, retourneren en maten met de informatie uit je eigen winkel. Je plakt één regel code in je thema en hij staat live. De assistent van AI Tool Match kost vanaf €49 per maand en je probeert hem eerst gratis op je eigen winkel.",
      NL_WAT + "\n  <h2>Zo zet je de assistent in je Shopify-winkel</h2>" + ol(sh_steps) + """
@@ -160,8 +160,8 @@ ewp = [("Create your assistant.", 'Enter your web address on <a href="/en/assist
        ("Paste your code.", "Go to Settings &gt; AI Assistant, paste your assistant code (or the full line from your portal) and click Save."),
        ("Check it.", "Open your site in a private window. The assistant is at the bottom right. Ask a question the way a customer would.")]
 page("en", "/en/assistant/wordpress/", "/assistent/wordpress/", "WordPress",
-     "AI chatbot for WordPress: free plugin, live in 5 minutes | AI Tool Match",
-     "Add an AI chatbot to your WordPress site with our free plugin. Answers with your own website content and never makes up prices. From $49/month, try it free first.",
+     "AI chatbot for WordPress: live in 5 minutes | AI Tool Match",
+     "Add an AI chatbot to your WordPress site with our free plugin. Answers with your own content and never makes up prices. From $49/month, try it free first.",
      "AI chatbot for WordPress, live in 5 minutes", "Joris Veenstra",
      "With the free AI Tool Match plugin you add an AI chatbot to your WordPress site that answers visitor questions using the content of your own website. Install, paste your assistant code, done. Works with any theme, WooCommerce, Elementor and Divi. The assistant starts at $49 per month and you can try it free on your own site first.",
      EN_WAT + "\n  <h2>How to install the assistant in WordPress</h2>" + ol(ewp) + f"""
@@ -180,8 +180,8 @@ esh = [("Create your assistant.", 'Enter your store address on <a href="/en/assi
        ("Paste the line.", f"Open <code>layout/theme.liquid</code> and paste this line just above <code>&lt;/body&gt;</code>: <code>{SNIP_EN}</code> Replace YOURCODE with your code and click Save."),
        ("Check it.", "Open your store in a private window and ask a question about shipping or returns.")]
 page("en", "/en/assistant/shopify/", "/assistent/shopify/", "Shopify",
-     "AI chatbot for Shopify: answer shipping and returns questions | AI Tool Match",
-     "AI chatbot for your Shopify store that answers questions about delivery, shipping, returns and sizes with your own store info. From $49/month, try it free first.",
+     "AI chatbot for Shopify: shipping and returns | AI Tool Match",
+     "AI chatbot for your Shopify store: answers questions about delivery, shipping, returns and sizes with your own store info. From $49/month.",
      "AI chatbot for Shopify, live in 5 minutes", "Eva Dijkstra",
      "An AI chatbot for Shopify answers shopper questions about delivery times, shipping costs, returns and sizes using the information in your own store. You paste one line of code into your theme and it's live. The AI Tool Match assistant starts at $49 per month and you can try it free on your own store first.",
      EN_WAT + "\n  <h2>How to add the assistant to your Shopify store</h2>" + ol(esh) + """

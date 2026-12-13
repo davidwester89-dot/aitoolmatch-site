@@ -455,7 +455,7 @@ def assistant():
              {"@type": "SoftwareApplication", "name": "AI assistant for your website", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "en", "offers": [{"@type": "Offer", "price": p, "priceCurrency": "USD", "name": n} for n, p in [("Basic", "49"), ("Plus", "89"), ("Pro", "129")]]},
              faq_ld(faq), crumbs_ld(path, "AI assistant")]
     s = head(path, "AI assistant for your website: live in 2 minutes | AI Tool Match",
-             "An AI assistant on your website that answers customer questions with your own information. Enter your website address and try it right away. First month free on yearly plans.",
+             "An AI assistant for your website that answers customer questions with your own info. Enter your web address and try it now. First month free on yearly plans.",
              "article", {"@context": "https://schema.org", "@graph": graph}, extra="\n" + css.strip())
     s += header(path)
     s += f"""<main id="main" class="page">
