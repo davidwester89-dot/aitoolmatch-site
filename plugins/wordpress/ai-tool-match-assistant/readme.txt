@@ -34,7 +34,7 @@ Works with any theme, WooCommerce, Elementor, Divi and other page builders. The 
 
 **Pricing**
 
-Basic $49, Plus $89 and Pro $129 per month (500, 1,500 or 4,000 conversations). Pay yearly and you pay for 10 months, and the first month is free. Prices in euros for the Netherlands: [aitoolmatch.nl/assistent](https://aitoolmatch.nl/assistent/).
+Basic $49, Plus $89 and Premium $129 per month (500, 1,500 or 4,000 conversations). Pay yearly and you pay for 10 months, and the first month is free. Prices in euros for the Netherlands: [aitoolmatch.nl/assistent](https://aitoolmatch.nl/assistent/).
 
 == External services ==
 
