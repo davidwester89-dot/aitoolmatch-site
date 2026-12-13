@@ -4,7 +4,7 @@ Tags: ai chatbot, chatbot, live chat, customer support, woocommerce
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -126,6 +126,9 @@ Yes, both are options on the settings page.
 
 == Changelog ==
 
+= 1.0.2 =
+* Plugin Check fixes (script version, plugin name, translations via WordPress.org).
+
 = 1.0.1 =
 * Dutch translation of the settings page.
 * Improved readme.
@@ -134,6 +137,9 @@ Yes, both are options on the settings page.
 * First release.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+Small code quality fixes.
 
 = 1.0.1 =
 Adds a Dutch translation of the settings page.

@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:       AI Chatbot by AI Tool Match
+ * Plugin Name:       AI Chatbot by AI Tool Match – AI Assistant for Customer Support & Leads
  * Plugin URI:        https://aitoolmatch.nl/en/assistant/wordpress/
  * Description:       AI chatbot that answers visitors 24/7 using only your own website content. No API key, no training, no made-up prices. Leads go straight to your inbox.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            AI Tool Match
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ATMA_VERSION', '1.0.1' );
+define( 'ATMA_VERSION', '1.0.2' );
 define( 'ATMA_OPTION', 'atma_settings' );
 define( 'ATMA_SCRIPT', 'https://aitoolmatch.nl/assistent/w.js' );
 
@@ -52,12 +52,6 @@ function atma_clean_id( $id ) {
 	return preg_match( '/^[a-f0-9]{10}$/', $id ) ? $id : '';
 }
 
-/* Bundled translations (for zip installs; WordPress.org language packs take priority). */
-add_action( 'init', 'atma_load_textdomain' );
-function atma_load_textdomain() {
-	load_plugin_textdomain( 'ai-tool-match-assistant', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
-}
-
 /* ------------------------------------------------------------------ */
 /* Front end                                                           */
 /* ------------------------------------------------------------------ */
@@ -72,7 +66,7 @@ function atma_enqueue() {
 	if ( ! empty( $s['hide_mobile'] ) && wp_is_mobile() ) {
 		return;
 	}
-	wp_enqueue_script( 'atma-widget', ATMA_SCRIPT, array(), null, array( 'in_footer' => true, 'strategy' => 'async' ) );
+	wp_enqueue_script( 'atma-widget', ATMA_SCRIPT, array(), ATMA_VERSION, array( 'in_footer' => true, 'strategy' => 'async' ) );
 }
 
 add_filter( 'script_loader_tag', 'atma_script_tag', 10, 2 );
