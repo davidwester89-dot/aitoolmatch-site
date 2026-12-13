@@ -35,7 +35,6 @@ P = {
  "ai-chatbot-laten-maken": "prijzen, openingstijden en levertijden",
  "klantenservice-automatiseren-met-ai": "levering, retour en openingstijden",
  "ai-automatisering-mkb": "prijzen, openingstijden en je werkwijze",
- "wat-kost-een-ai-tool": "prijzen, openingstijden en levertijden",
 }
 
 FAQ_PRIJS = ("Wat kost een AI-chatbot voor mijn website?",
@@ -58,13 +57,7 @@ def run():
         if M in s: print("al gedaan", slug); continue
         i = s.index('<details class="lees">'); k = s.index("</div></details>", i) + len("</div></details>")
         s = s[:k] + "\n" + blok(slug, ond) + s[k:]
-        if slug == "wat-kost-een-ai-tool": s = voeg_faq(s, *FAQ_PRIJS)
         open(fn, "w", encoding="utf8").write(s); print("bijgewerkt", slug)
-    # home: onder de prijzen
-    fn = "index.html"; s = open(fn, encoding="utf8").read()
-    if M not in s:
-        i = s.index('<section class="plain" id="prijzen">'); k = s.index("</section>", i)
-        s = s[:k] + blok("home", "prijzen, openingstijden en levertijden") + s[k:]
-        open(fn, "w", encoding="utf8").write(s); print("bijgewerkt home")
+    # home en prijspagina: zie scripts/prijskeuze.py (Dave 13-12: één overzicht met keuze vooraf)
 
 run()
