@@ -196,7 +196,7 @@ const ERVARINGEN = [
 ];
 const OPTIES = [
   {k: "Pro · €179 per jaar", t: "Live op je eigen domein", s: "Je site op jouwbedrijf.nl, met een werkend contactformulier en aangemeld bij Google. Of €19 per maand, maandelijks opzegbaar."},
-  {k: "Optie · €29 p/m", t: "AI-chatbot op je site", s: "Beantwoordt vragen van bezoekers met de teksten van je eigen site, ook 's avonds en in het weekend."},
+  {k: "Optie · €29 p/m, met websitekorting", t: "AI-assistent (chatbot) op je site", s: "Dezelfde assistent als los voor €49 p/m. Beantwoordt vragen van bezoekers met de teksten van je eigen site, ook 's avonds en in het weekend."},
   {k: "Optie · €29 p/m", t: "Offerte- of waardebepalingstool", s: "Bezoekers krijgen direct een indicatie, jij een warme aanvraag in je mail."},
   {k: "Optie · op maat", t: "Koppelingen", s: "Je site praat met je agenda, boekhouding of CRM."},
   {k: "Tip", t: "Aanpassen via chat", s: "Met Pro vraag je een wijziging gewoon in een berichtje. Wij passen het aan."},

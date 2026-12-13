@@ -8,7 +8,7 @@ const CHECKOUT = null; // bijv. "https://meten.aitoolmatch.nl/checkout" zodra Mo
 const PRIJS = {
   pro: {naam: "Websitemaker Pro", jaar: 179, maand: 19},
   afmaken: {naam: "Laat ons het afmaken", eenmalig: 695},
-  chatbot: {naam: "AI-chatbot", jaar: 279, maand: 29, uitleg: "Beantwoordt vragen van bezoekers met de teksten van je eigen site."},
+  chatbot: {naam: "AI-chatbot", jaar: 279, maand: 29, uitleg: "De AI-assistent met korting bij je website (los €49 p/m). Beantwoordt vragen van bezoekers met de teksten van je eigen site."},
   offerte: {naam: "Offerte- of waardebepalingstool", jaar: 279, maand: 29, uitleg: "Bezoekers krijgen direct een indicatie, jij een warme aanvraag."},
   koppeling: {naam: "Koppelingen", opMaat: true, uitleg: "Met je agenda, boekhouding of CRM. Prijs op maat, we bellen je."}
 };
