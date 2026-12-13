@@ -195,12 +195,12 @@ const ERVARINGEN = [
   // {tekst: "…", naam: "Voornaam", bedrijf: "Bedrijf, Plaats"},
 ];
 const OPTIES = [
-  {k: "Pro · €179 per jaar", t: "Live op je eigen domein", s: "Je site op jouwbedrijf.nl, met een werkend contactformulier en aangemeld bij Google. Of €19 per maand, maandelijks opzegbaar."},
+  {k: "Website Zelf · €179 per jaar", t: "Live op je eigen domein", s: "Je site op jouwbedrijf.nl, met een werkend contactformulier en aangemeld bij Google. Of €19 per maand, maandelijks opzegbaar."},
   {k: "Optie · €29 p/m, met websitekorting", t: "AI-assistent (chatbot) op je site", s: "Dezelfde assistent als los voor €49 p/m. Beantwoordt vragen van bezoekers met de teksten van je eigen site, ook 's avonds en in het weekend."},
   {k: "Optie · €29 p/m", t: "Offerte- of waardebepalingstool", s: "Bezoekers krijgen direct een indicatie, jij een warme aanvraag in je mail."},
   {k: "Optie · op maat", t: "Koppelingen", s: "Je site praat met je agenda, boekhouding of CRM."},
-  {k: "Tip", t: "Aanpassen via chat", s: "Met Pro vraag je een wijziging gewoon in een berichtje. Wij passen het aan."},
-  {k: "Afmaken · €695", t: "Laat ons het afmaken", s: "Wij schrijven alle teksten en zetten je foto's en projecten erin. Live in 5 werkdagen."},
+  {k: "Tip", t: "Aanpassen via chat", s: "Is je site live, dan vraag je een wijziging gewoon in een berichtje. Wij passen het aan."},
+  {k: "Website Compleet · €695", t: "Wij maken het af", s: "Wij schrijven alle teksten en zetten je foto's en projecten erin. Live in 5 werkdagen."},
 ];
 const STAP_SCAN = ["Je website openen", "Logo zoeken", "Merkkleuren bepalen", "Teksten en diensten lezen", "Foto's en contactgegevens verzamelen", "Je nieuwe site opbouwen"];
 const STAP_MAAK = ["Branche en diensten verwerken", "Stijl en kleuren toepassen", "Teksten plaatsen", "Je nieuwe site opbouwen"];
@@ -290,7 +290,7 @@ async function leesSite() {
     scan = {}; logoInfo = {}; kopUitScan = false; dienstenUitScan = null;
     const h = u.replace(/^https?:\/\//, "").replace(/^www\./, "").split(/[/.]/)[0];
     zet("wm-naam", h ? h.charAt(0).toUpperCase() + h.slice(1) : ""); zet("wm-plaats", ""); zet("wm-trots", ""); $("wm-branche").value = "anders"; zet("wm-diensten", "");
-    st.className = "smsg fout"; st.innerHTML = 'We konden je site nu niet lezen. <a href="#" id="wm-zelf" style="color:#fff;text-decoration:underline">Vul het zelf in</a>, je huidige site nemen we mee als je Pro aanvraagt.';
+    st.className = "smsg fout"; st.innerHTML = 'We konden je site nu niet lezen. <a href="#" id="wm-zelf" style="color:#fff;text-decoration:underline">Vul het zelf in</a>, je huidige site nemen we mee als je hem live zet.';
     $("wm-zelf").addEventListener("click", ev => { ev.preventDefault(); $("pane-nieuw").hidden = false; $("wm-naam").focus(); });
     toon();
   } finally { knop.disabled = false; }
@@ -435,7 +435,7 @@ addEventListener("resize", schaal); zetModus(modus);
 const T0 = $("wm-trots").value;
 $("wm-branche").addEventListener("change", () => { if ($("wm-trots").value === T0) { $("wm-trots").value = ""; toon(); } });
 // Pro: kies per jaar (standaard, voordeligst) of per maand
-const PER = {jaar: ["€179 <small>per jaar</small>", "Komt neer op €14,92 per maand", "Websitemaker Pro per jaar", "Kies Pro per jaar"], maand: ["€19 <small>per maand</small>", "Maandelijks opzegbaar", "Websitemaker Pro per maand", "Kies Pro per maand"]};
+const PER = {jaar: ["€179 <small>per jaar</small>", "Komt neer op €14,92 per maand", "Websitemaker Pro per jaar", "Kies Website Zelf per jaar"], maand: ["€19 <small>per maand</small>", "Maandelijks opzegbaar", "Websitemaker Pro per maand", "Kies Website Zelf per maand"]};
 document.querySelectorAll(".ptog button").forEach(b => b.addEventListener("click", () => {
   const v = PER[b.dataset.per]; document.querySelectorAll(".ptog button").forEach(x => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-checked", on); });
   $("pro-prijs").innerHTML = v[0]; $("pro-mo").textContent = v[1]; const k = $("pro-knop"); k.dataset.wmPakket = v[2]; k.textContent = v[3];
@@ -472,7 +472,7 @@ const GV = "https://post.aitoolmatch.nl/gratis";
 const bk = new URLSearchParams(location.search).get("bekijk");
 if (bk && /^[a-f0-9]{32}$/.test(bk)) fetch(GV + "/" + bk, {credentials: "omit"}).then(r => r.json()).then(j => {
   if (!j.ok) { melding("Dit voorbeeld is verlopen en automatisch gewist. Maak hieronder in een minuut een nieuw voorbeeld.", true); return; }
-  herstel(j.voorbeeld); melding("Dit is je voorbeeldwebsite. Hij blijft bewaard tot en met " + new Date(j.verloopt).toLocaleDateString("nl-NL", {day: "numeric", month: "long"}) + ". Wil je hem live? Kies onderaan Pro.");
+  herstel(j.voorbeeld); melding("Dit is je voorbeeldwebsite. Hij blijft bewaard tot en met " + new Date(j.verloopt).toLocaleDateString("nl-NL", {day: "numeric", month: "long"}) + ". Wil je hem live? Kies onderaan Website Zelf of Website Compleet.");
   if (window.ktKlik) ktKlik("websitemaker-bekijk", "aitoolmatch.nl/website-maken/bekijk", "");
   // vanuit de bestelbevestiging: de bestelde website direct op volledig scherm
   const qv = new URLSearchParams(location.search);

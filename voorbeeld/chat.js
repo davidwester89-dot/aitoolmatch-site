@@ -46,24 +46,24 @@
     "Rol: u bent de AI-assistent namens Dave, in een chat " + (alg ? "op aitoolmatch.nl, met een bezoeker die rondkijkt" : "op een voorbeeldpagina voor " + wieNaam) + ". Antwoord concreet met de feiten hieronder, ook met prijzen. Staat het antwoord hier niet, zeg dan dat Dave er zelf op terugkomt via de knop Vraag het Dave in deze chat (hij antwoordt per mail). U-vorm, rustig, zonder druk.\n";
   var CTX = site ?
     ALG + "Pagina: een nieuwe homepage voor " + wieNaam + ", gemaakt met teksten en foto's van hun huidige site.\n" +
-    "Prijzen excl. btw: Pro €179 per jaar, of €19 per maand: site live op eigen domein, eigen logo, kleuren en foto's, werkend contactformulier, aangemeld bij Google, zelf aanpassen via chat. Laat ons het afmaken: €695 eenmalig plus Pro: wij schrijven alle teksten en zetten foto's en projecten erin, 2 correctierondes, live in 5 werkdagen. AI-chatbot of offertetool erbij: €29 per maand. Koppelingen op aanvraag.\n" +
+    "Prijzen excl. btw: Website Zelf €179 per jaar, of €19 per maand: site live op eigen domein, eigen logo, kleuren en foto's, werkend contactformulier, aangemeld bij Google, zelf aanpassen via chat. Website Compleet (wij maken het af): €695 eenmalig plus Website Zelf: wij schrijven alle teksten en zetten foto's en projecten erin, 2 correctierondes, live in 5 werkdagen. AI-chatbot of offertetool erbij: €29 per maand. Koppelingen op aanvraag.\n" +
     "Alleen een AI-assistent op de huidige site, zonder nieuwe website: vanaf €49 per maand of €490 per jaar (eerste maand gratis), direct zelf proberen op aitoolmatch.nl/assistent/.\n" +
-    "Opzeggen: Pro per maand is maandelijks opzegbaar. Pro per jaar loopt 12 maanden en verlengt daarna per jaar; opzeggen tot 1 maand voor het einde.\n" +
+    "Opzeggen: Website Zelf per maand is maandelijks opzegbaar. Website Zelf per jaar loopt 12 maanden en verlengt daarna per jaar; opzeggen tot 1 maand voor het einde.\n" +
     "Zekerheid: u ziet het voorbeeld voordat u bestelt en de prijs staat vast.\n" +
     "Bestellen: knop Ik wil bestellen in deze chat, afronden op de bestelpagina in hetzelfde tabblad. Contact: info@aitoolmatch.nl."
     :
-    ALG + (alg ? "Pagina: " + kop + ". Ook nieuwe websites: Websitemaker Pro €179 per jaar of €19 per maand; laat ons het afmaken €695 eenmalig. AI-assistent op eigen site: vanaf €49 p/m (aitoolmatch.nl/assistent/).\n" : "Pagina: " + kop + ", een voorbeeld van een AI-tool op maat voor " + wieNaam + ".\n") +
+    ALG + (alg ? "Pagina: " + kop + ". Ook nieuwe websites: Website Zelf €179 per jaar of €19 per maand; Website Compleet €695 eenmalig. AI-assistent op eigen site: vanaf €49 p/m (aitoolmatch.nl/assistent/).\n" : "Pagina: " + kop + ", een voorbeeld van een AI-tool op maat voor " + wieNaam + ".\n") +
     "Pakketten excl. btw: Start €895 eenmalig + €45 per maand (of €450 per jaar): één tool voor één taak, zoals op deze pagina, live in 5 werkdagen. Pro €1.895 + €139 per maand (of €1.390 per jaar): chatbot op de eigen site of koppeling met één eigen systeem (zoals dossier-, boekhoud- of agendapakket), live in 10 werkdagen. Ultra vanaf €4.950 + vanaf €279 per maand: meerdere taken, gebruikers, dashboard, 3 tot 6 weken. Of een specifiek systeem te koppelen is, bekijkt Dave bij de demo.\n" +
     "Werkwijze: binnen 48 uur een gratis werkende demo met eigen voorbeelden, zonder verplichting. Daarna een vaste prijs. Start en Pro: 50% bij akkoord, 50% bij oplevering; Ultra 60/20/20. Twee correctierondes inbegrepen. Hostingcontract 12 maanden.\n" +
     "Privacy: AI-account op naam van de klant, gegevens in de EU, verwerkersovereenkomst. De tool maakt concepten; een mens leest altijd mee.\n" +
     "Bestellen: knop Ik wil bestellen in deze chat (pakket kiezen, demo aanvragen). Contact: info@aitoolmatch.nl.";
   var GARANTIE = "Een geld-terug-garantie hebben we niet; we staan achter wat we maken. " + (site ?
-    "U loopt wel geen risico vooraf: u ziet het voorbeeld al voordat u bestelt, de prijs staat vast en per maand is Pro maandelijks opzegbaar." :
+    "U loopt wel geen risico vooraf: u ziet het voorbeeld al voordat u bestelt, de prijs staat vast en per maand is Website Zelf maandelijks opzegbaar." :
     "U loopt wel geen risico vooraf: eerst een gratis demo met uw eigen voorbeelden, zonder verplichting. U betaalt pas na akkoord, de prijs staat vast en twee correctierondes zijn inbegrepen.");
 
   var OPEN = alg ? "Benieuwd wat een AI-tool voor uw bedrijf kan doen? Stel gerust een vraag, ik help u verder." : "Wat vindt u van het voorbeeld voor " + wieNaam + "? Stel gerust een vraag, ik help u verder.";
   var VERDER = site ?
-    "Zo gaat het verder: u kiest Pro of laat ons het afmaken en rondt af op de bestelpagina, in dit tabblad. Daarna komt de site live op uw eigen domein, met uw logo, foto's en een werkend contactformulier. Iets anders in gedachten? Vraag het gerust." :
+    "Zo gaat het verder: u kiest Website Zelf of Website Compleet en rondt af op de bestelpagina, in dit tabblad. Daarna komt de site live op uw eigen domein, met uw logo, foto's en een werkend contactformulier. Iets anders in gedachten? Vraag het gerust." :
     "Zo gaat het verder: u kiest een pakket en vraagt de demo aan. Binnen 48 uur heeft u een werkende demo met uw eigen voorbeelden, gratis en zonder verplichting. Bevalt hij, dan krijgt u één vaste prijs en betaalt u pas bij akkoord.";
 
   var css = document.createElement("style");
@@ -195,8 +195,8 @@
   // vaste antwoorden (betrouwbaar, geen AI nodig)
   function prijs() {
     if (site) return blok('<div>Vaste prijzen, excl. btw.</div>' +
-      '<div class="atc-pak on"><div><b>Pro</b><em>Aanbevolen</em><small>live op uw eigen domein</small></div><span>€179 per jaar</span></div>' +
-      '<div class="atc-pak"><div><b>Laat ons het afmaken</b><small>alle teksten en foto\'s door ons</small></div><span>€695 + Pro</span></div>' +
+      '<div class="atc-pak on"><div><b>Website Zelf</b><em>Aanbevolen</em><small>live op uw eigen domein</small></div><span>€179 per jaar</span></div>' +
+      '<div class="atc-pak"><div><b>Website Compleet</b><small>alle teksten en foto\'s door ons</small></div><span>€695 + Website Zelf</span></div>' +
       '<div class="atc-klein">Per maand kan ook: €19, maandelijks opzegbaar. Een AI-chatbot erbij: €29 per maand.</div>' +
       '<button type="button" class="atc-go" data-a="bestel">Ik wil bestellen</button>');
     return blok('<div>Eerst een gratis demo, daarna één vaste prijs. Excl. btw.</div>' +
@@ -210,7 +210,7 @@
     meet("chat-bestel-kaart", site ? "website" : "aitool");
     if (site && direct) { meet("chat-bestel-klik", "website"); location.href = bestelLink; return; }
     if (site) {
-      zeg("bot", "Mooi! U rondt af op de bestelpagina, in dit tabblad. Daar kiest u Pro of laat u ons het afmaken.");
+      zeg("bot", "Mooi! U rondt af op de bestelpagina, in dit tabblad. Daar kiest u Website Zelf of Website Compleet.");
       blok('<a class="atc-go" href="' + e(bestelLink) + '" data-a="naar-bestel">Bestellen</a>' );
       return;
     }

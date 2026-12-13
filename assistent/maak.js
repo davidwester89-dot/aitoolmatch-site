@@ -109,7 +109,7 @@
       e.preventDefault();
       if (!bf.checkValidity()) { bmsg.textContent = T.bestFout; bmsg.className = "as-msg fout"; return; }
       var d = Object.fromEntries(new FormData(bf));
-      var pk = { basis: "Basis", plus: "Plus", pro: "Pro" }[d.pakket] || "Plus", jaar = d.periode !== "maand", land = d.land || "NL";
+      var pk = { basis: "Basis", plus: "Plus", pro: "Premium" }[d.pakket] || "Plus", jaar = d.periode !== "maand", land = d.land || "NL";
       var btwnr = EU.indexOf(land) >= 0 && land !== "NL" ? String(d.btwnr || "").trim() : "", gbp = GB.indexOf(land) >= 0, usd = EN && EU.indexOf(land) < 0 && !gbp;
       bmsg.textContent = T.best; bmsg.className = "as-msg";
       var knop = bf.querySelector("button[type=submit]"); knop.disabled = true;

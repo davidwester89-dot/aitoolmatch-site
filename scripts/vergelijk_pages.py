@@ -15,7 +15,7 @@ def fix_datum(fn, oud, nieuw):
 NL_TABEL = """  <h2>Chatbase en de AI-assistent naast elkaar</h2><div class="tabel"><table><thead><tr><th></th><th>AI-assistent van AI Tool Match</th><th>Chatbase (december 2026)</th></tr></thead><tbody>
 <tr><td>Instapprijs</td><td>€49 per maand, of €490 per jaar</td><td>$40 per maand, of $32 per maand per jaar (Hobby)</td></tr>
 <tr><td>Middenpakket</td><td>€89 per maand, 1.500 gesprekken</td><td>$150 per maand, 4.000 berichtcredits (Basic)</td></tr>
-<tr><td>Zonder vermelding van de aanbieder</td><td>Inbegrepen in Pro (€129 per maand)</td><td>Extra $99 per maand</td></tr>
+<tr><td>Zonder vermelding van de aanbieder</td><td>Inbegrepen in Premium (€129 per maand)</td><td>Extra $99 per maand</td></tr>
 <tr><td>Proberen</td><td>Direct met je eigen site, zonder account. Jaarabonnement: eerste maand gratis</td><td>7 dagen proefperiode</td></tr>
 <tr><td>Instellen</td><td>Webadres invullen, hij leest je site zelf in</td><td>Bronnen toevoegen en instellen in een Engelstalig dashboard</td></tr>
 <tr><td>Valuta en factuur</td><td>Euro, Nederlandse factuur met btw</td><td>Dollar</td></tr>
@@ -46,7 +46,7 @@ fix_datum("assistent/chatbase-alternatief/index.html", "12 december 2026", "13 d
 EN_TABEL = """  <h2>Chatbase and the AI assistant side by side</h2><div class="tabel"><table><thead><tr><th></th><th>AI Tool Match assistant</th><th>Chatbase (December 2026)</th></tr></thead><tbody>
 <tr><td>Entry price</td><td>$49 per month, or $490 per year</td><td>$40 per month, or $32 per month billed yearly (Hobby)</td></tr>
 <tr><td>Mid plan</td><td>$89 per month, 1,500 conversations</td><td>$150 per month, 4,000 message credits (Basic)</td></tr>
-<tr><td>Without provider branding</td><td>Included in Pro ($129 per month)</td><td>Extra $99 per month</td></tr>
+<tr><td>Without provider branding</td><td>Included in Premium ($129 per month)</td><td>Extra $99 per month</td></tr>
 <tr><td>Trying it</td><td>Instantly with your own site, no account. Yearly plan: first month free</td><td>7-day trial</td></tr>
 <tr><td>Set-up</td><td>Enter your web address, it reads your site itself</td><td>Add and configure sources in the dashboard</td></tr>
 <tr><td>Unanswered questions</td><td>A weekly email with questions it couldn't answer</td><td>Look them up yourself in the dashboard</td></tr>
