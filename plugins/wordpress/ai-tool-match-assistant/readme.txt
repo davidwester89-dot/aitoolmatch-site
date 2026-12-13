@@ -1,40 +1,63 @@
-=== AI Tool Match Assistant ===
+=== AI Chatbot by AI Tool Match – AI Assistant for Customer Support & Leads ===
 Contributors: aitoolmatch
-Tags: ai chatbot, chatbot, ai assistant, live chat, customer service
+Tags: ai chatbot, chatbot, live chat, customer support, woocommerce
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-An AI chatbot that answers your visitors with the content of your own website. Never makes up prices. Leads go straight to your inbox.
+AI chatbot that answers visitors 24/7 using only your own website content. No API key, no training, no made-up prices. Turns questions into leads.
 
 == Description ==
 
-AI Tool Match Assistant adds an AI chat window to your WordPress site. It reads the public pages of your website and answers visitor questions about opening hours, prices, delivery, returns, bookings and more, day and night.
+**AI Tool Match is an AI chatbot for WordPress that is ready in one minute.** Enter your web address, and your AI assistant reads your site and starts answering customer questions about opening hours, prices, shipping, returns, bookings and services, day and night.
 
-**Why site owners choose it**
+No OpenAI API key. No documents to upload. No chatbot flows to build. Just install, paste your assistant code, done.
 
-* **No setup work.** Enter your web address and your assistant is ready within a minute. No training documents, no flows to build.
-* **Never makes things up.** Prices, times, phone numbers and addresses are only mentioned when they are literally on your site. If it doesn't know, it says so.
-* **Turns questions into leads.** When it can't answer, the visitor leaves a name and email or phone number. You get it by email right away.
-* **Learns every week.** A short weekly email lists the questions it couldn't answer. Add the answer once and it knows from then on.
-* **Stays up to date.** Change your site and the assistant reads it again automatically.
-* **Your brand style.** Colours and logo come from your website. It answers in the language the visitor writes in.
-* **Privacy first.** Conversations are stored in the EU and deleted automatically after 12 months. Visitors always see they are chatting with AI. A GDPR data processing agreement is included.
+= Why site owners choose this AI chatbot =
 
-**How it works**
+* **Ready in 1 minute, zero setup.** The assistant learns from the public pages of your website automatically. You don't write prompts, build flows or upload PDFs.
+* **Never makes things up.** Prices, delivery times, phone numbers and addresses are only mentioned when they are literally on your site. If the answer isn't there, the chatbot says so honestly instead of guessing.
+* **Turns questions into leads.** When it can't answer, the visitor leaves a name and email or phone number. You get the lead in your inbox right away.
+* **Gets smarter every week.** A weekly email shows the questions it couldn't answer. Add the answer once and the assistant knows it from then on.
+* **Always up to date.** Change a page and the assistant reads your site again automatically.
+* **Matches your brand.** Colours and logo are taken from your website.
+* **Speaks your visitors' language.** It replies in the language the visitor writes in: English, Dutch, German, French, Spanish and many more.
+* **No API key or token costs.** Everything is included in one fixed monthly price.
+* **Privacy first and GDPR ready.** Conversations are stored in the EU and deleted automatically after 12 months. Visitors always see they are chatting with an AI. A data processing agreement is included.
+* **Fast and isolated.** About 15 KB, loads asynchronously and runs in its own shadow DOM, so it won't slow down your pages or clash with your theme.
+
+= Perfect for =
+
+* **WooCommerce stores:** answer questions about shipping, delivery times, returns, sizes and stock, and keep shoppers from leaving.
+* **Salons, clinics and studios:** treatments, prices, opening hours and how to book.
+* **Restaurants, cafés, hotels and B&Bs:** menu, allergens, opening hours and reservations.
+* **Service businesses:** contractors, cleaning, real estate, agencies. Turn website visitors into quote requests.
+* **Web agencies:** add an AI assistant to your clients' WordPress sites in minutes.
+
+= How it works =
 
 1. Install and activate the plugin.
-2. Go to Settings > AI Assistant and click "Create my assistant". Try it on your own site, then choose a plan.
-3. Paste your 10-character assistant code and save. Done.
+2. Go to **Settings > AI Assistant** and click **Create my assistant**. Try it on your own site for free, no account needed.
+3. Choose a plan, paste your 10-character assistant code and click Save. The AI chatbot now appears on every page.
 
-Works with any theme, WooCommerce, Elementor, Divi and other page builders. The widget loads asynchronously and runs in its own shadow root, so it doesn't slow your pages down or clash with your theme.
+Works with every theme and page builder, including Elementor, Divi, Beaver Builder, Gutenberg/block themes and WooCommerce.
 
-**Pricing**
+= Pricing =
 
-Basic $49, Plus $89 and Premium $129 per month (500, 1,500 or 4,000 conversations). Pay yearly and you pay for 10 months, and the first month is free. Prices in euros for the Netherlands: [aitoolmatch.nl/assistent](https://aitoolmatch.nl/assistent/).
+Try it free on your own website first. Plans include all features, hosting and AI usage:
+
+* **Basic:** $49 / €49 per month, 500 conversations
+* **Plus:** $89 / €89 per month, 1,500 conversations, fixed answers and a monthly report
+* **Premium:** $129 / €129 per month, 4,000 conversations, no branding and priority support
+
+Pay yearly and you pay for 10 months, and the first month is free. Excl. VAT/sales tax. See [aitoolmatch.nl/en/assistant](https://aitoolmatch.nl/en/assistant/?utm_source=wordpress.org&utm_medium=readme).
+
+= In het Nederlands =
+
+**Nederlandse AI-chatbot voor je WordPress-site.** De assistent leest je eigen website en beantwoordt vragen van bezoekers dag en nacht, in het Nederlands of in de taal van de bezoeker. Hij verzint geen prijzen of tijden, stuurt leads direct naar je mail en bewaart gesprekken in de EU (AVG, verwerkersovereenkomst inbegrepen). Vanaf €49 per maand, eerst gratis uitproberen op [aitoolmatch.nl/assistent](https://aitoolmatch.nl/assistent/?utm_source=wordpress.org&utm_medium=readme). De instellingenpagina van de plugin is in het Nederlands.
 
 == External services ==
 
@@ -48,43 +71,69 @@ The service is provided by AI Tool Match: [Terms](https://aitoolmatch.nl/algemen
 
 == Installation ==
 
-1. In WordPress go to Plugins > Add New, search for "AI Tool Match Assistant" and click Install, then Activate. Or upload the zip under Plugins > Add New > Upload Plugin.
-2. Go to Settings > AI Assistant.
-3. Click "Create my assistant" if you don't have one yet, or paste your assistant code and click Save.
+1. In WordPress go to **Plugins > Add New Plugin**, search for "AI Tool Match" and click **Install Now**, then **Activate**. Or upload the zip under Plugins > Add New Plugin > Upload Plugin.
+2. Go to **Settings > AI Assistant**.
+3. Click **Create my assistant** if you don't have one yet, or paste your assistant code and click **Save**.
 
 == Frequently Asked Questions ==
 
-= Do I need an account? =
+= Do I need an OpenAI or ChatGPT API key? =
 
-You can try the assistant on your own site without an account. To keep it live you choose a plan at aitoolmatch.nl. You then get an assistant code and access to a portal with conversations and leads.
+No. The AI, hosting and usage are included in your plan. There are no token costs and nothing to configure.
 
-= Where does the assistant get its answers? =
+= Is there a free trial? =
 
-Only from the public pages of your own website, plus any fixed answers you add in the portal.
+Yes. You can try the assistant on your own website for free, without an account. With a yearly plan the first month is also free and you can cancel during that month at no cost.
 
-= Will it make up prices or opening hours? =
+= Where does the chatbot get its answers? =
 
-No. Amounts, times, phone numbers and addresses that are not literally on your site are left out. If it doesn't know, it asks the visitor to leave their details.
+Only from the public pages of your own website, plus any fixed answers you add in your portal. It doesn't use general internet knowledge to answer questions about your business.
+
+= Will it make up prices, opening hours or policies? =
+
+No. Amounts, times, phone numbers and addresses that are not literally on your site are left out. If it doesn't know, it asks the visitor to leave their details so you can follow up.
+
+= Does it work with WooCommerce? =
+
+Yes. It answers shopper questions about shipping, delivery times, returns, sizes and product details using the information on your store.
 
 = Which languages does it speak? =
 
-It answers in the language the visitor writes in, such as English, Dutch, German, French and Spanish.
+It answers in the language the visitor writes in, such as English, Dutch, German, French and Spanish. The plugin settings page is available in English and Dutch.
 
-= Does it slow down my site? =
+= Will it slow down my site? =
 
-No. The script loads asynchronously after your page and is about 15 KB.
+No. The script is about 15 KB, loads asynchronously after your page and doesn't depend on jQuery.
 
-= Can I hide it on mobile? =
+= Can I see the conversations and leads? =
 
-Yes, there is an option for that on the settings page.
+Yes. Leads are emailed to you straight away, and in your portal you can read conversations and add fixed answers.
+
+= Is it GDPR compliant? =
+
+Conversations are stored in the EU and deleted automatically after 12 months. Visitors always see they are talking to an AI assistant, and a data processing agreement is included with every plan.
+
+= Can I hide the chatbot on mobile or open it automatically? =
+
+Yes, both are options on the settings page.
 
 == Screenshots ==
 
-1. The assistant answering a question on a website.
-2. A visitor leaving contact details when the answer isn't on the site.
-3. The settings page in WordPress.
+1. The AI assistant answering customer questions on a website.
+2. When the answer isn't on the site, it says so and collects the visitor's contact details.
+3. Leads arrive in your inbox right away.
+4. The settings page in WordPress.
 
 == Changelog ==
 
+= 1.0.1 =
+* Dutch translation of the settings page.
+* Improved readme.
+
 = 1.0.0 =
 * First release.
+
+== Upgrade Notice ==
+
+= 1.0.1 =
+Adds a Dutch translation of the settings page.
