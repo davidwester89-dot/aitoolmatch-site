@@ -492,7 +492,7 @@ const EU_LANDEN = "AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL P
 // Verenigd Koninkrijk (en Kanaaleilanden, Man) in ponden, eigen prijzen (Dave 12-12)
 const GB_LANDEN = ["GB", "GG", "JE", "IM"], PRIJS_GBP = { basis: [39, 390], plus: [69, 690], pro: [99, 990] };
 const valutaVoor = (land, en) => EU_LANDEN.includes(land) ? "EUR" : GB_LANDEN.includes(land) ? "GBP" : en ? "USD" : "EUR";
-const PK_NAAM = { basis: ["Basis", "Basic"], plus: ["Plus", "Plus"], pro: ["Pro", "Pro"] };
+const PK_NAAM = { basis: ["Basis", "Basic"], plus: ["Plus", "Plus"], pro: ["Premium", "Premium"] };
 const dagNu = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Amsterdam" });
 const plusDag = (ymd, n) => new Date(Date.parse(ymd.slice(0, 10) + "T12:00:00Z") + n * 864e5).toISOString().slice(0, 10);
 const datumT = (ymd, en) => new Date(ymd.slice(0, 10) + "T12:00:00Z").toLocaleDateString(en ? "en-GB" : "nl-NL", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
