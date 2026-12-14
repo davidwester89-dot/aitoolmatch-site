@@ -421,7 +421,7 @@ def assistant():
 </section>"""
     plans = """<div class="as-plans">
 <div class="as-plan"><h3>Basic</h3><div class="p">$41<small> /mo</small></div><p class="j">$490 per year, or $49 per month</p><ul><li>500 conversations per month</li><li>Up to 50 pages read</li><li>Leads by email</li><li>Weekly email with open questions</li></ul><a class="btn ghost" href="#order" data-kies="basis">Choose Basic</a></div>
-<div class="as-plan hot"><span class="pill">Most popular</span><h3>Plus</h3><div class="p">$74<small> /mo</small></div><p class="j">$890 per year, or $89 per month</p><ul><li>1,500 conversations per month</li><li>Set fixed answers</li><li>Monthly report with time saved</li><li>Everything in Basic</li></ul><a class="btn" href="#order" data-kies="plus">Choose Plus</a></div>
+<div class="as-plan hot"><span class="pill">Recommended</span><h3>Plus</h3><div class="p">$74<small> /mo</small></div><p class="j">$890 per year, or $89 per month</p><ul><li>1,500 conversations per month</li><li>Set fixed answers</li><li>Monthly report with time saved</li><li>Everything in Basic</li></ul><a class="btn" href="#order" data-kies="plus">Choose Plus</a></div>
 <div class="as-plan"><h3>Premium</h3><div class="p">$108<small> /mo</small></div><p class="j">$1,290 per year, or $129 per month</p><ul><li>4,000 conversations per month</li><li>No AI Tool Match branding</li><li>Priority support</li><li>Everything in Plus</li></ul><a class="btn ghost" href="#order" data-kies="pro">Choose Premium</a></div>
 </div>
 <p class="as-klein">Monthly amounts when paid yearly, in US dollars, excl. sales tax/VAT. EU customers pay in euros, UK customers in pounds. With a yearly plan the first month is free and you can cancel free of charge during that month.</p>"""
