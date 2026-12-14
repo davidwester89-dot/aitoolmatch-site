@@ -4,7 +4,7 @@ import json, os, re, html
 
 D = "2026-12-12"; DL = "12 December 2026"
 BASE = "https://aitoolmatch.nl"
-PAIRS = {"/en/": "/", "/en/ai-tool-pricing/": "/wat-kost-een-ai-tool/", "/en/website-builder/": "/website-maken/", "/en/try-ai-free/": "/gratis-ai-tool-proberen/", "/en/assistant/": "/assistent/", "/en/ai-chatbot-for-business/": "/ai-chatbot-laten-maken/", "/en/automate-quotes-with-ai/": "/offertes-automatiseren-met-ai/", "/en/automate-customer-service-with-ai/": "/klantenservice-automatiseren-met-ai/"}
+PAIRS = {"/en/": "/", "/en/ai-tool-pricing/": "/wat-kost-een-ai-tool/", "/en/website-builder/": "/website-maken/", "/en/try-ai-free/": "/gratis-ai-tool-proberen/", "/en/assistant/": "/assistent/", "/en/ai-chatbot-for-business/": "/ai-chatbot-laten-maken/", "/en/automate-quotes-with-ai/": "/offertes-automatiseren-met-ai/", "/en/automate-customer-service-with-ai/": "/klantenservice-automatiseren-met-ai/", "/en/about/": "/over-ons/", "/en/contact/": "/contact/"}
 ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%23fff'/%3E%3Crect x='10' y='10' width='3' height='3' fill='%23000'/%3E%3C/svg%3E"
 
 def author(path):
@@ -50,13 +50,13 @@ def header(path, home=False):
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="in">
   <a class="mini" href="{'#top' if home else '/en/'}"><i></i>AI TOOL MATCH</a>
-  <nav><a href="{ex}">Examples</a><a href="/en/ai-tool-pricing/">Pricing</a><a href="/en/website-builder/">Website</a><a href="/en/try-ai-free/">Try AI</a><a class="lang" href="{nl}" hreflang="nl" lang="nl" title="Nederlands">NL</a><a class="btn sm" href="{req}">Free demo</a></nav>
+  <nav><a href="{ex}">Examples</a><a href="/en/ai-tool-pricing/">Pricing</a><a href="/en/website-builder/">Website</a><a href="/en/try-ai-free/">Try AI</a><a href="/en/about/">About</a><a class="lang" href="{nl}" hreflang="nl" lang="nl" title="Nederlands">NL</a><a class="btn sm" href="{req}">Free demo</a></nav>
 </div></header>
 """
 
 FOOT = """<footer>
   <nav class="fnav" aria-label="Topics"><a href="/en/">AI tools for small businesses</a><a href="/en/ai-tool-pricing/">What does a custom AI tool cost</a><a href="/en/try-ai-free/">Try a free AI tool</a><a href="/en/website-builder/">Business website with AI</a><a href="/en/assistant/">AI assistant for your website</a><a href="/en/ai-chatbot-for-business/">AI chatbot for business</a><a href="/en/automate-quotes-with-ai/">Automate quotes with AI</a><a href="/en/automate-customer-service-with-ai/">Automate customer service</a><a href="/">Nederlands</a></nav>
-  <nav><a href="/privacy.html">Privacy</a><a href="/en/ai-tool-pricing/">Pricing</a><a href="#cookies" data-consent-open>Cookie settings</a></nav>
+  <nav><a href="/privacy.html">Privacy</a><a href="/en/ai-tool-pricing/">Pricing</a><a href="#cookies" data-consent-open>Cookie settings</a><a href="/en/about/">About</a><a href="/en/contact/">Contact</a><a href="mailto:info@aitoolmatch.nl">info@aitoolmatch.nl</a></nav>
   <p>© 2026 AI Tool Match, a trade name of Matchcheck · From the Netherlands · KvK 42213411</p>
 </footer>
 <section id="consent" class="consent" hidden aria-labelledby="consent-title" aria-describedby="consent-text">
@@ -577,4 +577,96 @@ def support():
         "AI writes draft replies to customer emails in your own tone, with the right order status and your own policies. You check and send. A custom customer service tool from AI Tool Match costs $895 one-off plus $45 per month; a chatbot on your site starts at $49 per month.",
         body, faq, "AI customer service automation", [("Start", "895"), ("Pro", "1895"), ("AI assistant Basic", "49")])
 
-chatbot(); quotes(); support()
+# ---------------- ABOUT + CONTACT (14-12-2026, Dave: for trust) ----------------
+ORG = {"@type": "ProfessionalService", "name": "AI Tool Match", "url": BASE + "/en/", "email": "info@aitoolmatch.nl", "areaServed": "Worldwide", "address": {"@type": "PostalAddress", "addressCountry": "NL"}, "parentOrganization": {"@type": "Organization", "name": "Matchcheck"}}
+
+def plain_page(path, crumb, title, desc, ldtype, body, faq, d="2026-12-14"):
+    ld = {"@context": "https://schema.org", "@graph": [{"@type": ldtype, "name": title.split(" | ")[0], "url": BASE + path, "description": desc, "inLanguage": "en", "dateModified": d, "about": ORG}, faq_ld(faq), crumbs_ld(path, crumb)]}
+    s = head(path, title, desc, "website", ld)
+    s += header(path)
+    s += f"""<main id="main" class="page">
+<article class="doc over">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">AI Tool Match</a> / <span>{crumb}</span></nav>
+{body}
+  <h2>Frequently asked questions</h2>
+  {faq_html(faq)}
+</article>
+</main>
+"""
+    s += FOOT + '<script src="/app.js?v=en2" defer></script>\n</body>\n</html>\n'
+    write(path, s)
+
+def about():
+    faq = [("Who is behind AI Tool Match?", "AI Tool Match is a trade name of Matchcheck, a business registered with the Dutch Chamber of Commerce (KvK) under 42213411. You deal with Dave, from the first email to delivery and support."),
+           ("Where are you based?", "In the Netherlands. We work fully online, so the demo, the video call, delivery and support all happen remotely, wherever your business is."),
+           ("Which AI models do you use?", "Proven models from the large providers. We pick the model that fits the task and test it with your own examples before the tool goes live."),
+           ("Who owns the tool and the data?", "You do. The AI account is in your name, data is stored in the EU and you get a data processing agreement."),
+           ("How do I get in touch?", "Email <a href=\"mailto:info@aitoolmatch.nl\">info@aitoolmatch.nl</a> or use the <a href=\"/en/contact/\">contact form</a>. You get a reply from a person within one working day.")]
+    body = """  <h1>We build AI tools that simply work.</h1>
+  <p class="answer">AI Tool Match is a small business from the Netherlands that helps small businesses with AI. No advisory reports or workshops, but one tool that takes over one task: quotes, customer questions, property listings or receipts.</p>
+  <div class="pcta"><a class="btn" href="/en/#request">Request a free demo</a><a class="btn ghost" href="/en/contact/">Contact</a></div>
+  <h2>Why we do this</h2>
+  <p>Many business owners hear about AI every day, but don't know where to start. Large agencies start at $5,000 and an eighty-page plan. We start with the task you like least and show within 48 hours whether AI can take it over.</p>
+  <h2>How we work</h2>
+  <p>You email and video call with the same person every time: Dave. No account manager and no call centre. We build with proven AI models and test every tool with your own examples before it goes live.</p>
+  <ol class="afspraken">
+    <li><h3>Demo first, for free</h3><p>A working demo with your examples within 48 hours. Not a good fit? Then it ends there.</p></li>
+    <li><h3>Fixed price</h3><p>After the demo, one price for what is in the quote.</p></li>
+    <li><h3>Pay after you agree</h3><p>50% when you agree, 50% once the tool is live and working.</p></li>
+    <li><h3>Everything in your name</h3><p>AI account in your name, data stored in the EU, with a data processing agreement.</p></li>
+  </ol>
+  <h2>What we stand for</h2>
+  <ul>
+    <li>Show first, invoice later.</li>
+    <li>People decide. The tool makes drafts, you or your team send them.</li>
+    <li>Honest with your customers: they always see that they are talking to AI.</li>
+  </ul>
+  <h2>What we don't do</h2>
+  <p>No tools for job applications, credit decisions, or medical, legal or financial advice. Those belong with a person.</p>
+  <h2>Working with businesses abroad</h2>
+  <p>Everything happens online, in English. Prices are in US dollars. Business customers in the EU are invoiced with VAT reverse-charged, customers outside the EU without Dutch VAT. Your tool can write in the language you and your customers need.</p>
+  <h2>Company details</h2>
+  <p>AI Tool Match is a trade name of Matchcheck, registered with the Dutch Chamber of Commerce (KvK) under 42213411. Based in the Netherlands. Email: <a class="mail" href="mailto:info@aitoolmatch.nl">info@aitoolmatch.nl</a>.</p>
+  <div class="endcta">
+    <h2>Want to see what it does?</h2>
+    <p>A working demo with your own example within 48 hours. Free and without obligation.</p>
+    <div class="pcta"><a class="btn" href="/en/#request">Request a free demo</a><a class="btn ghost" href="/en/contact/">Contact</a></div>
+  </div>"""
+    plain_page("/en/about/", "About", "About AI Tool Match: custom AI tools for small businesses | AI Tool Match",
+               "AI Tool Match builds custom AI tools for small businesses: one tool for one task, a free demo first and a fixed price. Based in the Netherlands, working worldwide.",
+               "AboutPage", body, faq)
+
+def contact():
+    faq = [("How fast do you reply?", "Within one working day, from a person, not a bot. A working demo follows within 48 hours."),
+           ("Can we talk on a call?", "Yes. Mention it in your message and we'll plan a 15-minute video call at a time that suits you, in your time zone."),
+           ("What should I include in my message?", "Your business, the task that takes up most of your time and, if you have them, a few examples such as an old quote or a typical customer email. Leave out real customer names."),
+           ("Do you work with businesses outside the Netherlands?", "Yes. Everything happens online and in English, with prices in US dollars."),
+           ("Is there a phone number?", "We work by email and video call, so you always get a considered answer in writing. Email <a href=\"mailto:info@aitoolmatch.nl\">info@aitoolmatch.nl</a>.")]
+    body = """  <h1>Just ask.</h1>
+  <div class="lp"><div class="lp-l"><p class="answer">Email us at <a class="mail" href="mailto:info@aitoolmatch.nl">info@aitoolmatch.nl</a> or use the form. You get a reply within one working day from a person, not a bot.</p>
+  <p>Prefer to talk? Say so in your message and we'll plan a 15-minute video call at a time that suits you.</p>
+  <ol class="hierna" aria-label="What happens next">
+    <li><b>1</b>We read your request and email you within one working day.</li>
+    <li><b>2</b>A working demo with your example within 48 hours.</li>
+    <li><b>3</b>Happy with it? A short video call and a fixed price. Not happy? Then it ends there.</li>
+  </ol>
+  <p>AI Tool Match is a trade name of Matchcheck · KvK 42213411 · Based in the Netherlands. <a href="/en/about/">About us</a></p>
+  </div><div class="lp-r"><form class="formbox lpform" id="form" novalidate>
+  <p class="lpkop" id="request">Request your free demo</p>
+  <div class="f"><label for="naam">Name *</label><input id="naam" name="naam" required autocomplete="name"></div>
+  <div class="f"><label for="bedrijf">Company *</label><input id="bedrijf" name="bedrijf" required autocomplete="organization"></div>
+  <div class="f"><label for="email">Email *</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+  <div class="f"><label for="taak">Which task takes up most of your time? *</label><textarea id="taak" name="taak" required rows="3" placeholder="E.g. typing out quotes from my notes"></textarea></div>
+  <input type="hidden" id="branche" name="branche" value="Contact (EN)"><input type="hidden" id="pakket" name="pakket" value="Not sure yet">
+  <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+  <div class="f chk"><input id="ok" type="checkbox" required><label for="ok" style="margin:0">I agree to the <a href="/privacy.html">privacy statement</a></label></div>
+  <button class="btn" type="submit">Send my request, free</button>
+  <p class="zeker">No obligation. Reply within one working day.</p>
+  <p class="msg" id="msg" role="status"></p>
+</form></div></div>"""
+    plain_page("/en/contact/", "Contact", "Contact: questions or a free demo | AI Tool Match",
+               "Contact AI Tool Match: email info@aitoolmatch.nl or request a free demo with the form. A reply from a person within one working day.",
+               "ContactPage", body, faq)
+
+
+home(); pricing(); demo(); website(); assistant(); chatbot(); quotes(); support(); about(); contact()
