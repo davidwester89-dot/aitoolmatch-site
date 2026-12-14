@@ -32,6 +32,37 @@ CSS = '''<style>
 .as-velden{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.as-velden input,.as-velden select{min-height:46px;background:#fff;color:inherit;border:1px solid var(--line2);border-radius:10px;padding:0 12px;font:400 15px Inter,sans-serif;width:100%}
 .as-som{font-weight:600;margin:12px 0}.as-akk{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:10px 0}
 .as-ok{font-weight:600;color:var(--green-ink,#1d7a3a)}
+/* Apple-rust (14-12) */
+.as-tool{padding:26px;border-radius:22px;border-color:rgba(10,20,30,.08);box-shadow:0 1px 2px rgba(0,0,0,.04),0 16px 44px -20px rgba(10,30,60,.18)}
+.as-plans{gap:16px;margin:24px 0 14px}
+.as-plan{border-radius:20px;padding:26px 22px 22px;display:flex;flex-direction:column;border-color:rgba(10,20,30,.10)}
+.as-plan.hot{border:2px solid #0b0b0b;box-shadow:0 20px 44px -24px rgba(10,30,60,.28)}
+.as-plan .pill{background:#0b0b0b;color:#5be07a;letter-spacing:.01em}
+.as-plan h3{font-size:17px}
+.as-plan .p{font:400 34px/1.1 "Archivo Black",Inter,sans-serif;letter-spacing:-.01em;margin:4px 0 2px}
+.as-plan ul{list-style:none;padding:0;margin:8px 0 20px;flex:1}
+.as-plan li{position:relative;padding-left:24px;margin:7px 0;line-height:1.4}
+.as-plan li:before{content:"";position:absolute;left:3px;top:.38em;width:9px;height:5px;border-left:2px solid #1d7a3a;border-bottom:2px solid #1d7a3a;transform:rotate(-45deg)}
+.as-plan .btn{min-height:46px;display:flex;align-items:center;justify-content:center}
+.as-bestel{padding:30px 28px;border-radius:22px;border-color:rgba(10,20,30,.08);box-shadow:0 1px 2px rgba(0,0,0,.04),0 16px 44px -20px rgba(10,30,60,.18)}
+.as-bestel h2{margin-top:0}
+.as-bestel fieldset{margin:0 0 18px}
+.as-bestel legend{font-size:13px;color:var(--mut);margin-bottom:8px}
+.as-keus{display:inline-flex;flex-wrap:nowrap;gap:2px;padding:4px;background:#ebebe6;border-radius:12px;max-width:100%}
+.as-keus label{position:relative;border:0;padding:0;margin:0;border-radius:9px;flex:1 1 auto}
+.as-keus input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.as-keus span{display:block;padding:9px 16px;border-radius:9px;font-size:14px;font-weight:500;color:#4a4f4a;text-align:center;white-space:nowrap;transition:background .2s,color .2s,box-shadow .2s}
+.as-keus input:checked+span{background:#fff;color:#0b0b0b;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.as-keus input:focus-visible+span{outline:2px solid #1d7a3a;outline-offset:2px}
+.as-velden{grid-template-columns:1fr 1fr;gap:10px}
+.as-velden [name=bedrijf],.as-velden [name=telefoon],.as-velden [name=straat],.as-velden [name=land],.as-velden [name=btwnr],.as-velden [name=site],.as-velden [name=via]{grid-column:1/-1}
+.as-velden input,.as-velden select{min-height:50px;border-radius:12px;padding:0 14px;font-size:16px;border-color:rgba(10,20,30,.14);transition:border-color .15s,box-shadow .15s}
+.as-velden input:focus,.as-velden select:focus{outline:0;border-color:#1d7a3a;box-shadow:0 0 0 3px rgba(91,224,122,.25)}
+.as-som{font-size:15px;margin:18px 0 10px}
+.as-akk{gap:10px;color:var(--mut);line-height:1.45;margin:0 0 18px}
+.as-akk input{flex:none;width:18px;height:18px;min-height:0;margin:1px 0 0;accent-color:#0b0b0b}
+.as-bestel button[type=submit]{width:100%;min-height:54px;font-size:16px;border-radius:14px}
+@media (max-width:560px){.as-tool,.as-bestel{padding:22px 18px}.as-velden{grid-template-columns:1fr}.as-keus{display:flex}.as-keus span{padding:9px 10px;white-space:normal}}
 @media (max-width:640px){.as-browser iframe{height:420px}}
 </style>
 '''

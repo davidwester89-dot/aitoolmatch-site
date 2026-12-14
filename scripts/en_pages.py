@@ -36,7 +36,7 @@ def head(path, title, desc, ogtype, ld, extra=""):
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('consent','default',{{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'}});gtag('set','ads_data_redaction',true);</script>
 <meta name="theme-color" content="#050505">
 <link rel="preload" href="/fonts/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=20261214">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>{extra}
 </head>
@@ -236,7 +236,7 @@ def home():
 </main>
 
 """
-    s += FOOT + '<script src="/app.js?v=en2" defer></script>\n</body>\n</html>\n'
+    s += FOOT + '<script src="/app.js?v=20261214" defer></script>\n</body>\n</html>\n'
     write(p, s)
 
 # ---------------- ARTICLE PAGES ----------------
@@ -265,7 +265,7 @@ def article(path, crumb, title, desc, h1, answer, body, faq, ldtype, extra_ld=No
 </article>
 </main>
 """
-    s += FOOT + '<script src="/app.js?v=en2" defer></script>\n' + scripts + "</body>\n</html>\n"
+    s += FOOT + '<script src="/app.js?v=20261214" defer></script>\n' + scripts + "</body>\n</html>\n"
     write(path, s)
 
 def keuze_en(src, to_plans="#plans"):
@@ -510,7 +510,7 @@ def assistant():
 </article>
 </main>
 """
-    s += FOOT + '<script src="/app.js?v=en2" defer></script>\n<script src="/assistent/maak.js?v=7" defer></script>\n</body>\n</html>\n'
+    s += FOOT + '<script src="/app.js?v=20261214" defer></script>\n<script src="/assistent/maak.js?v=7" defer></script>\n</body>\n</html>\n'
     write(path, s)
 
 home(); pricing(); demo(); website(); assistant()
@@ -593,7 +593,7 @@ def plain_page(path, crumb, title, desc, ldtype, body, faq, d="2026-12-14"):
 </article>
 </main>
 """
-    s += FOOT + '<script src="/app.js?v=en2" defer></script>\n</body>\n</html>\n'
+    s += FOOT + '<script src="/app.js?v=20261214" defer></script>\n</body>\n</html>\n'
     write(path, s)
 
 def about():
