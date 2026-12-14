@@ -526,3 +526,18 @@ body.bestelmodus #wm-form button[type=submit]{width:100%;font-size:17px;padding:
 .bw-check{flex-direction:column;align-items:flex-start;max-width:340px}}
 .wm-dank .wm-betaal{display:block;text-align:center;background:#141614;color:#fff;text-decoration:none;border-radius:12px;padding:14px;font-weight:600;font-size:16.5px;margin:14px 0 0}.wm-dank .wm-betaal:hover{background:#000}.wm-dank .bm-ver{margin:10px 0 2px}.wm-dank-wacht{color:#55605a;font-size:14px}
 .doc pre{background:#f4f6f8;border:1px solid #e3e7ec;border-radius:10px;padding:14px 16px;overflow-x:auto;margin:0 0 18px}.doc pre code{font:500 14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#1a202c;white-space:pre-wrap;word-break:break-all}.doc li code,.doc p code{font:500 .9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#f4f6f8;border-radius:5px;padding:1px 5px;word-break:break-all}
+/* Apple-rust (14-12): rustiger beeld, één ding tegelijk */
+.block:after{display:none}
+.block{border:1px solid rgba(10,20,30,.07);box-shadow:0 1px 2px rgba(10,30,60,.04),0 24px 48px -28px rgba(10,30,60,.18)}
+.ticker{transform:none;padding:12px 0;margin-bottom:64px;box-shadow:none}
+.ticker .tt{font-size:clamp(17px,2vw,22px);animation-duration:60s}
+.hero .trustrow{display:none}
+.bt-tabs{display:flex;gap:4px;width:max-content;max-width:calc(100% - 32px);margin:0 auto 28px;padding:4px;background:#ebebe6;border-radius:14px;overflow-x:auto;scrollbar-width:none;scroll-margin-top:84px}
+.bt-tabs::-webkit-scrollbar{display:none}
+.bt-tabs button{appearance:none;border:0;background:transparent;font:500 14px Inter,sans-serif;color:#4a4f4a;padding:9px 18px;border-radius:10px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,box-shadow .2s}
+.bt-tabs button:hover{color:#0b0b0b}
+.bt-tabs button[aria-selected=true]{background:#fff;color:#0b0b0b;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.bt-tabs button:focus-visible{outline:2px solid #1d7a3a;outline-offset:2px}
+.block.bt-uit{display:none}
+.bt-tabs~.block .label{display:none}
+@media(max-width:640px){.bt-tabs{margin-bottom:18px}.bt-tabs button{padding:8px 13px;font-size:13.5px}.ticker{margin-bottom:44px}}

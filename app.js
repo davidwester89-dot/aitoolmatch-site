@@ -289,3 +289,49 @@ try {
     if (v) d.querySelector("input").value = v.slice(0, 80);
   }
 } catch (e) {}
+/* Apple-rust 14-12: branchevoorbeelden als tabbladen, één tegelijk zichtbaar */
+(function () {
+  var bl = [].slice.call(document.querySelectorAll("main > article.block[id]"));
+  if (bl.length < 2) return;
+  var ids = bl.map(function (b) { return b.id; });
+  var bar = document.createElement("div");
+  bar.className = "bt-tabs"; bar.setAttribute("role", "tablist");
+  bar.setAttribute("aria-label", document.documentElement.lang === "en" ? "Examples by industry" : "Voorbeelden per branche");
+  var btns = bl.map(function (b) {
+    var l = b.querySelector(".label"), t = document.createElement("button");
+    t.type = "button"; t.setAttribute("role", "tab"); t.setAttribute("aria-controls", b.id);
+    t.textContent = l ? l.textContent.trim() : b.id; t.dataset.id = b.id;
+    bar.appendChild(t); return t;
+  });
+  bl[0].parentNode.insertBefore(bar, bl[0]);
+  function kies(id) {
+    bl.forEach(function (b, i) {
+      var on = b.id === id;
+      b.classList.toggle("bt-uit", !on);
+      btns[i].setAttribute("aria-selected", on ? "true" : "false");
+      btns[i].tabIndex = on ? 0 : -1;
+      if (on) b.classList.add("in");
+    });
+  }
+  bar.addEventListener("click", function (e) {
+    var t = e.target.closest("button"); if (!t) return;
+    kies(t.dataset.id);
+    try { ktKlik("branchetab", "tab", t.dataset.id); } catch (_) {}
+  });
+  bar.addEventListener("keydown", function (e) {
+    var i = btns.indexOf(document.activeElement); if (i < 0) return;
+    var n = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : -9;
+    if (n === -9) return; e.preventDefault();
+    n = (n + btns.length) % btns.length; kies(ids[n]); btns[n].focus();
+  });
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href^='#']"); if (!a) return;
+    var id = a.getAttribute("href").slice(1); if (ids.indexOf(id) < 0) return;
+    e.preventDefault(); kies(id);
+    bar.scrollIntoView({behavior: "smooth", block: "start"});
+    if (history.replaceState) history.replaceState(null, "", "#" + id);
+  });
+  var h = location.hash.slice(1);
+  kies(ids.indexOf(h) >= 0 ? h : ids[0]);
+  if (ids.indexOf(h) >= 0) setTimeout(function () { bar.scrollIntoView({block: "start"}); }, 60);
+})();
