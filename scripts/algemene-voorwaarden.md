@@ -1,6 +1,6 @@
 # Algemene voorwaarden AI Tool Match
 
-Versie 8, 12 december 2026. Matchcheck (eenmanszaak), KvK 42213411, Nederland.
+Versie 9, 15 december 2026. Matchcheck (eenmanszaak), KvK 42213411, Nederland.
 
 ---
 
@@ -228,6 +228,13 @@ Opzeggen kan per e-mail. Betaalde bedragen worden niet terugbetaald.
 - De assistent antwoordt op basis van wat de klant aanlevert en wat op zijn website staat. Artikel 9 is van toepassing: de klant controleert de antwoorden en blijft verantwoordelijk voor de informatie op zijn website. In het chatvenster staat dat de bezoeker met een AI-assistent chat.
 
 15.5 AI Tool Match streeft naar een goed werkende tool, maar garandeert geen beschikbaarheid, reactietijd of foutloze werking, tenzij dat schriftelijk is afgesproken.
+
+15.6 **Website 30 dagen gratis live.** Voor een website die AI Tool Match op proef online zet geldt:
+- AI Tool Match zet de website na een ‘ja’ van de klant gratis online, op een adres van AI Tool Match of op het eigen domein van de klant als de klant dat zelf koppelt. De proef duurt 30 dagen vanaf de dag dat de site online staat.
+- Tijdens de proef betaalt de klant niets en zit hij nergens aan vast. AI Tool Match stuurt 5 dagen voor het einde een herinnering met een betaallink.
+- Betaalt de klant vóór het einde van de proef, dan gaat het abonnement Website Zelf in tegen het jaarbedrag dat in de herinnering staat (vanaf €179 per jaar), zoals in artikel 15.3. Betaalt hij niet, dan haalt AI Tool Match de site offline en eindigt de proef zonder kosten.
+- De proef geldt één keer per bedrijf. Tijdens de proef verwerkt AI Tool Match één kleine correctieronde; de site helemaal afmaken met eigen teksten en foto’s valt onder Website Compleet (eenmalig €695).
+- De klant zorgt dat hij de teksten, logo’s en foto’s op de site mag gebruiken. AI Tool Match gebruikt daarvoor alleen wat al op de eigen website van de klant staat of wat de klant aanlevert.
 
 ## Artikel 16. Opschorting en beëindiging
 
