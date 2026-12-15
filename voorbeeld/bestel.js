@@ -25,16 +25,38 @@
     ".atm-bb a.k2{flex:none;color:#cfe9d6;font-size:13.5px;text-decoration:underline;white-space:nowrap}.atm-bb a.k2:hover{color:#fff}" +
     ".atm-bb button{flex:none;background:none;border:0;color:#9fb0a5;font-size:20px;line-height:1;cursor:pointer;padding:4px 6px}" +
     "body.atm-bb-pad{padding-bottom:76px}" +
+    ".atm-ja .w{padding-top:0;flex-wrap:wrap}.atm-ja input{flex:1 1 180px;min-width:0;border:1px solid #3a463e;background:#1a221d;color:#fff;border-radius:9px;padding:10px 12px;font:inherit}" +
+    ".atm-ja .go{flex:none;background:#5be07a;color:#0b1a10;font-weight:800;border:0;border-radius:10px;padding:11px 18px;font:inherit;font-weight:800;cursor:pointer}.atm-ja small{color:#9fb0a5;font-size:12.5px}.atm-ja small a{color:#cfe9d6}" +
     "@media(max-width:480px){header .btn,.nav .btn,header a.btn{white-space:normal;text-align:center;line-height:1.2;max-width:46vw;padding:9px 12px;font-size:13px}header .wrap,.nav .wrap{gap:10px}header .logo,.nav .logo{min-width:0}.feit{min-width:0}.feit b{overflow-wrap:anywhere}}" +
     "@media(max-width:820px){.atm-bb a.k2{display:none}}" +
     "@media(max-width:640px){.atm-bb .w{padding:10px 12px;gap:10px}.atm-bb p{font-size:13px}.atm-bb p span{display:none}.atm-bb a.k{padding:10px 13px;font-size:14px}body.atm-bb-pad{padding-bottom:64px}}";
   document.head.appendChild(css);
-  var bar = document.createElement("div"); bar.className = "atm-bb"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Deze website bestellen");
+  var bar = document.createElement("div"); bar.className = "atm-bb"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Deze website 30 dagen gratis live");
   var e = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-  bar.innerHTML = '<div class="w"><p><b>Deze website voor ' + e(naam || "jullie bedrijf") + '?</b> <span>Live op jullie eigen domein, met contactformulier en aangemeld bij Google. </span>Vanaf €179 per jaar.</p>' +
-    '<a class="k" href="' + link + '">Bestel deze website</a>' + (site ? '<a class="k2" href="' + link2 + '">Alleen de assistent op de huidige site</a>' : '') + '<button type="button" aria-label="Balk sluiten">×</button></div>';
+  // Dave 15-12 "Gratis 30 dagen live": hoofdknop zet de site gratis 30 dagen live (geen betaalstap), aanvraag via klikteller /aanvraag
+  bar.innerHTML = '<div class="w"><p><b>Deze site 30 dagen gratis live voor ' + e(naam || "jullie bedrijf") + '.</b> Daarna €179 per jaar, of hij gaat gewoon offline.<span> Je zit nergens aan vast.</span></p>' +
+    '<a class="k" href="#ja">Ja, zet hem live</a>' + (site ? '<a class="k2" href="' + link2 + '">Alleen de assistent op de huidige site</a>' : '') + '<button type="button" aria-label="Balk sluiten">×</button></div>' +
+    '<form class="atm-ja" hidden novalidate><div class="w"><input name="naam" autocomplete="name" placeholder="Je naam" required><input name="email" type="email" autocomplete="email" placeholder="E-mailadres" required>' +
+    '<input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px" aria-hidden="true"><button type="submit" class="go">Zet hem live</button></div>' +
+    '<div class="w"><small class="uit">Binnen één werkdag mail ik je de link. Liever mailen: <a href="mailto:info@aitoolmatch.nl?subject=' + encodeURIComponent("Ja, zet de site van " + (naam || slug) + " live") + '">info@aitoolmatch.nl</a></small></div></form>';
   document.body.appendChild(bar); document.body.classList.add("atm-bb-pad");
-  bar.querySelector("a.k").addEventListener("click", function () { kl("voorbeeld-bestel"); });
+  var fm = bar.querySelector("form.atm-ja"), uit = fm.querySelector(".uit"), go = fm.querySelector(".go");
+  bar.querySelector("a.k").addEventListener("click", function (ev) { ev.preventDefault(); kl("voorbeeld-ja-30-dagen"); fm.hidden = false; this.style.display = "none"; fm.elements.naam.focus(); });
+  fm.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var d = { naam: fm.elements.naam.value.trim(), email: fm.elements.email.value.trim(), website: fm.elements.website.value };
+    if (!d.naam || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) { uit.textContent = "Vul je naam en e-mailadres in."; return; }
+    var t = /[?&]utm_source=intern\b/.test(location.search) || localStorage.getItem("atmtest") === "1";
+    go.disabled = true; go.textContent = "Versturen...";
+    fetch("https://meten.aitoolmatch.nl/aanvraag", { method: "POST", credentials: "omit", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({
+      naam: d.naam, bedrijf: naam || slug, email: d.email, telefoon: "", website: d.website, branche: br || "website",
+      pakket: "Gratis 30 dagen live", software: "",
+      taak: (t ? "[TEST] " : "") + "Ja: zet de site 30 dagen gratis live (daarna €179/jaar of offline). Voorbeeld aitoolmatch.nl" + location.pathname + (site ? " (huidige site " + site + ")" : "") + (u ? " (bron " + u.slice(0, 30) + ")" : "")
+    }) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); })
+      .then(function () { kl("voorbeeld-ja-verstuurd"); fm.innerHTML = '<div class="w"><p><b>Dank je, ' + e(d.naam.split(" ")[0]) + '.</b> Je site gaat deze week live. Binnen één werkdag mail ik de link naar ' + e(d.email) + '.</p></div>'; })
+      .catch(function () { go.disabled = false; go.textContent = "Opnieuw proberen"; uit.innerHTML = 'Versturen lukte niet. Mail even naar <a href="mailto:info@aitoolmatch.nl">info@aitoolmatch.nl</a>.'; kl("voorbeeld-ja-mislukt"); });
+  });
   var k2 = bar.querySelector("a.k2"); if (k2) k2.addEventListener("click", function () { kl("voorbeeld-assistent"); });
   bar.querySelector("button").addEventListener("click", function () { bar.classList.remove("op"); document.body.classList.remove("atm-bb-pad"); try { sessionStorage.setItem("atm-bb-dicht", "1"); } catch (x) {} });
   var dicht = false; try { dicht = sessionStorage.getItem("atm-bb-dicht") === "1"; } catch (x) {}
