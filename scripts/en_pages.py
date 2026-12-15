@@ -4,7 +4,7 @@ import json, os, re, html
 
 D = "2026-12-12"; DL = "12 December 2026"
 BASE = "https://aitoolmatch.nl"
-PAIRS = {"/en/": "/", "/en/ai-tool-pricing/": "/wat-kost-een-ai-tool/", "/en/website-builder/": "/website-maken/", "/en/try-ai-free/": "/gratis-ai-tool-proberen/", "/en/assistant/": "/assistent/", "/en/ai-chatbot-for-business/": "/ai-chatbot-laten-maken/", "/en/automate-quotes-with-ai/": "/offertes-automatiseren-met-ai/", "/en/automate-customer-service-with-ai/": "/klantenservice-automatiseren-met-ai/", "/en/about/": "/over-ons/", "/en/contact/": "/contact/"}
+PAIRS = {"/en/": "/", "/en/ai-tool-pricing/": "/wat-kost-een-ai-tool/", "/en/website-builder/": "/website-maken/", "/en/try-ai-free/": "/gratis-ai-tool-proberen/", "/en/assistant/": "/assistent/", "/en/ai-chatbot-for-business/": "/ai-chatbot-laten-maken/", "/en/automate-quotes-with-ai/": "/offertes-automatiseren-met-ai/", "/en/automate-customer-service-with-ai/": "/klantenservice-automatiseren-met-ai/", "/en/about/": "/over-ons/", "/en/contact/": "/contact/", "/en/ai-agent-for-business/": "/ai-agent-laten-maken/"}
 ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%23fff'/%3E%3Crect x='10' y='10' width='3' height='3' fill='%23000'/%3E%3C/svg%3E"
 
 def author(path):
@@ -240,9 +240,9 @@ def home():
     write(p, s)
 
 # ---------------- ARTICLE PAGES ----------------
-def article(path, crumb, title, desc, h1, answer, body, faq, ldtype, extra_ld=None, scripts="", top_cta=""):
+def article(path, crumb, title, desc, h1, answer, body, faq, ldtype, extra_ld=None, scripts="", top_cta="", d=D, dl=DL):
     a = author(path)
-    graph = [{"@type": "Article", "headline": h1, "inLanguage": "en", "datePublished": D, "dateModified": D, "author": {"@type": "Person", "name": a}, "publisher": {"@type": "Organization", "name": "AI Tool Match"}, "mainEntityOfPage": BASE + path}] if ldtype == "article" else []
+    graph = [{"@type": "Article", "headline": h1, "inLanguage": "en", "datePublished": d, "dateModified": d, "author": {"@type": "Person", "name": a}, "publisher": {"@type": "Organization", "name": "AI Tool Match"}, "mainEntityOfPage": BASE + path}] if ldtype == "article" else []
     if extra_ld: graph.append(extra_ld)
     graph += [faq_ld(faq), crumbs_ld(path, crumb)]
     s = head(path, title, desc, "article", {"@context": "https://schema.org", "@graph": graph})
@@ -251,7 +251,7 @@ def article(path, crumb, title, desc, h1, answer, body, faq, ldtype, extra_ld=No
 <article class="doc">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">AI Tool Match</a> / <span>{crumb}</span></nav>
   <h1>{h1}</h1>
-  <p class="byline">By {a} · updated <time datetime="{D}">{DL}</time></p>
+  <p class="byline">By {a} · updated <time datetime="{d}">{dl}</time></p>
   <p class="answer">{answer}</p>{top_cta}
 {body}
   <h2>Frequently asked questions</h2>
@@ -261,7 +261,7 @@ def article(path, crumb, title, desc, h1, answer, body, faq, ldtype, extra_ld=No
     <p>A working demo with your own example within 48 hours. Free and without obligation.</p>
     <div class="pcta"><a class="btn" href="/en/#request">Request a free custom demo</a><a class="btn ghost" href="/en/ai-tool-pricing/">See pricing</a></div>
   </div>
-  <nav class="meer" aria-label="More topics"><h2>Read more</h2><ul><li><a href="/en/">AI tools by industry</a></li><li><a href="/en/ai-tool-pricing/">Pricing</a></li><li><a href="/en/try-ai-free/">Free AI demo</a></li><li><a href="/en/website-builder/">Website with AI</a></li><li><a href="/en/assistant/">AI assistant for your website</a></li><li><a href="/en/ai-chatbot-for-business/">AI chatbot</a></li><li><a href="/en/automate-quotes-with-ai/">Quotes with AI</a></li><li><a href="/en/automate-customer-service-with-ai/">Customer service with AI</a></li></ul></nav>
+  <nav class="meer" aria-label="More topics"><h2>Read more</h2><ul><li><a href="/en/">AI tools by industry</a></li><li><a href="/en/ai-tool-pricing/">Pricing</a></li><li><a href="/en/try-ai-free/">Free AI demo</a></li><li><a href="/en/website-builder/">Website with AI</a></li><li><a href="/en/assistant/">AI assistant for your website</a></li><li><a href="/en/ai-chatbot-for-business/">AI chatbot</a></li><li><a href="/en/automate-quotes-with-ai/">Quotes with AI</a></li><li><a href="/en/automate-customer-service-with-ai/">Customer service with AI</a></li><li><a href="/en/ai-agent-for-business/">AI agent</a></li></ul></nav>
 </article>
 </main>
 """
@@ -516,10 +516,10 @@ def assistant():
 home(); pricing(); demo(); website(); assistant()
 
 # ---------------- SEO-dienstpagina's EN (12-12) ----------------
-def svc(path, crumb, title, desc, h1, answer, body, faq, service_type, offers):
+def svc(path, crumb, title, desc, h1, answer, body, faq, service_type, offers, **kw):
     ld = {"@type": "Service", "serviceType": service_type, "provider": {"@type": "Organization", "name": "AI Tool Match", "url": BASE + "/en/"}, "areaServed": "Worldwide",
           "offers": [{"@type": "Offer", "name": n, "price": p, "priceCurrency": "USD"} for n, p in offers]}
-    article(path, crumb, title, desc, h1, answer, body, faq, "article", extra_ld=ld,
+    article(path, crumb, title, desc, h1, answer, body, faq, "article", extra_ld=ld, **kw,
             top_cta='<div class="pcta"><a class="btn" href="/en/#request">Request a free demo</a><a class="btn ghost" href="/en/try-ai-free/">Try the free AI tool</a></div>')
 
 STEPS_EN = """<h2>From free demo to live in four steps</h2><ol class="stappen"><li><strong>Free demo.</strong> Send a few examples of your own work. Within 48 hours you see the tool working on your situation.</li><li><strong>Fixed price.</strong> Happy with the demo? You get a fixed price and pay 50% up front and 50% on delivery.</li><li><strong>Live.</strong> Start is live within 5 working days, Pro within 10. The AI account is in your name.</li><li><strong>Fine-tuning.</strong> Two rounds of changes are included. After that the monthly fee keeps the tool up to date.</li></ol>"""
@@ -576,6 +576,25 @@ def support():
         "Automate customer service with AI",
         "AI writes draft replies to customer emails in your own tone, with the right order status and your own policies. You check and send. A custom customer service tool from AI Tool Match costs $895 one-off plus $45 per month; a chatbot on your site starts at $49 per month.",
         body, faq, "AI customer service automation", [("Start", "895"), ("Pro", "1895"), ("AI assistant Basic", "49")])
+
+def agent():
+    # 15-12-2026 nachtrun: EN-tegenhanger van /ai-agent-laten-maken/ (prijzen = /en/ai-tool-pricing/)
+    faq = [("What does it cost to have an AI agent built?", "An agent that combines several steps and systems falls under Ultra: from $4,950 one-off plus from $279 per month. A simple agent for one task with one integration fits in Pro: $1,895 one-off plus $139 per month. Prices exclude tax. After the free demo you get a fixed price."),
+           ("Which systems can an agent use?", "Anything with an integration (API), such as Gmail, Outlook, QuickBooks, Xero, Shopify or your calendar. In the demo we check what works with your systems."),
+           ("Can an agent make mistakes?", "Yes, which is why it asks you to approve important steps first. When it is unsure, it asks a question instead of guessing."),
+           ("How long does it take to build?", "An Ultra agent is usually live within 3 to 6 weeks, after a free demo."),
+           ("What is a good first project for an AI agent?", "A task that comes back often, follows fixed steps and takes a lot of time now. For example handling requests, checking invoices or chasing missing documents."),
+           ("Is it safe for my customers' data?", "Yes. You get a data processing agreement and the AI account is in your name, so you can see what happens. The tool only receives the data it needs for the task.")]
+    body = """  <h2>What is the difference between a chatbot and an AI agent?</h2><p>A chatbot answers questions. An AI agent also does something with the answer. It can look in your inbox, calendar or accounts and take the next step there.</p><ul><li><strong>Handle email.</strong> Read incoming requests, sort them and prepare a draft reply.</li><li><strong>Copy data.</strong> Enter an order, receipt or form into your software, without typos.</li><li><strong>Follow up.</strong> Send a reminder when a customer has not replied to a quote after a week.</li><li><strong>Report.</strong> Every Monday a short overview of what came in and what is still open.</li></ul>
+  <h2>Is an AI agent safe?</h2><p>An agent only does what was agreed in advance. Anything that leaves your business, such as an email or a payment, waits for your approval. The agent works through an AI account in your name, and we don't store customer data outside your own systems.</p><p>We don't build high-risk tasks, such as screening job applicants or assessing credit applications.</p>
+  <h2>Chatbot, Pro or Ultra?</h2><div class="tabel"><table><thead><tr><th></th><th>What it does</th><th>Price</th></tr></thead><tbody><tr><td><a href="/en/assistant/">AI assistant</a></td><td>Answers visitors on your website</td><td>From $49 per month</td></tr><tr><td>Pro</td><td>One task with one integration</td><td>$1,895 one-off + $139 per month</td></tr><tr><td>Ultra</td><td>An agent across several steps and systems</td><td>From $4,950 one-off + from $279 per month</td></tr></tbody></table></div><p>All costs are explained on the <a href="/en/ai-tool-pricing/">pricing page</a>.</p>
+  <h2>How much time does it save?</h2><p>Say your team spends 6 hours a week on recurring work that always follows the same steps, such as reading a request, looking up data and preparing a reply. An agent that prepares those steps leaves about 2 hours of checking. That is 200 hours a year.</p>
+""" + STEPS_EN
+    svc("/en/ai-agent-for-business/", "AI agent", "AI agent for your business: fixed price | AI Tool Match",
+        "Have an AI agent built that carries out tasks: sorting email, copying data, preparing quotes. Fixed price from $1,895, free demo first.",
+        "An AI agent for your business: a digital colleague for routine work",
+        "An AI agent doesn't just write text, it also carries out steps: reading an email, looking up data in your system, preparing a quote and creating a task. At AI Tool Match we build an agent for one clear process, at a fixed price and always with a person who has the final say.",
+        body, faq, "AI agent development", [("Pro", "1895"), ("Ultra", "4950")], d="2026-12-15", dl="15 December 2026")
 
 # ---------------- ABOUT + CONTACT (14-12-2026, Dave: for trust) ----------------
 ORG = {"@type": "ProfessionalService", "name": "AI Tool Match", "url": BASE + "/en/", "email": "info@aitoolmatch.nl", "areaServed": "Worldwide", "address": {"@type": "PostalAddress", "addressCountry": "NL"}, "parentOrganization": {"@type": "Organization", "name": "Matchcheck"}}
@@ -669,4 +688,4 @@ def contact():
                "ContactPage", body, faq)
 
 
-home(); pricing(); demo(); website(); assistant(); chatbot(); quotes(); support(); about(); contact()
+home(); pricing(); demo(); website(); assistant(); chatbot(); quotes(); support(); about(); contact(); agent()
