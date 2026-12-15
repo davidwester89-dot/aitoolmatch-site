@@ -541,3 +541,6 @@ body.bestelmodus #wm-form button[type=submit]{width:100%;font-size:17px;padding:
 .block.bt-uit{display:none}
 .bt-tabs~.block .label{display:none}
 @media(max-width:640px){.bt-tabs{margin-bottom:18px}.bt-tabs button{padding:8px 13px;font-size:13.5px}.ticker{margin-bottom:44px}}
+
+/* SaaSHub-badge footer (15-12) */
+footer .fbadge{margin:2px 0 14px}footer .fbadge a{display:inline-block;line-height:0;opacity:.9;transition:opacity .2s}footer .fbadge a:hover{opacity:1}footer .fbadge img{width:150px;height:auto}
