@@ -59,6 +59,7 @@ Kernfeiten:
 - [AI chatbot for your business](https://aitoolmatch.nl/en/ai-chatbot-for-business/)
 - [Automate quotes with AI](https://aitoolmatch.nl/en/automate-quotes-with-ai/)
 - [Automate customer service with AI](https://aitoolmatch.nl/en/automate-customer-service-with-ai/)
+- [AI agent for your business](https://aitoolmatch.nl/en/ai-agent-for-business/): agent that prepares recurring tasks step by step, from $1,895
 - [About AI Tool Match](https://aitoolmatch.nl/en/about/): who we are and how we work, based in the Netherlands
 - [Contact](https://aitoolmatch.nl/en/contact/): info@aitoolmatch.nl, reply within one working day
 
