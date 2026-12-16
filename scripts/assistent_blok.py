@@ -35,6 +35,8 @@ P = {
  "ai-chatbot-laten-maken": "prijzen, openingstijden en levertijden",
  "klantenservice-automatiseren-met-ai": "levering, retour en openingstijden",
  "ai-automatisering-mkb": "prijzen, openingstijden en je werkwijze",
+ "offertes-automatiseren-met-ai": "je diensten, werkgebied en hoe een offerte aanvragen werkt",  # nachtrun 16-12
+ "ai-agent-laten-maken": "prijzen, openingstijden en je werkwijze",  # nachtrun 16-12
 }
 
 FAQ_PRIJS = ("Wat kost een AI-chatbot voor mijn website?",
