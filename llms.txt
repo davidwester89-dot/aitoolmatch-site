@@ -20,6 +20,7 @@ Kernfeiten:
 - [AI-chatbot voor Shopify](https://aitoolmatch.nl/assistent/shopify/): installatie in je thema
 - [AI-chatbot voor Wix](https://aitoolmatch.nl/assistent/wix/): via Aangepaste code
 - [AI-chatbot laten maken](https://aitoolmatch.nl/ai-chatbot-laten-maken/): chatbot die antwoordt met de eigen teksten van het bedrijf
+- [AI-telefoonassistent](https://aitoolmatch.nl/telefoonassistent/): neemt de telefoon op, beantwoordt vragen en noteert afspraken, bestellingen en terugbelverzoeken
 - [AI-agent laten maken](https://aitoolmatch.nl/ai-agent-laten-maken/): agent die terugkerende taken in stappen voorbereidt
 - [Offertes automatiseren met AI](https://aitoolmatch.nl/offertes-automatiseren-met-ai/): van notities naar een offerte met eigen prijzen
 - [Klantenservice automatiseren met AI](https://aitoolmatch.nl/klantenservice-automatiseren-met-ai/): concept-antwoorden op klantmails en chatbot
