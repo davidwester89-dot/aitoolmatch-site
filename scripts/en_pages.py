@@ -651,8 +651,8 @@ def about():
     <p>A working demo with your own example within 48 hours. Free and without obligation.</p>
     <div class="pcta"><a class="btn" href="/en/#request">Request a free demo</a><a class="btn ghost" href="/en/contact/">Contact</a></div>
   </div>"""
-    plain_page("/en/about/", "About", "About AI Tool Match: custom AI tools for small businesses | AI Tool Match",
-               "AI Tool Match builds custom AI tools for small businesses: one tool for one task, a free demo first and a fixed price. Based in the Netherlands, working worldwide.",
+    plain_page("/en/about/", "About", "About us: custom AI tools for small businesses | AI Tool Match",
+               "AI Tool Match builds custom AI tools for small businesses: one tool for one task, a free demo first, a fixed price. From the Netherlands, working worldwide.",
                "AboutPage", body, faq)
 
 def contact():
