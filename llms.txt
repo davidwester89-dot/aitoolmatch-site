@@ -11,6 +11,7 @@ Kernfeiten:
 - De tools maken concepten die een mens controleert. Geen tools voor sollicitanten- of kredietbeoordeling of medisch, juridisch of financieel advies.
 - Website met AI: Website Zelf €179 per jaar of €19 per maand; Website Compleet (wij maken hem af) €695 eenmalig.
 - AI-assistent voor je website (kant-en-klaar, webadres invullen, binnen minuten klaar): Basis €49, Plus €89, Premium €129 per maand, of €490 / €890 / €1.290 per jaar (jaar: eerste maand gratis). Antwoordt alleen met informatie van je eigen site en verzint geen prijzen.
+- AI-telefoonassistent (neemt op, beantwoordt vragen, noteert afspraken, bestellingen en terugbelverzoeken; eigen nummer blijft): vanaf €99,95 per maand of €999,50 per jaar.
 - Engelse versie (/en/): zelfde aanbod wereldwijd in US-dollars, bijvoorbeeld Start $895 + $45 per maand, AI-assistent vanaf $49 per maand.
 
 ## Diensten
@@ -20,7 +21,7 @@ Kernfeiten:
 - [AI-chatbot voor Shopify](https://aitoolmatch.nl/assistent/shopify/): installatie in je thema
 - [AI-chatbot voor Wix](https://aitoolmatch.nl/assistent/wix/): via Aangepaste code
 - [AI-chatbot laten maken](https://aitoolmatch.nl/ai-chatbot-laten-maken/): chatbot die antwoordt met de eigen teksten van het bedrijf
-- [AI-telefoonassistent](https://aitoolmatch.nl/telefoonassistent/): neemt de telefoon op, beantwoordt vragen en noteert afspraken, bestellingen en terugbelverzoeken
+- [AI-telefoonassistent](https://aitoolmatch.nl/telefoonassistent/): neemt de telefoon op, beantwoordt vragen en noteert afspraken, bestellingen en terugbelverzoeken; vanaf €99,95 per maand of €999,50 per jaar, je houdt je eigen nummer
 - [AI-agent laten maken](https://aitoolmatch.nl/ai-agent-laten-maken/): agent die terugkerende taken in stappen voorbereidt
 - [Offertes automatiseren met AI](https://aitoolmatch.nl/offertes-automatiseren-met-ai/): van notities naar een offerte met eigen prijzen
 - [Klantenservice automatiseren met AI](https://aitoolmatch.nl/klantenservice-automatiseren-met-ai/): concept-antwoorden op klantmails en chatbot
@@ -53,6 +54,7 @@ Kernfeiten:
 - [Try a free AI tool](https://aitoolmatch.nl/en/try-ai-free/)
 - [Business website built with AI](https://aitoolmatch.nl/en/website-builder/)
 - [AI assistant for your website](https://aitoolmatch.nl/en/assistant/): ready-made, from $49 per month
+- [AI phone assistant](https://aitoolmatch.nl/en/phone-assistant/): answers the phone, answers questions and takes appointments, orders and call-back requests, from $99.95 per month
 - [Chatbase alternative](https://aitoolmatch.nl/en/assistant/chatbase-alternative/): price and feature comparison
 - [AI chatbot for WordPress](https://aitoolmatch.nl/en/assistant/wordpress/): free plugin, live in 5 minutes
 - [AI chatbot for Shopify](https://aitoolmatch.nl/en/assistant/shopify/): add to your theme
