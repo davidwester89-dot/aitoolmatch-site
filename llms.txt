@@ -59,6 +59,20 @@ Kernfeiten:
 - [AI assistant for your website](https://aitoolmatch.nl/en/assistant/): ready-made, from $49 per month
 - [AI phone assistant](https://aitoolmatch.nl/en/phone-assistant/): answers the phone, answers questions and takes appointments, orders and call-back requests, from $99.95 per month
 - [Chatbase alternative](https://aitoolmatch.nl/en/assistant/chatbase-alternative/): price and feature comparison
+- [AI for bakeries](https://aitoolmatch.nl/en/ai-for-bakeries/)
+- [AI for restaurants and cafés](https://aitoolmatch.nl/en/ai-for-restaurants/)
+- [AI for hair and beauty salons](https://aitoolmatch.nl/en/ai-for-hair-salons/)
+- [AI for auto repair shops and car dealers](https://aitoolmatch.nl/en/ai-for-auto-repair-shops/)
+- [AI for real estate agents](https://aitoolmatch.nl/en/ai-for-real-estate-agents/)
+- [AI for lawyers and law firms](https://aitoolmatch.nl/en/ai-for-law-firms/)
+- [AI for physiotherapists](https://aitoolmatch.nl/en/ai-for-physiotherapists/)
+- [AI for HVAC and plumbing contractors](https://aitoolmatch.nl/en/ai-for-hvac-and-plumbing/)
+- [AI for contractors](https://aitoolmatch.nl/en/ai-for-contractors/)
+- [AI for accounting and bookkeeping firms](https://aitoolmatch.nl/en/ai-for-accounting-firms/)
+- [AI for cleaning companies](https://aitoolmatch.nl/en/ai-for-cleaning-companies/)
+- [AI for transport and logistics companies](https://aitoolmatch.nl/en/ai-for-transport-companies/)
+- [AI for online stores](https://aitoolmatch.nl/en/ai-for-online-stores/)
+- [AI automation for small businesses](https://aitoolmatch.nl/en/ai-automation-for-small-business/)
 - [AI chatbot for WordPress](https://aitoolmatch.nl/en/assistant/wordpress/): free plugin, live in 5 minutes
 - [AI chatbot for Shopify](https://aitoolmatch.nl/en/assistant/shopify/): add to your theme
 - [AI chatbot for Wix](https://aitoolmatch.nl/en/assistant/wix/): via Custom Code
