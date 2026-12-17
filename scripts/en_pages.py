@@ -114,7 +114,7 @@ def home():
         {"@type": "WebSite", "name": "AI Tool Match", "url": BASE + "/en/", "inLanguage": "en"},
         faq_ld(HOME_FAQ)]}
     s = head(p, "Custom AI tools for your business | AI Tool Match",
-             "Have a custom AI tool or AI chatbot built for your business: quotes, customer emails, property listings and admin. Fixed price from $99 per month, free demo first.", "website", ld)
+             "Have a custom AI tool or AI chatbot built for your business: quotes, customer emails, property listings and admin. Fixed price from $99/month, free demo first.", "website", ld)
     s += header(p, home=True)
     s += """
 <main id="main">
@@ -574,7 +574,7 @@ def support():
   <h2>How much time does it save?</h2><p>Say you get 50 customer emails a week and each reply takes 6 minutes. With a draft ready, you spend about 2 minutes reading and sending. That saves over 3 hours a week, around 170 hours a year.</p>
 """ + try_box("support", "delivery, returns and opening hours") + """""" + STEPS_EN
     svc("/en/automate-customer-service-with-ai/", "Customer service", "Automate customer service with AI | AI Tool Match",
-        "Answer customer emails faster with AI drafts in your own tone, or add a chatbot to your site. Custom from $99 per month, ready-made assistant from $49 per month.",
+        "Answer customer emails faster with AI drafts in your own tone, or add a chatbot to your site. Custom from $99 per month, ready-made assistant from $49/month.",
         "Automate customer service with AI",
         "AI writes draft replies to customer emails in your own tone, with the right order status and your own policies. You check and send. A custom customer service tool from AI Tool Match costs $99 per month; a chatbot on your site starts at $49 per month.",
         body, faq, "AI customer service automation", [("Start", "895"), ("Pro", "1895"), ("AI assistant Basic", "49")])

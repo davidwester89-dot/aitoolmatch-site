@@ -39,7 +39,7 @@ page(nl="/ai-voor-bakkers/", en="/en/ai-for-bakeries/", name="Bakeries", sing="b
 
 page(nl="/ai-voor-horeca/", en="/en/ai-for-restaurants/", name="Restaurants", sing="restaurant",
      title="AI for restaurants and cafés: bookings, reviews and group quotes",
-     desc="AI for restaurants: a phone assistant that takes bookings, answers about opening hours and groups, review replies and event quotes in your tone. From $99.95 per month.",
+     desc="AI for restaurants: a phone assistant that takes bookings and answers questions, plus review replies and event quotes in your tone. From $99.95/month.",
      answer="An AI tool for restaurants and cafés answers questions about bookings, opening hours and groups, writes replies to reviews and drafts quotes for parties and business dinners, all in the tone of your place. You or your manager stay in charge and approve what goes out.",
      helps=[("Answering the phone", "The phone assistant takes booking requests with date, time, number of guests and phone number, also during the dinner rush."),
             ("Questions on your website", "Opening hours, menu, dietary needs, terrace and group options, day and night."),
@@ -57,7 +57,7 @@ page(nl="/ai-voor-horeca/", en="/en/ai-for-restaurants/", name="Restaurants", si
 
 page(nl="/ai-voor-kappers-en-salons/", en="/en/ai-for-hair-salons/", name="Hair and beauty salons", sing="salon",
      title="AI for hair and beauty salons: phone, messages and social posts",
-     desc="AI for hair and beauty salons: a phone assistant that takes appointment requests, draft replies to messages and social posts in your style. From $99.95 per month.",
+     desc="AI for hair and beauty salons: a phone assistant for appointment requests, draft replies to messages and social posts in your style. From $99.95 per month.",
      answer="An AI tool for a hair or beauty salon drafts replies to messages about prices and opening hours, creates social posts in your style and writes reminders for clients who haven't been in for a while. You check it and press send. That keeps the book full while you are at the chair.",
      helps=[("Answering the phone", "The phone assistant takes appointment requests with name, treatment, preferred time and number, while you are cutting."),
             ("Answering messages", "Draft replies to questions by email or on your site about prices, treatments and opening hours."),
@@ -73,9 +73,9 @@ page(nl="/ai-voor-kappers-en-salons/", en="/en/ai-for-hair-salons/", name="Hair 
           ("What does it cost for a salon?", PHONE_COST + " The AI assistant on your website starts at $49 per month. A custom tool for social posts or reminders starts at $99 per month."),
           ("Does it work in the evening and at weekends?", "Yes. It answers day and night, and after every call you get a short summary by email.")])
 
-page(nl="/ai-voor-autobedrijven/", en="/en/ai-for-auto-repair-shops/", name="Auto repair shops and dealers", sing="garage",
+page(nl="/ai-voor-autobedrijven/", en="/en/ai-for-auto-repair-shops/", stitle="AI for auto repair shops: phone, quotes and listings", name="Auto repair shops and dealers", sing="garage",
      title="AI for auto repair shops and car dealers: phone, quotes and listings",
-     desc="AI for garages and car dealers: a phone assistant that takes service requests, listing texts for used cars and repair orders explained in plain language. From $99.95 per month.",
+     desc="AI for garages and car dealers: a phone assistant for service requests, listing texts for used cars and repair orders in plain language. From $99.95 per month.",
      answer="An AI tool for a garage or car dealer writes used-car listings from the specs of a car, explains repair orders to the customer in plain language and answers questions about servicing, inspections and test drives. The tool works with your own data and you approve everything before it goes online or to the customer.",
      helps=[("Answering the phone", "The phone assistant takes service and repair requests with name, car, issue and number, while you are under a car."),
             ("Listing texts", "From a list of specs to a clear, honest listing for your website and car marketplaces."),
@@ -93,7 +93,7 @@ page(nl="/ai-voor-autobedrijven/", en="/en/ai-for-auto-repair-shops/", name="Aut
 
 page(nl="/ai-voor-makelaars/", en="/en/ai-for-real-estate-agents/", name="Real estate agents", sing="agency",
      title="AI for real estate agents: listings, viewings and the phone",
-     desc="AI for real estate agents: a phone assistant that takes viewing requests, property descriptions from your notes and draft replies to buyers. From $99.95 per month.",
+     desc="AI for real estate agents: a phone assistant for viewing requests, property descriptions from your notes and draft replies to buyers. From $99.95 per month.",
      answer="An AI tool for real estate agents turns your notes from a property visit into a complete listing for property portals, your own site and social media, in the tone of your agency. It drafts replies to buyer questions, takes viewing requests and turns your voice notes into a neat report for the seller. You check the facts and send.",
      helps=[("Answering the phone", "The phone assistant takes viewing requests with name, property, preferred time and number, while you are showing a home."),
             ("Property descriptions", "From notes and a few photos to a listing for portals, your site and social media."),
@@ -111,7 +111,7 @@ page(nl="/ai-voor-makelaars/", en="/en/ai-for-real-estate-agents/", name="Real e
 
 page(nl="/ai-voor-advocaten/", en="/en/ai-for-law-firms/", name="Law firms", sing="firm",
      title="AI for lawyers and law firms: phone, intake and questions",
-     desc="AI for law firms: a phone assistant that takes calls while you are in court, a website assistant for questions about your practice and help with intake. From $99.95 per month.",
+     desc="AI for law firms: a phone assistant that answers while you are in court, a website assistant for questions about your practice and intake. From $99.95/month.",
      answer="A lawyer is in court at ten and has a client meeting at two. Meanwhile the phone rings. AI takes over the work around it: a phone assistant that answers and notes questions neatly, an assistant on your website that answers questions about how you work and when you can be reached, and help with intake. You stay with your case.",
      helps=[("Answering the phone", "The phone assistant notes who is calling, the subject and a call-back number, also when you are in court."),
             ("Questions on your website", "How you work, practice areas, availability and how a first meeting goes, in the evening too."),
@@ -129,7 +129,7 @@ page(nl="/ai-voor-advocaten/", en="/en/ai-for-law-firms/", name="Law firms", sin
 
 page(nl="/ai-voor-fysiotherapeuten/", en="/en/ai-for-physiotherapists/", name="Physiotherapists", sing="practice",
      title="AI for physiotherapists: phone, appointments and questions",
-     desc="AI for physiotherapy practices: a phone assistant that takes appointment requests during treatments and a website assistant for questions about treatments and insurance. From $99.95 per month.",
+     desc="AI for physiotherapists: a phone assistant for appointment requests during treatments and a website assistant for insurance questions. From $99.95/month.",
      answer="A physiotherapist spends the whole day with patients and can't answer the phone during a treatment. AI takes over the work around it: a phone assistant that answers and notes appointment requests, an assistant on your website that answers questions about treatments and insurance, and help with new registrations. You stay with your patient.",
      helps=[("Answering the phone", "The phone assistant notes who is calling, the complaint in a few words and a call-back number, while you are treating."),
             ("Questions on your website", "Treatments, insurance cover, referrals and opening hours, in the evening too."),
@@ -179,7 +179,7 @@ page(nl="/ai-voor-aannemers/", en="/en/ai-for-contractors/", name="Contractors",
           ("What does it cost?", "Start: $99 per month. With integrations: Pro, $249 per month. Prices exclude tax."),
           ("How fast is it live?", "A Start tool is live within 5 working days after you approve the demo.")])
 
-page(nl="/ai-voor-administratiekantoren/", en="/en/ai-for-accounting-firms/", name="Accounting firms", sing="firm",
+page(nl="/ai-voor-administratiekantoren/", en="/en/ai-for-accounting-firms/", stitle="AI for accounting firms: inbox, receipts and reminders", name="Accounting firms", sing="firm",
      title="AI for accounting and bookkeeping firms: inbox, receipts and reminders",
      desc="AI for accounting firms: read receipts and invoices, sort the inbox per client, draft replies and send reminders for missing documents. From $99 per month.",
      answer="An AI tool for an accounting or bookkeeping firm reads receipts and invoices, sorts the inbox per client and subject, and prepares draft replies to recurring questions. It sends personal reminders for missing documents and summarises annual figures in plain language. A team member checks everything before it is sent or booked.",
@@ -196,9 +196,9 @@ page(nl="/ai-voor-administratiekantoren/", en="/en/ai-for-accounting-firms/", na
           ("What does it cost?", "Start: $99 per month. With integrations: Pro, $249 per month. Prices exclude tax."),
           ("Is there a phone assistant too?", "Yes. " + PHONE_COST)])
 
-page(nl="/ai-voor-schoonmaakbedrijven/", en="/en/ai-for-cleaning-companies/", name="Cleaning companies", sing="business",
+page(nl="/ai-voor-schoonmaakbedrijven/", en="/en/ai-for-cleaning-companies/", stitle="AI for cleaning companies: quotes and work instructions", name="Cleaning companies", sing="business",
      title="AI for cleaning companies: quotes per square foot and work instructions",
-     desc="AI for cleaning companies: quotes based on area, frequency and type of space, clear work instructions per site and replies to customer questions. From $99 per month.",
+     desc="AI for cleaning companies: quotes based on area, frequency and type of space, clear work instructions per site and replies to customers. From $99 per month.",
      answer="An AI tool for cleaning companies writes quotes based on square footage, frequency and type of space, writes clear work instructions per site and answers recurring customer questions. It calculates with your rates, and you check every quote before it is sent.",
      helps=[("Quotes in minutes", "From area, frequency and type of space to a quote with your rates and terms."),
             ("Work instructions", "A clear instruction per site for your team, in their own language if needed."),
@@ -213,7 +213,7 @@ page(nl="/ai-voor-schoonmaakbedrijven/", en="/en/ai-for-cleaning-companies/", na
           ("What does it cost?", "Start: $99 per month. With integrations: Pro, $249 per month. " + PHONE_COST),
           ("How fast is it live?", "A Start tool is live within 5 working days after you approve the demo.")])
 
-page(nl="/ai-voor-transportbedrijven/", en="/en/ai-for-transport-companies/", name="Transport and logistics", sing="business",
+page(nl="/ai-voor-transportbedrijven/", en="/en/ai-for-transport-companies/", stitle="AI for transport companies: quotes, orders and updates", name="Transport and logistics", sing="business",
      title="AI for transport and logistics companies: quotes, orders and updates",
      desc="AI for transport companies: trip quotes with your rates, orders from email and PDF into your planning and delivery updates for customers. From $99 per month.",
      answer="An AI tool for a transport company turns a request into a trip quote with your rates, takes orders from email and PDF into your planning and prepares a proposal for the route planning. It drafts replies to questions like 'where is my delivery?' and sends customers an update when there is a delay. The planner stays in charge.",
@@ -232,7 +232,7 @@ page(nl="/ai-voor-transportbedrijven/", en="/en/ai-for-transport-companies/", na
 
 page(nl="/ai-voor-webshops/", en="/en/ai-for-online-stores/", name="Online stores", sing="store",
      title="AI for online stores: product descriptions and customer service",
-     desc="AI for online stores: product descriptions in your style, answers to customer questions and draft emails for returns and shipping. Works with Shopify and WooCommerce. From $49 per month.",
+     desc="AI for online stores: product descriptions in your style, answers to customer questions and return emails. Works with Shopify and WooCommerce. From $49/month.",
      answer="An AI tool for your online store writes product descriptions in your style, answers common customer questions and drafts emails for returns and shipping. It works with your own product data from Shopify, WooCommerce or other platforms, so you get more products online and spend less time in your inbox.",
      helps=[("Product descriptions", "From a line of specs to a selling description with title, text and meta description for Google."),
             ("Customer service", "Draft replies to questions about delivery time, sizes and returns, based on your terms."),
@@ -247,7 +247,7 @@ page(nl="/ai-voor-webshops/", en="/en/ai-for-online-stores/", name="Online store
           ("What does it cost?", "The AI assistant on your website starts at $49 per month. A custom tool for product descriptions starts at $99 per month."),
           ("Is there a phone assistant too?", "Yes. " + PHONE_COST)])
 
-page(nl="/ai-automatisering-mkb/", en="/en/ai-automation-for-small-business/", name="AI automation for small businesses", sing="business",
+page(nl="/ai-automatisering-mkb/", en="/en/ai-automation-for-small-business/", stitle="AI automation for small businesses: start and costs", name="AI automation for small businesses", sing="business",
      title="AI automation for small businesses: where to start and what it costs",
      desc="AI automation for small businesses: phone, quotes, emails and customer questions. Where to start, what it costs and a free demo with your own example.",
      answer="AI automation for a small business means letting AI prepare the repetitive work: answering the phone, drafting quotes, replying to emails and answering customer questions on your website. A person stays in charge and approves what goes out. Most businesses start with one task and win back several hours a week.",
@@ -280,6 +280,11 @@ def others(cur):
     return ('  <h2>Other industries</h2><p>' +
             " · ".join(f'<a href="{p["en"]}">{p["name"]}</a>' for p in P if p["en"] != cur and not p["en"].endswith("small-business/")) + "</p>\n")
 
+def seo_title(p):
+    # <title> max 65 tekens; H1 blijft p["title"]
+    t = p.get("stitle") or p["title"]
+    return t + " | AI Tool Match" if len(t) + 16 <= 65 else t
+
 def build(p):
     body = (f"  <h2>Where does AI help a {p['sing']}?</h2>{li_helps(p['helps'])}\n"
             + video_html(p)
@@ -291,7 +296,7 @@ def build(p):
     ld = {"@type": "Service", "serviceType": "AI tools for " + p["name"].lower(), "provider": {"@type": "Organization", "name": "AI Tool Match", "url": BASE + "/en/"},
           "areaServed": "Worldwide", "offers": [{"@type": "Offer", "name": "Phone assistant", "price": "99.95", "priceCurrency": "USD"}, {"@type": "Offer", "name": "AI assistant", "price": "49", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Start", "price": "99", "priceCurrency": "USD"}]}
     top = '<div class="pcta"><a class="btn" href="/en/#request">Request a free demo</a><a class="btn ghost" href="/en/phone-assistant/">Hear the phone assistant</a></div>'
-    ns["article"](p["en"], p["name"], p["title"] + " | AI Tool Match", p["desc"], p["title"], p["answer"], body, p["faq"], "article",
+    ns["article"](p["en"], p["name"], seo_title(p), p["desc"], p["title"], p["answer"], body, p["faq"], "article",
                   extra_ld=ld, top_cta=top, d=D, dl=DL)
 
 def nl_pair(p):
