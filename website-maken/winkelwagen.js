@@ -54,7 +54,7 @@ doos.innerHTML = `<h3>Je bestelling</h3>
 <h4>Voeg toe aan je site</h4>
 <div class="wa">${ADDONS.map(k => `<label><input type="checkbox" data-wg-add="${k}"><span><b>${PRIJS[k].naam}</b><small>${PRIJS[k].uitleg}</small></span><span class="pr" data-wg-pr="${k}"></span></label>`).join("")}</div>
 <div class="wtot" aria-live="polite"></div>
-<p class="wn">Prijzen excl. btw. Na het versturen krijg je per mail de bevestiging en de factuur met betaallink.</p>`;
+<p class="wn">Prijzen excl. btw. Na het versturen krijg je per mail de bevestiging en de factuur met betaallink. Met je eerste betaling regel je meteen de automatische incasso, daarna hoef je niets meer te doen.</p>`;
 
 const regels = () => {
   const r = [], p = st.per;

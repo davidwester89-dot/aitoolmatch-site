@@ -76,7 +76,7 @@ Versie 12, 17 december 2026. Matchcheck (eenmanszaak), KvK 42213411, Nederland.
 
 5.5 AI Tool Match mag de prijzen van onderhoud en hosting één keer per jaar aanpassen. Zij mag de kosten van diensten van derden direct doorberekenen als die leveranciers hun prijzen verhogen.
 
-5.6 Geeft de klant bij de eerste betaling een machtiging af, dan incasseert AI Tool Match de volgende abonnementsbedragen automatisch. Mislukt een incasso of boekt de klant die terug, dan blijft het bedrag verschuldigd. De klant krijgt dan een betaallink en artikel 5.4 is van toepassing.
+5.6 Met de eerste betaling van een abonnement geeft de klant AI Tool Match een machtiging (automatische incasso of creditcard). Daarmee incasseert AI Tool Match de volgende abonnementsbedragen automatisch; de klant krijgt vooraf de factuur. Kan Mollie geen machtiging vastleggen, dan betaalt de klant elke termijn via een betaallink. Mislukt een incasso of boekt de klant die terug, dan blijft het bedrag verschuldigd. De klant krijgt dan een betaallink en artikel 5.4 is van toepassing.
 
 5.7 **Klant werft klant.** Brengt de klant een nieuwe klant aan die een tool of website met abonnement afneemt en de eerste factuur betaalt, dan krijgen beide één maand abonnement gratis. Voor de aanbrenger is dat één maandbedrag van zijn eigen pakket, verrekend met zijn eerstvolgende abonnementsfactuur. Voor de nieuwe klant is dat de eerste maand van zijn abonnement. Dit geldt voor elke klant die wordt aangebracht, zonder maximum. De nieuwe klant noemt bij de bestelling de naam of de code van de aanbrenger, of bestelt via diens deellink. De beloning is niet in geld op te nemen en vervalt als de overeenkomst van de aanbrenger eindigt.
 

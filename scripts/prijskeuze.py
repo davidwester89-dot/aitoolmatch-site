@@ -4,7 +4,7 @@ daarna de pakketten. Vervangt het losse assistent-blok op home en prijspagina. I
 Draai vanuit repo-root: python3 scripts/prijskeuze.py  (EN-variant: keuze_en() in scripts/en_pages.py)"""
 import re
 M = "<!--prijskeuze-1-->"
-CSS = ("<style>.pkeuze{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0 8px}"
+CSS = ("<style>.pkeuze{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:26px 0 8px}"
        ".pkeuze .pk{background:#fff;border:1px solid var(--line2,#dfe5e1);border-radius:18px;padding:24px 22px;display:flex;flex-direction:column}"
        ".pkeuze .pk-kop{font-weight:800;font-size:1.2rem;margin:0 0 6px;color:var(--txt,#121315)}"
        ".pkeuze .pk p{margin:0 0 12px}.pkeuze .pk-prijs{font-size:1.9rem;font-weight:800;line-height:1.1;margin:4px 0 2px;color:var(--txt,#121315)}"
@@ -17,6 +17,7 @@ CSS = ("<style>.pkeuze{display:grid;grid-template-columns:1fr 1fr;gap:16px;margi
 
 def keuze(bron, naar_pakketten, open_js=""):
     return (f'{M}\n<div class="pkeuze">{CSS}'
+            '<div class="pk"><p class="pk-kop">Nieuwe website met AI erin</p><p>Wij maken je site af met je eigen teksten en foto\'s, met hosting en onderhoud. De AI-assistent en offertetool zitten erin.</p><div class="pk-prijs">€79 <small>per maand</small></div><p class="pk-sub">Alleen de website €49, met telefoonassistent €149</p><a class="pk-knop" href="/website-maken/#pakketten">Bekijk de pakketten</a></div>'
             f'<div class="pk"><p class="pk-kop">Een chatbot op je website</p><p>Beantwoordt vragen van je klanten met wat op je eigen site staat. Je zet hem zelf live, binnen een paar minuten.</p>'
             f'<div class="pk-prijs">€49 <small>per maand</small></div><p class="pk-sub">of €490 per jaar, eerste maand gratis</p>'
             f'<form action="/assistent/#probeer" method="get"><label for="pk-url" style="position:absolute;left:-9999px">Adres van je website</label>'
