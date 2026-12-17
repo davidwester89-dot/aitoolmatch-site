@@ -1,6 +1,6 @@
 # Algemene voorwaarden AI Tool Match
 
-Versie 11, 17 december 2026. Matchcheck (eenmanszaak), KvK 42213411, Nederland.
+Versie 12, 17 december 2026. Matchcheck (eenmanszaak), KvK 42213411, Nederland.
 
 ---
 
@@ -236,7 +236,7 @@ Opzeggen kan per e-mail. Betaalde bedragen worden niet terugbetaald.
 - De proef geldt één keer per bedrijf. Tijdens de proef verwerkt AI Tool Match één kleine correctieronde; de site helemaal afmaken met eigen teksten en foto’s valt onder Website Compleet (artikel 15.7).
 - De klant zorgt dat hij de teksten, logo’s en foto’s op de site mag gebruiken. AI Tool Match gebruikt daarvoor alleen wat al op de eigen website van de klant staat of wat de klant aanlevert.
 
-15.7 **Website Compleet.** AI Tool Match maakt de website af met de teksten en foto’s van de klant en verzorgt hosting en onderhoud, voor één maandbedrag (of jaarbedrag) zonder kosten vooraf. Het abonnement loopt minimaal 12 maanden. Bij betaling per jaar geldt daarna artikel 15.3; bij betaling per maand is het na de eerste 12 maanden maandelijks opzegbaar. Stopt de klant binnen de eerste 12 maanden, dan blijven de maandbedragen tot het einde van die 12 maanden verschuldigd.
+15.7 **Website Compleet.** AI Tool Match maakt de website af met de teksten en foto’s van de klant en verzorgt hosting en onderhoud, voor één maandbedrag (of jaarbedrag) zonder kosten vooraf. Het abonnement loopt minimaal 12 maanden. Bij betaling per jaar geldt daarna artikel 15.3; bij betaling per maand is het na de eerste 12 maanden maandelijks opzegbaar. Stopt de klant binnen de eerste 12 maanden, dan blijven de maandbedragen tot het einde van die 12 maanden verschuldigd. Dit geldt ook voor de pakketten Website + AI (Website Compleet met AI-assistent en offerte- of waardebepalingstool) en Website + AI + telefoon (ook met de telefoonassistent, waarvoor daarnaast artikel 15.8 geldt). Wat in een pakket zit, kan de klant niet los opzeggen; overstappen naar een groter pakket kan altijd.
 
 15.8 **Telefoonassistent.** Voor een abonnement op de telefoonassistent geldt, naast artikel 15.3:
 - Per kalendermaand zitten 300 belminuten in het abonnement. Belminuten zijn de duur van de gesprekken die de telefoonassistent voert, per seconde opgeteld. Ongebruikte minuten vervallen aan het eind van de maand en schuiven niet door.
