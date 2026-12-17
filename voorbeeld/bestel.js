@@ -34,7 +34,7 @@
   var bar = document.createElement("div"); bar.className = "atm-bb"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Deze website 30 dagen gratis live");
   var e = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   // Dave 15-12 "Gratis 30 dagen live": hoofdknop zet de site gratis 30 dagen live (geen betaalstap), aanvraag via klikteller /aanvraag
-  bar.innerHTML = '<div class="w"><p><b>Deze site 30 dagen gratis live voor ' + e(naam || "jullie bedrijf") + '.</b> Daarna €49 per maand met hosting erbij, dus je oude hosting kun je opzeggen. Of hij gaat gewoon offline.<span> Je zit nergens aan vast.</span></p>' +
+  bar.innerHTML = '<div class="w"><p><b>Deze site 30 dagen gratis live voor ' + e(naam || "jullie bedrijf") + '.</b> Daarna €49 per maand met hosting erbij, dus je oude webhosting kun je opzeggen. Domein en mail houd je. Of hij gaat gewoon offline.<span> Je zit nergens aan vast.</span></p>' +
     '<a class="k" href="#ja">Ja, zet hem live</a>' + (site ? '<a class="k2" href="' + link2 + '">Alleen de assistent op de huidige site</a>' : '') + '<button type="button" aria-label="Balk sluiten">×</button></div>' +
     '<form class="atm-ja" hidden novalidate><div class="w"><input name="email" type="email" inputmode="email" autocomplete="email" placeholder="Je e-mailadres" aria-label="Je e-mailadres" required>' +
     '<input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px" aria-hidden="true"><button type="submit" class="go">Zet hem gratis live</button></div>' +
