@@ -200,7 +200,7 @@ const OPTIES = [
   {k: "Optie · €29 p/m", t: "Offerte- of waardebepalingstool", s: "Bezoekers krijgen direct een indicatie, jij een warme aanvraag in je mail."},
   {k: "Optie · op maat", t: "Koppelingen", s: "Je site praat met je agenda, boekhouding of CRM."},
   {k: "Tip", t: "Aanpassen via chat", s: "Is je site live, dan vraag je een wijziging gewoon in een berichtje. Wij passen het aan."},
-  {k: "Website Compleet · €49 p/m", t: "Wij maken het af", s: "Wij schrijven alle teksten en zetten je foto's en projecten erin. Hosting en onderhoud inbegrepen, dus je oude hosting kun je opzeggen. Live in 5 werkdagen."},
+  {k: "Website Compleet · €49 p/m", t: "Wij maken het af", s: "Wij schrijven alle teksten en zetten je foto's en projecten erin. Hosting en onderhoud inbegrepen, dus je oude webhosting kun je opzeggen. Domein en mail houd je. Live in 5 werkdagen."},
 ];
 const STAP_SCAN = ["Je website openen", "Logo zoeken", "Merkkleuren bepalen", "Teksten en diensten lezen", "Foto's en contactgegevens verzamelen", "Je nieuwe site opbouwen"];
 const STAP_MAAK = ["Branche en diensten verwerken", "Stijl en kleuren toepassen", "Teksten plaatsen", "Je nieuwe site opbouwen"];
