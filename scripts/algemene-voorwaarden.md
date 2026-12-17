@@ -240,7 +240,7 @@ Opzeggen kan per e-mail. Betaalde bedragen worden niet terugbetaald.
 
 15.8 **Telefoonassistent.** Voor een abonnement op de telefoonassistent geldt, naast artikel 15.3:
 - Per kalendermaand zitten 300 belminuten in het abonnement. Belminuten zijn de duur van de gesprekken die de telefoonassistent voert, per seconde opgeteld. Ongebruikte minuten vervallen aan het eind van de maand en schuiven niet door.
-- Gebruikt de klant in een kalendermaand meer dan 300 belminuten, dan betaalt de klant voor elke extra minuut €0,15 exclusief btw (bij een abonnement in dollars: $0,15 per extra minuut). De extra minuten worden na afloop van de maand achteraf gefactureerd.
+- Gebruikt de klant in een kalendermaand meer dan 300 belminuten, dan betaalt de klant voor elke extra minuut €0,25 exclusief btw (bij een abonnement in dollars: $0,25 per extra minuut). De extra minuten worden na afloop van de maand achteraf gefactureerd.
 - Kosten die de telecomaanbieder van de klant rekent voor het doorschakelen van zijn eigen nummer naar de telefoonassistent, vallen niet onder het abonnement en zijn voor de klant.
 
 ## Artikel 16. Opschorting en beëindiging
