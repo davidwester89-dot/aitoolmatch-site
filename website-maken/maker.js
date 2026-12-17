@@ -328,7 +328,7 @@ const f = $("wm-form"), m = $("wm-msg");
 // Bestelstap: kopen opent een eigen bestelpagina in een nieuw tabblad (?bestel=1), met de website uit dit tabblad
 const BESTEL = new URLSearchParams(location.search).get("bestel") === "1";
 const naarBestel = (pk) => {
-  const wd = window.WMWagen ? WMWagen.data() : {}; const wagen = {pakket: /afmaken/i.test(pk) ? "afmaken" : "pro", per: /maand/i.test(pk) ? "maand" : /jaar/i.test(pk) ? "jaar" : wd.per || "jaar", addons: wd.addons || []};
+  const wd = window.WMWagen ? WMWagen.data() : {}; const wagen = {pakket: /\+ AI \+ telefoon/i.test(pk) ? "aitel" : /\+ AI/i.test(pk) ? "ai" : /afmaken/i.test(pk) ? "afmaken" : "pro", per: /maand/i.test(pk) ? "maand" : /jaar/i.test(pk) ? "jaar" : wd.per || "jaar", addons: wd.addons || []};
   try { localStorage.setItem("atm-overdracht", JSON.stringify({t: Date.now(), v: pakket(lees()), pakket: pk, wagen, dom: ($("wm-fdom") || {}).value || ""})); } catch (e) { try { const v = pakket(lees()); v.logo = ""; localStorage.setItem("atm-overdracht", JSON.stringify({t: Date.now(), v, pakket: pk, wagen})); } catch (x) { return false; } }
   location.href = "/website-maken/?overdracht=1&bestel=1&utm_source=websitemaker";
   return true;
