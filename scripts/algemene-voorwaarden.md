@@ -1,6 +1,6 @@
 # Algemene voorwaarden AI Tool Match
 
-Versie 10, 17 december 2026. Matchcheck (eenmanszaak), KvK 42213411, Nederland.
+Versie 11, 17 december 2026. Matchcheck (eenmanszaak), KvK 42213411, Nederland.
 
 ---
 
@@ -237,6 +237,11 @@ Opzeggen kan per e-mail. Betaalde bedragen worden niet terugbetaald.
 - De klant zorgt dat hij de teksten, logo’s en foto’s op de site mag gebruiken. AI Tool Match gebruikt daarvoor alleen wat al op de eigen website van de klant staat of wat de klant aanlevert.
 
 15.7 **Website Compleet.** AI Tool Match maakt de website af met de teksten en foto’s van de klant en verzorgt hosting en onderhoud, voor één maandbedrag (of jaarbedrag) zonder kosten vooraf. Het abonnement loopt minimaal 12 maanden. Bij betaling per jaar geldt daarna artikel 15.3; bij betaling per maand is het na de eerste 12 maanden maandelijks opzegbaar. Stopt de klant binnen de eerste 12 maanden, dan blijven de maandbedragen tot het einde van die 12 maanden verschuldigd.
+
+15.8 **Telefoonassistent.** Voor een abonnement op de telefoonassistent geldt, naast artikel 15.3:
+- Per kalendermaand zitten 300 belminuten in het abonnement. Belminuten zijn de duur van de gesprekken die de telefoonassistent voert, per seconde opgeteld. Ongebruikte minuten vervallen aan het eind van de maand en schuiven niet door.
+- Gebruikt de klant in een kalendermaand meer dan 300 belminuten, dan betaalt de klant voor elke extra minuut €0,15 exclusief btw (bij een abonnement in dollars: $0,15 per extra minuut). De extra minuten worden na afloop van de maand achteraf gefactureerd.
+- Kosten die de telecomaanbieder van de klant rekent voor het doorschakelen van zijn eigen nummer naar de telefoonassistent, vallen niet onder het abonnement en zijn voor de klant.
 
 ## Artikel 16. Opschorting en beëindiging
 
