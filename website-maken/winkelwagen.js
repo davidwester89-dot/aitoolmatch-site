@@ -7,12 +7,13 @@ const CHECKOUT = null; // bijv. "https://meten.aitoolmatch.nl/checkout" zodra Mo
 // Prijzen excl. btw. Per jaar in één keer is voordeliger dan per maand.
 const PRIJS = {
   pro: {naam: "Websitemaker Pro", jaar: 179, maand: 19},
-  afmaken: {naam: "Laat ons het afmaken", eenmalig: 695},
+  afmaken: {naam: "Laat ons het afmaken", jaar: 490, maand: 49},
   chatbot: {naam: "AI-chatbot", jaar: 279, maand: 29, uitleg: "De AI-assistent met korting bij je website (los €49 p/m). Beantwoordt vragen van bezoekers met de teksten van je eigen site."},
   offerte: {naam: "Offerte- of waardebepalingstool", jaar: 279, maand: 29, uitleg: "Bezoekers krijgen direct een indicatie, jij een warme aanvraag."},
+  telefoon: {naam: "AI-telefoonassistent", jaar: 999.5, maand: 99.95, uitleg: "Neemt de telefoon op als jij het niet kunt: beantwoordt vragen en noteert afspraken. 300 belminuten per maand."},
   koppeling: {naam: "Koppelingen", opMaat: true, uitleg: "Met je agenda, boekhouding of CRM. Prijs op maat, we bellen je."}
 };
-const ADDONS = ["chatbot", "offerte", "koppeling"];
+const ADDONS = ["chatbot", "offerte", "telefoon", "koppeling"];
 // Namen op het scherm (Dave 13-12: Website Zelf / Website Compleet). De bestelregel (naam) blijft gelijk: mailsync herkent die tekst.
 const TOON = {"Websitemaker Pro": "Website Zelf", "Laat ons het afmaken": "Website Compleet", "AI-chatbot": "AI-assistent (chatbot)"};
 const st = {pakket: "pro", per: "jaar", add: new Set()};
@@ -36,7 +37,7 @@ document.head.appendChild(css);
 doos.innerHTML = `<h3>Je bestelling</h3>
 <div class="wk" role="radiogroup" aria-label="Pakket">
  <label><input type="radio" name="wg-pakket" value="pro" checked><span><b>Website Zelf</b><small>Jouw site live op je eigen domein</small></span></label>
- <label><input type="radio" name="wg-pakket" value="afmaken"><span><b>Website Compleet</b><small>${eur(PRIJS.afmaken.eenmalig)} eenmalig + Website Zelf, wij maken het af</small></span></label>
+ <label><input type="radio" name="wg-pakket" value="afmaken"><span><b>Website Compleet</b><small>${eur(PRIJS.afmaken.maand)} per maand: wij maken het af, hosting en onderhoud inbegrepen</small></span></label>
 </div>
 <div class="wper" role="radiogroup" aria-label="Betaalwijze"><button type="button" data-wg-per="jaar" role="radio">Per jaar (voordeligst)</button><button type="button" data-wg-per="maand" role="radio">Per maand</button></div>
 <h4>Voeg toe aan je site</h4>
@@ -46,8 +47,9 @@ doos.innerHTML = `<h3>Je bestelling</h3>
 
 const regels = () => {
   const r = [], p = st.per;
-  if (st.pakket === "afmaken") r.push({code: "afmaken", naam: PRIJS.afmaken.naam, bedrag: PRIJS.afmaken.eenmalig, periode: "eenmalig"});
-  r.push({code: "pro-" + p, naam: PRIJS.pro.naam, bedrag: PRIJS.pro[p], periode: p});
+  // Website Compleet (Dave 17-12): één maandprijs voor afmaken, hosting en onderhoud; minimaal 12 maanden. AI-tools blijven losse extra's.
+  if (st.pakket === "afmaken") r.push({code: "afmaken-" + p, naam: PRIJS.afmaken.naam, bedrag: PRIJS.afmaken[p], periode: p});
+  else r.push({code: "pro-" + p, naam: PRIJS.pro.naam, bedrag: PRIJS.pro[p], periode: p});
   ADDONS.forEach(k => { if (!st.add.has(k)) return; r.push(PRIJS[k].opMaat ? {code: k, naam: PRIJS[k].naam, bedrag: 0, periode: "op maat"} : {code: k + "-" + p, naam: PRIJS[k].naam, bedrag: PRIJS[k][p], periode: p}); });
   return r;
 };
@@ -55,8 +57,8 @@ const data = () => {
   const r = regels(), som = per => r.filter(x => x.periode === per).reduce((a, x) => a + x.bedrag, 0);
   return {pakket: st.pakket, per: st.per, addons: [...st.add], regels: r, eenmalig: som("eenmalig"), terugkerend: som(st.per), valuta: "EUR", btw: "excl"};
 };
-const pakketNaam = () => st.pakket === "afmaken" ? "Website afmaken" : "Websitemaker Pro per " + st.per;
-const tekst = () => { const d = data(); return d.regels.map(x => `${x.naam} ${x.periode === "op maat" ? "(op maat)" : eur(x.bedrag) + (x.periode === "eenmalig" ? " eenmalig" : " per " + x.periode)}`).join(" + ") + `. Totaal: ${d.eenmalig ? eur(d.eenmalig) + " eenmalig + " : ""}${eur(d.terugkerend)} per ${d.per} excl. btw.`; };
+const pakketNaam = () => st.pakket === "afmaken" ? "Website afmaken per " + st.per : "Websitemaker Pro per " + st.per;
+const tekst = () => { const d = data(); return d.regels.map(x => `${x.naam} ${x.periode === "op maat" ? "(op maat)" : x.periode === "inbegrepen" ? "(inbegrepen)" : eur(x.bedrag) + (x.periode === "eenmalig" ? " eenmalig" : " per " + x.periode)}`).join(" + ") + `. Totaal: ${d.eenmalig ? eur(d.eenmalig) + " eenmalig + " : ""}${eur(d.terugkerend)} per ${d.per} excl. btw.`; };
 
 const teken = () => {
   doos.querySelectorAll("[name=wg-pakket]").forEach(x => { x.checked = x.value === st.pakket; });
@@ -68,13 +70,13 @@ const teken = () => {
   // Besparing met jaarbetaling ten opzichte van 12 x maandprijs
   const jr = d.regels.filter(x => /-(jaar|maand)$/.test(x.code)).map(x => x.code.replace(/-(jaar|maand)$/, ""));
   const spaar = jr.reduce((a, k) => a + (PRIJS[k].maand * 12 - PRIJS[k].jaar), 0);
-  doos.querySelector(".wtot").innerHTML = d.regels.map(x => `<div><span>${TOON[x.naam] || x.naam}</span><span>${x.periode === "op maat" ? "op maat" : eur(x.bedrag) + (x.periode === "eenmalig" ? " eenmalig" : " / " + x.periode)}</span></div>`).join("")
+  doos.querySelector(".wtot").innerHTML = d.regels.map(x => `<div><span>${TOON[x.naam] || x.naam}</span><span>${x.periode === "op maat" ? "op maat" : x.periode === "inbegrepen" ? "inbegrepen" : eur(x.bedrag) + (x.periode === "eenmalig" ? " eenmalig" : " / " + x.periode)}</span></div>`).join("")
     + (d.eenmalig ? `<div class="g"><span>Eenmalig</span><span>${eur(d.eenmalig)}</span></div>` : "")
     + `<div class="g"><span>Per ${d.per}</span><span>${eur(d.terugkerend)}</span></div>`
     + (st.per === "jaar" ? `<div class="s"><span>Je bespaart ${eur(spaar)} per jaar ten opzichte van per maand</span></div>` : `<div class="s"><span>Per jaar betalen scheelt ${eur(spaar)}</span></div>`)
     // Vooraf het bedrag dat je echt betaalt (incl. 21% btw) en wat je aangaat: geen verrassingen bij de factuur
     + `<div class="ib"><span>Nu te betalen, incl. 21% btw</span><span>${eur(Math.round((d.eenmalig + d.terugkerend) * 121) / 100)}</span></div>`
-    + `<div class="lt"><span>${st.per === "jaar" ? "12 maanden, daarna per jaar verlengd. Opzeggen tot 1 maand voor het einde." : "Per maand, maandelijks opzegbaar."}${d.regels.some(x => x.periode === "op maat") ? " Koppelingen: prijs op maat, pas na je akkoord." : ""}</span></div>`;
+    + `<div class="lt"><span>${st.per === "jaar" ? "12 maanden, daarna per jaar verlengd. Opzeggen tot 1 maand voor het einde." : st.pakket === "afmaken" ? "Per maand, minimaal 12 maanden. Daarna maandelijks opzegbaar." : "Per maand, maandelijks opzegbaar."}${d.regels.some(x => x.periode === "op maat") ? " Koppelingen: prijs op maat, pas na je akkoord." : ""}</span></div>`;
 };
 const zetPer = p => { if (p !== "jaar" && p !== "maand") return; st.per = p; teken(); };
 // Wagen zelf
@@ -86,7 +88,7 @@ doos.addEventListener("change", e => {
 });
 doos.querySelectorAll("[data-wg-per]").forEach(b => b.addEventListener("click", () => { zetPer(b.dataset.wgPer); kt("wagen-per-" + st.per); }));
 // Knoppen op de add-onkaarten: direct in de bestelling
-const sleutel = h => /chatbot/i.test(h) ? "chatbot" : /offerte|waardebepaling/i.test(h) ? "offerte" : /koppeling/i.test(h) ? "koppeling" : "";
+const sleutel = h => /chatbot/i.test(h) ? "chatbot" : /offerte|waardebepaling/i.test(h) ? "offerte" : /telefoon/i.test(h) ? "telefoon" : /koppeling/i.test(h) ? "koppeling" : "";
 document.querySelectorAll(".addons .addon").forEach(a => {
   const k = sleutel((a.querySelector("h3") || {}).textContent || ""); if (!k) return;
   const b = document.createElement("button"); b.type = "button"; b.className = "btn wvoeg"; b.dataset.wgAdd = k;

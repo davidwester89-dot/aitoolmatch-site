@@ -34,7 +34,7 @@
   var bar = document.createElement("div"); bar.className = "atm-bb"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Deze website 30 dagen gratis live");
   var e = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   // Dave 15-12 "Gratis 30 dagen live": hoofdknop zet de site gratis 30 dagen live (geen betaalstap), aanvraag via klikteller /aanvraag
-  bar.innerHTML = '<div class="w"><p><b>Deze site 30 dagen gratis live voor ' + e(naam || "jullie bedrijf") + '.</b> Daarna €179 per jaar, of hij gaat gewoon offline.<span> Je zit nergens aan vast.</span></p>' +
+  bar.innerHTML = '<div class="w"><p><b>Deze site 30 dagen gratis live voor ' + e(naam || "jullie bedrijf") + '.</b> Daarna €49 per maand met hosting erbij, dus je oude hosting kun je opzeggen. Of hij gaat gewoon offline.<span> Je zit nergens aan vast.</span></p>' +
     '<a class="k" href="#ja">Ja, zet hem live</a>' + (site ? '<a class="k2" href="' + link2 + '">Alleen de assistent op de huidige site</a>' : '') + '<button type="button" aria-label="Balk sluiten">×</button></div>' +
     '<form class="atm-ja" hidden novalidate><div class="w"><input name="email" type="email" inputmode="email" autocomplete="email" placeholder="Je e-mailadres" aria-label="Je e-mailadres" required>' +
     '<input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px" aria-hidden="true"><button type="submit" class="go">Zet hem gratis live</button></div>' +
@@ -52,7 +52,7 @@
     fetch("https://meten.aitoolmatch.nl/aanvraag", { method: "POST", credentials: "omit", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({
       naam: d.naam, bedrijf: naam || slug, email: d.email, telefoon: "", website: d.website, branche: br || "website",
       pakket: "Gratis 30 dagen live", software: "",
-      taak: (t ? "[TEST] " : "") + "Ja: zet de site 30 dagen gratis live (daarna €179/jaar of offline). Voorbeeld aitoolmatch.nl" + location.pathname + (site ? " (huidige site " + site + ")" : "") + (u ? " (bron " + u.slice(0, 30) + ")" : "")
+      taak: (t ? "[TEST] " : "") + "Ja: zet de site 30 dagen gratis live (daarna €49 p/m Website Compleet of offline). Voorbeeld aitoolmatch.nl" + location.pathname + (site ? " (huidige site " + site + ")" : "") + (u ? " (bron " + u.slice(0, 30) + ")" : "")
     }) })
       .then(function (r) { if (!r.ok) throw new Error(r.status); })
       .then(function () { kl("voorbeeld-ja-verstuurd"); fm.innerHTML = '<div class="w"><p><b>Dank je.</b> Je site gaat deze week live. Binnen één werkdag mail ik de link naar ' + e(d.email) + '.</p></div>'; })
