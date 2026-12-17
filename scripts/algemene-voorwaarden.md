@@ -232,9 +232,11 @@ Opzeggen kan per e-mail. Betaalde bedragen worden niet terugbetaald.
 15.6 **Website 30 dagen gratis live.** Voor een website die AI Tool Match op proef online zet geldt:
 - AI Tool Match zet de website na een ‘ja’ van de klant gratis online, op een adres van AI Tool Match of op het eigen domein van de klant als de klant dat zelf koppelt. De proef duurt 30 dagen vanaf de dag dat de site online staat.
 - Tijdens de proef betaalt de klant niets en zit hij nergens aan vast. AI Tool Match stuurt 5 dagen voor het einde een herinnering met een betaallink.
-- Betaalt de klant vóór het einde van de proef, dan gaat het abonnement Website Zelf in tegen het jaarbedrag dat in de herinnering staat (vanaf €179 per jaar), zoals in artikel 15.3. Betaalt hij niet, dan haalt AI Tool Match de site offline en eindigt de proef zonder kosten.
-- De proef geldt één keer per bedrijf. Tijdens de proef verwerkt AI Tool Match één kleine correctieronde; de site helemaal afmaken met eigen teksten en foto’s valt onder Website Compleet (eenmalig €695).
+- Betaalt de klant vóór het einde van de proef, dan gaat het abonnement in dat in de herinnering staat: Website Compleet (€49 per maand of €490 per jaar, minimaal 12 maanden, zoals in artikel 15.7) of Website Zelf (vanaf €179 per jaar, zoals in artikel 15.3). Betaalt hij niet, dan haalt AI Tool Match de site offline en eindigt de proef zonder kosten.
+- De proef geldt één keer per bedrijf. Tijdens de proef verwerkt AI Tool Match één kleine correctieronde; de site helemaal afmaken met eigen teksten en foto’s valt onder Website Compleet (artikel 15.7).
 - De klant zorgt dat hij de teksten, logo’s en foto’s op de site mag gebruiken. AI Tool Match gebruikt daarvoor alleen wat al op de eigen website van de klant staat of wat de klant aanlevert.
+
+15.7 **Website Compleet.** AI Tool Match maakt de website af met de teksten en foto’s van de klant en verzorgt hosting en onderhoud, voor één maandbedrag (of jaarbedrag) zonder kosten vooraf. Het abonnement loopt minimaal 12 maanden. Bij betaling per jaar geldt daarna artikel 15.3; bij betaling per maand is het na de eerste 12 maanden maandelijks opzegbaar. Stopt de klant binnen de eerste 12 maanden, dan blijven de maandbedragen tot het einde van die 12 maanden verschuldigd.
 
 ## Artikel 16. Opschorting en beëindiging
 
