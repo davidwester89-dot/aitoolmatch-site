@@ -1,6 +1,6 @@
 # Algemene voorwaarden AI Tool Match
 
-Versie 9, 15 december 2026. Matchcheck (eenmanszaak), KvK 42213411, Nederland.
+Versie 10, 17 december 2026. Matchcheck (eenmanszaak), KvK 42213411, Nederland.
 
 ---
 
@@ -63,8 +63,8 @@ Versie 9, 15 december 2026. Matchcheck (eenmanszaak), KvK 42213411, Nederland.
 5.1 Prijzen zijn vaste prijzen in euro, exclusief btw en exclusief kosten van diensten van derden, voor wat in de offerte of pakketomschrijving staat.
 
 5.2 Betaling gaat als volgt:
-- **Start en Pro:** 50% bij akkoord en 50% bij oplevering.
-- **Ultra:** 60% bij akkoord, 20% bij de tussenmijlpaal uit de offerte en 20% bij oplevering.
+- **Start, Pro en Ultra met alleen een maandbedrag:** de klant betaalt niets vooraf. De bouw zit in het maandbedrag. Het maandbedrag start bij oplevering en wordt per maand of per jaar vooruit betaald. De minimale looptijd staat in artikel 15.2.
+- **Opdrachten met een eenmalig bedrag in de offerte:** 50% bij akkoord en 50% bij oplevering; bij Ultra 60% bij akkoord, 20% bij de tussenmijlpaal uit de offerte en 20% bij oplevering.
 - **Webbestellingen:** het bedrag uit de bestelbevestiging vooraf, via de betaallink. Abonnementen betaalt de klant per maand of per jaar vooruit.
 
 5.3 De betaaltermijn is 14 dagen na factuurdatum. De klant mag niet verrekenen of zijn betaling opschorten.
@@ -110,7 +110,7 @@ Versie 9, 15 december 2026. Matchcheck (eenmanszaak), KvK 42213411, Nederland.
 7.4 De tool geldt als geaccepteerd in elk van deze gevallen:
 - de klant meldt binnen 10 werkdagen geen fout;
 - de klant gebruikt de tool in zijn bedrijf;
-- de klant betaalt de laatste termijn.
+- de klant betaalt de laatste termijn of het eerste maandbedrag.
 
 ## Artikel 8. Diensten van derden
 
@@ -212,7 +212,7 @@ Een reeks samenhangende gebeurtenissen telt als één gebeurtenis.
 
 15.1 Bij elke tool hoort na oplevering een onderhouds- en hostingcontract tegen het maandbedrag uit de offerte of pakketomschrijving. Zonder dat contract wordt de tool niet gehost of onderhouden.
 
-15.2 Een onderhouds- of hostingcontract loopt 12 maanden en wordt daarna steeds met 12 maanden verlengd. Beide partijen kunnen opzeggen met een opzegtermijn van 1 maand voor het einde van de looptijd.
+15.2 Een onderhouds- of hostingcontract loopt 12 maanden en wordt daarna steeds met 12 maanden verlengd. Beide partijen kunnen opzeggen met een opzegtermijn van 1 maand voor het einde van de looptijd. Bij een pakket met alleen een maandbedrag zit de bouw in dat maandbedrag; stopt de klant binnen de eerste 12 maanden, dan blijven de maandbedragen tot het einde van die 12 maanden verschuldigd.
 
 15.3 Voor abonnementen uit een webbestelling geldt in plaats van artikel 15.2:
 - een abonnement per jaar loopt 12 maanden en wordt daarna steeds met 12 maanden verlengd. Opzeggen kan tot 1 maand voor het einde van de lopende periode;

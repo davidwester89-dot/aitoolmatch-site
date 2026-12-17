@@ -53,8 +53,8 @@
     "Bestellen: knop Ik wil bestellen in deze chat, afronden op de bestelpagina in hetzelfde tabblad. Contact: info@aitoolmatch.nl."
     :
     ALG + (alg ? "Pagina: " + kop + ". Ook nieuwe websites: Website Zelf €179 per jaar of €19 per maand; Website Compleet €695 eenmalig. AI-assistent op eigen site: vanaf €49 p/m (aitoolmatch.nl/assistent/).\n" : "Pagina: " + kop + ", een voorbeeld van een AI-tool op maat voor " + wieNaam + ".\n") +
-    "Pakketten excl. btw: Start €895 eenmalig + €45 per maand (of €450 per jaar): één tool voor één taak, zoals op deze pagina, live in 5 werkdagen. Pro €1.895 + €139 per maand (of €1.390 per jaar): chatbot op de eigen site of koppeling met één eigen systeem (zoals dossier-, boekhoud- of agendapakket), live in 10 werkdagen. Ultra vanaf €4.950 + vanaf €279 per maand: meerdere taken, gebruikers, dashboard, 3 tot 6 weken. Of een specifiek systeem te koppelen is, bekijkt Dave bij de demo.\n" +
-    "Werkwijze: binnen 48 uur een gratis werkende demo met eigen voorbeelden, zonder verplichting. Daarna een vaste prijs. Start en Pro: 50% bij akkoord, 50% bij oplevering; Ultra 60/20/20. Twee correctierondes inbegrepen. Hostingcontract 12 maanden.\n" +
+    "Pakketten excl. btw: Start €99 per maand (of €990 per jaar): één tool voor één taak, zoals op deze pagina, live in 5 werkdagen. Pro €249 per maand (of €2.490 per jaar): chatbot op de eigen site of koppeling met één eigen systeem (zoals dossier-, boekhoud- of agendapakket), live in 10 werkdagen. Ultra vanaf €590 per maand: meerdere taken, gebruikers, dashboard, 3 tot 6 weken. Of een specifiek systeem te koppelen is, bekijkt Dave bij de demo.\n" +
+    "Werkwijze: binnen 48 uur een gratis werkende demo met eigen voorbeelden, zonder verplichting. Daarna een vaste prijs. Geen kosten vooraf: alleen een maandbedrag vanaf de livegang, minimaal 12 maanden. Twee correctierondes inbegrepen.\n" +
     "Privacy: AI-account op naam van de klant, gegevens in de EU, verwerkersovereenkomst. De tool maakt concepten; een mens leest altijd mee.\n" +
     "Bestellen: knop Ik wil bestellen in deze chat (pakket kiezen, demo aanvragen). Contact: info@aitoolmatch.nl.";
   var GARANTIE = "Een geld-terug-garantie hebben we niet; we staan achter wat we maken. " + (site ?
@@ -200,9 +200,9 @@
       '<div class="atc-klein">Per maand kan ook: €19, maandelijks opzegbaar. Een AI-chatbot erbij: €29 per maand.</div>' +
       '<button type="button" class="atc-go" data-a="bestel">Ik wil bestellen</button>');
     return blok('<div>Eerst een gratis demo, daarna één vaste prijs. Excl. btw.</div>' +
-      '<div class="atc-pak"><div><b>Start</b><small>één tool voor één taak</small></div><span>€895 + €45 p/m</span></div>' +
-      '<div class="atc-pak on"><div><b>Pro</b><em>Aanbevolen</em><small>chatbot of koppeling</small></div><span>€1.895 + €139 p/m</span></div>' +
-      '<div class="atc-pak"><div><b>Ultra</b><small>meerdere taken en koppelingen</small></div><span>vanaf €4.950</span></div>' +
+      '<div class="atc-pak"><div><b>Start</b><small>één tool voor één taak</small></div><span>€99 p/m</span></div>' +
+      '<div class="atc-pak on"><div><b>Pro</b><em>Aanbevolen</em><small>chatbot of koppeling</small></div><span>€249 p/m</span></div>' +
+      '<div class="atc-pak"><div><b>Ultra</b><small>meerdere taken en koppelingen</small></div><span>vanaf €590 per maand</span></div>' +
       '<div class="atc-klein">Per jaar betalen is voordeliger.</div>' +
       '<button type="button" class="atc-go" data-a="bestel">Ik wil bestellen</button>');
   }
@@ -215,9 +215,9 @@
       return;
     }
     zeg("bot", "Mooi! Kies een pakket. U krijgt eerst binnen 48 uur een gratis demo met uw eigen voorbeelden; u betaalt pas na akkoord.");
-    var k = blok('<button type="button" class="atc-pak" data-p="Start"><div><b>Start</b><small>één tool voor één taak</small></div><span>€895 + €45 p/m</span></button>' +
-      '<button type="button" class="atc-pak on" data-p="Pro"><div><b>Pro</b><em>Aanbevolen</em><small>chatbot of koppeling</small></div><span>€1.895 + €139 p/m</span></button>' +
-      '<button type="button" class="atc-pak" data-p="Ultra"><div><b>Ultra</b><small>meerdere taken en koppelingen</small></div><span>vanaf €4.950</span></button>' +
+    var k = blok('<button type="button" class="atc-pak" data-p="Start"><div><b>Start</b><small>één tool voor één taak</small></div><span>€99 p/m</span></button>' +
+      '<button type="button" class="atc-pak on" data-p="Pro"><div><b>Pro</b><em>Aanbevolen</em><small>chatbot of koppeling</small></div><span>€249 p/m</span></button>' +
+      '<button type="button" class="atc-pak" data-p="Ultra"><div><b>Ultra</b><small>meerdere taken en koppelingen</small></div><span>vanaf €590 per maand</span></button>' +
       formHtml("Vraag de demo aan"));
     var gekozen = "Pro";
     [].forEach.call(k.querySelectorAll(".atc-pak"), function (b) {
