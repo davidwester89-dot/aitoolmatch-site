@@ -36,16 +36,17 @@
   // Dave 15-12 "Gratis 30 dagen live": hoofdknop zet de site gratis 30 dagen live (geen betaalstap), aanvraag via klikteller /aanvraag
   bar.innerHTML = '<div class="w"><p><b>Deze site 30 dagen gratis live voor ' + e(naam || "jullie bedrijf") + '.</b> Daarna €179 per jaar, of hij gaat gewoon offline.<span> Je zit nergens aan vast.</span></p>' +
     '<a class="k" href="#ja">Ja, zet hem live</a>' + (site ? '<a class="k2" href="' + link2 + '">Alleen de assistent op de huidige site</a>' : '') + '<button type="button" aria-label="Balk sluiten">×</button></div>' +
-    '<form class="atm-ja" hidden novalidate><div class="w"><input name="naam" autocomplete="name" placeholder="Je naam" required><input name="email" type="email" autocomplete="email" placeholder="E-mailadres" required>' +
+    '<form class="atm-ja" hidden novalidate><div class="w"><input name="email" type="email" inputmode="email" autocomplete="email" placeholder="Je e-mailadres" aria-label="Je e-mailadres" required>' +
     '<input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px" aria-hidden="true"><button type="submit" class="go">Zet hem live</button></div>' +
-    '<div class="w"><small class="uit">Binnen één werkdag mail ik je de link. Liever mailen: <a href="mailto:info@aitoolmatch.nl?subject=' + encodeURIComponent("Ja, zet de site van " + (naam || slug) + " live") + '">info@aitoolmatch.nl</a></small></div></form>';
+    '<div class="w"><small class="uit">Geen betaalgegevens nodig. Binnen één werkdag mail ik je de link. Liever mailen: <a href="mailto:info@aitoolmatch.nl?subject=' + encodeURIComponent("Ja, zet de site van " + (naam || slug) + " live") + '">info@aitoolmatch.nl</a></small></div></form>';
   document.body.appendChild(bar); document.body.classList.add("atm-bb-pad");
   var fm = bar.querySelector("form.atm-ja"), uit = fm.querySelector(".uit"), go = fm.querySelector(".go");
-  bar.querySelector("a.k").addEventListener("click", function (ev) { ev.preventDefault(); kl("voorbeeld-ja-30-dagen"); fm.hidden = false; this.style.display = "none"; fm.elements.naam.focus(); });
+  bar.querySelector("a.k").addEventListener("click", function (ev) { ev.preventDefault(); kl("voorbeeld-ja-30-dagen"); fm.hidden = false; this.style.display = "none"; fm.elements.email.focus(); });
   fm.addEventListener("submit", function (ev) {
     ev.preventDefault();
-    var d = { naam: fm.elements.naam.value.trim(), email: fm.elements.email.value.trim(), website: fm.elements.website.value };
-    if (!d.naam || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) { uit.textContent = "Vul je naam en e-mailadres in."; return; }
+    // alleen e-mail (nacht 17-12: 2 van 2 'Ja'-klikkers op mobiel haakten af bij naam + e-mail); naam = bedrijf, die kennen we al
+    var d = { naam: naam || slug, email: fm.elements.email.value.trim(), website: fm.elements.website.value };
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) { uit.textContent = "Vul je e-mailadres in."; return; }
     var t = /[?&]utm_source=intern\b/.test(location.search) || localStorage.getItem("atmtest") === "1";
     go.disabled = true; go.textContent = "Versturen...";
     fetch("https://meten.aitoolmatch.nl/aanvraag", { method: "POST", credentials: "omit", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({
@@ -54,7 +55,7 @@
       taak: (t ? "[TEST] " : "") + "Ja: zet de site 30 dagen gratis live (daarna €179/jaar of offline). Voorbeeld aitoolmatch.nl" + location.pathname + (site ? " (huidige site " + site + ")" : "") + (u ? " (bron " + u.slice(0, 30) + ")" : "")
     }) })
       .then(function (r) { if (!r.ok) throw new Error(r.status); })
-      .then(function () { kl("voorbeeld-ja-verstuurd"); fm.innerHTML = '<div class="w"><p><b>Dank je, ' + e(d.naam.split(" ")[0]) + '.</b> Je site gaat deze week live. Binnen één werkdag mail ik de link naar ' + e(d.email) + '.</p></div>'; })
+      .then(function () { kl("voorbeeld-ja-verstuurd"); fm.innerHTML = '<div class="w"><p><b>Dank je.</b> Je site gaat deze week live. Binnen één werkdag mail ik de link naar ' + e(d.email) + '.</p></div>'; })
       .catch(function () { go.disabled = false; go.textContent = "Opnieuw proberen"; uit.innerHTML = 'Versturen lukte niet. Mail even naar <a href="mailto:info@aitoolmatch.nl">info@aitoolmatch.nl</a>.'; kl("voorbeeld-ja-mislukt"); });
   });
   var k2 = bar.querySelector("a.k2"); if (k2) k2.addEventListener("click", function () { kl("voorbeeld-assistent"); });
