@@ -23,7 +23,7 @@ def keuze(bron, naar_pakketten, open_js=""):
             f'<input id="pk-url" name="url" inputmode="url" autocomplete="url" placeholder="jouwbedrijf.nl" required>'
             f'<input type="hidden" name="start" value="1"><input type="hidden" name="utm_source" value="keuze-{bron}"><button type="submit">Probeer op mijn site</button></form></div>'
             f'<div class="pk"><p class="pk-kop">Een AI-tool op maat voor je werk</p><p>Voor offertes, mails, teksten of een koppeling met je systemen. Wij bouwen hem met jouw voorbeelden en je ziet eerst een gratis demo.</p>'
-            f'<div class="pk-prijs">€895 <small>eenmalig, vanaf</small></div><p class="pk-sub">plus een vast maandbedrag, zie de pakketten</p>'
+            f'<div class="pk-prijs"><small>vanaf</small> €895 <small>eenmalig</small></div><p class="pk-sub">plus een vast maandbedrag, zie de pakketten</p>'
             f'<a class="pk-knop" href="{naar_pakketten}"{open_js}>Bekijk de pakketten</a></div></div>\n')
 
 def strip_blok(s):
