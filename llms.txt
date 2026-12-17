@@ -41,6 +41,7 @@ Kernfeiten:
 - [AI voor kappers en salons](https://aitoolmatch.nl/ai-voor-kappers-en-salons/)
 - [AI voor bakkers](https://aitoolmatch.nl/ai-voor-bakkers/)
 - [AI voor advocaten](https://aitoolmatch.nl/ai-voor-advocaten/)
+- [AI voor fysiotherapeuten](https://aitoolmatch.nl/ai-voor-fysiotherapeuten/)
 - [AI voor horeca](https://aitoolmatch.nl/ai-voor-horeca/)
 - [AI voor autobedrijven](https://aitoolmatch.nl/ai-voor-autobedrijven/)
 - [AI voor schoonmaakbedrijven](https://aitoolmatch.nl/ai-voor-schoonmaakbedrijven/)
