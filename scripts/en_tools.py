@@ -93,7 +93,7 @@ def calculator():
            ("Does it work on my existing website?", "Yes. You add one line of code, or we do it for you. It works with WordPress, Shopify, Wix, Squarespace and custom sites."),
            ("What does a price calculator cost?", "Start: $99 per month with one price list. With integrations: Pro, $249 per month. Prices exclude tax."),
            ("Is my data stored in this demo?", "No. The demo calculates in your browser and nothing is stored.")]
-    ns["article"](p, "Price calculator", "Price calculator for your website with online approval | AI Tool Match",
+    ns["article"](p, "Price calculator", "Price calculator for your website with online approval",
         "Let customers calculate the price themselves, get a neat quote and approve it online with a signature. Try the free price calculator demo.",
         "A price calculator for your website, with online approval",
         "With a price calculator on your website, customers calculate what the job costs themselves, get a neat quote right away and approve it online with their name and signature. You get a warm request with proof of approval, without emailing back and forth. Try it below with a cleaning company, painter or landscaper.",
@@ -142,7 +142,7 @@ def portal():
            ("Can I connect it to my other software?", "Yes. With Ultra we connect the portal to your planning, accounting or CRM where an integration exists."),
            ("What does it cost?", "Pro: $249 per month for phases, files and tickets. Ultra with integrations: from $590 per month. Prices exclude tax."),
            ("Is my data stored in this demo?", "No. The demo runs in your browser with made-up data. Nothing is sent or stored.")]
-    ns["article"](p, "Client portal", "Client portal for your business, in your own branding | AI Tool Match",
+    ns["article"](p, "Client portal", "Client portal for your business | AI Tool Match",
         "A client portal where clients see progress, approve phases, find files and create tickets, in your branding and on your own domain. Try the free demo.",
         "A client portal for your business, in your own branding",
         "A client portal is one place where your client sees progress, approves phases, finds files and asks questions as tickets. In your branding, on your own domain, and with AI that sorts tickets and prepares updates. Try how it works below.",
@@ -198,7 +198,7 @@ def social():
            ("Can the tool create images too?", "Yes. In the custom version the tool puts your own photos and logo in a fixed template in your branding."),
            ("Are posts published automatically?", "Only if you want. By default you approve every post first. Automatic scheduling is possible with an integration to your channels."),
            ("Is my text stored?", "No. Your topic only goes to the AI model to create the posts and is not stored afterwards.")]
-    ns["article"](p, "Social media posts", "Create social media posts with AI in your branding | AI Tool Match",
+    ns["article"](p, "Social media posts", "Social media posts with AI in your branding | AI Tool Match",
         "Create social media posts with AI for Facebook, Instagram and Google Business Profile, in your own colors. Type a topic and see three posts right away. Free.",
         "Create social media posts with AI, in your own branding",
         "Type in a few words what your post is about. The AI turns it into three posts: for Facebook, Instagram and your Google Business Profile, in the tone and colors of your business. Free, no account needed, and we store nothing.",
