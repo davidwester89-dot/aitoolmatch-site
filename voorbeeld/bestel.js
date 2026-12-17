@@ -37,11 +37,11 @@
   bar.innerHTML = '<div class="w"><p><b>Deze site 30 dagen gratis live voor ' + e(naam || "jullie bedrijf") + '.</b> Daarna €179 per jaar, of hij gaat gewoon offline.<span> Je zit nergens aan vast.</span></p>' +
     '<a class="k" href="#ja">Ja, zet hem live</a>' + (site ? '<a class="k2" href="' + link2 + '">Alleen de assistent op de huidige site</a>' : '') + '<button type="button" aria-label="Balk sluiten">×</button></div>' +
     '<form class="atm-ja" hidden novalidate><div class="w"><input name="email" type="email" inputmode="email" autocomplete="email" placeholder="Je e-mailadres" aria-label="Je e-mailadres" required>' +
-    '<input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px" aria-hidden="true"><button type="submit" class="go">Zet hem live</button></div>' +
-    '<div class="w"><small class="uit">Geen betaalgegevens nodig. Binnen één werkdag mail ik je de link. Liever mailen: <a href="mailto:info@aitoolmatch.nl?subject=' + encodeURIComponent("Ja, zet de site van " + (naam || slug) + " live") + '">info@aitoolmatch.nl</a></small></div></form>';
+    '<input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px" aria-hidden="true"><button type="submit" class="go">Zet hem gratis live</button></div>' +
+    '<div class="w"><small class="uit">Geen betaalgegevens nodig en je huidige site blijft gewoon staan. Binnen één werkdag mail ik je de link. Liever mailen: <a href="mailto:info@aitoolmatch.nl?subject=' + encodeURIComponent("Ja, zet de site van " + (naam || slug) + " live") + '">info@aitoolmatch.nl</a></small></div></form>';
   document.body.appendChild(bar); document.body.classList.add("atm-bb-pad");
   var fm = bar.querySelector("form.atm-ja"), uit = fm.querySelector(".uit"), go = fm.querySelector(".go");
-  bar.querySelector("a.k").addEventListener("click", function (ev) { ev.preventDefault(); kl("voorbeeld-ja-30-dagen"); fm.hidden = false; this.style.display = "none"; fm.elements.email.focus(); });
+  bar.querySelector("a.k").addEventListener("click", function (ev) { ev.preventDefault(); kl("voorbeeld-ja-30-dagen"); fm.hidden = false; this.style.display = "none"; var ct = document.querySelector(".atc:not(.vol)"); if (ct) ct.style.display = "none"; fm.elements.email.focus(); });
   fm.addEventListener("submit", function (ev) {
     ev.preventDefault();
     // alleen e-mail (nacht 17-12: 2 van 2 'Ja'-klikkers op mobiel haakten af bij naam + e-mail); naam = bedrijf, die kennen we al
