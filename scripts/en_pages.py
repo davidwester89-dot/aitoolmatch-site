@@ -279,7 +279,7 @@ def keuze_en(src, to_plans="#plans"):
             '<input id="pk-url" name="url" inputmode="url" autocomplete="url" placeholder="yourbusiness.com" required>'
             f'<input type="hidden" name="start" value="1"><input type="hidden" name="utm_source" value="keuze-{src}"><button type="submit">Try it on my site</button></form></div>'
             '<div class="pk"><p class="pk-kop">A custom AI tool for your work</p><p>For quotes, emails, texts or an integration with your systems. We build it with your examples and you see a free demo first.</p>'
-            '<div class="pk-prijs">$895 <small>one-off, from</small></div><p class="pk-sub">plus a fixed monthly fee, see the plans</p>'
+            '<div class="pk-prijs"><small>from</small> $895 <small>one-off</small></div><p class="pk-sub">plus a fixed monthly fee, see the plans</p>'
             f'<a class="pk-knop" href="{to_plans}">See the plans</a></div></div>\n')
 
 def try_box(src, topic, head="Just want a chatbot on your website?"):
