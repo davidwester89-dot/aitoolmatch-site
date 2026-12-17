@@ -73,6 +73,9 @@ Kernfeiten:
 - [AI for transport and logistics companies](https://aitoolmatch.nl/en/ai-for-transport-companies/)
 - [AI for online stores](https://aitoolmatch.nl/en/ai-for-online-stores/)
 - [AI automation for small businesses](https://aitoolmatch.nl/en/ai-automation-for-small-business/)
+- [Price calculator for your website with online approval](https://aitoolmatch.nl/en/price-calculator-for-your-website/)
+- [Client portal in your own branding](https://aitoolmatch.nl/en/client-portal/)
+- [Social media posts with AI](https://aitoolmatch.nl/en/social-media-posts-with-ai/)
 - [AI chatbot for WordPress](https://aitoolmatch.nl/en/assistant/wordpress/): free plugin, live in 5 minutes
 - [AI chatbot for Shopify](https://aitoolmatch.nl/en/assistant/shopify/): add to your theme
 - [AI chatbot for Wix](https://aitoolmatch.nl/en/assistant/wix/): via Custom Code
