@@ -13,7 +13,7 @@ IC = {
  "prijs": '<path d="M4 10h12M4 14h9M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/>',
  "regie": '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>'}
 VOORDELEN = [("demo","Gratis demo in 48 uur","Met jouw eigen voorbeeld. Je betaalt pas als hij klopt."),
-             ("prijs","Vaste prijs","Vanaf €895 eenmalig, geen verrassingen achteraf."),
+             ("prijs","Vaste prijs","Vanaf €99 per maand, geen kosten vooraf."),
              ("regie","Jij houdt de regie","De tool maakt concepten, jij keurt goed en verstuurt.")]
 def form(branche):
     return f'''<form class="formbox lpform" id="form" novalidate>

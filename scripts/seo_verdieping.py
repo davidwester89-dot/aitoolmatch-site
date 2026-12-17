@@ -6,7 +6,7 @@ import json, re, html
 D, DL = "2026-12-12", "12 december 2026"
 M = "<!--verdieping-1-->"
 
-STAPPEN = """<h2>Van gratis demo tot live in vier stappen</h2><ol class="stappen"><li><strong>Gratis demo.</strong> Je stuurt een paar voorbeelden van je eigen werk. Binnen 48 uur zie je de tool werken met jouw situatie.</li><li><strong>Vaste prijs.</strong> Klopt de demo, dan krijg je een vaste prijs. Je betaalt 50% vooraf en 50% bij oplevering.</li><li><strong>Live.</strong> Start staat binnen 5 werkdagen live, Pro binnen 10 werkdagen. Het AI-account staat op jouw naam.</li><li><strong>Bijstellen.</strong> Twee correctierondes zitten in de prijs. Daarna houdt het maandbedrag de tool bij en passen we kleine dingen aan.</li></ol>"""
+STAPPEN = """<h2>Van gratis demo tot live in vier stappen</h2><ol class="stappen"><li><strong>Gratis demo.</strong> Je stuurt een paar voorbeelden van je eigen werk. Binnen 48 uur zie je de tool werken met jouw situatie.</li><li><strong>Vaste prijs.</strong> Klopt de demo, dan krijg je een vaste prijs. Je betaalt niets vooraf: het maandbedrag start als de tool live staat.</li><li><strong>Live.</strong> Start staat binnen 5 werkdagen live, Pro binnen 10 werkdagen. Het AI-account staat op jouw naam.</li><li><strong>Bijstellen.</strong> Twee correctierondes zitten in de prijs. Daarna houdt het maandbedrag de tool bij en passen we kleine dingen aan.</li></ol>"""
 
 ALG = [
  ("Hoe snel staat de tool live?", "Een Start-tool staat binnen 5 werkdagen live, een Pro-tool binnen 10 werkdagen. Ultra duurt 3 tot 6 weken, omdat er meer taken en koppelingen in zitten."),

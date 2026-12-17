@@ -40,7 +40,7 @@ P = {
 }
 
 FAQ_PRIJS = ("Wat kost een AI-chatbot voor mijn website?",
-             'Een kant-en-klare <a href="/assistent/">AI-assistent</a> die vragen beantwoordt met de informatie van je eigen website kost vanaf €49 per maand, of €490 per jaar met de eerste maand gratis. Een chatbot op maat met koppelingen aan je systemen valt onder Pro: €1.895 eenmalig plus €139 per maand. Alle prijzen zijn excl. btw.')
+             'Een kant-en-klare <a href="/assistent/">AI-assistent</a> die vragen beantwoordt met de informatie van je eigen website kost vanaf €49 per maand, of €490 per jaar met de eerste maand gratis. Een chatbot op maat met koppelingen aan je systemen valt onder Pro: €249 per maand. Alle prijzen zijn excl. btw.')
 
 def voeg_faq(s, q, a):
     if html.escape(q, quote=False) in s or q in s: return s
