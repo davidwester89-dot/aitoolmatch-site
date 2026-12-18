@@ -171,7 +171,7 @@ page(nl="/ai-voor-notarissen/", en="/en/ai-for-notaries/", stitle="AI for notari
             ("Questions on your website", "How it works, which documents are needed, indicative fees and how to reach you, in the evening too."),
             ("Intake in one place", "A new request from email or phone as a short overview, ready for your staff."),
             ("Letters and checklists", "A first draft of a standard letter or a list of required documents, which you review.")],
-     video=("real-estate-en.mp4", "poster-real-estate-en.jpg"), vtext="You are at a signing and the phone rings. The phone assistant answers with the name of your office and notes the question with name and number.",
+     video=("", ""), vtext="You are at a signing and the phone rings. The phone assistant answers with the name of your office and notes the question with name and number.",
      topic="process, documents and fees",
      save="Say 40 calls a week come in while you or your associate are at a signing. Some of them are new files, like a property purchase or a will. If the assistant brings in one extra file a month, it has paid for itself.",
      faq=[("Does the phone assistant really answer the phone?", "Yes. You turn on call forwarding when you don't answer or the line is busy. The assistant answers with the name of your office, says it is a digital assistant and notes the question with name and number."),
@@ -307,9 +307,10 @@ def li_helps(h):
 def video_html(p):
     if not p["video"]: return ""
     mp4, poster = p["video"]
+    vid = (f'<video controls playsinline preload="none" poster="/media/telefoonassistent/{poster}" width="1280" height="720" aria-label="Video: the phone assistant for a {p["sing"]}" style="display:block;width:100%;max-width:760px;height:auto;margin:18px auto 8px;border-radius:16px;background:#000"><source src="/media/telefoonassistent/{mp4}" type="video/mp4"></video>\n') if mp4 else ""
     return (f'<!--telefoon-video-->\n  <section class="telvid" aria-label="Phone assistant for {p["name"].lower()}"><h2>Phone assistant for your {p["sing"]}</h2>'
             f'<p>{p["vtext"]} The <a href="/en/phone-assistant/">phone assistant</a> starts at $99.95 per month.</p>\n'
-            f'<video controls playsinline preload="none" poster="/media/telefoonassistent/{poster}" width="1280" height="720" aria-label="Video: the phone assistant for a {p["sing"]}" style="display:block;width:100%;max-width:760px;height:auto;margin:18px auto 8px;border-radius:16px;background:#000"><source src="/media/telefoonassistent/{mp4}" type="video/mp4"></video>\n'
+            + vid +
             f'<div class="pcta"><a class="btn" href="/en/phone-assistant/#aanvragen">Hear your own phone assistant</a></div></section>\n')
 
 def others(cur):
