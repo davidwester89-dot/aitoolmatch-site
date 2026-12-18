@@ -21,6 +21,7 @@ P = [dict(src="prijzen/index.html", path="/na-de-demo/", crumb="Na de demo", hom
   p_h="The timeline", p=[("Day 0","Agreement on the fixed price, after the video call"),("Day 1 to 2","You send your examples and price list"),("Day 2 to 5","We build and test. For Pro this takes until day 10"),("Day 5","Your tool is live. The monthly fee starts now"),("Week 2 and 3","Two revision rounds, each with one list from you")],
   note="This timeline is for Start. Pro is live within 10 working days, Ultra in 3 to 6 weeks.", alt_nl="/na-de-demo/", alt_en="/en/after-the-demo/", lang="en")]
 B = "https://aitoolmatch.nl"
+VIDEO = '  <figure style="margin:0 0 22px"><video controls preload="none" playsinline poster="/media/proces/poster.jpg" width="1280" height="720" style="width:100%;height:auto;border-radius:18px;display:block;background:#000"><source src="/media/proces/zo-werkt-het.mp4" type="video/mp4"></video></figure>\n'
 for c in P:
     s = open(c["src"], encoding="utf8").read()
     url = B + c["path"]
@@ -38,7 +39,7 @@ for c in P:
     s = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>", s, count=1, flags=re.S)
     s = re.sub(r'(<a class="lang" href=")[^"]*', r"\g<1>" + (c["alt_en"] if c["lang"] == "nl" else c["alt_nl"]), s, count=1)
     art = (f'<article class="doc">\n  <nav class="crumbs"><a href="{c["home"]}">AI Tool Match</a> / <span>{c["crumb"]}</span></nav>\n'
-           f'  <div class="pr-hero"><h1>{c["h1"]}</h1><p class="answer">{c["answer"]}</p><div class="pr-cta">{c["cta"]}</div></div>\n'
+           f'  <div class="pr-hero"><h1>{c["h1"]}</h1><p class="answer">{c["answer"]}</p><div class="pr-cta">{c["cta"]}</div></div>\n' + (VIDEO if c["lang"] == "nl" else "") +
            f'  <div class="pr-in"><div><h3>{c["a_h"]}</h3><ul>' + "".join(f"<li>{x}</li>" for x in c["a"]) + f'</ul></div><div><h3>{c["b_h"]}</h3><ul>' + "".join(f"<li>{x}</li>" for x in c["b"]) + "</ul></div></div>\n"
            f'  <h2>{c["p_h"]}</h2>\n  <div class="pr-wrap"><table class="pr-tabel smal"><tbody>' + "".join(f'<tr><th scope="row">{a}</th><td>{b}</td></tr>' for a, b in c["p"]) + f'</tbody></table></div><p class="small">{c["note"]}</p>\n</article>')
     s = re.sub(r'<article class="doc">.*?</article>', lambda m: art, s, count=1, flags=re.S)
