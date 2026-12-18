@@ -225,7 +225,7 @@ f.addEventListener("submit", async e => {
 
 // ---- binnenkomst: bewaarde demo (?d=) of adres vooraf ingevuld (?u=) ----
 const qs = new URLSearchParams(location.search), d = qs.get("d"), uq = qs.get("u");
-if (uq && /^[a-z0-9.-]+\.[a-z]{2,}$/i.test(kaal(uq))) $("dm-site").value = kaal(uq);
+if (uq && /^[a-z0-9.-]+\.[a-z]{2,}$/i.test(kaal(uq))) { $("dm-site").value = kaal(uq); setTimeout(() => $("dm-mail").focus(), 50); }
 if (d && /^[a-f0-9]{32}$/.test(d)) {
   fetch(GV + "/" + d, {credentials: "omit"}).then(r => r.json()).then(j => {
     if (!j.ok) { meld("Deze demo is verlopen en automatisch gewist. Maak hierboven in 2 minuten een nieuwe.", true); return; }
