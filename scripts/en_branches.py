@@ -163,6 +163,24 @@ page(nl="/ai-voor-hoveniers/", en="/en/ai-for-landscapers/", stitle="AI for land
           ("What does it cost for a landscaper?", PHONE_COST + " The AI assistant on your website starts at $49 per month. A quote tool with your prices starts at $99 per month."),
           ("Does it work in the evening and at weekends?", "Yes. It answers day and night, and after every call you get a short summary by email.")])
 
+page(nl="/ai-voor-notarissen/", en="/en/ai-for-notaries/", stitle="AI for notaries: phone, appointments and questions", name="Notaries", sing="notary office",
+     title="AI for notaries: phone, appointments and client questions without the hassle",
+     desc="AI for notary offices: a phone assistant that answers while you are at a signing, and a website assistant for questions about process and documents. From $99.95 per month.",
+     answer="A notary sits down for a property signing at ten and has a will consultation at twelve. Meanwhile the phone rings. AI takes over the work around it: a phone assistant that answers and notes questions, an assistant on your website that answers questions about process, documents and fees, and help with intake. You stay with your client.",
+     helps=[("Answering the phone", "The phone assistant notes who is calling, the subject (property, will, incorporation) and a call-back number, even while you are at a signing."),
+            ("Questions on your website", "How it works, which documents are needed, indicative fees and how to reach you, in the evening too."),
+            ("Intake in one place", "A new request from email or phone as a short overview, ready for your staff."),
+            ("Letters and checklists", "A first draft of a standard letter or a list of required documents, which you review.")],
+     video=("real-estate-en.mp4", "poster-real-estate-en.jpg"), vtext="You are at a signing and the phone rings. The phone assistant answers with the name of your office and notes the question with name and number.",
+     topic="process, documents and fees",
+     save="Say 40 calls a week come in while you or your associate are at a signing. Some of them are new files, like a property purchase or a will. If the assistant brings in one extra file a month, it has paid for itself.",
+     faq=[("Does the phone assistant really answer the phone?", "Yes. You turn on call forwarding when you don't answer or the line is busy. The assistant answers with the name of your office, says it is a digital assistant and notes the question with name and number."),
+          ("Does the assistant give legal advice?", "No. It only notes who is calling, what about and how to call back. Questions on substance are kept for you or your staff."),
+          ("What about confidentiality?", "Calls are not recorded. You get a short summary by email after each call and the transcript is deleted after 30 days. The assistant only asks what is needed to call back."),
+          ("Do I keep my own phone number?", "Yes. Only calls you don't answer go to the assistant."),
+          ("What does it cost for a notary office?", PHONE_COST + " The AI assistant on your website starts at $49 per month. A custom intake tool starts at $99 per month."),
+          ("Does it work in the evening and at weekends?", "Yes. It answers day and night, and after every call you get a short summary by email.")])
+
 page(nl="/ai-voor-installateurs/", en="/en/ai-for-hvac-and-plumbing/", name="HVAC and plumbing", sing="business",
      title="AI for HVAC and plumbing contractors: quotes from your site notes",
      desc="AI for HVAC and plumbing contractors: turn site visit notes into a professional quote with your own price list and hourly rate in minutes. From $99 per month.",
