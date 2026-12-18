@@ -242,8 +242,9 @@ document.addEventListener("click", e => {
 const form = document.getElementById("form"), msg = document.getElementById("msg");
 if (form) form.addEventListener("submit", async e => {
   e.preventDefault();
-  if (!form.checkValidity()) { msg.textContent = EN ? "Please fill in name, company, email and the task, and tick the privacy box." : "Vul naam, bedrijf, e-mail en de taak in, en vink de privacyverklaring aan."; msg.style.color = "#ff8a8a"; return; }
+  if (!form.checkValidity()) { msg.textContent = EN ? "Please fill in the required fields and tick the privacy box." : "Vul de verplichte velden in en vink de privacyverklaring aan."; msg.style.color = "#ff8a8a"; return; }
   const data = Object.fromEntries(new FormData(form));
+  if (!data.bedrijf) data.bedrijf = (String(data.email || "").split("@")[1] || "-").slice(0, 80);
   if (EN) data.taak = "[EN] " + (data.taak || "");
   if (data.via) { data.taak = (data.taak || "") + " | Aangebracht door: " + String(data.via).slice(0, 80); delete data.via; }
   msg.style.color = ""; msg.textContent = EN ? "Sending…" : "Versturen…";
