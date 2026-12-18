@@ -169,6 +169,20 @@ EN = dict(
     endh="Rather see what it does first?", endp="You get a working demo with your own example within 48 hours.",
 )
 
+
+REKEN = {"nl": dict(h="Reken uit wat het je oplevert", l1="Hoe vaak per week doe je deze taak?", l2="Minuten per keer, nu", l3="Minuten per keer, met de tool", l4="Wat is een uur van jou waard? (€)",
+    uit="Je wint ongeveer <b>{u} uur per maand</b>. Dat is <b>€{w}</b> aan tijd. Start kost €99 per maand: dat heb je terugverdiend na <b>{n} keer</b>.", nul="Vul je eigen cijfers in.", noot="Rekenvoorbeeld met je eigen cijfers. Bijvoorbeeld offertes, klantmails of woningteksten.", cur="€", prijs=99, loc="nl-NL"),
+  "en": dict(h="Work out what it saves you", l1="How often per week do you do this task?", l2="Minutes each time, now", l3="Minutes each time, with the tool", l4="What is an hour of your time worth? ($)",
+    uit="You save about <b>{u} hours a month</b>. That is <b>${w}</b> of your time. Start costs $99 a month: you earn that back after <b>{n} times</b>.", nul="Fill in your own numbers.", noot="Example with your own numbers. For instance quotes, customer emails or listings.", cur="$", prijs=99, loc="en-US")}
+
+def reken(lang):
+    r = REKEN[lang]
+    return f"""<h2 id="reken">{r['h']}</h2>
+<div class="pr-rk"><style>.pr-rk{{background:#fff;border:1px solid var(--line2,#dfe5e1);border-radius:18px;padding:20px 22px;margin:14px 0}}.pr-rk .g{{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}}.pr-rk label{{display:block;font-size:14px;font-weight:600;margin:0 0 6px}}.pr-rk input{{width:100%;padding:11px 12px;border:1px solid var(--line2,#cfd8d2);border-radius:10px;font:inherit;background:#fff}}.pr-rk output{{display:block;margin:16px 0 4px;font-size:1.1rem;line-height:1.5}}@media(max-width:860px){{.pr-rk .g{{grid-template-columns:1fr 1fr}}}}</style>
+<div class="g"><div><label for="rk-n">{r['l1']}</label><input id="rk-n" type="number" min="0" max="500" value="8" inputmode="numeric"></div><div><label for="rk-a">{r['l2']}</label><input id="rk-a" type="number" min="0" max="600" value="40" inputmode="numeric"></div><div><label for="rk-b">{r['l3']}</label><input id="rk-b" type="number" min="0" max="600" value="5" inputmode="numeric"></div><div><label for="rk-t">{r['l4']}</label><input id="rk-t" type="number" min="0" max="1000" value="60" inputmode="numeric"></div></div>
+<output id="rk-uit" aria-live="polite"></output><p class="small" style="margin:0">{r['noot']}</p>
+<script>(function(){{var T={json.dumps(r['uit'], ensure_ascii=False)},N={json.dumps(r['nul'], ensure_ascii=False)},P={r['prijs']},L="{r['loc']}",f=function(i){{return Math.max(0,parseFloat(document.getElementById(i).value)||0)}},o=document.getElementById("rk-uit");function b(){{var n=f("rk-n"),m=Math.max(0,f("rk-a")-f("rk-b")),t=f("rk-t"),u=n*m*52/12/60,w=u*t,pk=m/60*t;if(!(u>0&&t>0)){{o.textContent=N;return}}o.innerHTML=T.replace("{{u}}",u.toLocaleString(L,{{maximumFractionDigits:u<10?1:0}})).replace("{{w}}",Math.round(w).toLocaleString(L)).replace("{{n}}",Math.ceil(P/pk).toLocaleString(L))}}["rk-n","rk-a","rk-b","rk-t"].forEach(function(i){{document.getElementById(i).addEventListener("input",b)}});b()}})();</script></div>"""
+
 def esc(s): return s.replace("&","&amp;").replace("<","&lt;")
 
 def bouw(c):
@@ -240,6 +254,7 @@ def bouw(c):
   <div class="pr-hero"><h1>{c['h1']}</h1><p class="answer">{c['answer']}</p><div class="pr-cta">{c['cta']}</div></div>
   <h2>{kopjes[0]}</h2>
   <div class="pr-routes">{routes}</div>
+  {reken(c["lang"])}
   <h2 id="tabel">{kopjes[1]}</h2>
   {tabel}
   <h2 id="inbegrepen">{kopjes[2]}</h2>
