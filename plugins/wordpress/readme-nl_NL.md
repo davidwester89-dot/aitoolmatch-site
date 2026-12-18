@@ -1,9 +1,9 @@
 # Vertaling readme voor translate.wordpress.org (nl_NL)
 Na goedkeuring op WordPress.org: als plugin-auteur PTE-rechten (Project Translation Editor) voor Nederlands aanvragen, dan deze teksten invoeren onder "Stable Readme". Zo verschijnt de plugin in het Nederlands op nl.wordpress.org en in het Nederlandse WordPress-dashboard.
 
-Naam: AI-chatbot van AI Tool Match – AI-assistent voor klantenservice en leads
+Naam: AI Tool Match Chatbot – AI-assistent voor klantenservice en leads
 
-Korte beschrijving (≤150): AI-chatbot die bezoekers dag en nacht antwoordt met alleen de inhoud van je eigen website. Geen API-sleutel, geen training, geen verzonnen prijzen.
+Korte beschrijving (≤150): AI-chatbot die bezoekers dag en nacht antwoordt met je eigen website en vaste antwoorden die je toevoegt. Geen API-sleutel, geen verzonnen prijzen.
 
 **AI Tool Match is een AI-chatbot voor WordPress die binnen een minuut klaarstaat.** Vul je webadres in, de AI-assistent leest je site en beantwoordt vragen van klanten over openingstijden, prijzen, verzending, retourneren, afspraken en diensten, dag en nacht.
 
@@ -13,7 +13,7 @@ Waarom ondernemers voor deze AI-chatbot kiezen
 - Binnen 1 minuut klaar, zonder instelwerk. De assistent leert vanzelf van de openbare pagina's van je website.
 - Verzint niets. Prijzen, levertijden, telefoonnummers en adressen noemt hij alleen als ze letterlijk op je site staan. Staat het er niet, dan zegt hij dat eerlijk.
 - Maakt van vragen leads. Kan hij iets niet beantwoorden, dan laat de bezoeker naam en e-mail of telefoon achter. Die krijg je direct in je mail.
-- Wordt elke week slimmer. Een wekelijkse mail toont de vragen die hij niet kon beantwoorden. Vul het antwoord één keer in en hij weet het voortaan.
+- Wordt elke week slimmer. Een wekelijkse mail toont de vragen die hij niet kon beantwoorden. Voeg één keer een vast antwoord toe in je portaal en hij gebruikt het voortaan, naast je website.
 - Altijd actueel. Pas je een pagina aan, dan leest hij je site vanzelf opnieuw.
 - In je eigen huisstijl. Kleuren en logo komen van je website.
 - Spreekt de taal van je bezoeker: Nederlands, Engels, Duits, Frans, Spaans en meer.
