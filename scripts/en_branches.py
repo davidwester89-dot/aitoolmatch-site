@@ -145,6 +145,24 @@ page(nl="/ai-voor-fysiotherapeuten/", en="/en/ai-for-physiotherapists/", name="P
           ("What does it cost for a practice?", PHONE_COST + " The AI assistant on your website starts at $49 per month."),
           ("Does it say that it is AI?", "Yes. It introduces itself as a digital assistant and never makes things up.")])
 
+page(nl="/ai-voor-hoveniers/", en="/en/ai-for-landscapers/", stitle="AI for landscapers: phone, job requests and quotes", name="Landscapers", sing="landscaping business",
+     title="AI for landscapers and garden designers: phone, job requests and quotes",
+     desc="AI for landscapers: a phone assistant that takes job requests while you work in a garden, and a website assistant for questions. From $99.95 per month.",
+     answer="A landscaper spends the whole day in a garden, gloves on and a wheelbarrow full of soil. Meanwhile the phone rings. AI takes over the work around it: a phone assistant that answers and notes job requests, an assistant on your website that answers questions about design, maintenance and planning, and help with quotes. You keep working.",
+     helps=[("Answering the phone", "The phone assistant notes who is calling, what the job is, the address and a call-back number, while your hands are in the soil."),
+            ("Questions on your website", "Garden design, maintenance, planting, paving and when you have room in your schedule, in the evening too."),
+            ("Quotes from your notes", "From a few lines after a garden visit to a neat quote with your prices per square meter and per meter."),
+            ("Job requests in one place", "New jobs from email and phone as a short overview, ready for your planning.")],
+     video=("landscaper-en.mp4", "poster-landscaper-en.jpg"), vtext="You are working in a garden with your hands full and the phone rings. The phone assistant answers with the name of your business and notes the job request.",
+     topic="garden design, maintenance and planning",
+     save="Say 25 calls a week come in while you are working in a garden. Some of them are new jobs, like a garden design or a new fence. If the assistant brings in one extra job a month, it has paid for itself.",
+     faq=[("Does the phone assistant really answer the phone?", "Yes. You turn on call forwarding when you don't answer or the line is busy. The assistant answers with the name of your business, says it is a digital assistant and notes the request with name, address and number."),
+          ("Does it give prices?", "Only fixed prices you give it, such as a call-out fee or hourly maintenance rate. For everything else it notes the request and you call back with a price."),
+          ("Can it schedule a garden visit?", "It notes the preferred day and address. You confirm the appointment, so your schedule stays right."),
+          ("Do I keep my own phone number?", "Yes. Only calls you don't answer go to the assistant."),
+          ("What does it cost for a landscaper?", PHONE_COST + " The AI assistant on your website starts at $49 per month. A quote tool with your prices starts at $99 per month."),
+          ("Does it work in the evening and at weekends?", "Yes. It answers day and night, and after every call you get a short summary by email.")])
+
 page(nl="/ai-voor-installateurs/", en="/en/ai-for-hvac-and-plumbing/", name="HVAC and plumbing", sing="business",
      title="AI for HVAC and plumbing contractors: quotes from your site notes",
      desc="AI for HVAC and plumbing contractors: turn site visit notes into a professional quote with your own price list and hourly rate in minutes. From $99 per month.",
