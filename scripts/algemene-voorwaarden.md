@@ -1,6 +1,6 @@
 # Algemene voorwaarden AI Tool Match
 
-Versie 12, 17 december 2026. Matchcheck (eenmanszaak), KvK 42213411, Nederland.
+Versie 13, 18 december 2026. Matchcheck (eenmanszaak), KvK 42213411, Nederland.
 
 ---
 
@@ -242,6 +242,14 @@ Opzeggen kan per e-mail. Betaalde bedragen worden niet terugbetaald.
 - Per kalendermaand zitten 300 belminuten in het abonnement. Belminuten zijn de duur van de gesprekken die de telefoonassistent voert, per seconde opgeteld. Ongebruikte minuten vervallen aan het eind van de maand en schuiven niet door.
 - Gebruikt de klant in een kalendermaand meer dan 300 belminuten, dan betaalt de klant voor elke extra minuut €0,25 exclusief btw (bij een abonnement in dollars: $0,25 per extra minuut). De extra minuten worden na afloop van de maand achteraf gefactureerd.
 - Kosten die de telecomaanbieder van de klant rekent voor het doorschakelen van zijn eigen nummer naar de telefoonassistent, vallen niet onder het abonnement en zijn voor de klant.
+
+15.9 **Pilotklant.** AI Tool Match kan een beperkt aantal klanten als pilotklant aannemen. Voor een pilotklant geldt, naast artikel 15.7:
+- De overeenkomst gaat in op de dag dat de klant ‘ja’ zegt of het pilotformulier verstuurt. De eerste drie maanden van het gekozen pakket zijn gratis, te rekenen vanaf de dag dat de website live staat.
+- Direct daarna gaat de betaalde periode van minimaal 12 maanden in tegen de pakketprijs, zoals in artikel 15.7. Opzeggen tijdens de gratis maanden is niet mogelijk; stopt de klant toch, dan blijven de maandbedragen van die 12 maanden verschuldigd.
+- De klant levert binnen 14 dagen na zijn ja zijn teksten en foto’s aan en geeft in de zesde week na livegang een korte evaluatie.
+- Is de klant tevreden, dan mag AI Tool Match een door de klant goedgekeurde ervaring met naam en logo tonen, met de vermelding dat het om een pilotklant gaat. De klant is niet verplicht een positieve beoordeling te geven of een review op een ander platform te plaatsen.
+- Bij het pakket met telefoonassistent zitten in de gratis maanden 100 belminuten per kalendermaand in het pakket; voor extra minuten geldt artikel 15.8.
+- De pilot geldt één keer per bedrijf en komt niet bovenop artikel 15.6 of de gratis maand uit artikel 5.7.
 
 ## Artikel 16. Opschorting en beëindiging
 
