@@ -23,19 +23,20 @@
     ".atm-bb.op{transform:none}.atm-bb .w{max-width:1100px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px}.atm-bb p{margin:0;flex:1;min-width:0}.atm-bb b{color:#fff}" +
     ".atm-bb a.k{flex:none;text-transform:none;letter-spacing:0;font-size:15px;background:#5be07a;color:#0b1a10;font-weight:800;border-radius:10px;padding:11px 18px;text-decoration:none;white-space:nowrap}.atm-bb a.k:hover{background:#7aeb93}" +
     ".atm-bb a.k2{flex:none;color:#cfe9d6;font-size:13.5px;text-decoration:underline;white-space:nowrap}.atm-bb a.k2:hover{color:#fff}" +
+    ".atm-bb a.k3{flex:none;color:#cfe9d6;font-size:13.5px;text-decoration:underline;white-space:nowrap}.atm-bb a.k3:hover{color:#fff}" +
     ".atm-bb button{flex:none;background:none;border:0;color:#9fb0a5;font-size:20px;line-height:1;cursor:pointer;padding:4px 6px}" +
     "body.atm-bb-pad{padding-bottom:76px}" +
     ".atm-ja .w{padding-top:0;flex-wrap:wrap}.atm-ja input{flex:1 1 180px;min-width:0;border:1px solid #3a463e;background:#1a221d;color:#fff;border-radius:9px;padding:10px 12px;font:inherit}" +
     ".atm-ja .go{flex:none;background:#5be07a;color:#0b1a10;font-weight:800;border:0;border-radius:10px;padding:11px 18px;font:inherit;font-weight:800;cursor:pointer}.atm-ja small{color:#9fb0a5;font-size:12.5px}.atm-ja small a{color:#cfe9d6}" +
     "@media(max-width:480px){header .btn,.nav .btn,header a.btn{white-space:normal;text-align:center;line-height:1.2;max-width:46vw;padding:9px 12px;font-size:13px}header .wrap,.nav .wrap{gap:10px}header .logo,.nav .logo{min-width:0}.feit{min-width:0}.feit b{overflow-wrap:anywhere}}" +
     "@media(max-width:820px){.atm-bb a.k2{display:none}}" +
-    "@media(max-width:640px){.atm-bb .w{padding:10px 12px;gap:10px}.atm-bb p{font-size:13px}.atm-bb p span{display:none}.atm-bb a.k{padding:10px 13px;font-size:14px}body.atm-bb-pad{padding-bottom:64px}}";
+    "@media(max-width:640px){.atm-bb a.k3{display:none}.atm-bb .w{padding:10px 12px;gap:10px}.atm-bb p{font-size:13px}.atm-bb p span{display:none}.atm-bb a.k{padding:10px 13px;font-size:14px}body.atm-bb-pad{padding-bottom:64px}}";
   document.head.appendChild(css);
   var bar = document.createElement("div"); bar.className = "atm-bb"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Start 2027 goed: deze website drie maanden gratis");
   var e = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   // Dave 18-12 Startaanbod 2027 (vervangt "Gratis 30 dagen live"): zelfde aanbod als in de koude mails; klik-id voorbeeld-ja-30-dagen blijft voor de meting
   bar.innerHTML = '<div class="w"><p><b>Start 2027 goed: de eerste drie maanden betaalt ' + e(naam || "jullie bedrijf") + ' niets voor deze site.</b> Daarna €49 per maand met hosting erbij, minimaal een jaar, dus je oude webhosting kun je opzeggen. Met AI-assistent erbij €79. Domein en mail houd je.<span> <a href="/start-2027/" style="color:#cfe9d6">Hoe het werkt</a></span></p>' +
-    '<a class="k" href="#ja">Ja, zet hem live</a>' + (site ? '<a class="k2" href="' + link2 + '">Alleen de assistent op de huidige site</a>' : '') + '<button type="button" aria-label="Balk sluiten">×</button></div>' +
+    '<a class="k" href="#ja">Ja, zet hem live</a>' + '<a class="k3" href="mailto:info@aitoolmatch.nl?subject=' + encodeURIComponent("Vraag over het voorbeeld voor " + (naam || slug)) + '">Vraag het Dave</a>' + (site ? '<a class="k2" href="' + link2 + '">Alleen de assistent op de huidige site</a>' : '') + '<button type="button" aria-label="Balk sluiten">×</button></div>' +
     '<form class="atm-ja" hidden novalidate><div class="w"><input name="email" type="email" inputmode="email" autocomplete="email" placeholder="Je e-mailadres" aria-label="Je e-mailadres" required>' +
     '<input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px" aria-hidden="true"><button type="submit" class="go">Zet hem gratis live</button></div>' +
     '<div class="w"><small class="uit">Geen betaalgegevens nodig en je huidige site blijft gewoon staan. Binnen één werkdag mail ik je de link. Liever mailen: <a href="mailto:info@aitoolmatch.nl?subject=' + encodeURIComponent("Ja, zet de site van " + (naam || slug) + " live") + '">info@aitoolmatch.nl</a></small></div></form>';
@@ -58,6 +59,8 @@
       .then(function () { kl("voorbeeld-ja-verstuurd"); fm.innerHTML = '<div class="w"><p><b>Dank je.</b> Je site gaat deze week live. Binnen één werkdag mail ik de link naar ' + e(d.email) + '.</p></div>'; })
       .catch(function () { go.disabled = false; go.textContent = "Opnieuw proberen"; uit.innerHTML = 'Versturen lukte niet. Mail even naar <a href="mailto:info@aitoolmatch.nl">info@aitoolmatch.nl</a>.'; kl("voorbeeld-ja-mislukt"); });
   });
+  // verbetervraag 19-12: twijfelaars kunnen Dave een vraag stellen (chatvenster; zonder chat valt de link terug op info@)
+  bar.querySelector("a.k3").addEventListener("click", function (ev) { kl("voorbeeld-vraag"); if (typeof window.__atmVraagDave === "function") { ev.preventDefault(); window.__atmVraagDave(); } });
   var k2 = bar.querySelector("a.k2"); if (k2) k2.addEventListener("click", function () { kl("voorbeeld-assistent"); });
   bar.querySelector("button").addEventListener("click", function () { bar.classList.remove("op"); document.body.classList.remove("atm-bb-pad"); try { sessionStorage.setItem("atm-bb-dicht", "1"); } catch (x) {} });
   var dicht = false; try { dicht = sessionStorage.getItem("atm-bb-dicht") === "1"; } catch (x) {}

@@ -194,6 +194,12 @@
 
   // vaste antwoorden (betrouwbaar, geen AI nodig)
   function prijs() {
+    // verbetervraag 19-12: op voorbeeldpagina's hetzelfde aanbod als de balk en de mail (Startaanbod 2027), niet de losse webshopprijzen
+    if (site && document.querySelector(".atm-bb a.k")) return blok('<div><b>Start 2027 goed:</b> de eerste drie maanden betaalt u niets. Daarna, excl. btw, minimaal een jaar:</div>' +
+      '<div class="atc-pak on"><div><b>Website Compleet</b><small>deze site live, hosting en onderhoud erbij</small></div><span>€49 per maand</span></div>' +
+      '<div class="atc-pak"><div><b>Website + AI-assistent</b><small>beantwoordt vragen, ook \'s avonds</small></div><span>€79 per maand</span></div>' +
+      '<div class="atc-klein">Uw domein en mail houdt u. Uw oude hosting kunt u opzeggen.</div>' +
+      '<button type="button" class="atc-go" data-a="bestel">Ja, zet hem live</button>');
     if (site) return blok('<div>Vaste prijzen, excl. btw.</div>' +
       '<div class="atc-pak on"><div><b>Website Zelf</b><em>Aanbevolen</em><small>live op uw eigen domein</small></div><span>€179 per jaar</span></div>' +
       '<div class="atc-pak"><div><b>Website Compleet</b><small>alle teksten en foto\'s door ons</small></div><span>€49 per maand, hosting inbegrepen</span></div>' +
@@ -206,6 +212,14 @@
       '<div class="atc-klein">Per jaar betalen is voordeliger.</div>' +
       '<button type="button" class="atc-go" data-a="bestel">Ik wil bestellen</button>');
   }
+  // verbetervraag 19-12: "Ik wil bestellen" op een voorbeeldpagina opent het Ja-formulier van de balk (startaanbod), niet de betaalde checkout
+  function naarJa() {
+    var k = document.querySelector(".atm-bb a.k"), b = document.querySelector(".atm-bb");
+    if (!k || !b) return false;
+    meet("chat-bestel-ja", "website"); root.remove();
+    b.classList.add("op"); document.body.classList.add("atm-bb-pad"); k.click(); return true;
+  }
+  window.__atmVraagDave = function () { meet("chat-vraag-balk", "website"); paneel(); actie("mail"); };
   function bestel(direct) {
     meet("chat-bestel-kaart", site ? "website" : "aitool");
     if (site && direct) { meet("chat-bestel-klik", "website"); location.href = bestelLink; return; }
@@ -419,7 +433,7 @@
   function actie(a) {
     if (a === "prijs") { zeg("ik", "Wat kost dit?"); meet("chat-chip", "prijs"); return prijs(); }
     if (a === "verder") { zeg("ik", "Hoe gaat het verder?"); meet("chat-chip", "verder"); zeg("bot", VERDER); return; }
-    if (a === "bestel") { if (site) return bestel(true); zeg("ik", "Ik wil bestellen"); return bestel(); }
+    if (a === "bestel") { if (site && naarJa()) return; if (site) return bestel(true); zeg("ik", "Ik wil bestellen"); return bestel(); }
     if (a === "bel") { if (alg) return actie("mail"); zeg("ik", "Plan een belafspraak"); meet("chat-chip", "bel"); return bel(); }
     if (a === "mail") { zeg("ik", "Vraag het Dave"); meet("chat-chip", "mail"); var lv = hist.length ? hist[hist.length - 1].v : ""; return mailDave(lv); }
   }

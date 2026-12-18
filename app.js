@@ -245,6 +245,8 @@ if (form) form.addEventListener("submit", async e => {
   if (!form.checkValidity()) { msg.textContent = EN ? "Please fill in the required fields and tick the privacy box." : "Vul de verplichte velden in en vink de privacyverklaring aan."; msg.style.color = "#ff8a8a"; return; }
   const data = Object.fromEntries(new FormData(form));
   if (!data.bedrijf) data.bedrijf = (String(data.email || "").split("@")[1] || "-").slice(0, 80);
+  // verbetervraag 19-12: naam is optioneel op /start-2027/; de Worker wil een naam, dus het deel voor de @
+  if (!data.naam) data.naam = (String(data.email || "").split("@")[0] || "-").slice(0, 80);
   if (EN) data.taak = "[EN] " + (data.taak || "");
   if (data.via) { data.taak = (data.taak || "") + " | Aangebracht door: " + String(data.via).slice(0, 80); delete data.via; }
   msg.style.color = ""; msg.textContent = EN ? "Sending…" : "Versturen…";
