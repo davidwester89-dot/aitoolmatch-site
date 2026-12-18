@@ -43,10 +43,10 @@
   <h1 class="headline">Minder geregel.<br><em>Meer vakwerk.</em><span class="sr"> · AI Tool Match: AI-tool op maat laten maken voor je bedrijf</span></h1>
   <p class="tag">Wij bouwen een AI-tool voor die ene taak die jou elke week uren kost. Binnen 48 uur zie je <strong>gratis een werkende demo</strong> met je eigen voorbeelden. Klopt hij? Pas dan betaal je.</p>
 <!--home-helder-1-->
-  <form class="hd" action="/demo/" method="get" data-klik="hero-demo">
+  <form class="hd" action="/assistent/#probeer" method="get" data-klik="hero-demo">
     <style>.hd{max-width:560px;margin:22px auto 6px;background:#fff;border:1px solid var(--line2,#dfe5e1);border-radius:18px;padding:16px 16px 12px;text-align:left;box-shadow:0 6px 24px rgba(18,19,21,.06)}.hd label{display:block;font-weight:800;margin:0 0 8px;color:var(--txt,#121315)}.hd .hd-r{display:flex;gap:8px;flex-wrap:wrap}.hd input[type=text]{flex:1 1 200px;min-width:0;padding:12px 14px;border:1px solid var(--line2,#cfd8d2);border-radius:10px;font:inherit;background:#fff}.hd button{flex:none;padding:12px 18px;border:0;border-radius:10px;background:var(--g,#5be07a);color:var(--g-ink,#0b1a10);font:inherit;font-weight:700;cursor:pointer}.hd p{margin:8px 0 0;font-size:14px;color:var(--mut,#5f6b63)}@media(max-width:560px){.hd button{flex:1 1 100%}}</style>
-    <label for="hd-u">Plak je website en zie je eigen voorbeeld</label>
-    <div class="hd-r"><input type="text" id="hd-u" name="u" inputmode="url" autocomplete="url" placeholder="jouwbedrijf.nl" required><input type="hidden" name="utm_source" value="home-hero"><button type="submit">Maak mijn voorbeeld</button></div>
+    <label for="hd-u">Vul je website in en test je eigen AI-assistent</label>
+    <div class="hd-r"><input type="text" id="hd-u" name="url" inputmode="url" autocomplete="url" placeholder="jouwbedrijf.nl" required><input type="hidden" name="start" value="1"><input type="hidden" name="utm_source" value="home-hero"><button type="submit">Test op mijn site</button></div>
     <p>Klaar in 2 minuten. Geen website? <a href="/gratis-ai-tool-proberen/">Probeer de AI met je eigen vraag →</a></p>
   </form>
   <nav class="dock" id="branches" aria-label="Voorbeelden per branche">
@@ -192,25 +192,15 @@
   <p class="kicker">Zelf bekijken</p>
   <h2 class="mid">Geen beloftes.<br><span class="acc">Gewoon laten zien.</span></h2>
   <p class="lead">Alles hieronder kun je openen en uitproberen, zonder account.</p>
+  <p><a class="btn ghost" href="/voorbeeldbibliotheek/">Bekijk echte offertes, mails en teksten uit de tool</a></p>
   <ul class="bw-tel">
-    <li><b data-teller="voorbeelden">270+</b><span>voorbeeldwebsites gebouwd voor Nederlandse bedrijven</span></li>
     <li><b data-teller="branches">16</b><span>branches, van bakker tot notaris</span></li>
     <li><b>11</b><span>live demo's die je nu kunt proberen</span></li>
     <li><b>48 uur</b><span>tot je eigen demo, gratis</span></li>
   </ul>
   <div class="bw-gal">
-    <figure class="bw-vn" data-vn style="--pos:40%">
-      <div class="bw-vn-in">
-        <img class="bw-voor" src="/media/bewijs-voor-1280.webp" srcset="/media/bewijs-voor-640.webp 640w, /media/bewijs-voor-1280.webp 1280w" sizes="(max-width:760px) 92vw, 760px" width="1280" height="578" loading="lazy" decoding="async" alt="Oude website van Makelaardij De Linde">
-        <img class="bw-na" src="/media/bewijs-na-1280.webp" srcset="/media/bewijs-na-640.webp 640w, /media/bewijs-na-1280.webp 1280w" sizes="(max-width:760px) 92vw, 760px" width="1280" height="578" loading="lazy" decoding="async" alt="Nieuwe website van Makelaardij De Linde met AI-assistent">
-        <span class="bw-tag l">Voor</span><span class="bw-tag r">Na</span>
-        <span class="bw-greep" aria-hidden="true"></span>
-        <input type="range" min="0" max="100" value="40" aria-label="Schuif tussen oude en nieuwe website">
-      </div>
-      <figcaption>Makelaardij De Linde, een voorbeeldkantoor in Amersfoort. <a href="/website-maken/">Bekijk de hele site →</a></figcaption>
-    </figure>
     <figure class="bw-kaart"><img src="/media/bewijs-assistent.webp" width="383" height="523" loading="lazy" decoding="async" alt="De assistent beantwoordt een klantvraag over de kosten"><figcaption><b>Antwoordt in jouw toon</b>Met jouw tarieven en werkwijze, dag en nacht.</figcaption></figure>
-    <figure class="bw-kaart"><img src="/media/bewijs-mobiel.webp" width="390" height="405" loading="lazy" decoding="async" alt="De nieuwe website op een telefoon"><figcaption><b>Klopt op elke telefoon</b>Snel, licht en zonder gedoe.</figcaption></figure>
+    
     <div class="bw-demo bw-kaart">
     <h3>Probeer het live</h3><p>Kies je branche en stel zelf een vraag.</p>
     <nav class="bw-pills" aria-label="Live demo per branche">
@@ -250,7 +240,7 @@
   <p class="kicker">Prijzen</p>
   <h2 class="mid">Vaste prijs.<br>Geen verrassingen.</h2>
   <!--prijskeuze-1-->
-<div class="pkeuze"><style>.pkeuze{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:26px 0 8px}.pkeuze .pk{background:#fff;border:1px solid var(--line2,#dfe5e1);border-radius:18px;padding:24px 22px;display:flex;flex-direction:column}.pkeuze .pk-kop{font-weight:800;font-size:1.2rem;margin:0 0 6px;color:var(--txt,#121315)}.pkeuze .pk p{margin:0 0 12px}.pkeuze .pk-prijs{font-size:1.9rem;font-weight:800;line-height:1.1;margin:4px 0 2px;color:var(--txt,#121315)}.pkeuze .pk-prijs small{font-size:.9rem;font-weight:600;color:var(--mut,#5f6b63)}.pkeuze .pk-sub{font-size:14px;color:var(--mut,#5f6b63)}.pkeuze form{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}.pkeuze input{flex:1 1 160px;min-width:0;padding:11px 13px;border:1px solid var(--line2,#cfd8d2);border-radius:10px;font:inherit;background:#fff}.pkeuze button,.pkeuze a.pk-knop{flex:none;padding:11px 16px;border:0;border-radius:10px;background:var(--g,#5be07a);color:var(--g-ink,#0b1a10);font:inherit;font-weight:700;cursor:pointer;text-decoration:none;text-align:center}.pkeuze a.pk-knop{margin-top:auto;background:none;border:1.5px solid var(--txt,#121315);color:var(--txt,#121315)}.pk-tussen{margin:30px 0 0;font-weight:800;font-size:1.15rem;color:var(--txt,#121315)}@media(max-width:760px){.pkeuze{grid-template-columns:1fr}}</style><div class="pk"><p class="pk-kop">Nieuwe website met AI erin</p><p>Wij maken je site af met je eigen teksten en foto's, met hosting en onderhoud. De AI-assistent en offertetool zitten erin.</p><div class="pk-prijs">€79 <small>per maand</small></div><p class="pk-sub">Alleen de website €49, met telefoonassistent €149</p><a class="pk-knop" href="/website-maken/#pakketten">Bekijk de pakketten</a></div><div class="pk"><p class="pk-kop">Een chatbot op je website</p><p>Beantwoordt vragen van je klanten met wat op je eigen site staat. Je zet hem zelf live, binnen een paar minuten.</p><div class="pk-prijs">€49 <small>per maand</small></div><p class="pk-sub">of €490 per jaar, eerste maand gratis</p><form action="/assistent/#probeer" method="get"><label for="pk-url" style="position:absolute;left:-9999px">Adres van je website</label><input id="pk-url" name="url" inputmode="url" autocomplete="url" placeholder="jouwbedrijf.nl" required><input type="hidden" name="start" value="1"><input type="hidden" name="utm_source" value="keuze-home"><button type="submit">Probeer op mijn site</button></form></div><div class="pk"><p class="pk-kop">Een AI-tool op maat voor je werk</p><p>Voor offertes, mails, teksten of een koppeling met je systemen. Wij bouwen hem met jouw voorbeelden en je ziet eerst een gratis demo.</p><div class="pk-prijs"><small>vanaf</small> €99 <small>per maand</small></div><p class="pk-sub">geen kosten vooraf, zie de pakketten</p><a class="pk-knop" href="#pakketten">Bekijk de pakketten</a></div></div>
+<div class="pkeuze"><style>.pkeuze{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:26px 0 8px}.pkeuze .pk{background:#fff;border:1px solid var(--line2,#dfe5e1);border-radius:18px;padding:24px 22px;display:flex;flex-direction:column}.pkeuze .pk-kop{font-weight:800;font-size:1.2rem;margin:0 0 6px;color:var(--txt,#121315)}.pkeuze .pk p{margin:0 0 12px}.pkeuze .pk-prijs{font-size:1.9rem;font-weight:800;line-height:1.1;margin:4px 0 2px;color:var(--txt,#121315)}.pkeuze .pk-prijs small{font-size:.9rem;font-weight:600;color:var(--mut,#5f6b63)}.pkeuze .pk-sub{font-size:14px;color:var(--mut,#5f6b63)}.pkeuze form{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}.pkeuze input{flex:1 1 160px;min-width:0;padding:11px 13px;border:1px solid var(--line2,#cfd8d2);border-radius:10px;font:inherit;background:#fff}.pkeuze button,.pkeuze a.pk-knop{flex:none;padding:11px 16px;border:0;border-radius:10px;background:var(--g,#5be07a);color:var(--g-ink,#0b1a10);font:inherit;font-weight:700;cursor:pointer;text-decoration:none;text-align:center}.pkeuze a.pk-knop{margin-top:auto;background:none;border:1.5px solid var(--txt,#121315);color:var(--txt,#121315)}.pk-tussen{margin:30px 0 0;font-weight:800;font-size:1.15rem;color:var(--txt,#121315)}@media(max-width:760px){.pkeuze{grid-template-columns:1fr}}</style><div class="pk"><p class="pk-kop">Een chatbot op je website</p><p>Beantwoordt vragen van je klanten met wat op je eigen site staat. Je zet hem zelf live, binnen een paar minuten.</p><div class="pk-prijs">€49 <small>per maand</small></div><p class="pk-sub">of €490 per jaar, eerste maand gratis</p><form action="/assistent/#probeer" method="get"><label for="pk-url" style="position:absolute;left:-9999px">Adres van je website</label><input id="pk-url" name="url" inputmode="url" autocomplete="url" placeholder="jouwbedrijf.nl" required><input type="hidden" name="start" value="1"><input type="hidden" name="utm_source" value="keuze-home"><button type="submit">Probeer op mijn site</button></form></div><div class="pk"><p class="pk-kop">Een AI-tool op maat voor je werk</p><p>Voor offertes, mails, teksten of een koppeling met je systemen. Wij bouwen hem met jouw voorbeelden en je ziet eerst een gratis demo.</p><div class="pk-prijs"><small>vanaf</small> €99 <small>per maand</small></div><p class="pk-sub">geen kosten vooraf, zie de pakketten</p><a class="pk-knop" href="#pakketten">Bekijk de pakketten</a></div><div class="pk"><p class="pk-kop">Ook een nieuwe website nodig?</p><p>Wij maken je site af met je eigen teksten en foto's, met hosting en onderhoud. De AI-assistent en offertetool zitten erin.</p><div class="pk-prijs">€79 <small>per maand</small></div><p class="pk-sub">Alleen de website €49, met telefoonassistent €149</p><a class="pk-knop" href="/website-maken/#pakketten">Bekijk de pakketten</a></div></div>
   <p class="pk-tussen" id="pakketten">AI-tools op maat</p>
   <div class="plans">
     <div class="plan">
@@ -347,14 +337,10 @@
   <form class="formbox" id="form" novalidate>
     <div class="grid2">
       <div class="f"><label for="naam">Naam *</label><input id="naam" name="naam" required autocomplete="name"></div>
-      <div class="f"><label for="bedrijf">Bedrijf *</label><input id="bedrijf" name="bedrijf" required autocomplete="organization"></div>
       <div class="f"><label for="email">E-mail *</label><input id="email" name="email" type="email" required autocomplete="email"></div>
-      <div class="f"><label for="tel">Telefoon</label><input id="tel" name="telefoon" type="tel" autocomplete="tel"></div>
-      <div class="f"><label for="branche">Branche</label><select id="branche" name="branche"><option>Installateur</option><option>Webshop</option><option>Makelaar</option><option>Administratiekantoor</option><option>Salon / kapper</option><option>Aannemer / bouw</option><option>Horeca</option><option>Autobedrijf / garage</option><option>Schoonmaakbedrijf</option><option>Transport / logistiek</option><option>Anders</option></select></div>
-      <div class="f"><label for="pakket">Pakket</label><select id="pakket" name="pakket"><option>Weet ik nog niet</option><option>Start</option><option selected>Pro</option><option>Ultra</option><option value="Websitemaker Pro">Website Zelf</option><option value="Website afmaken">Website Compleet</option></select></div>
     </div>
-    <div class="f"><label for="taak">Welke taak kost je nu de meeste tijd? *</label><textarea id="taak" name="taak" required placeholder="Bijv. offertes uittypen uit mijn notities"></textarea></div>
-    <div class="f"><label for="software">Welke software gebruik je?</label><input id="software" name="software" placeholder="Bijv. Moneybird, Shopify"></div>
+    <div class="f"><label for="taak">Welke taak kost je nu de meeste tijd? *</label><textarea id="taak" name="taak" required rows="2" placeholder="Eén zin is genoeg. Bijv. offertes uittypen uit mijn notities"></textarea></div>
+    <input type="hidden" id="bedrijf" name="bedrijf" value=""><input type="hidden" id="branche" name="branche" value="Anders"><input type="hidden" id="pakket" name="pakket" value="Weet ik nog niet">
     <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
     <div class="f chk"><input id="ok" type="checkbox" required><label for="ok" style="margin:0">Akkoord met de <a href="privacy.html">privacyverklaring</a></label></div>
     <button class="btn" type="submit">Stuur mijn aanvraag</button>
@@ -382,7 +368,7 @@
   <div class="consent-btns"><button type="button" class="btn ghost sm" data-c="no">Alleen essentieel</button><button type="button" class="btn sm" data-c="yes">Accepteren</button></div>
 </section>
 <script>document.querySelectorAll('[data-orbit]').forEach(function(o){var c=o.querySelectorAll('.orbit-chip'),p=o.querySelectorAll('.orbit-pane'),n=0,t,u=false;function go(i){n=i;c.forEach(function(x,j){x.classList.toggle('is-on',j===i);x.setAttribute('aria-expanded',j===i)});p.forEach(function(x,j){x.classList.toggle('is-on',j===i)})}c.forEach(function(x,i){x.addEventListener('click',function(){u=true;clearInterval(t);go(i)});x.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover)').matches){u=true;clearInterval(t);go(i)}})});if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver'in window){new IntersectionObserver(function(e){if(e[0].isIntersecting&&!u&&!t){t=setInterval(function(){go((n+1)%c.length)},3800)}else if(!e[0].isIntersecting){clearInterval(t);t=0}}).observe(o)}var st=o.querySelector('.orbit-stage'),f=o.querySelector('.orbit-foto');st.addEventListener('mousemove',function(e){var r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;f.style.transform='translate(-50%,-50%) rotateY('+(x*14)+'deg) rotateX('+(-y*14)+'deg)'});st.addEventListener('mouseleave',function(){f.style.transform=''})})</script>
-<script src="/app.js?v=20261214" defer></script>
+<script src="/app.js?v=20261218" defer></script>
 <script src="/bewijs.js?v=1" defer></script>
 </body>
 </html>
