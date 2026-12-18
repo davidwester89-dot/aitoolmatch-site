@@ -31,10 +31,10 @@
     "@media(max-width:820px){.atm-bb a.k2{display:none}}" +
     "@media(max-width:640px){.atm-bb .w{padding:10px 12px;gap:10px}.atm-bb p{font-size:13px}.atm-bb p span{display:none}.atm-bb a.k{padding:10px 13px;font-size:14px}body.atm-bb-pad{padding-bottom:64px}}";
   document.head.appendChild(css);
-  var bar = document.createElement("div"); bar.className = "atm-bb"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Deze website 30 dagen gratis live");
+  var bar = document.createElement("div"); bar.className = "atm-bb"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Start 2027 goed: deze website drie maanden gratis");
   var e = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-  // Dave 15-12 "Gratis 30 dagen live": hoofdknop zet de site gratis 30 dagen live (geen betaalstap), aanvraag via klikteller /aanvraag
-  bar.innerHTML = '<div class="w"><p><b>Deze site 30 dagen gratis live voor ' + e(naam || "jullie bedrijf") + '.</b> Daarna €49 per maand met hosting erbij, dus je oude webhosting kun je opzeggen. Met AI-assistent erbij €79. Domein en mail houd je. Of hij gaat gewoon offline.<span> Je zit nergens aan vast.</span></p>' +
+  // Dave 18-12 Startaanbod 2027 (vervangt "Gratis 30 dagen live"): zelfde aanbod als in de koude mails; klik-id voorbeeld-ja-30-dagen blijft voor de meting
+  bar.innerHTML = '<div class="w"><p><b>Start 2027 goed: de eerste drie maanden betaalt ' + e(naam || "jullie bedrijf") + ' niets voor deze site.</b> Daarna €49 per maand met hosting erbij, minimaal een jaar, dus je oude webhosting kun je opzeggen. Met AI-assistent erbij €79. Domein en mail houd je.<span> <a href="/start-2027/" style="color:#cfe9d6">Hoe het werkt</a></span></p>' +
     '<a class="k" href="#ja">Ja, zet hem live</a>' + (site ? '<a class="k2" href="' + link2 + '">Alleen de assistent op de huidige site</a>' : '') + '<button type="button" aria-label="Balk sluiten">×</button></div>' +
     '<form class="atm-ja" hidden novalidate><div class="w"><input name="email" type="email" inputmode="email" autocomplete="email" placeholder="Je e-mailadres" aria-label="Je e-mailadres" required>' +
     '<input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px" aria-hidden="true"><button type="submit" class="go">Zet hem gratis live</button></div>' +
@@ -51,8 +51,8 @@
     go.disabled = true; go.textContent = "Versturen...";
     fetch("https://meten.aitoolmatch.nl/aanvraag", { method: "POST", credentials: "omit", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({
       naam: d.naam, bedrijf: naam || slug, email: d.email, telefoon: "", website: d.website, branche: br || "website",
-      pakket: "Gratis 30 dagen live", software: "",
-      taak: (t ? "[TEST] " : "") + "Ja: zet de site 30 dagen gratis live (daarna €49 p/m Website Compleet of offline). Voorbeeld aitoolmatch.nl" + location.pathname + (site ? " (huidige site " + site + ")" : "") + (u ? " (bron " + u.slice(0, 30) + ")" : "")
+      pakket: "Start2027 Website Compleet", software: "",
+      taak: (t ? "[TEST] " : "") + "Ja: Start 2027 goed, site live, eerste 3 maanden gratis (daarna €49 p/m Website Compleet, min. 12 mnd). Voorbeeld aitoolmatch.nl" + location.pathname + (site ? " (huidige site " + site + ")" : "") + (u ? " (bron " + u.slice(0, 30) + ")" : "")
     }) })
       .then(function (r) { if (!r.ok) throw new Error(r.status); })
       .then(function () { kl("voorbeeld-ja-verstuurd"); fm.innerHTML = '<div class="w"><p><b>Dank je.</b> Je site gaat deze week live. Binnen één werkdag mail ik de link naar ' + e(d.email) + '.</p></div>'; })
