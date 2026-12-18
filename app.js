@@ -254,7 +254,7 @@ if (form) form.addEventListener("submit", async e => {
     track("generate_lead", {branche: data.branche || "", pakket: data.pakket || ""});
     form.reset();
     msg.style.color = getComputedStyle(document.documentElement).getPropertyValue("--c-acc").trim()||"#1d7a3a";
-    msg.textContent = EN ? "Thank you! You'll hear from us within 48 hours, with your demo." : "Dank je! Je hoort binnen 48 uur van ons, met je demo.";
+    msg.textContent = form.dataset.dank || (EN ? "Thank you! You'll hear from us within 48 hours, with your demo." : "Dank je! Je hoort binnen 48 uur van ons, met je demo.");
   } catch (err) {
     msg.style.color = "#ff8a8a";
     msg.textContent = EN ? "Sending failed. Please try again later." : "Versturen lukte niet. Probeer het later nog eens.";
