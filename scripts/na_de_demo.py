@@ -40,7 +40,7 @@ for c in P:
     art = (f'<article class="doc">\n  <nav class="crumbs"><a href="{c["home"]}">AI Tool Match</a> / <span>{c["crumb"]}</span></nav>\n'
            f'  <div class="pr-hero"><h1>{c["h1"]}</h1><p class="answer">{c["answer"]}</p><div class="pr-cta">{c["cta"]}</div></div>\n'
            f'  <div class="pr-in"><div><h3>{c["a_h"]}</h3><ul>' + "".join(f"<li>{x}</li>" for x in c["a"]) + f'</ul></div><div><h3>{c["b_h"]}</h3><ul>' + "".join(f"<li>{x}</li>" for x in c["b"]) + "</ul></div></div>\n"
-           f'  <h2>{c["p_h"]}</h2>\n  <div class="pr-wrap"><table class="pr-tabel"><tbody>' + "".join(f'<tr><th scope="row">{a}</th><td>{b}</td></tr>' for a, b in c["p"]) + f'</tbody></table></div><p class="small">{c["note"]}</p>\n</article>')
+           f'  <h2>{c["p_h"]}</h2>\n  <div class="pr-wrap"><table class="pr-tabel smal"><tbody>' + "".join(f'<tr><th scope="row">{a}</th><td>{b}</td></tr>' for a, b in c["p"]) + f'</tbody></table></div><p class="small">{c["note"]}</p>\n</article>')
     s = re.sub(r'<article class="doc">.*?</article>', lambda m: art, s, count=1, flags=re.S)
     os.makedirs(c["path"].strip("/"), exist_ok=True)
     open(c["path"].strip("/") + "/index.html", "w", encoding="utf8").write(s); print("ok", c["path"])
