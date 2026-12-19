@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:       AI Chatbot by AI Tool Match – AI Assistant for Customer Support & Leads
+ * Plugin Name:       AI Tool Match Chatbot – AI Assistant for Customer Support & Leads
  * Plugin URI:        https://aitoolmatch.nl/en/assistant/wordpress/
- * Description:       AI chatbot that answers visitors 24/7 using only your own website content. No API key, no training, no made-up prices. Leads go straight to your inbox.
- * Version:           1.0.2
+ * Description:       AI chatbot that answers visitors 24/7 using your own website content and the fixed answers you add. No API key, no training, no made-up prices. Leads go straight to your inbox.
+ * Version:           1.0.3
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            AI Tool Match
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ATMA_VERSION', '1.0.2' );
+define( 'ATMA_VERSION', '1.0.3' );
 define( 'ATMA_OPTION', 'atma_settings' );
 define( 'ATMA_SCRIPT', 'https://aitoolmatch.nl/assistent/w.js' );
 
