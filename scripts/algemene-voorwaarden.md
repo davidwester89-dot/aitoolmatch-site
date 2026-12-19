@@ -1,6 +1,6 @@
 # Algemene voorwaarden AI Tool Match
 
-Versie 13, 18 december 2026. Matchcheck (eenmanszaak), KvK 42213411, Nederland.
+Versie 14, 19 december 2026. Matchcheck (eenmanszaak), KvK 42213411, Nederland.
 
 ---
 
@@ -245,7 +245,7 @@ Opzeggen kan per e-mail. Betaalde bedragen worden niet terugbetaald.
 
 15.9 **Startaanbod 2027.** Zolang AI Tool Match dit aanbod doet, geldt voor een klant die een pakket uit artikel 15.7 afneemt via het startaanbod, naast artikel 15.7:
 - De overeenkomst gaat in op de dag dat de klant ‘ja’ zegt of het aanmeldformulier verstuurt. De eerste drie maanden van het gekozen pakket zijn gratis, te rekenen vanaf de dag dat de website live staat.
-- Direct daarna gaat de betaalde periode van minimaal 12 maanden in tegen de pakketprijs, zoals in artikel 15.7. Opzeggen tijdens de gratis maanden is niet mogelijk; stopt de klant toch, dan blijven de maandbedragen van die 12 maanden verschuldigd.
+- Direct daarna betaalt de klant de pakketprijs per maand, zoals in artikel 15.7. In afwijking van artikel 15.7 geldt geen minimale looptijd: de klant kan het abonnement op elk moment per e-mail opzeggen tegen het einde van de lopende kalendermaand, ook tijdens de gratis maanden. Al betaalde maanden worden niet terugbetaald.
 - De klant levert binnen 14 dagen na zijn ja zijn teksten en foto’s aan.
 - AI Tool Match kan de klant na zes weken om een korte evaluatie vragen. Is de klant tevreden en geeft hij toestemming, dan mag AI Tool Match zijn ervaring met naam en logo tonen. De klant is niet verplicht een beoordeling te geven of een review op een ander platform te plaatsen.
 - Bij het pakket met telefoonassistent zitten in de gratis maanden 100 belminuten per kalendermaand in het pakket; voor extra minuten geldt artikel 15.8.
