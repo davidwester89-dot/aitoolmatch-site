@@ -402,6 +402,7 @@ def assistant():
            ("Does it work with my website?", "Yes, with any website where you can paste a line of code: WordPress, WooCommerce, Shopify, Wix, Squarespace, Webflow and custom sites."),
            ("What happens when a question can't be answered?", "The assistant says so honestly and the visitor can leave their name and contact details. You get them by email straight away, and the question shows up in your weekly email so you can add the answer."),
            ("How is it different from Chatbase?", "Chatbase is a strong platform to configure yourself. Our assistant reads your site by itself, never makes up prices and emails you the questions it couldn't answer every week. <a href=\"/en/assistant/chatbase-alternative/\">See the comparison</a>."),
+           ("How is it different from Tidio?", "Tidio is strong at live chat with a shared inbox and has a free plan. Its Starter plan is $390 per year for 50 conversations a month; our Basic is $490 per year for 500 conversations, without set-up. <a href=\"/en/assistant/tidio-alternative/\">See the comparison</a>."),
            ("Which languages does it speak?", "It answers in the language the visitor writes in, such as English, Spanish, German or French, using the information on your site."),
            ("What happens to the conversations?", "You can read them back in your portal. They are stored in the EU and deleted after 12 months. We don't use them to train AI models.")]
     demo = """<div class="as-tool" id="probeer">
