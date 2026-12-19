@@ -46,6 +46,7 @@
     "Rol: u bent de AI-assistent namens Dave, in een chat " + (alg ? "op aitoolmatch.nl, met een bezoeker die rondkijkt" : "op een voorbeeldpagina voor " + wieNaam) + ". Antwoord concreet met de feiten hieronder, ook met prijzen. Staat het antwoord hier niet, zeg dan dat Dave er zelf op terugkomt via de knop Vraag het Dave in deze chat (hij antwoordt per mail). U-vorm, rustig, zonder druk.\n";
   var CTX = site ?
     ALG + "Pagina: een nieuwe homepage voor " + wieNaam + ", gemaakt met teksten en foto's van hun huidige site.\n" +
+    "STARTAANBOD 2027 (geldt voor deze site, noem dit eerst bij prijsvragen): de eerste drie maanden gratis vanaf de livegang, daarna Website Compleet €49 per maand of Website + AI €79 per maand, maandelijks opzegbaar, ook in de gratis maanden. Aanmelden: knop Ja, zet hem live onderaan.\n" +
     "Prijzen excl. btw: Website Zelf €179 per jaar, of €19 per maand: site live op eigen domein, eigen logo, kleuren en foto's, werkend contactformulier, aangemeld bij Google, zelf aanpassen via chat. Website Compleet (wij maken het af): €49 per maand of €490 per jaar, geen kosten vooraf, minimaal 12 maanden: wij schrijven alle teksten en zetten foto's en projecten erin, hosting en onderhoud inbegrepen (de klant kan zijn oude webhosting opzeggen, dat scheelt vaak €10 tot €30 per maand; domein en mail houdt hij gewoon bij zijn huidige partij, wij zetten alleen de DNS om), 2 correctierondes, live in 5 werkdagen. Website en AI in één pakket (voordeliger dan los): Website + AI €79 per maand of €790 per jaar (Website Compleet met AI-assistent die vragen van bezoekers beantwoordt en een offerte- of waardebepalingstool), Website + AI + telefoon €149 per maand of €1.490 per jaar (ook de AI-telefoonassistent, 300 belminuten per maand). Ook die pakketten: niets vooraf, minimaal 12 maanden. Los bij Website Zelf: AI-chatbot of offertetool €29 per maand, AI-telefoonassistent €99,95 per maand. Koppelingen op aanvraag.\n" +
     "Alleen een AI-assistent op de huidige site, zonder nieuwe website: vanaf €49 per maand of €490 per jaar (eerste maand gratis), direct zelf proberen op aitoolmatch.nl/assistent/.\n" +
     "Opzeggen: Website Zelf per maand is maandelijks opzegbaar. Website Zelf per jaar loopt 12 maanden en verlengt daarna per jaar; opzeggen tot 1 maand voor het einde.\n" +
@@ -58,7 +59,7 @@
     "Privacy: AI-account op naam van de klant, gegevens in de EU, verwerkersovereenkomst. De tool maakt concepten; een mens leest altijd mee.\n" +
     "Bestellen: knop Ik wil bestellen in deze chat (pakket kiezen, demo aanvragen). Contact: info@aitoolmatch.nl.";
   var GARANTIE = "Een geld-terug-garantie hebben we niet; we staan achter wat we maken. " + (site ?
-    "U loopt wel geen risico vooraf: u ziet het voorbeeld al voordat u bestelt, de prijs staat vast en per maand is Website Zelf maandelijks opzegbaar." :
+    "U loopt wel geen risico vooraf: u ziet het voorbeeld al voordat u bestelt, de eerste drie maanden zijn gratis en daarna is het maandelijks opzegbaar." :
     "U loopt wel geen risico vooraf: eerst een gratis demo met uw eigen voorbeelden, zonder verplichting. U betaalt pas na akkoord, de prijs staat vast en twee correctierondes zijn inbegrepen.");
 
   var OPEN = alg ? "Benieuwd wat een AI-tool voor uw bedrijf kan doen? Stel gerust een vraag, ik help u verder." : "Wat vindt u van het voorbeeld voor " + wieNaam + "? Stel gerust een vraag, ik help u verder.";
@@ -195,7 +196,7 @@
   // vaste antwoorden (betrouwbaar, geen AI nodig)
   function prijs() {
     // verbetervraag 19-12: op voorbeeldpagina's hetzelfde aanbod als de balk en de mail (Startaanbod 2027), niet de losse webshopprijzen
-    if (site && document.querySelector(".atm-bb a.k")) return blok('<div><b>Start 2027 goed:</b> de eerste drie maanden betaalt u niets. Daarna, excl. btw, minimaal een jaar:</div>' +
+    if (site && document.querySelector(".atm-bb a.k")) return blok('<div><b>Start 2027 goed:</b> de eerste drie maanden betaalt u niets. Daarna per maand, excl. btw, maandelijks opzegbaar:</div>' +
       '<div class="atc-pak on"><div><b>Website Compleet</b><small>deze site live, hosting en onderhoud erbij</small></div><span>€49 per maand</span></div>' +
       '<div class="atc-pak"><div><b>Website + AI-assistent</b><small>beantwoordt vragen, ook \'s avonds</small></div><span>€79 per maand</span></div>' +
       '<div class="atc-klein">Uw domein en mail houdt u. Uw oude hosting kunt u opzeggen.</div>' +
