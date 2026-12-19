@@ -10,6 +10,7 @@ src = re.sub(r"(?m)^home\(\);.*$", "", src)
 ns = {"__name__": "en_branches"}
 exec(src, ns)
 BASE = ns["BASE"]
+exec(open("scripts/yt_embed.py", encoding="utf8").read())
 D, DL = "2026-12-17", "17 December 2026"
 
 PHONE_COST = "The phone assistant costs $99.95 per month or $999.50 per year, with 300 call minutes per month."
@@ -310,7 +311,7 @@ def video_html(p):
     vid = (f'<video controls playsinline preload="none" poster="/media/telefoonassistent/{poster}" width="1280" height="720" aria-label="Video: the phone assistant for a {p["sing"]}" style="display:block;width:100%;max-width:760px;height:auto;margin:18px auto 8px;border-radius:16px;background:#000"><source src="/media/telefoonassistent/{mp4}" type="video/mp4"></video>\n') if mp4 else ""
     return (f'<!--telefoon-video-->\n  <section class="telvid" aria-label="Phone assistant for {p["name"].lower()}"><h2>Phone assistant for your {p["sing"]}</h2>'
             f'<p>{p["vtext"]} The <a href="/en/phone-assistant/">phone assistant</a> starts at $99.95 per month.</p>\n'
-            + vid +
+            + yt_embed(vid) +
             f'<div class="pcta"><a class="btn" href="/en/phone-assistant/#aanvragen">Hear your own phone assistant</a></div></section>\n')
 
 def others(cur):
