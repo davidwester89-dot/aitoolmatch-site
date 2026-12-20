@@ -111,7 +111,7 @@ page(nl="/ai-voor-makelaars/", en="/en/ai-for-real-estate-agents/", name="Real e
           ("Does it say that it is AI?", "Yes. It introduces itself as a digital assistant.")])
 
 page(nl="/ai-voor-advocaten/", en="/en/ai-for-law-firms/", name="Law firms", sing="firm",
-     title="AI for lawyers and law firms: phone, intake and questions",
+     title="AI for law firms: phone, intake and client questions",
      desc="AI for law firms: a phone assistant that answers while you are in court, a website assistant for questions about your practice and intake. From $99.95/month.",
      answer="A lawyer is in court at ten and has a client meeting at two. Meanwhile the phone rings. AI takes over the work around it: a phone assistant that answers and notes questions neatly, an assistant on your website that answers questions about how you work and when you can be reached, and help with intake. You stay with your case.",
      helps=[("Answering the phone", "The phone assistant notes who is calling, the subject and a call-back number, also when you are in court."),
@@ -183,7 +183,7 @@ page(nl="/ai-voor-notarissen/", en="/en/ai-for-notaries/", stitle="AI for notari
           ("Does it work in the evening and at weekends?", "Yes. It answers day and night, and after every call you get a short summary by email.")])
 
 page(nl="/ai-voor-installateurs/", en="/en/ai-for-hvac-and-plumbing/", name="HVAC and plumbing", sing="business",
-     title="AI for HVAC and plumbing contractors: quotes from your site notes",
+     title="AI for HVAC companies and plumbers: quotes from site notes",
      desc="AI for HVAC and plumbing contractors: turn site visit notes into a professional quote with your own price list and hourly rate in minutes. From $99 per month.",
      answer="An AI tool for HVAC and plumbing contractors turns your notes from a site visit into a professional quote, with your own price list, hourly rate and a clear explanation of rebates and tax. You check and send. A quote goes from an hour of typing to a few minutes, without switching software.",
      helps=[("Quotes from site notes", "Type or dictate what you saw. The tool turns it into line items with parts, labour and total."),
