@@ -84,11 +84,11 @@ def write(path, s):
 HOME_FAQ = [
     ("What does a custom AI tool cost?", "Start is $99 per month. Pro is $249 per month. Ultra starts at $590 per month. Paying the service fee yearly? Then you pay for 10 months instead of 12. After the demo you get a fixed price that won't change."),
     ("Do I have to pay up front?", "No. The demo is free and without obligation. Happy with it? Then you pay nothing upfront: the monthly fee starts once your tool is live."),
-    ("What do I need to provide?", "A few examples of your work (old quotes, emails or texts) and 30 minutes for a video call. We set up the AI account in your name together."),
+    ("What do I need to provide?", "A few examples of your work (old quotes, emails or texts). We set up the AI account in your name together."),
     ("What if the AI makes a mistake?", "Our tools create drafts that a person checks. We test with your own examples before the tool goes live, and adjust it if something isn't right."),
     ("Can the tool work in other languages?", "Yes. Your tool can write in English, Spanish, German, French and most other major languages, for example quotes in English and replies to customers in their own language."),
     ("What don't you build?", "No tools that assess job applicants or credit, or give medical, legal or financial advice. Those fall under strict rules and belong with a person."),
-    ("Do you work with businesses in my country?", "Yes. Everything happens online: the demo, the video call, delivery and support. We work with small businesses worldwide, in English. Prices are in US dollars."),
+    ("Do you work with businesses in my country?", "Yes. Everything happens online: the demo, delivery and support. We work with small businesses worldwide, in English. Prices are in US dollars."),
 ]
 
 def block(key, label, glow, h_a, c_a, h_b, c_b, sub, tiles_l, tiles_r, branche):
@@ -162,7 +162,7 @@ def home():
   <div class="steps">
     <div class="step"><b>01</b><h3>Request</h3><p>Fill in the form. Takes 5 minutes.</p></div>
     <div class="step"><b>02</b><h3>Free demo</h3><p>A working demo with your own example within 48 hours.</p></div>
-    <div class="step"><b>03</b><h3>Agreement</h3><p>Short video call. Happy? Then we build it, with nothing upfront.</p></div>
+    <div class="step"><b>03</b><h3>Agreement</h3><p>One fixed price by email. Happy? Then we build it, with nothing upfront.</p></div>
     <div class="step"><b>04</b><h3>Live</h3><p>In 5 to 10 working days. The rest on delivery.</p></div>
   </div>
 </section>
@@ -620,7 +620,7 @@ def plain_page(path, crumb, title, desc, ldtype, body, faq, d="2026-12-14"):
 
 def about():
     faq = [("Who is behind AI Tool Match?", "AI Tool Match is a trade name of Matchcheck, a business registered with the Dutch Chamber of Commerce (KvK) under 42213411. You deal with Dave, from the first email to delivery and support."),
-           ("Where are you based?", "In the Netherlands. We work fully online, so the demo, the video call, delivery and support all happen remotely, wherever your business is."),
+           ("Where are you based?", "In the Netherlands. We work fully online, so the demo, delivery and support all happen remotely, wherever your business is."),
            ("Which AI models do you use?", "Proven models from the large providers. We pick the model that fits the task and test it with your own examples before the tool goes live."),
            ("Who owns the tool and the data?", "You do. The AI account is in your name, data is stored in the EU and you get a data processing agreement."),
            ("How do I get in touch?", "Email <a href=\"mailto:info@aitoolmatch.nl\">info@aitoolmatch.nl</a> or use the <a href=\"/en/contact/\">contact form</a>. You get a reply from a person within one working day.")]
@@ -630,7 +630,7 @@ def about():
   <h2>Why we do this</h2>
   <p>Many business owners hear about AI every day, but don't know where to start. Large agencies start at $5,000 and an eighty-page plan. We start with the task you like least and show within 48 hours whether AI can take it over.</p>
   <h2>How we work</h2>
-  <p>You email and video call with the same person every time: Dave. No account manager and no call centre. We build with proven AI models and test every tool with your own examples before it goes live.</p>
+  <p>You email with the same person every time: Dave. No account manager and no call centre. We build with proven AI models and test every tool with your own examples before it goes live.</p>
   <ol class="afspraken">
     <li><h3>Demo first, for free</h3><p>A working demo with your examples within 48 hours. Not a good fit? Then it ends there.</p></li>
     <li><h3>Fixed price</h3><p>After the demo, one price for what is in the quote.</p></li>
@@ -660,17 +660,16 @@ def about():
 
 def contact():
     faq = [("How fast do you reply?", "Within one working day, from a person, not a bot. A working demo follows within 48 hours."),
-           ("Can we talk on a call?", "Yes. Mention it in your message and we'll plan a 15-minute video call at a time that suits you, in your time zone."),
            ("What should I include in my message?", "Your business, the task that takes up most of your time and, if you have them, a few examples such as an old quote or a typical customer email. Leave out real customer names."),
            ("Do you work with businesses outside the Netherlands?", "Yes. Everything happens online and in English, with prices in US dollars."),
-           ("Is there a phone number?", "We work by email and video call, so you always get a considered answer in writing. Email <a href=\"mailto:info@aitoolmatch.nl\">info@aitoolmatch.nl</a>.")]
+           ("Is there a phone number?", "We work by email, so you always get a considered answer in writing. Email <a href=\"mailto:info@aitoolmatch.nl\">info@aitoolmatch.nl</a>.")]
     body = """  <h1>Just ask.</h1>
   <div class="lp"><div class="lp-l"><p class="answer">Email us at <a class="mail" href="mailto:info@aitoolmatch.nl">info@aitoolmatch.nl</a> or use the form. You get a reply within one working day from a person, not a bot.</p>
-  <p>Prefer to talk? Say so in your message and we'll plan a 15-minute video call at a time that suits you.</p>
+  
   <ol class="hierna" aria-label="What happens next">
     <li><b>1</b>We read your request and email you within one working day.</li>
     <li><b>2</b>A working demo with your example within 48 hours.</li>
-    <li><b>3</b>Happy with it? A short video call and a fixed price. Not happy? Then it ends there.</li>
+    <li><b>3</b>Happy with it? Then you get a fixed price. Not happy? Then it ends there.</li>
   </ol>
   <p>AI Tool Match is a trade name of Matchcheck · KvK 42213411 · Based in the Netherlands. <a href="/en/about/">About us</a></p>
   </div><div class="lp-r"><form class="formbox lpform" id="form" novalidate>

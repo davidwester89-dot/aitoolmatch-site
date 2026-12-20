@@ -338,3 +338,35 @@ try {
   kies(ids.indexOf(h) >= 0 ? h : ids[0]);
   if (ids.indexOf(h) >= 0) setTimeout(function () { bar.scrollIntoView({block: "start"}); }, 60);
 })();
+
+// Startaanbod 2027 (Dave 20-12): rustige balk bovenaan elke gewone pagina. Geen einddatum, geen urgentie (art. 15.9).
+(function () {
+  try {
+    var p = location.pathname;
+    if (/^\/(en\/)?(voorbeeld|betalen|betaald|start-2027|pilot|algemene-voorwaarden|demo|afmelden|correcties|koppelingen|klant|portaal|assistent\/app)/.test(p)) return;
+    if (document.querySelector(".s27-balk") || sessionStorage.getItem("s27-weg")) return;
+    var en = document.documentElement.lang === "en";
+    var b = document.createElement("div");
+    b.className = "s27-balk";
+    b.setAttribute("role", "region");
+    b.setAttribute("aria-label", en ? "Start 2027 offer" : "Startaanbod 2027");
+    b.style.cssText = "background:#121315;color:#e9efe9;font:500 14px/1.45 Inter,Arial,sans-serif;padding:9px 44px 9px 16px;text-align:center;position:relative";
+    var t = document.createElement("span");
+    var kort = window.innerWidth < 700;
+    t.innerHTML = en
+      ? (kort ? '<b style="color:#5be07a">Start 2027 right:</b> first 3 months free. ' : '<b style="color:#5be07a">Start 2027 right:</b> order your website now and pay nothing for the first 3 months. Then €49 a month, cancel any month. ')
+      : (kort ? '<b style="color:#5be07a">Start 2027 goed:</b> eerste 3 maanden gratis. ' : '<b style="color:#5be07a">Start 2027 goed:</b> bestel nu je website en betaal de eerste 3 maanden niets. Daarna €49 per maand, maandelijks opzegbaar. ');
+    var a = document.createElement("a");
+    a.href = en ? "/en/start-2027/" : (p.indexOf("/website-maken/") === 0 ? "#live" : "/website-maken/?start=1");
+    if (!en && p.indexOf("/website-maken/") === 0) a.setAttribute("data-wm-pakket", "Website afmaken per maand");
+    a.textContent = en ? (kort ? "See offer →" : "See the offer →") : (kort ? "Bekijk →" : "Bestel met startaanbod →");
+    a.style.cssText = "color:#5be07a;font-weight:700;white-space:nowrap";
+    a.addEventListener("click", function () { if (window.ktKlik) ktKlik("s27-balk", location.hostname + p, ""); });
+    var x = document.createElement("button");
+    x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label", en ? "Close" : "Sluiten");
+    x.style.cssText = "position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:#9aa39c;font-size:20px;line-height:1;cursor:pointer;padding:4px 8px";
+    x.addEventListener("click", function () { b.remove(); try { sessionStorage.setItem("s27-weg", "1"); } catch (e) {} });
+    t.appendChild(a); b.appendChild(t); b.appendChild(x);
+    var h = document.querySelector("header"); if (h && h.parentNode) h.parentNode.insertBefore(b, h); else document.body.insertBefore(b, document.body.firstChild);
+  } catch (e) {}
+})();
