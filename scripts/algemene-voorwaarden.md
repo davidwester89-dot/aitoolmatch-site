@@ -1,6 +1,6 @@
 # Algemene voorwaarden AI Tool Match
 
-Versie 14, 19 december 2026. Matchcheck (eenmanszaak), KvK 42213411, Nederland.
+Versie 15, 20 december 2026. Matchcheck (eenmanszaak), KvK 42213411, Nederland.
 
 ---
 
@@ -250,6 +250,14 @@ Opzeggen kan per e-mail. Betaalde bedragen worden niet terugbetaald.
 - AI Tool Match kan de klant na zes weken om een korte evaluatie vragen. Is de klant tevreden en geeft hij toestemming, dan mag AI Tool Match zijn ervaring met naam en logo tonen. De klant is niet verplicht een beoordeling te geven of een review op een ander platform te plaatsen.
 - Bij het pakket met telefoonassistent zitten in de gratis maanden 100 belminuten per kalendermaand in het pakket; voor extra minuten geldt artikel 15.8.
 - Het startaanbod geldt één keer per bedrijf en komt niet bovenop artikel 15.6 of de gratis maand uit artikel 5.7.
+
+15.10 **Belgarantie.** Zolang AI Tool Match dit aanbod doet, geldt voor een installateur, aannemer of ander bouwbedrijf die het pakket Website + AI + telefoon afneemt met de belgarantie, naast artikel 15.7 en 15.8:
+- De klant betaalt niets tot de telefoonassistent 10 gesprekken voor hem heeft opgevangen. Een opgevangen gesprek is een gesprek van minimaal 30 seconden dat de telefoonassistent met een beller voert.
+- Vanaf de kalendermaand na het tiende opgevangen gesprek betaalt de klant de pakketprijs per maand. Er geldt geen minimale looptijd: de klant kan op elk moment per e-mail opzeggen tegen het einde van de lopende kalendermaand.
+- Heeft de telefoonassistent drie maanden na livegang nog geen 10 gesprekken opgevangen, dan kan de klant kosteloos stoppen. Wil hij doorgaan, dan begint de betaling in de maand daarna.
+- Tot de betaling begint, zitten 100 belminuten per kalendermaand in het pakket; voor extra minuten geldt artikel 15.8.
+- AI Tool Match houdt het aantal opgevangen gesprekken bij en laat de klant op verzoek zien hoeveel het er zijn.
+- De belgarantie geldt één keer per bedrijf en komt niet bovenop artikel 15.6, 15.9 of de gratis maand uit artikel 5.7.
 
 ## Artikel 16. Opschorting en beëindiging
 
