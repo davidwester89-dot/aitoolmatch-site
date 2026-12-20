@@ -1,14 +1,14 @@
-=== AI Chatbot by AI Tool Match – AI Assistant for Customer Support & Leads ===
+=== AI Tool Match Chatbot – AI Assistant for Customer Support & Leads ===
 Contributors: aitoolmatch
 Tags: ai chatbot, chatbot, live chat, customer support, woocommerce
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-AI chatbot that answers visitors 24/7 using only your own website content. No API key, no training, no made-up prices. Turns questions into leads.
+AI chatbot that answers visitors 24/7 from your website and the fixed answers you add. No API key, no made-up prices. Turns questions into leads.
 
 == Description ==
 
@@ -21,7 +21,7 @@ No OpenAI API key. No documents to upload. No chatbot flows to build. Just insta
 * **Ready in 1 minute, zero setup.** The assistant learns from the public pages of your website automatically. You don't write prompts, build flows or upload PDFs.
 * **Never makes things up.** Prices, delivery times, phone numbers and addresses are only mentioned when they are literally on your site. If the answer isn't there, the chatbot says so honestly instead of guessing.
 * **Turns questions into leads.** When it can't answer, the visitor leaves a name and email or phone number. You get the lead in your inbox right away.
-* **Gets smarter every week.** A weekly email shows the questions it couldn't answer. Add the answer once and the assistant knows it from then on.
+* **Gets smarter every week.** A weekly email shows the questions it couldn't answer. Add a fixed answer in your portal once and the assistant uses it from then on, next to your website content.
 * **Always up to date.** Change a page and the assistant reads your site again automatically.
 * **Matches your brand.** Colours and logo are taken from your website.
 * **Speaks your visitors' language.** It replies in the language the visitor writes in: English, Dutch, German, French, Spanish and many more.
@@ -87,7 +87,7 @@ Yes. You can try the assistant on your own website for free, without an account.
 
 = Where does the chatbot get its answers? =
 
-Only from the public pages of your own website, plus any fixed answers you add in your portal. It doesn't use general internet knowledge to answer questions about your business.
+From two sources only: the public pages of your own website and the fixed answers you add in your portal. It doesn't use general internet knowledge to answer questions about your business.
 
 = Will it make up prices, opening hours or policies? =
 
@@ -126,6 +126,10 @@ Yes, both are options on the settings page.
 
 == Changelog ==
 
+= 1.0.3 =
+* New plugin name: AI Tool Match Chatbot.
+* Clearer description of where answers come from (website content plus your fixed answers).
+
 = 1.0.2 =
 * Plugin Check fixes (script version, plugin name, translations via WordPress.org).
 
@@ -137,6 +141,9 @@ Yes, both are options on the settings page.
 * First release.
 
 == Upgrade Notice ==
+
+= 1.0.3 =
+New name and clearer description. No code changes.
 
 = 1.0.2 =
 Small code quality fixes.
