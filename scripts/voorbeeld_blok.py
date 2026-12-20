@@ -53,7 +53,7 @@ def branche():
 def bibliotheek():
     s = open("prijzen/index.html", encoding="utf8").read()
     B = "https://aitoolmatch.nl"; url = B + "/voorbeeldbibliotheek/"
-    title = "Voorbeeldbibliotheek: offertes, mails en teksten uit de AI-tool | AI Tool Match"
+    title = "Voorbeeldbibliotheek: uitvoer van de AI-tool | AI Tool Match"
     desc = "Bekijk echte uitvoer van de AI-tool: offertes voor installateur en aannemer, klantmails en woningteksten. Elke keer met de notitie waar het mee begon."
     for pat, val in ((r"<title>.*?</title>", f"<title>{title}</title>"), (r'(<meta name="description" content=")[^"]*', r"\g<1>" + desc),
                      (r'(<link rel="canonical" href=")[^"]*', r"\g<1>" + url), (r'(<meta property="og:url" content=")[^"]*', r"\g<1>" + url),
