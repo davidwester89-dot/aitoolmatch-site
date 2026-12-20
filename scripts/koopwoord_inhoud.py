@@ -636,3 +636,178 @@ PAGINAS.append(dict(
  endkop='No more missed calls', endtekst='Forward to a receptionist that knows your business. Hear it for free first.',
  endknoppen='<a class="btn" href="/en/phone-assistant/">Hear your own receptionist</a><a class="btn ghost" href="/en/virtual-receptionist/">Virtual receptionist</a>',
  meer=meer(MEER_EN, '/en/call-forwarding/')))
+
+# ================================================================ EN internationaal (zoekdata VS, 20-12)
+_REN = {'/en/website-for-freelancers/': '/en/contractor-website-design/',
+        '/en/construction-quote/': '/en/construction-estimate-template/'}
+for _p in PAGINAS:
+    _p['pad'] = _REN.get(_p['pad'], _p['pad'])
+    _p['alt'] = _REN.get(_p['alt'], _p['alt'])
+    for _a, _b in _REN.items():
+        for _k in ('inhoud', 'topknoppen', 'endknoppen'):
+            if _k in _p:
+                _p[_k] = _p[_k].replace(_a, _b)
+MEER_EN[:] = [(_REN.get(h, h), t) for h, t in MEER_EN]
+MEER_EN[:] = [(h, {'Website for freelancers': 'Contractor websites', 'Construction quotes': 'Construction estimates'}.get(t, t)) for h, t in MEER_EN]
+_EN = {p['pad']: p for p in PAGINAS if p['lang'] == 'en'}
+for _p in PAGINAS:
+    if _p['lang'] == 'en':
+        _p['meer'] = meer(MEER_EN, _p['pad'])
+
+_W = 'We work with small businesses in the US, the UK, Europe and beyond, fully online and in English.'
+
+_EN['/en/website-for-small-business/'].update(
+ title='Small business website design from $49/month | AI Tool Match',
+ desc='Small business website design packages with no upfront cost: $49 a month including copy, hosting and maintenance. Live in 5 working days.',
+ crumb='Small business website design',
+ h1='Small business website design: one fixed monthly price',
+ answer='Small business website design with AI Tool Match costs $49 per month, with no upfront fee. We write the copy, add your own photos and projects, and take care of hosting and maintenance. Your site goes live on your own domain within 5 working days once we have everything. ' + _W)
+_EN['/en/website-for-small-business/']['inhoud'] = _EN['/en/website-for-small-business/']['inhoud'].replace(
+ '<h2>What does a business website cost?</h2>\n<p>A web agency often charges $1,000 to $5,000 up front for a business website, plus hosting, updates and small changes every month. With us it is one amount:</p>',
+ '<h2>Average cost of website design for a small business</h2>\n<p>A web agency or freelance designer often charges $1,000 to $5,000 up front for a small business website, and more for custom work. Hosting, updates and changes come on top every month. Our small business website packages put it all in one amount:</p>')
+_EN['/en/website-for-small-business/']['faq'].insert(0, ('What is the average cost of website design for a small business?', 'Agencies and freelancers often charge $1,000 to $5,000 up front, plus hosting and maintenance. Our packages start at $49 a month excl. tax with no upfront fee.'))
+
+_EN['/en/website-maintenance/'].update(
+ title='Website maintenance plans: $49/month | AI Tool Match',
+ desc='Website maintenance services for small businesses: hosting, updates, backups, security and small changes in one plan for $49 a month.',
+ h1='Website maintenance services: one simple monthly plan',
+ answer='Our website maintenance plan costs $49 per month, hosting included. We handle updates, backups and security, and make small changes when you send an email: a new photo, new opening hours, an extra service. No hourly rate, no surprise invoices. ' + _W)
+_EN['/en/website-maintenance/']['inhoud'] = _EN['/en/website-maintenance/']['inhoud'].replace(
+ '<h2>Moving your existing website</h2>',
+ '<h2>WordPress website maintenance</h2>\n<p>WordPress sites run on plugins from many different makers. Skip the updates and your site gets slow or unsafe; run them and something may break. We move WordPress sites to a fast site without that pile of plugins, so there is far less to maintain.</p>\n<h2>Moving your existing website</h2>')
+_EN['/en/website-maintenance/']['faq'].append(('Do you offer WordPress maintenance plans?', 'We move WordPress sites to our own fast platform with the same content, and maintain them there. We do not run updates on WordPress sites hosted elsewhere.'))
+
+_EN['/en/website-redesign/'].update(
+ title='Website redesign services from $49/month | AI Tool Match',
+ desc='Website redesign services for small businesses: new copy, fast on mobile, keep your domain and SEO. $49 a month, no upfront cost.',
+ h1='Website redesign services: fast, mobile and no big invoice',
+ answer='If your website is slow, looks dated on mobile or has not been updated in years, a redesign is often cheaper than patching it up. Our website redesign service costs $49 per month with no upfront fee. We bring your existing copy and photos across, rewrite where needed, set up redirects to protect your SEO, and you keep your domain and email.')
+_EN['/en/website-redesign/']['inhoud'] = _EN['/en/website-redesign/']['inhoud'].replace('<h2>What does a redesign cost?</h2>', '<h2>Website redesign cost</h2>').replace('<h2>Keeping your Google rankings</h2>', '<h2>Website redesign and SEO</h2>')
+
+_c = _EN['/en/contractor-website-design/']
+_c.update(
+ title='Contractor website design from $49/month | AI Tool Match',
+ desc='Website design for contractors, plumbers, HVAC and roofing companies: copy, photos, hosting and maintenance for $49 a month. No upfront cost.',
+ crumb='Contractor website design',
+ h1='Contractor website design for trades and home services',
+ answer='Contractor website design with AI Tool Match costs $49 per month with no upfront fee. We build sites for general contractors, plumbers, HVAC, roofing and landscaping companies: we write the copy, add photos of your jobs, list your service area and handle hosting and maintenance. Start now and the first three months are free.',
+ voordelen=[('euro', '$49 a month', 'No upfront cost, hosting included.'),
+            ('phone', 'Built to get calls', 'Click-to-call and quote button on every page.'),
+            ('check', 'First 3 months free', 'With our Start 2027 offer.')],
+ inhoud='''<h2>What a contractor website needs</h2>
+<ul><li><strong>Your services and service area</strong> in the first screen, so a homeowner knows straight away they are in the right place.</li><li><strong>Photos of real jobs.</strong> Before and after shots sell better than any stock photo.</li><li><strong>Reviews</strong> from real customers, with names and towns.</li><li><strong>Click-to-call and a quote form</strong> on every page, so a visitor can reach you in one tap.</li><li><strong>Licences and insurance</strong> where they matter in your trade.</li><li><strong>A page per service and area</strong>, so you show up for searches like <em>roof repair in Austin</em> or <em>emergency plumber near me</em>.</li></ul>
+<h2>Plumber, HVAC and roofing websites</h2>
+<p>Homeowners with a leak or a broken boiler search on their phone and call the first business that looks reliable. Your site loads fast, puts your number at the top and can add an <a href="/en/answering-service-for-small-business/">after-hours answering service</a> so no emergency call goes to voicemail. See also <a href="/en/ai-for-hvac-and-plumbing/">AI for HVAC and plumbing</a> and <a href="/en/ai-for-contractors/">AI for contractors</a>.</p>
+<h2>What does contractor website design cost?</h2>
+<p>Agencies that specialise in contractor websites often charge $2,000 to $10,000 up front, or a monthly fee with a long contract. Ours is $49 a month for the website, $79 with an AI assistant and quote tool, and $149 with a phone assistant. Prices excl. sales tax/VAT; EU customers pay in euros. ''' + _W + '''</p>
+<h2>Website builder or done for you?</h2>
+<p>A website builder for contractors is cheaper on paper, but you write every page yourself. We do it for you, and keep it up to date when you send an email.</p>''',
+ faq=[('What does contractor website design cost?', '$49 per month excl. tax including copy, hosting and maintenance, with no upfront fee. With Start 2027 the first three months are free.'),
+      ('Do you build websites for plumbers and HVAC companies?', 'Yes, and for general contractors, roofers, electricians, landscapers and other home service businesses.'),
+      ('Will my site show up on Google?', 'Every page gets your trade and service area in its title and text, and we submit the site to Google. Rankings also depend on your competition, but you start with a solid base.'),
+      ('Do I have to write the copy?', 'No. We write it from a short call or your current site. You review and approve.')],
+ endkop='A website that brings in jobs', endtekst='Sign up and the first three months are on us.')
+
+_q = _EN['/en/construction-estimate-template/']
+_q.update(
+ title='Construction estimate template + example | AI Tool Match',
+ desc='A construction estimate template with line items, allowances and change orders, a worked example, and how contractors write estimates faster.',
+ crumb='Construction estimate template',
+ h1='Construction estimate template: structure and example',
+ answer='A good construction estimate (or quote) includes your business details, a clear scope of work, a price per line item for labor and materials, allowances where things are still open, tax, a schedule, how long the price is valid and your terms. Below is a template you can copy and a worked example. If you write a lot of them, a quote tool can draft them for you with your own prices.')
+_q['inhoud'] = (_q['inhoud']
+ .replace('What to include in a construction quote', 'What to include in a construction estimate')
+ .replace('Example: bathroom renovation quote', 'Example: bathroom remodel estimate')
+ .replace('Wall and floor tiling, 32 m², labour', 'Wall and floor tiling, 350 sq ft, labor')
+ .replace('up to $45 per m²', 'up to $4 per sq ft')
+ .replace('labour', 'labor').replace('Labour', 'Labor')
+ .replace('<h2>Variations</h2>\n<p>Agree in your quote how you handle extra work', '<h2>Change orders</h2>\n<p>Agree in your estimate how you handle change orders and extra work')
+ .replace('<h2>Writing quotes faster</h2>', '<h2>Estimate or quote?</h2>\n<p>In the US an estimate is often a best guess that can change, while a quote or bid is a fixed price. In the UK “quote” is the usual word for both. Say clearly on the document which one it is.</p>\n<h2>Writing estimates faster</h2>'))
+_q['faq'] = [('What should a construction estimate include?', 'Your details and the customer’s, scope of work, price per line item for labor and materials, allowances, tax, schedule, validity, payment terms and your conditions.'),
+             ('What is the difference between an estimate and a quote?', 'An estimate is usually an approximate price that can change; a quote or bid is a fixed price. Say clearly which one you are giving.'),
+             ('What is an allowance?', 'An amount for something not yet chosen, like tiles or fixtures. If the final choice costs more or less, the difference is settled afterwards.'),
+             ('Can a quote tool use my own prices?', 'Yes. It only calculates with your price list, hourly rate and terms, in your own house style.')]
+_q['topknoppen'] = '<a class="btn" href="/en/#request">Request a free demo</a><a class="btn ghost" href="/en/quote-template/">General quote template</a>'
+
+_t = _EN['/en/quote-template/']
+_t.update(
+ title='Free quote and estimate template | AI Tool Match',
+ desc='A free quote and estimate template to copy: structure, wording and line items for painting, landscaping, roofing, cleaning and service jobs.',
+ h1='Quote template and job estimate template',
+ answer='A good quote or job estimate follows a fixed structure: your details and the customer’s, a short introduction, a description of the work, the price per line item, tax and total, schedule, validity and your terms. Below is a free template you can copy, plus line items for painting, landscaping, roofing, cleaning and service jobs.')
+_t['inhoud'] = _t['inhoud'].replace('<h2>Writing quotes in minutes</h2>', '''<h2>Free template to copy</h2>
+<pre class="tpl" style="white-space:pre-wrap;background:var(--panel,#f6f8f6);border:1px solid var(--line2,#dfe5e1);border-radius:12px;padding:16px;font-size:15px">[Your business name] · [address] · [phone] · [email]
+QUOTE / ESTIMATE no. [number] · Date: [date] · Valid until: [date]
+
+For: [customer name], [address]
+
+Thank you for your request. Below is our quote for [job].
+
+Scope of work
+- [what you will do, materials, what is excluded]
+
+Price
+1. [item] .......... [amount]
+2. [item] .......... [amount]
+Subtotal [amount] · Tax [amount] · Total [amount]
+
+Schedule: [start date], about [duration]
+Payment: [for example 30% on acceptance, balance on completion]
+
+To accept, reply to this email or sign below.
+Signature: ____________  Date: ________</pre>
+<h2>Line items per trade</h2>
+<div class="tabel"><table><thead><tr><th>Trade</th><th>Typical line items</th></tr></thead><tbody>
+<tr><td>Painting</td><td>Prep and sanding, caulking, primer, finish coats per sq ft or per window, scaffolding</td></tr>
+<tr><td>Landscaping</td><td>Design, groundwork, paving per sq ft, planting, green waste removal</td></tr>
+<tr><td>Roofing</td><td>Tear-off, underlayment, shingles per square, flashing, disposal</td></tr>
+<tr><td>Cleaning</td><td>Hours per visit, frequency, supplies, windows as a separate item</td></tr>
+<tr><td>Service business</td><td>Hourly rate or fixed price per part, travel, extra work at hourly rate</td></tr>
+</tbody></table></div>
+<h2>Writing quotes in minutes</h2>''')
+_t['faq'].insert(0, ('Is this quote template free?', 'Yes. Copy the template on this page into Word, Google Docs or your email and fill in your details.'))
+
+_a = _EN['/en/answering-service-for-small-business/']
+_a.update(
+ title='AI answering service for small business | AI Tool Match',
+ desc='AI answering service for small businesses, including after hours: answers with your business name, takes the message and emails you. $99.95 a month.',
+ crumb='AI answering service',
+ h1='AI answering service for small business, day and night',
+ answer='An AI answering service picks up when you can’t, also after hours. It answers with your business name, handles common questions, takes the caller’s name, number and request, and emails you a summary straight away. With AI Tool Match it costs $99.95 per month with 300 call minutes and no per-call fees. You keep your own number.')
+_a['inhoud'] = _a['inhoud'].replace('<h2>What it does</h2>', '''<h2>After-hours answering service</h2>
+<p>Most missed calls happen in the evening, at weekends and when you are on a job. An after-hours answering service makes sure an urgent caller gets an answer and you get the details at once. It works for HVAC and plumbing emergencies, property management, law firms and any business that cannot pick up around the clock.</p>
+<h2>What it does</h2>''').replace('Prices excl. sales tax/VAT; EU customers pay in euros.', 'Traditional answering services often charge around a dollar a minute or more. Prices excl. sales tax/VAT; EU customers pay in euros.')
+_a['faq'].insert(1, ('Does it work as an after-hours answering service?', 'Yes. It answers 24/7, so you can forward calls only after hours, only when you are busy, or all the time.'))
+
+_v = _EN['/en/virtual-receptionist/']
+_v.update(
+ title='AI virtual receptionist service, 24/7 | AI Tool Match',
+ desc='An AI virtual receptionist service for small businesses: answers 24/7 with your business name, takes messages and emails you. $99.95 a month.',
+ h1='AI virtual receptionist service that answers day and night',
+ answer='A virtual receptionist service answers your phone and passes on the message. The AI virtual receptionist from AI Tool Match does it around the clock, weekends included: it answers with your business name, handles common questions, notes who called and why, and emails you straight away. Fixed price: $99.95 a month with 300 call minutes. You keep your own number.')
+_v['inhoud'] = _v['inhoud'].replace('<h2>What does it cost?</h2>', '''<h2>Who uses a virtual receptionist?</h2>
+<p>Real estate agents on viewings, contractors on site, salons with their hands full, law and notary offices, and small offices without a front desk. Anyone who loses business when the phone rings out.</p>
+<h2>What does it cost?</h2>''')
+
+_f = _EN['/en/call-forwarding/']
+_f.update(
+ title='Call forwarding: iPhone, Android, Verizon | AI Tool Match',
+ desc='How to set up call forwarding on iPhone and Android, Verizon, AT&T and T-Mobile codes, and how to turn call forwarding off again.',
+ h1='Call forwarding: iPhone, Android, Verizon and how to turn it off',
+ answer='Call forwarding sends incoming calls to another number, always or only when you do not answer, are busy or unreachable. On an iPhone, go to Settings, Phone, Call Forwarding. On most GSM networks (AT&T, T-Mobile, the UK and Europe) dial **61*number# for no answer and ##002# to turn all forwarding off. On Verizon, dial *72 plus the number to forward all calls, *71 for busy or no answer, and *73 to turn it off.')
+_f['inhoud'] = _f['inhoud'].replace('<h2>On an iPhone</h2>', '''<h2>What is call forwarding?</h2>
+<p>Call forwarding is a carrier feature that redirects incoming calls to another number. Conditional forwarding only kicks in when you do not answer, are on another call or have no signal, which is ideal for sending missed calls to a receptionist instead of voicemail.</p>
+<h2>Verizon call forwarding</h2>
+<div class="tabel"><table><thead><tr><th>What</th><th>Dial</th></tr></thead><tbody>
+<tr><td>Forward all calls</td><td>*72 + 10-digit number</td></tr>
+<tr><td>Forward when busy or no answer</td><td>*71 + 10-digit number</td></tr>
+<tr><td>Turn call forwarding off</td><td>*73</td></tr>
+</tbody></table></div>
+<p>On AT&amp;T and T-Mobile, use the GSM codes above with the full number including +1.</p>
+<h2>Call forwarding on iPhone</h2>''').replace('<h2>On Samsung and other Android phones</h2>', '<h2>Call forwarding on Android and Samsung</h2>').replace('<h2>Where to forward to</h2>', '''<h2>How to turn off call forwarding</h2>
+<p>On GSM networks dial ##002#. On Verizon dial *73. On an iPhone you can also switch Call Forwarding off in Settings, Phone. On Android, open the Phone app settings, Call forwarding, and disable each option.</p>
+<h2>Where to forward to</h2>''')
+_f['faq'] = [('How do I turn off call forwarding?', 'Dial ##002# on GSM networks (AT&T, T-Mobile, UK, Europe) or *73 on Verizon. On an iPhone you can also switch it off in Settings, Phone, Call Forwarding.'),
+             ('How do I forward calls on no answer?', 'On GSM networks dial **61*number#. On Verizon dial *71 plus the number.'),
+             ('Can I forward only some calls on an iPhone?', 'Not with the switch in Settings, which forwards all calls. Use the carrier codes for no answer or busy.'),
+             ('Does call forwarding cost money?', 'That depends on your plan. Many carriers count a forwarded call as a call from your number.')]
