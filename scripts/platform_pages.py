@@ -161,7 +161,7 @@ ewp = [("Create your assistant.", 'Enter your web address on <a href="/en/assist
        ("Paste your code.", "Go to Settings &gt; AI Assistant, paste your assistant code (or the full line from your portal) and click Save."),
        ("Check it.", "Open your site in a private window. The assistant is at the bottom right. Ask a question the way a customer would.")]
 page("en", "/en/assistant/wordpress/", "/assistent/wordpress/", "WordPress",
-     "AI chatbot for WordPress: live in 5 minutes | AI Tool Match",
+     "WordPress AI chatbot plugin, live in 5 min | AI Tool Match",
      "Add an AI chatbot to your WordPress site with our free plugin. Answers with your own content and never makes up prices. From $49/month, try it free first.",
      "AI chatbot for WordPress, live in 5 minutes", "Joris Veenstra",
      "With the free AI Tool Match plugin you add an AI chatbot to your WordPress site that answers visitor questions using the content of your own website. Install, paste your assistant code, done. Works with any theme, WooCommerce, Elementor and Divi. The assistant starts at $49 per month and you can try it free on your own site first.",
@@ -182,7 +182,7 @@ esh = [("Create your assistant.", 'Enter your store address on <a href="/en/assi
        ("Paste the line.", f"Open <code>layout/theme.liquid</code> and paste this line just above <code>&lt;/body&gt;</code>: <code>{SNIP_EN}</code> Replace YOURCODE with your code and click Save."),
        ("Check it.", "Open your store in a private window and ask a question about shipping or returns.")]
 page("en", "/en/assistant/shopify/", "/assistent/shopify/", "Shopify",
-     "AI chatbot for Shopify: shipping and returns | AI Tool Match",
+     "Shopify AI chatbot app: shipping and returns | AI Tool Match",
      "AI chatbot for your Shopify store: answers questions about delivery, shipping, returns and sizes with your own store info. From $49/month.",
      "AI chatbot for Shopify, live in 5 minutes", "Eva Dijkstra",
      "An AI chatbot for Shopify answers shopper questions about delivery times, shipping costs, returns and sizes using the information in your own store. You paste one line of code into your theme and it's live. The AI Tool Match assistant starts at $49 per month and you can try it free on your own store first.",

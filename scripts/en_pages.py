@@ -113,7 +113,7 @@ def home():
         {"@type": "Service", "serviceType": "Custom AI tool development", "provider": {"@type": "ProfessionalService", "name": "AI Tool Match"}, "areaServed": "Worldwide", "offers": [{"@type": "Offer", "name": "Start", "price": "99", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Pro", "price": "249", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Ultra", "price": "590", "priceCurrency": "USD"}]},
         {"@type": "WebSite", "name": "AI Tool Match", "url": BASE + "/en/", "inLanguage": "en"},
         faq_ld(HOME_FAQ)]}
-    s = head(p, "Custom AI tools for your business | AI Tool Match",
+    s = head(p, "Custom AI tools for small business | AI Tool Match",
              "Have a custom AI tool or AI chatbot built for your business: quotes, customer emails, property listings and admin. Fixed price from $99/month, free demo first.", "website", ld)
     s += header(p, home=True)
     s += """
@@ -381,9 +381,9 @@ def website():
     <button class="btn" type="submit">Send</button>
     <p class="msg" id="msg" role="status"></p>
   </form>"""
-    article("/en/website-builder/", "Website", "Business website built with AI, from $179/year | AI Tool Match",
+    article("/en/website-builder/", "Website", "AI website builder for small business | AI Tool Match",
             "A professional business website built with AI, in English or several languages. Live on your own domain from $179 per year, or done for you for $49 per month.",
-            "A business website built with AI",
+            "AI website builder for small business",
             "We build a complete website for your business in English or several languages, with texts for your industry and the real photos from your current site. Live on your own domain with Website Self-Serve for $179 per year, or let us do everything for $49 per month.",
             body, faq, "article", top_cta='<div class="pcta"><a class="btn" href="#live">Get your website</a><a class="btn ghost" href="#website-pricing">See pricing</a></div>',
             extra_ld={"@type": "Service", "serviceType": "Business website", "provider": {"@type": "Organization", "name": "AI Tool Match", "url": BASE + "/en/"}, "areaServed": "Worldwide", "offers": [{"@type": "Offer", "name": "Website Self-Serve per year", "price": "179", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Website Self-Serve per month", "price": "19", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Website Complete per month", "price": "49", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Website + AI per month", "price": "79", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Website + AI + phone per month", "price": "149", "priceCurrency": "USD"}]})
@@ -486,17 +486,17 @@ def assistant():
 <p>Conversations are stored in the EU so you can read them back, and deleted automatically after 12 months. Visitors always see that they're chatting with an AI assistant. It doesn't give medical, legal or financial advice. A data processing agreement (GDPR) is included with every plan.</p>
 """
     a = author(path)
-    graph = [{"@type": "Article", "headline": "AI assistant for your website, live in 2 minutes", "inLanguage": "en", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "author": {"@type": "Person", "name": a}, "publisher": {"@type": "Organization", "name": "AI Tool Match"}, "mainEntityOfPage": BASE + path},
+    graph = [{"@type": "Article", "headline": "AI chatbot for your website, live in 2 minutes", "inLanguage": "en", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "author": {"@type": "Person", "name": a}, "publisher": {"@type": "Organization", "name": "AI Tool Match"}, "mainEntityOfPage": BASE + path},
              {"@type": "SoftwareApplication", "name": "AI assistant for your website", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "en", "offers": [{"@type": "Offer", "price": p, "priceCurrency": "USD", "name": n} for n, p in [("Basic", "49"), ("Plus", "89"), ("Premium", "129")]]},
              faq_ld(faq), crumbs_ld(path, "AI assistant")]
-    s = head(path, "AI assistant for your website: live in 2 minutes | AI Tool Match",
+    s = head(path, "AI chatbot for your website in 2 minutes | AI Tool Match",
              "An AI assistant for your website that answers customer questions with your own info. Enter your web address and try it now. First month free on yearly plans.",
              "article", {"@context": "https://schema.org", "@graph": graph}, extra="\n" + css.strip())
     s += header(path)
     s += f"""<main id="main" class="page">
 <article class="doc">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">AI Tool Match</a> / <span>AI assistant</span></nav>
-  <h1>AI assistant for your website, live in 2 minutes</h1>
+  <h1>AI chatbot for your website, live in 2 minutes</h1>
   <p class="byline">By {a} · updated <time datetime="2026-12-12">12 December 2026</time></p>
   <p class="answer">Enter your website address and within a minute you'll see an AI assistant that answers your customers' questions. With your own information, in your brand style, and it never makes things up.</p>
 {demo}
@@ -539,9 +539,9 @@ def chatbot():
   <h2>Who is an AI chatbot right for?</h2><ul><li><strong>Webshops</strong> with many questions about delivery, returns and sizes.</li><li><strong>Appointment businesses</strong> such as salons, clinics and garages that answer the same price and availability questions every day.</li><li><strong>Service businesses</strong> such as cleaners, contractors and agencies that want warm leads, also at night.</li><li><strong>Hospitality</strong> with questions about opening hours, groups and dietary needs.</li></ul>
   <h2>How much time does it save?</h2><p>Say you get 40 questions a week through your site, email and chat, and half of them are the same questions about price, delivery or how you work. If the chatbot handles those, you save around 3 hours a week. And visitors get an answer in the evening and at weekends too.</p>
 """ + try_box("chatbot", "prices, opening hours and delivery") + """""" + STEPS_EN
-    svc("/en/ai-chatbot-for-business/", "AI chatbot", "AI chatbot for your business: cost and how it works",
+    svc("/en/ai-chatbot-for-business/", "AI chatbot", "Custom AI chatbot for small business: cost",
         "Get an AI chatbot for your business website that answers with your own information. Ready-made from $49 per month or custom from $249 per month. Free demo.",
-        "An AI chatbot for your business",
+        "A custom AI chatbot for your small business",
         "An AI chatbot answers your visitors' questions with your own information, day and night, and passes leads on to you. With AI Tool Match you choose a ready-made assistant from $49 per month or a custom chatbot with integrations for $249 per month.",
         body, faq, "AI chatbot development", [("AI assistant Basic", "49"), ("Custom chatbot Pro", "1895")])
 
@@ -574,9 +574,9 @@ def support():
   <h2>Draft replies or a chatbot?</h2><p>Draft replies help your team answer email faster without losing control: every reply is checked by a person. A chatbot answers visitors on your website directly, day and night. Many businesses start with one and add the other later.</p>
   <h2>How much time does it save?</h2><p>Say you get 50 customer emails a week and each reply takes 6 minutes. With a draft ready, you spend about 2 minutes reading and sending. That saves over 3 hours a week, around 170 hours a year.</p>
 """ + try_box("support", "delivery, returns and opening hours") + """""" + STEPS_EN
-    svc("/en/automate-customer-service-with-ai/", "Customer service", "Automate customer service with AI | AI Tool Match",
+    svc("/en/automate-customer-service-with-ai/", "Customer service", "AI customer service for small business | AI Tool Match",
         "Answer customer emails faster with AI drafts in your own tone, or add a chatbot to your site. Custom from $99 per month, ready-made assistant from $49/month.",
-        "Automate customer service with AI",
+        "AI customer service for small business",
         "AI writes draft replies to customer emails in your own tone, with the right order status and your own policies. You check and send. A custom customer service tool from AI Tool Match costs $99 per month; a chatbot on your site starts at $49 per month.",
         body, faq, "AI customer service automation", [("Start", "895"), ("Pro", "1895"), ("AI assistant Basic", "49")])
 
