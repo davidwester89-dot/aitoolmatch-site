@@ -166,7 +166,7 @@ page(nl="/ai-voor-hoveniers/", en="/en/ai-for-landscapers/", stitle="AI for land
 
 page(nl="/ai-voor-notarissen/", en="/en/ai-for-notaries/", stitle="AI for notaries: phone, appointments and questions", name="Notaries", sing="notary office",
      title="AI for notaries: phone, appointments and client questions without the hassle",
-     desc="AI for notary offices: a phone assistant that answers while you are at a signing, and a website assistant for questions about process and documents. From $99.95 per month.",
+     desc="AI for notary offices: a phone assistant that answers while you are at a signing, plus a website assistant for process questions. From $99.95 per month.",
      answer="A notary sits down for a property signing at ten and has a will consultation at twelve. Meanwhile the phone rings. AI takes over the work around it: a phone assistant that answers and notes questions, an assistant on your website that answers questions about process, documents and fees, and help with intake. You stay with your client.",
      helps=[("Answering the phone", "The phone assistant notes who is calling, the subject (property, will, incorporation) and a call-back number, even while you are at a signing."),
             ("Questions on your website", "How it works, which documents are needed, indicative fees and how to reach you, in the evening too."),

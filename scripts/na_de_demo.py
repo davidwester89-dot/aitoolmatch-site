@@ -3,8 +3,8 @@
 Gebruikt de schil van de prijspagina; draai dus eerst scripts/prijzen_pagina.py. Draai vanuit repo-root."""
 import re, json, os
 P = [dict(src="prijzen/index.html", path="/na-de-demo/", crumb="Na de demo", home="/",
-  title="Na je demo: wat jij aanlevert, wat wij doen en de planning | AI Tool Match",
-  desc="Checklist na je demo bij AI Tool Match: wat je zelf aanlevert, wat wij doen en wanneer je tool live staat.",
+  title="Na je demo: wat jij aanlevert en de planning | AI Tool Match",
+  desc="Checklist na je demo bij AI Tool Match: wat je zelf aanlevert, wat wij doen en wanneer je tool live staat. Zo weet je precies wat er gebeurt.",
   h1="Na je demo: zo gaat het verder", answer="Je hebt je demo gezien. Hieronder staat wat jij aanlevert, wat wij doen en wanneer je tool live staat. Zo weet je vooraf waar je aan toe bent.",
   cta='<a class="btn" href="/#aanvragen">Vraag een demo aan</a><a class="btn ghost" href="/prijzen/">Bekijk de prijzen</a>',
   a_h="Dit lever jij aan", a=["3 voorbeelden van je eigen werk, zoals oude offertes, mails of teksten","Je prijslijst of tarieven, als de tool ermee moet rekenen","30 minuten voor een videogesprek","De naam van de software waar de tool mee moet werken, als dat nodig is","Eén contactpersoon die de correcties bundelt"],
@@ -12,8 +12,8 @@ P = [dict(src="prijzen/index.html", path="/na-de-demo/", crumb="Na de demo", hom
   p_h="De planning", p=[("Dag 0","Akkoord op de vaste prijs, na het videogesprek"),("Dag 1 tot 2","Jij stuurt je voorbeelden en prijslijst"),("Dag 2 tot 5","Wij bouwen en testen. Bij Pro duurt dit tot dag 10"),("Dag 5","Je tool staat live. Het maandbedrag start nu"),("Week 2 en 3","Twee correctierondes, elk met één lijst van jou")],
   note="De planning geldt voor Start. Pro staat binnen 10 werkdagen live, Ultra in 3 tot 6 weken.", alt_nl="/na-de-demo/", alt_en="/en/after-the-demo/", lang="nl"),
  dict(src="en/pricing/index.html", path="/en/after-the-demo/", crumb="After the demo", home="/en/",
-  title="After your demo: what you provide, what we do and the timeline | AI Tool Match",
-  desc="Checklist after your AI Tool Match demo: what you provide, what we do and when your tool goes live.",
+  title="After your demo: what you provide and timing | AI Tool Match",
+  desc="Checklist after your AI Tool Match demo: what you provide, what we do and when your tool goes live, so you know exactly what happens next.",
   h1="After your demo: what happens next", answer="You have seen your demo. Below is what you provide, what we do and when your tool goes live, so you know where you stand up front.",
   cta='<a class="btn" href="/en/#request">Request a demo</a><a class="btn ghost" href="/en/pricing/">See pricing</a>',
   a_h="What you provide", a=["3 examples of your own work, such as old quotes, emails or texts","Your price list or rates, if the tool needs to calculate with them","30 minutes for a video call","The name of the software the tool has to work with, if needed","One contact person who bundles the revisions"],
