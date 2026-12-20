@@ -26,6 +26,11 @@ const uitNaam = s => /\+ AI \+ telefoon/i.test(s) ? "aitel" : /\+ AI/i.test(s) ?
 // Namen op het scherm (Dave 13-12: Website Zelf / Website Compleet). De bestelregel (naam) blijft gelijk: mailsync herkent die tekst.
 const TOON = {"Websitemaker Pro": "Website Zelf", "Laat ons het afmaken": "Website Compleet", "AI-chatbot": "AI-assistent (chatbot)"};
 const st = {pakket: "pro", per: "jaar", add: new Set()};
+// Startaanbod 2027 (Dave 18-12/20-12, voorwaarden art. 15.9): Website Compleet en de Website + AI-pakketten per maand: eerste 3 maanden gratis vanaf livegang, maandelijks opzegbaar.
+// Bestelnaam krijgt "Start2027 " ervoor: dan maakt mailsync geen automatische factuur (die komt pas na de gratis maanden).
+const START = true;
+const sa = () => START && st.pakket !== "pro" && st.per === "maand";
+const kiesPakket = p => { st.pakket = p; if (START && p !== "pro") st.per = "maand"; };
 const eur = n => "€" + (Math.round(n * 100) / 100).toLocaleString("nl-NL", {minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2});
 const kt = (n, d) => { if (window.ktKlik) ktKlik(n, "aitoolmatch.nl/website-maken/winkelwagen", d || ""); };
 
@@ -56,6 +61,7 @@ doos.innerHTML = `<h3>Je bestelling</h3>
 <div class="wtot" aria-live="polite"></div>
 <p class="wn">Prijzen excl. btw. Na het versturen krijg je per mail de bevestiging en de factuur met betaallink. Met je eerste betaling regel je meteen de automatische incasso, daarna hoef je niets meer te doen.</p>`;
 
+const WN = doos.querySelector(".wn").textContent;
 const regels = () => {
   const r = [], p = st.per;
   // Website Compleet (Dave 17-12): één maandprijs voor afmaken, hosting en onderhoud; minimaal 12 maanden. AI-tools blijven losse extra's.
@@ -67,7 +73,7 @@ const data = () => {
   const r = regels(), som = per => r.filter(x => x.periode === per).reduce((a, x) => a + x.bedrag, 0);
   return {pakket: st.pakket, per: st.per, addons: [...st.add], regels: r, eenmalig: som("eenmalig"), terugkerend: som(st.per), valuta: "EUR", btw: "excl"};
 };
-const pakketNaam = () => ({afmaken: "Website afmaken", ai: "Website afmaken + AI", aitel: "Website afmaken + AI + telefoon"}[st.pakket] || "Websitemaker Pro") + " per " + st.per;
+const pakketNaam = () => (sa() ? "Start2027 " : "") + ({afmaken: "Website afmaken", ai: "Website afmaken + AI", aitel: "Website afmaken + AI + telefoon"}[st.pakket] || "Websitemaker Pro") + " per " + st.per;
 // Goedkoper als pakket: kies dat dan zelf (nooit duurder maken zonder dat de klant het kiest)
 const slim = () => {
   const c = st.add.has("chatbot"), o = st.add.has("offerte"), t = st.add.has("telefoon");
@@ -91,6 +97,7 @@ const teken = () => {
   ADDONS.forEach(k => { doos.querySelector(`[data-wg-pr="${k}"]`).textContent = inb(k) ? "inbegrepen" : PRIJS[k].opMaat ? "op maat" : `+ ${eur(PRIJS[k][st.per])} per ${st.per}`; });
   document.querySelectorAll(".addon .wvoeg").forEach(b => { const on = st.add.has(b.dataset.wgAdd) || inb(b.dataset.wgAdd); b.classList.toggle("on", on); b.textContent = on ? "✓ In je bestelling" : "+ Voeg toe aan bestelling"; b.setAttribute("aria-pressed", on); });
   const d = data(), w = $("wm-pakket"); if (w) w.value = pakketNaam();
+  const wn = doos.querySelector(".wn"); if (wn) wn.textContent = sa() ? "Prijzen excl. btw. Na het versturen mailen we je binnen 1 werkdag. Je betaalt nu niets: de eerste factuur komt pas na de drie gratis maanden." : WN;
   // Besparing met jaarbetaling ten opzichte van 12 x maandprijs
   const jr = d.regels.filter(x => /-(jaar|maand)$/.test(x.code)).map(x => x.code.replace(/-(jaar|maand)$/, ""));
   const spaar = jr.reduce((a, k) => a + (PRIJS[k].maand * 12 - PRIJS[k].jaar), 0);
@@ -98,23 +105,24 @@ const teken = () => {
     + (d.eenmalig ? `<div class="g"><span>Eenmalig</span><span>${eur(d.eenmalig)}</span></div>` : "")
     + `<div class="g"><span>Per ${d.per}</span><span>${eur(d.terugkerend)}</span></div>`
     + tip()
-    + (st.per === "jaar" ? `<div class="s"><span>Je bespaart ${eur(spaar)} per jaar ten opzichte van per maand</span></div>` : `<div class="s"><span>Per jaar betalen scheelt ${eur(spaar)}</span></div>`)
+    + (sa() ? "" : st.per === "jaar" ? `<div class="s"><span>Je bespaart ${eur(spaar)} per jaar ten opzichte van per maand</span></div>` : `<div class="s"><span>Per jaar betalen scheelt ${eur(spaar)}</span></div>`)
     // Vooraf het bedrag dat je echt betaalt (incl. 21% btw) en wat je aangaat: geen verrassingen bij de factuur
-    + `<div class="ib"><span>Nu te betalen, incl. 21% btw</span><span>${eur(Math.round((d.eenmalig + d.terugkerend) * 121) / 100)}</span></div>`
-    + `<div class="lt"><span>${st.per === "jaar" ? "12 maanden, daarna per jaar verlengd. Opzeggen tot 1 maand voor het einde." : st.pakket !== "pro" ? "Per maand, minimaal 12 maanden. Daarna maandelijks opzegbaar." : "Per maand, maandelijks opzegbaar."}${d.regels.some(x => x.periode === "op maat") ? " Koppelingen: prijs op maat, pas na je akkoord." : ""}</span></div>`;
+    + (sa() ? `<div class="s"><span>Startaanbod 2027: de eerste 3 maanden betaal je niets</span></div>` : START && st.pakket !== "pro" ? `<div class="s"><span>Startaanbod 2027: kies per maand en betaal de eerste 3 maanden niets.</span><button type="button" class="wnaar" data-wg-maand="1">Kies per maand</button></div>` : "")
+    + `<div class="ib"><span>Nu te betalen${sa() ? "" : ", incl. 21% btw"}</span><span>${sa() ? "€0" : eur(Math.round((d.eenmalig + d.terugkerend) * 121) / 100)}</span></div>`
+    + `<div class="lt"><span>${sa() ? `De eerste 3 maanden na livegang zijn gratis. Daarna ${eur(d.terugkerend)} per maand excl. btw. Maandelijks opzegbaar, ook in de gratis maanden.` : st.per === "jaar" ? "12 maanden, daarna per jaar verlengd. Opzeggen tot 1 maand voor het einde." : st.pakket !== "pro" ? "Per maand, minimaal 12 maanden. Daarna maandelijks opzegbaar." : "Per maand, maandelijks opzegbaar."}${d.regels.some(x => x.periode === "op maat") ? " Koppelingen: prijs op maat, pas na je akkoord." : ""}</span></div>`;
 };
 // Link vanaf een branchepagina: /website-maken/?pakket=ai
-{ const q = new URLSearchParams(location.search).get("pakket"); if (PAKKETTEN.includes(q)) st.pakket = q; }
+{ const u = new URLSearchParams(location.search), q = u.get("pakket"); if (PAKKETTEN.includes(q)) kiesPakket(q); else if (u.has("start")) kiesPakket("afmaken"); }
 const zetPer = p => { if (p !== "jaar" && p !== "maand") return; st.per = p; teken(); };
 // Wagen zelf
 doos.addEventListener("change", e => {
   const t = e.target;
-  if (t.name === "wg-pakket") { st.pakket = t.value; kt("wagen-pakket-" + t.value); }
+  if (t.name === "wg-pakket") { kiesPakket(t.value); kt("wagen-pakket-" + t.value); }
   if (t.dataset.wgAdd) { t.checked ? st.add.add(t.dataset.wgAdd) : st.add.delete(t.dataset.wgAdd); kt("wagen-" + (t.checked ? "plus-" : "min-") + t.dataset.wgAdd); }
   slim(); teken();
 });
 doos.querySelectorAll("[data-wg-per]").forEach(b => b.addEventListener("click", () => { zetPer(b.dataset.wgPer); kt("wagen-per-" + st.per); }));
-doos.addEventListener("click", e => { const b = e.target.closest("[data-wg-naar]"); if (!b) return; st.pakket = b.dataset.wgNaar; slim(); teken(); kt("wagen-tip-" + st.pakket); });
+doos.addEventListener("click", e => { const m = e.target.closest("[data-wg-maand]"); if (m) { zetPer("maand"); kt("wagen-start2027-maand"); return; } const b = e.target.closest("[data-wg-naar]"); if (!b) return; st.pakket = b.dataset.wgNaar; slim(); teken(); kt("wagen-tip-" + st.pakket); });
 // Knoppen op de add-onkaarten: direct in de bestelling
 const sleutel = h => /chatbot/i.test(h) ? "chatbot" : /offerte|waardebepaling/i.test(h) ? "offerte" : /telefoon/i.test(h) ? "telefoon" : /koppeling/i.test(h) ? "koppeling" : "";
 document.querySelectorAll(".addons .addon").forEach(a => {
@@ -125,7 +133,7 @@ document.querySelectorAll(".addons .addon").forEach(a => {
 });
 // Pakketknoppen elders op de pagina (Pro per jaar/maand, afmaken) en de jaar/maand-schakelaar bij de prijzen
 document.addEventListener("click", e => {
-  const a = e.target.closest("[data-wm-pakket]"); if (a) { const p = a.dataset.wmPakket; st.pakket = uitNaam(p); if (/maand/i.test(p)) st.per = "maand"; else if (/jaar/i.test(p)) st.per = "jaar"; slim(); setTimeout(teken, 0); }
+  const a = e.target.closest("[data-wm-pakket]"); if (a) { const p = a.dataset.wmPakket; kiesPakket(uitNaam(p)); if (/maand/i.test(p)) st.per = "maand"; else if (/jaar/i.test(p)) st.per = "jaar"; slim(); setTimeout(teken, 0); }
   const t = e.target.closest(".ptog [data-per]"); if (t) zetPer(t.dataset.per);
 });
 const f = $("wm-form"); if (f) f.addEventListener("reset", () => setTimeout(teken, 0));

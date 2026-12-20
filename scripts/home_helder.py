@@ -35,7 +35,7 @@ s = s[:a] + '''<section class="plain" id="werkwijze">
     <li><b>Vandaag</b><h3>Je aanvraag</h3><p>Je vertelt welke taak je tijd kost. Dat kost 5 minuten.</p></li>
     <li><b>Binnen 1 werkdag</b><h3>Een mail van een mens</h3><p>Met hooguit twee vragen, zodat de demo over jouw werk gaat.</p></li>
     <li><b>Binnen 48 uur</b><h3>Je demo staat in je mail</h3><p>Een werkende versie met jouw eigen voorbeeld. Je probeert hem zelf uit.</p></li>
-    <li><b>Na de demo</b><h3>Kort videogesprek en één vaste prijs</h3><p>Dertig minuten. Past het niet? Dan stopt het hier en betaal je niets.</p></li>
+    <li><b>Na de demo</b><h3>Eén vaste prijs, per mail</h3><p>Je weet vooraf precies wat het kost. Past het niet? Dan stopt het hier en betaal je niets.</p></li>
     <li><b>5 tot 10 werkdagen later</b><h3>Je tool staat live</h3><p>Pas nu start het maandbedrag. Twee correctierondes zitten erin.</p></li>
   </ol>
 </section>''' + s[b:]
