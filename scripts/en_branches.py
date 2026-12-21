@@ -284,9 +284,9 @@ page(nl="/ai-voor-webshops/", en="/en/ai-for-online-stores/", name="Online store
           ("What does it cost?", "The AI assistant on your website starts at $49 per month. A custom tool for product descriptions starts at $99 per month."),
           ("Is there a phone assistant too?", "Yes. " + PHONE_COST)])
 
-page(nl="/ai-automatisering-mkb/", en="/en/ai-automation-for-small-business/", stitle="AI automation for small businesses: start and costs", name="AI automation for small businesses", sing="business",
-     title="AI automation for small businesses: where to start and what it costs",
-     desc="AI automation for small businesses: phone, quotes, emails and customer questions. Where to start, what it costs and a free demo with your own example.",
+page(nl="/ai-automatisering-mkb/", en="/en/ai-automation-for-small-business/", stitle="AI automation for small business: examples and costs", name="AI automation for small businesses", sing="business",
+     title="AI automation for small business: examples, tools and costs",
+     desc="AI automation for small business: 5 examples, which AI tools a small business really needs, what it costs and where to start with a free demo.",
      answer="AI automation for a small business means letting AI prepare the repetitive work: answering the phone, drafting quotes, replying to emails and answering customer questions on your website. A person stays in charge and approves what goes out. Most businesses start with one task and win back several hours a week.",
      helps=[("Answering the phone", "A phone assistant that answers missed calls and takes requests with name and number."),
             ("Quotes", "From notes to a professional quote with your own prices."),

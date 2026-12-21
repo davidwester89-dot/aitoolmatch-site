@@ -6,12 +6,14 @@ MEER_NL = [('/website-laten-maken/', 'Website laten maken'), ('/website-onderhou
            ('/start-2027/', 'Start 2027: 3 maanden gratis'), ('/prijzen/', 'Prijzen'),
            ('/ai-voor-installateurs/', 'Installateurs'), ('/ai-voor-aannemers/', 'Aannemers'),
            ('/telefoonassistent/', 'Telefoonassistent'), ('/assistent/', 'AI-assistent voor je website'),
-           ('/website-maken/', 'Gratis voorbeeldwebsite')]
+           ('/website-maken/', 'Gratis voorbeeldwebsite'),
+           ('/google-bedrijfsprofiel/', 'Google Bedrijfsprofiel aanmaken')]
 MEER_EN = [('/en/website-for-small-business/', 'Website for your business'), ('/en/website-maintenance/', 'Website maintenance'),
            ('/en/answering-service-for-small-business/', 'Answering service'), ('/en/construction-quote/', 'Construction quotes'),
            ('/en/start-2027/', 'Start 2027: 3 months free'), ('/en/pricing/', 'Pricing'),
            ('/en/ai-for-hvac-and-plumbing/', 'HVAC and plumbing'), ('/en/ai-for-contractors/', 'Contractors'),
-           ('/en/phone-assistant/', 'Phone assistant'), ('/en/website-builder/', 'Free example website')]
+           ('/en/phone-assistant/', 'Phone assistant'), ('/en/website-builder/', 'Free example website'),
+           ('/en/google-business-profile-setup/', 'Google Business Profile setup')]
 
 
 def meer(lijst, eigen):
