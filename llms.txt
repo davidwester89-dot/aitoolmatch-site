@@ -102,6 +102,7 @@ Kernfeiten:
 - [Construction estimate template](https://aitoolmatch.nl/en/construction-estimate-template/): structure and worked example
 - [Quote template](https://aitoolmatch.nl/en/quote-template/): free quote and estimate template to copy, with three completed sample quotes
 - [Google Business Profile setup](https://aitoolmatch.nl/en/google-business-profile-setup/): create, verify and optimize your profile in 7 steps
+- [Muse on WhatsApp](https://aitoolmatch.nl/en/muse-whatsapp/): risks of Meta's AI agent, how to disconnect it and how our website assistant differs
 
 ## Website, telefoon en offertes
 - [Website laten maken](https://aitoolmatch.nl/website-laten-maken/): complete website vanaf €49 per maand, teksten, hosting en onderhoud
@@ -114,6 +115,7 @@ Kernfeiten:
 - [Offerte maken bouw](https://aitoolmatch.nl/offerte-maken-bouw/): opbouw en voorbeeld van een bouwofferte
 - [Offerte voorbeeld](https://aitoolmatch.nl/offerte-voorbeeld/): drie ingevulde voorbeeldoffertes (schilder, installateur, schoonmaak) met btw, gratis te kopiëren
 - [Google Bedrijfsprofiel](https://aitoolmatch.nl/google-bedrijfsprofiel/): aanmaken, verifiëren en optimaliseren in 7 stappen
+- [Muse in WhatsApp](https://aitoolmatch.nl/muse-whatsapp/): risico's van de AI-assistent van Meta, loskoppelen en wat onze website-assistent anders doet
 
 ## Bedrijf
 - [Over ons](https://aitoolmatch.nl/over-ons/)

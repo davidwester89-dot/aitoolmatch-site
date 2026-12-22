@@ -109,11 +109,157 @@ BLOGS.append(dict(
  meer=meer(MEER_EN, '')))
 
 
+# 22-12: nieuws Consumentenbond over Muse (verzoek Dave). Google-suggesties NL 22-12: 'muse whatsapp uitzetten',
+# 'verwijderen', 'gevaarlijk', 'wat is dat'; EN: 'muse whatsapp remove'. Volume nog niet meetbaar (Muse is in NL sinds 7-12).
+DATUM_MUSE = ('2026-12-22', '22 december 2026', '22 December 2026')
+CB = 'https://www.consumentenbond.nl/nieuws/2026/consumentenbond-raadt-gebruik-ai-agent-muse-af'
+WA = 'https://faq.whatsapp.com/1516007700293140'
+META_EN = 'https://about.fb.com/news/2026/11/muse-is-rolling-out-to-more-people-around-the-world-muse-does-the-work-you-stay-in-control/'
+
+
+def bron(url, tekst):
+    return '<a href="%s" rel="noopener" target="_blank">%s</a>' % (url, tekst)
+
+
+def probeer(lang, kop, tekst):
+    """Zelfde blok als scripts/assistent_blok.py en try_box() in en_pages.py: adres invullen, assistent start direct."""
+    nl = lang == 'nl'
+    css = open(os.path.join(kp.ROOT, 'klantenservice-automatiseren-met-ai/index.html'), encoding='utf-8').read()
+    css = css[css.index('<style>.asblok'):]
+    css = css[:css.index('</style>') + 8]
+    pad = '/assistent/' if nl else '/en/assistant/'
+    mini = ('Daarna vanaf €49 per maand, of €490 per jaar met de eerste maand gratis. <a href="/assistent/">Zo werkt de assistent</a>' if nl else
+            'Then from $49 per month, or $490 per year with the first month free. <a href="/en/assistant/">How the assistant works</a>')
+    return f"""<section class="asblok" aria-label="{'Probeer de AI-assistent' if nl else 'Try the AI assistant'}">{css}<h2>{kop}</h2><p>{tekst}</p><form action="{pad}#probeer" method="get"><label for="asb-url" style="position:absolute;left:-9999px">{'Adres van je website' if nl else 'Your website address'}</label><input id="asb-url" name="url" inputmode="url" autocomplete="url" placeholder="{'jouwbedrijf.nl' if nl else 'yourbusiness.com'}" required><input type="hidden" name="start" value="1"><input type="hidden" name="utm_source" value="{'blok-muse-whatsapp' if nl else 'blok-en-muse-whatsapp'}"><button type="submit">{'Maak mijn assistent' if nl else 'Build my assistant'}</button></form><p class="asmini">{mini}</p></section>"""
+
+
+BLOGS.append(dict(
+ lang='nl', pad='/muse-whatsapp/', alt='/en/muse-whatsapp/', auteur='Joris Veenstra', datums=DATUM_MUSE,
+ title='Muse in WhatsApp: risico’s, uitzetten en het alternatief',
+ desc='De Consumentenbond raadt Muse af, de AI-assistent van Meta in WhatsApp. Lees wat de risico’s zijn, hoe je Muse loskoppelt en hoe het anders kan.',
+ crumb='Muse in WhatsApp',
+ h1='Muse in WhatsApp: wat zijn de risico’s en hoe kan het anders?',
+ answer='Muse is de AI-assistent van Meta die sinds 7 december 2026 ook in WhatsApp zit. Hij kan zelfstandig reizen boeken, mails beantwoorden en bestellingen plaatsen. De Consumentenbond raadt het gebruik voorlopig af, vanwege je privacy en het risico op ongewenste kosten. Wij bouwen AI-assistenten die minder mogen: ze beantwoorden vragen, maar kopen niets en lezen je mailbox niet.',
+ voordelen=[('shield', 'Leest geen mailbox', 'Alleen de openbare pagina’s van je eigen website.'), ('euro', 'Kan niets kopen', 'Geen toegang tot je geld of betaalgegevens.'), ('check', 'Gokt niet', 'Weet hij het niet, dan zegt hij dat.')],
+ toplink='<a href="/assistent/">Zelf zien hoe onze assistent antwoordt? Probeer hem gratis op je eigen site →</a>',
+ formkop='Vraag gratis een demo aan', formvraag='Wat is het adres van je website?',
+ formplaceholder='Bijv. jouwbedrijf.nl', pakket='AI-assistent', formknop='Vraag gratis demo aan',
+ inhoud=f"""<h2>Wat is Muse in WhatsApp?</h2>
+<p>Muse is een AI-agent: een assistent die niet alleen antwoord geeft, maar ook dingen voor je doet. Hij bezoekt websites, vult formulieren in, boekt een vakantie of vraagt geld terug. Dat gaat door terwijl de app dicht is. Om dat te kunnen, vraagt hij toegang tot bijvoorbeeld je mail en je agenda.</p>
+<h2>Waarom waarschuwt de Consumentenbond voor Muse?</h2>
+<p>De {bron(CB, 'Consumentenbond')} noemt vier bezwaren:</p>
+<ul>
+<li><strong>Muse kan misleid worden.</strong> Kwaadwillenden kunnen via een website of een mail proberen de assistent te sturen, bijvoorbeeld om iets te bestellen.</li>
+<li><strong>Muse kan fouten maken.</strong> Denk aan een verkeerde vlucht die wordt omgeboekt. Volgens de Consumentenbond legt Meta de aansprakelijkheid voor fouten grotendeels bij anderen.</li>
+<li><strong>Muse ziet ook gegevens van anderen.</strong> In je mailbox staan berichten van familie, collega’s en klanten. Zij hebben daar geen toestemming voor gegeven.</li>
+<li><strong>Onduidelijk is wie hij dient.</strong> Het is niet te zien waarom Muse een bepaald product aanraadt, en Meta werkt aan manieren om bedrijven te laten betalen voor aankopen via Muse.</li>
+</ul>
+<h2>Wat zegt Meta zelf?</h2>
+<p>{bron(META_EN, 'Meta')} schrijft dat Muse voor elke aankoop eerst om akkoord vraagt, en dat je per app kiest wat hij mag, zoals mail alleen lezen. Gesprekken gaan volgens Meta niet naar de advertentiesystemen. Of je gesprekken helpen om de AI van Meta te trainen, stel je zelf in. Die instelling staat aan als je begint.</p>
+<h2>Hoe koppel je Muse los van WhatsApp?</h2>
+<ol class="stappen">
+<li><strong>Open de chat met Muse.</strong> Doe dit op je telefoon, want in WhatsApp Web kan het niet. De chat kan de naam hebben die je je assistent zelf gaf.</li>
+<li><strong>Tik op de foto van de assistent.</strong></li>
+<li><strong>Kies voor loskoppelen en bevestig.</strong> Daarna kun je de chat verwijderen.</li>
+<li><strong>Wis je gegevens.</strong> Dat gaat apart, in de Muse-app: Instellingen, gegevensbeheer, Muse resetten. Dit kun je niet terugdraaien.</li>
+</ol>
+<p>Het icoon van Muse kun je voorlopig niet weghalen. De actuele stappen staan in het {bron(WA, 'Helpcentrum van WhatsApp')}.</p>
+<h2>Heb je een bedrijf? Koppel je zakelijke mail niet zomaar</h2>
+<p>In je zakelijke mailbox staan namen, adressen, offertes en soms gevoelige informatie van klanten. Koppel je die aan een persoonlijke assistent, dan deel je ook hun gegevens. Als ondernemer ben jij daar volgens de AVG verantwoordelijk voor. Spreek daarom met je team af welke AI-tools zijn toegestaan, en dat de zakelijke mail en agenda er niet zonder overleg aan gekoppeld worden.</p>
+<h2>Waarom doet AI Tool Match het anders?</h2>
+<p>Muse is een persoonlijke assistent die zoveel mogelijk voor je regelt. Onze assistent staat op de website van een bedrijf en heeft één taak: vragen van klanten beantwoorden. Daar is weinig toegang voor nodig, dus krijgt hij die ook niet. Een verwerkersovereenkomst zit bij elk pakket.</p>
+<div class="tabel"><table><thead><tr><th></th><th>Muse van Meta</th><th>AI-assistent van AI Tool Match</th></tr></thead><tbody>
+<tr><td>Voor wie</td><td>Jou persoonlijk</td><td>De klanten op je website</td></tr>
+<tr><td>Wat hij leest</td><td>Wat je koppelt, zoals mail en agenda</td><td>De openbare pagina’s van je eigen site</td></tr>
+<tr><td>Kopen of boeken</td><td>Ja, na jouw akkoord</td><td>Nee, dat kan hij niet</td></tr>
+<tr><td>AI trainen met gesprekken</td><td>Staat aan, kun je uitzetten</td><td>Nee</td></tr>
+<tr><td>Bewaren</td><td>Op servers van Meta, tot je het wist</td><td>In de EU, na 12 maanden automatisch gewist</td></tr>
+</tbody></table></div>
+<h3>Bedragen worden gecontroleerd voordat je klant ze ziet</h3>
+<p>Ook onze assistent gebruikt een taalmodel, en taalmodellen maken fouten. Daarom vergelijken we elk bedrag, elke tijd en elk telefoonnummer in een antwoord met de tekst van je site. Staat het daar niet, dan gaat het antwoord niet de deur uit. De bezoeker kan dan zijn gegevens achterlaten en jij krijgt een mail.</p>
+<h3>Wil je meer automatiseren? Dan houd jij de knop</h3>
+<p>Voor offertes en klantmails maken we ook tools die wel met je mailbox werken. Die zetten een concept klaar. Jij leest het en verstuurt het zelf. Lees hoe dat gaat bij <a href="/klantenservice-automatiseren-met-ai/">klantenservice automatiseren met AI</a>.</p>
+{probeer('nl', 'Probeer het op je eigen website', 'Vul je adres in en stel de vragen die je klanten ook stellen. Binnen een minuut zie je wat de assistent antwoordt, gratis en zonder account.')}""",
+ faq=[('Is Muse in WhatsApp gevaarlijk?', 'Muse is geen virus, maar er zitten wel risico’s aan. De Consumentenbond raadt het gebruik voorlopig af, omdat Muse fouten kan maken, misleid kan worden en veel persoonlijke gegevens kan inzien als je je mail koppelt.'),
+      ('Kan Muse al mijn WhatsApp-gesprekken lezen?', 'Nee, niet vanzelf. In WhatsApp ziet Muse het gesprek dat je met hem voert. Je andere chats ziet hij alleen als je die zelf met hem deelt.'),
+      ('Kan ik Muse uit WhatsApp verwijderen?', 'Je kunt Muse loskoppelen en de chat verwijderen. Het icoon blijft voorlopig staan. Je gegevens wis je apart in de Muse-app.'),
+      ('Kan Muse zonder toestemming iets kopen?', 'Volgens Meta vraagt Muse voor elke aankoop eerst om akkoord. De Consumentenbond waarschuwt dat hij daarbij vaak te weinig uitlegt waar je precies toestemming voor geeft. Lees dus goed wat je goedkeurt.'),
+      ('Werkt de assistent van AI Tool Match ook in WhatsApp?', 'De AI-assistent staat op je website, niet in WhatsApp. Gebruik je WhatsApp Business, dan kunnen we in het Pro-pakket concept-antwoorden klaarzetten die jij zelf verstuurt.'),
+      ('Wat kost een AI-assistent voor mijn website?', 'Vanaf €49 per maand of €490 per jaar, exclusief btw. Bij een jaarabonnement is de eerste maand gratis. Uitproberen kan zonder account.')],
+ endkop='Een assistent die doet wat hij moet doen, en niet meer', endtekst='Probeer hem gratis op je eigen website. Je ziet binnen een minuut wat je klanten te lezen krijgen.',
+ endknoppen='<a class="btn" href="/assistent/">Maak mijn assistent</a><a class="btn ghost" href="/prijzen/">Bekijk alle prijzen</a>',
+ meer=[('/assistent/', 'AI-assistent voor je website'), ('/ai-chatbot-laten-maken/', 'Chatbot laten maken'), ('/klantenservice-automatiseren-met-ai/', 'Klantenservice automatiseren'),
+       ('/ai-agent-laten-maken/', 'AI-agent laten maken'), ('/ai-automatisering-mkb/', 'AI-automatisering mkb'), ('/telefoonassistent/', 'Telefoonassistent'),
+       ('/start-2027/', 'Start 2027: 3 maanden gratis'), ('/google-bedrijfsprofiel/', 'Google Bedrijfsprofiel aanmaken'), ('/prijzen/', 'Prijzen')]))
+
+BLOGS.append(dict(
+ lang='en', pad='/en/muse-whatsapp/', alt='/muse-whatsapp/', auteur='Joris Veenstra', datums=DATUM_MUSE,
+ title='Muse on WhatsApp: risks and how to remove it',
+ desc='A Dutch consumer watchdog advises against Muse, Meta’s AI agent on WhatsApp. See the risks, how to disconnect it and what a safer assistant looks like.',
+ crumb='Muse on WhatsApp',
+ h1='Muse on WhatsApp: what are the risks, and what is the alternative?',
+ answer='Muse is Meta’s AI agent, and it also works inside WhatsApp. It can book trips, answer emails and place orders for you. The Dutch consumer association Consumentenbond advises against using it for now, because of privacy and the risk of unwanted costs. We build AI assistants that are allowed to do less: they answer questions, but buy nothing and never read your inbox.',
+ voordelen=[('shield', 'No inbox access', 'It only reads the public pages of your own website.'), ('euro', 'Can’t buy anything', 'No access to your money or payment details.'), ('check', 'Doesn’t guess', 'If it doesn’t know, it says so.')],
+ topknoppen='<a class="btn" href="/en/assistant/">Try the assistant on your site</a><a class="btn ghost" href="/en/pricing/">See pricing</a>',
+ inhoud=f"""<h2>What is Muse on WhatsApp?</h2>
+<p>Muse is an AI agent: an assistant that doesn’t just answer, but also does things for you. It visits websites, fills in forms, books a vacation or chases a refund, even while the app is closed. To do that, it asks for access to things like your email and calendar. It has been available across the EU since December 7, 2026, after launching earlier in the US and the UK.</p>
+<h2>Why does a consumer watchdog warn against Muse?</h2>
+<p>The {bron(CB, 'Consumentenbond')} (in Dutch) raises four concerns:</p>
+<ul>
+<li><strong>Muse can be tricked.</strong> Attackers can try to steer the agent through a website or an email, for example to place an order.</li>
+<li><strong>Muse can make mistakes.</strong> Think of the wrong flight being rebooked. According to the Consumentenbond, Meta’s terms largely shift liability for errors away from Meta.</li>
+<li><strong>Muse also sees other people’s data.</strong> Your inbox holds messages from family, coworkers and customers. They never agreed to that.</li>
+<li><strong>It’s unclear whose side it is on.</strong> You can’t see why Muse recommends a product, and Meta is working on ways for businesses to pay for purchases made through Muse.</li>
+</ul>
+<h2>What does Meta say?</h2>
+<p>{bron(META_EN, 'Meta')} says Muse always asks for approval before a purchase, and that you choose what it may do in each app, such as read-only email. According to Meta, conversations are not shared with its ad systems. You decide whether your conversations help train Meta’s AI. That setting is on when you start.</p>
+<h2>How do you disconnect Muse from WhatsApp?</h2>
+<ol class="stappen">
+<li><strong>Open the chat with Muse.</strong> Use your phone, because it doesn’t work in WhatsApp Web. The chat may carry the name you gave your agent.</li>
+<li><strong>Tap the agent’s picture.</strong></li>
+<li><strong>Tap Disconnect and confirm.</strong> After that you can delete the chat.</li>
+<li><strong>Erase your data.</strong> This is a separate step in the Muse app: Settings, Data controls, Reset Muse. You can’t undo it.</li>
+</ol>
+<p>For now, the Muse icon itself can’t be removed. You’ll find the current steps in the {bron(WA, 'WhatsApp Help Center')}.</p>
+<h2>Running a business? Think twice before connecting your work email</h2>
+<p>Your work inbox holds names, addresses, quotes and sometimes sensitive details about customers. Connect it to a personal assistant and you share their data too. Under privacy laws such as the GDPR, that is your responsibility. Agree with your team which AI tools are allowed, and that nobody connects work email or calendars without checking first.</p>
+<h2>What does AI Tool Match do differently?</h2>
+<p>Muse is a personal assistant that takes on as much as possible for you. Our assistant sits on a business website and has one job: answering customers’ questions. That takes very little access, so very little is what it gets. A data processing agreement comes with every plan.</p>
+<div class="tabel"><table><thead><tr><th></th><th>Meta’s Muse</th><th>AI Tool Match assistant</th></tr></thead><tbody>
+<tr><td>Who it’s for</td><td>You personally</td><td>The customers on your website</td></tr>
+<tr><td>What it reads</td><td>Whatever you connect, such as email and calendar</td><td>The public pages of your own site</td></tr>
+<tr><td>Buying or booking</td><td>Yes, after your approval</td><td>No, it can’t</td></tr>
+<tr><td>Conversations used to train AI</td><td>On by default, you can turn it off</td><td>No</td></tr>
+<tr><td>Storage</td><td>On Meta’s servers, until you erase it</td><td>In the EU, deleted automatically after 12 months</td></tr>
+</tbody></table></div>
+<h3>Amounts are checked before your customer sees them</h3>
+<p>Our assistant uses a language model too, and language models make mistakes. That’s why we compare every amount, time and phone number in an answer with the text on your site. If it isn’t there, the answer doesn’t go out. The visitor can leave their details instead, and you get an email.</p>
+<h3>Want to automate more? You keep the final say</h3>
+<p>For quotes and customer emails we also build tools that do work with your inbox. They prepare a draft. You read it and send it yourself. See how that works in <a href="/en/automate-customer-service-with-ai/">automate customer service with AI</a>.</p>
+{probeer('en', 'Try it on your own website', 'Enter your address and ask what your customers ask. Within a minute you’ll see how the assistant answers, free and without an account.')}""",
+ faq=[('Is Muse on WhatsApp safe?', 'Muse isn’t a virus, but it does carry risks. The Dutch Consumentenbond advises against using it for now, because it can make mistakes, can be tricked and can see a lot of personal data once you connect your email.'),
+      ('Can Muse read all my WhatsApp chats?', 'Not by default. In WhatsApp, Muse sees the conversation you have with it. It only sees other chats if you share them yourself.'),
+      ('Can I remove Muse from WhatsApp?', 'You can disconnect Muse and delete the chat. The icon stays for now. You erase your data separately in the Muse app.'),
+      ('Can Muse buy things without permission?', 'According to Meta, Muse asks for approval before every purchase. The Consumentenbond warns that it often explains too little about what you are approving, so read carefully before you agree.'),
+      ('Does the AI Tool Match assistant work in WhatsApp?', 'The AI assistant lives on your website, not in WhatsApp. If you use WhatsApp Business, our Pro plan can prepare draft replies that you send yourself.'),
+      ('What does an AI assistant for my website cost?', 'From $49 per month or $490 per year, excluding sales tax. With a yearly plan the first month is free. You can try it without an account.')],
+ endkop='An assistant that does its job, and nothing more', endtekst='Try it for free on your own website. Within a minute you’ll see what your customers would read.',
+ endknoppen='<a class="btn" href="/en/assistant/">Build my assistant</a><a class="btn ghost" href="/en/pricing/">See all prices</a>',
+ meer=[('/en/assistant/', 'AI assistant for your website'), ('/en/ai-chatbot-for-business/', 'AI chatbot'), ('/en/automate-customer-service-with-ai/', 'Customer service with AI'),
+       ('/en/ai-agent-for-business/', 'AI agent'), ('/en/ai-automation-for-small-business/', 'AI automation'), ('/en/phone-assistant/', 'Phone assistant'),
+       ('/en/start-2027/', 'Start 2027: 3 months free'), ('/en/google-business-profile-setup/', 'Google Business Profile setup'), ('/en/pricing/', 'Pricing')]))
+
+
 if __name__ == '__main__':
+    # Zonder argument: alles. Met deel van het pad (bijv. muse) alleen die pagina's.
+    filt = sys.argv[1] if len(sys.argv) > 1 else ''
     for p in BLOGS:
+        if filt not in p['pad']:
+            continue
         pad = kp.pagina(p, p['lang'])
         f = os.path.join(kp.ROOT, pad.strip('/'), 'index.html')
         t = open(f, encoding='utf-8').read()
-        t = t.replace('2026-12-20', DATUM[0]).replace('20 december 2026', DATUM[1]).replace('20 December 2026', DATUM[2])
+        d = p.get('datums', DATUM)
+        t = t.replace('2026-12-20', d[0]).replace('20 december 2026', d[1]).replace('20 December 2026', d[2])
         open(f, 'w', encoding='utf-8').write(t)
         print(pad, len(p['title']), len(p['desc']))
