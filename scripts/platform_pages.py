@@ -46,22 +46,22 @@ def page(lang, path, alt, crumb, title, desc, h1, author, answer, body, faq, how
     if lang == "nl":
         by = f'Door {author} · bijgewerkt <time datetime="{D}">12 december 2026</time>'
         cr = f'<nav class="crumbs" aria-label="Kruimelpad"><a href="/">AI Tool Match</a> / <a href="/assistent/">AI-assistent</a> / <span>{crumb}</span></nav>'
-        top = f'<div class="pcta"><a class="btn" href="/assistent/?utm_source=gids&amp;utm_medium={crumb.lower()}">Maak gratis je assistent</a><a class="btn ghost" href="/assistent/#prijzen">Bekijk prijzen</a></div>'
+        top = f'<div class="pcta"><a class="btn" href="/assistent/?utm_source=gids&amp;utm_medium={crumb.lower().replace(' ', '-')}">Maak gratis je assistent</a><a class="btn ghost" href="/assistent/#bestellen">Bekijk prijzen</a></div>'
         end = f"""<div class="endcta">
     <h2>Eerst zien wat hij op jouw site zegt?</h2>
     <p>Vul je webadres in en stel binnen een minuut je eerste vraag. Gratis, zonder account.</p>
-    <div class="pcta"><a class="btn" href="/assistent/?utm_source=gids&amp;utm_medium={crumb.lower()}-eind">Probeer het op mijn site</a></div>
+    <div class="pcta"><a class="btn" href="/assistent/?utm_source=gids&amp;utm_medium={crumb.lower().replace(' ', '-')}-eind">Probeer het op mijn site</a></div>
   </div>
   <nav class="meer" aria-label="Meer onderwerpen"><h2>Meer lezen</h2><ul><li><a href="/assistent/wordpress/">AI-chatbot voor WordPress</a></li><li><a href="/assistent/shopify/">AI-chatbot voor Shopify</a></li><li><a href="/assistent/wix/">AI-chatbot voor Wix</a></li><li><a href="/ai-chatbot-laten-maken/">AI-chatbot op maat</a></li><li><a href="/klantenservice-automatiseren-met-ai/">Klantenservice automatiseren</a></li></ul></nav>"""
         fh = "Veelgestelde vragen"
     else:
         by = f'By {author} · updated <time datetime="{D}">12 December 2026</time>'
         cr = f'<nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">AI Tool Match</a> / <a href="/en/assistant/">AI assistant</a> / <span>{crumb}</span></nav>'
-        top = f'<div class="pcta"><a class="btn" href="/en/assistant/?utm_source=guide&amp;utm_medium={crumb.lower()}">Build my assistant free</a><a class="btn ghost" href="/en/assistant/#pricing">See pricing</a></div>'
+        top = f'<div class="pcta"><a class="btn" href="/en/assistant/?utm_source=guide&amp;utm_medium={crumb.lower().replace(' ', '-')}">Build my assistant free</a><a class="btn ghost" href="/en/assistant/#order">See pricing</a></div>'
         end = f"""<div class="endcta">
     <h2>See what it says on your site first?</h2>
     <p>Enter your web address and ask your first question within a minute. Free, no account needed.</p>
-    <div class="pcta"><a class="btn" href="/en/assistant/?utm_source=guide&amp;utm_medium={crumb.lower()}-end">Try it on my site</a></div>
+    <div class="pcta"><a class="btn" href="/en/assistant/?utm_source=guide&amp;utm_medium={crumb.lower().replace(' ', '-')}-end">Try it on my site</a></div>
   </div>
   <nav class="meer" aria-label="More topics"><h2>Read more</h2><ul><li><a href="/en/assistant/wordpress/">AI chatbot for WordPress</a></li><li><a href="/en/assistant/shopify/">AI chatbot for Shopify</a></li><li><a href="/en/assistant/wix/">AI chatbot for Wix</a></li><li><a href="/en/ai-chatbot-for-business/">Custom AI chatbot</a></li><li><a href="/en/automate-customer-service-with-ai/">Automate customer service</a></li></ul></nav>"""
         fh = "Frequently asked questions"

@@ -71,4 +71,4 @@ bouw('/klantportaal-laten-maken/', 'Klantportaal', 'Klantportaal laten maken in 
      'Klantportaal laten maken in je eigen huisstijl',
      'Een klantportaal is één plek waar je klant de voortgang ziet, fases goedkeurt, bestanden vindt en vragen stelt als ticket. In jouw huisstijl, op je eigen domein, en met AI die tickets sorteert en updates voorbereidt. Probeer hieronder hoe het werkt.',
      demo, body, faq, 'Een portaal voor jouw klanten?', 'Binnen 48 uur een werkende demo in jouw huisstijl. Gratis en zonder verplichting.', '/portal.js?v=1', css,
-     {"@type": "WebApplication", "name": "Klantportaal (demo)", "url": "https://aitoolmatch.nl/klantportaal-laten-maken/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "nl-NL", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, cta_pakket="Pro")
+     {"@type": "WebPage", "name": "Klantportaal (demo)", "url": "https://aitoolmatch.nl/klantportaal-laten-maken/", "inLanguage": "nl-NL", "isAccessibleForFree": True}, cta_pakket="Pro")

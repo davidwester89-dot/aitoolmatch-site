@@ -349,7 +349,7 @@ def demo():
             "Try a free AI tool for your business",
             "With this free AI tool you see straight away what AI does for your business. Choose quote, customer email or text, type your notes or pick an example from your industry. Within ten seconds you have a draft. No account needed, and we store nothing.",
             body, faq, "article", top_cta=form, scripts='<script src="/demo.js?v=9" defer></script>\n',
-            extra_ld={"@type": "WebApplication", "name": "Free AI tool by AI Tool Match", "url": BASE + "/en/try-ai-free/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}})
+            extra_ld={"@type": "WebPage", "name": "Free AI tool by AI Tool Match", "url": BASE + "/en/try-ai-free/", "inLanguage": "en", "isAccessibleForFree": True})
 
 def website():
     faq = [("What does Website Self-Serve cost?", "$179 per year excl. sales tax/VAT, paid in one go. Prefer monthly? That's $19 per month, cancellable monthly. Your site is live on your own domain, with a working contact form, submitted to Google and changes via chat."),
@@ -487,7 +487,7 @@ def assistant():
 """
     a = author(path)
     graph = [{"@type": "Article", "headline": "AI chatbot for your website, live in 2 minutes", "inLanguage": "en", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "author": {"@type": "Person", "name": a}, "publisher": {"@type": "Organization", "name": "AI Tool Match"}, "mainEntityOfPage": BASE + path},
-             {"@type": "SoftwareApplication", "name": "AI assistant for your website", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "en", "offers": [{"@type": "Offer", "price": p, "priceCurrency": "USD", "name": n} for n, p in [("Basic", "49"), ("Plus", "89"), ("Premium", "129")]]},
+             {"@type": "Service", "name": "AI assistant for your website", "provider": {"@type": "Organization", "name": "AI Tool Match", "url": "https://aitoolmatch.nl/"}, "offers": [{"@type": "Offer", "price": p, "priceCurrency": "USD", "name": n} for n, p in [("Basic", "49"), ("Plus", "89"), ("Premium", "129")]]},
              faq_ld(faq), crumbs_ld(path, "AI assistant")]
     s = head(path, "AI chatbot for your website in 2 minutes | AI Tool Match",
              "An AI assistant for your website that answers customer questions with your own info. Enter your web address and try it now. First month free on yearly plans.",
