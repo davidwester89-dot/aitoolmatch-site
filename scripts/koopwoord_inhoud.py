@@ -430,11 +430,12 @@ PAGINAS.append(dict(
 PAGINAS.append(dict(
  lang='nl', pad='/offerte-voorbeeld/', alt='/en/quote-template/', auteur='Joris Veenstra',
  title='Offerte maken: voorbeeld en opbouw per vak | AI Tool Match',
- desc='Offerte voorbeeld met opbouw, voorbeeldtekst en prijsposten voor schilders, installateurs, schoonmaak en zzp’ers. Plus hoe je sneller offertes maakt.',
+ datum='2026-12-22',
+ desc='Offerte maken? Drie ingevulde voorbeelden voor schilder, installateur en schoonmaak, met uren, materiaal en btw. Gratis kopiëren, zonder e-mailadres.',
  crumb='Offerte voorbeeld',
- h1='Offerte voorbeeld: zo bouw je een offerte op',
- answer='Een goede offerte heeft een vaste opbouw: je gegevens en die van de klant, een korte inleiding, een omschrijving van het werk, de prijs per post, btw en totaal, planning, geldigheid en je voorwaarden. Hieronder staat een voorbeeld met tekst die je kunt overnemen, en prijsposten voor verschillende vakken.',
- voordelen=[('check', 'Voorbeeldtekst', 'Inleiding en afsluiting die je kunt gebruiken.'),
+ h1='Offerte maken: voorbeelden per vak',
+ answer='Een goede offerte heeft een vaste opbouw: je gegevens en die van de klant, een korte inleiding, een omschrijving van het werk, de prijs per post, btw en totaal, planning, geldigheid en je voorwaarden. Hieronder staan drie ingevulde voorbeelden, voor een schilder, een installateur en een schoonmaakbedrijf. Je kunt ze kopiëren of printen.',
+ voordelen=[('check', 'Drie voorbeelden', 'Met uren, materiaal en btw.'),
             ('clock', 'Sneller met een tool', 'Concept uit je notities in een paar minuten.'),
             ('euro', 'Jouw prijzen', 'De tool rekent alleen met je eigen prijslijst.')],
  toplink='<a href="/offerte-maken-bouw/">Offerte voor de bouw? Bekijk het bouwvoorbeeld →</a>',
@@ -445,6 +446,60 @@ PAGINAS.append(dict(
 <h2>Voorbeeldtekst</h2>
 <p><em>Inleiding:</em> Beste mevrouw De Vries, bedankt voor uw aanvraag en het prettige gesprek van dinsdag. Hierbij ontvangt u onze offerte voor het schilderwerk aan de buitenkant van uw woning.</p>
 <p><em>Afsluiting:</em> Deze offerte is 30 dagen geldig. Gaat u akkoord, dan kunt u deze mail beantwoorden of de offerte ondertekend terugsturen. Daarna plannen we samen een startdatum. Heeft u vragen, bel of app gerust.</p>
+<h2>Offerte voorbeeld schilder, installateur en schoonmaak</h2>
+<p>Drie ingevulde offertes met uren, materiaal en btw. Kopieer er een, vervang de gegevens en zet je eigen prijzen erin. De namen en bedragen zijn voorbeelden.</p>
+<style>.offv{border:1px solid var(--line2,#dfe5e1);border-radius:12px;padding:18px 18px 8px;margin:12px 0 28px}.offv p{margin:0 0 10px}.offv td:last-child,.offv th:last-child{text-align:right;white-space:nowrap}.offv table{min-width:0}@media print{body.offv-print>*:not(#main),body.offv-print .doc>*:not(.offv-nu),body.offv-print .offv-k{display:none!important}body.offv-print .offv-nu{border:0;padding:0}}</style>
+<h3>Voorbeeldofferte schilder (btw 9%)</h3>
+<div class="offv">
+<p><strong>Offerte 2027-014</strong> · 11 januari 2027 · geldig tot 10 februari 2027<br>Voor: mevrouw De Vries, buitenschilderwerk woning (bouwjaar 1988)</p>
+<p>Bedankt voor uw aanvraag. Wij schilderen acht kozijnen en de voordeur, inclusief voorbereiden en opruimen.</p>
+<div class="tabel"><table><thead><tr><th>Post</th><th>Omschrijving</th><th>Bedrag</th></tr></thead><tbody>
+<tr><td>1</td><td>Schuren, ontvetten en gaten vullen, 14 uur × €48</td><td>€672,00</td></tr>
+<tr><td>2</td><td>Gronden en twee keer aflakken, 26 uur × €48</td><td>€1.248,00</td></tr>
+<tr><td>3</td><td>Afdekken en opruimen, 4 uur × €48</td><td>€192,00</td></tr>
+<tr><td>4</td><td>Verf, grondverf en plamuur</td><td>€385,00</td></tr>
+<tr><td></td><td>Totaal excl. btw</td><td>€2.497,00</td></tr>
+<tr><td></td><td>Btw 9%</td><td>€224,73</td></tr>
+<tr><td></td><td><strong>Totaal incl. btw</strong></td><td><strong>€2.721,73</strong></td></tr>
+</tbody></table></div>
+<p>Niet inbegrepen: houtrot herstellen. Vinden we dat, dan overleggen we eerst. Uitvoering: vier tot vijf werkdagen, in overleg vanaf april. Betaling: binnen 14 dagen na oplevering.</p>
+<p class="offv-k"><button type="button" class="btn ghost sm" data-offv="kopie">Kopiëren voor Word of mail</button> <button type="button" class="btn ghost sm" data-offv="print">Printen of pdf</button></p>
+</div>
+<h3>Voorbeeldofferte installateur (btw 21%)</h3>
+<div class="offv">
+<p><strong>Offerte 2027-022</strong> · 11 januari 2027 · geldig tot 10 februari 2027<br>Voor: de heer Bakker, airco in de woonkamer</p>
+<p>Bedankt voor het gesprek bij u thuis. Wij leveren en monteren één split-airco van 3,5 kW, met de buitenunit op de achtergevel.</p>
+<div class="tabel"><table><thead><tr><th>Post</th><th>Omschrijving</th><th>Bedrag</th></tr></thead><tbody>
+<tr><td>1</td><td>Split-airco 3,5 kW, binnen- en buitenunit</td><td>€1.150,00</td></tr>
+<tr><td>2</td><td>Montagemateriaal: leidingen, beugels en 5 meter goot</td><td>€265,00</td></tr>
+<tr><td>3</td><td>Montage, 2 monteurs × 6 uur × €62</td><td>€744,00</td></tr>
+<tr><td>4</td><td>Aparte groep in de meterkast</td><td>€185,00</td></tr>
+<tr><td>5</td><td>Vacumeren, testen en uitleg</td><td>€120,00</td></tr>
+<tr><td></td><td>Totaal excl. btw</td><td>€2.464,00</td></tr>
+<tr><td></td><td>Btw 21%</td><td>€517,44</td></tr>
+<tr><td></td><td><strong>Totaal incl. btw</strong></td><td><strong>€2.981,44</strong></td></tr>
+</tbody></table></div>
+<p>Niet inbegrepen: schilderwerk en langere leidingen dan 5 meter. Uitvoering: één werkdag. Betaling: 30% bij opdracht, 70% na oplevering.</p>
+<p class="offv-k"><button type="button" class="btn ghost sm" data-offv="kopie">Kopiëren voor Word of mail</button> <button type="button" class="btn ghost sm" data-offv="print">Printen of pdf</button></p>
+</div>
+<h3>Voorbeeldofferte schoonmaak kantoor (btw 21%)</h3>
+<div class="offv">
+<p><strong>Offerte 2027-031</strong> · 11 januari 2027 · geldig tot 10 februari 2027<br>Voor: administratiekantoor, 220 m², twee keer per week</p>
+<p>Bedankt voor de rondleiding. Wij maken elke dinsdag en vrijdag na 18.00 uur schoon, 2,5 uur per keer.</p>
+<div class="tabel"><table><thead><tr><th>Post</th><th>Omschrijving</th><th>Bedrag</th></tr></thead><tbody>
+<tr><td>1</td><td>Schoonmaak, 5 uur per week × 52 weken ÷ 12 × €32</td><td>€693,33</td></tr>
+<tr><td>2</td><td>Schoonmaakmiddelen en materiaal</td><td>€35,00</td></tr>
+<tr><td>3</td><td>Glasbewassing binnen en buiten, één keer per maand</td><td>€95,00</td></tr>
+<tr><td></td><td>Totaal per maand excl. btw</td><td>€823,33</td></tr>
+<tr><td></td><td>Btw 21%</td><td>€172,90</td></tr>
+<tr><td></td><td><strong>Totaal per maand incl. btw</strong></td><td><strong>€996,23</strong></td></tr>
+</tbody></table></div>
+<p>Niet inbegrepen: toiletpapier, zeep en vloeronderhoud. Start: 1 februari 2027. Opzegtermijn: één maand. Betaling: per maand achteraf.</p>
+<p class="offv-k"><button type="button" class="btn ghost sm" data-offv="kopie">Kopiëren voor Word of mail</button> <button type="button" class="btn ghost sm" data-offv="print">Printen of pdf</button></p>
+</div>
+<script>document.addEventListener("click",function(e){var b=e.target.closest("[data-offv]");if(!b)return;var v=b.closest(".offv");if(b.dataset.offv==="print"){v.classList.add("offv-nu");document.body.classList.add("offv-print");window.addEventListener("afterprint",function(){v.classList.remove("offv-nu");document.body.classList.remove("offv-print")},{once:true});window.print();return}var k=v.querySelector(".offv-k"),s=getSelection(),r=document.createRange();r.setStart(v,0);r.setEndBefore(k);s.removeAllRanges();s.addRange(r);var ok=document.execCommand("copy");s.removeAllRanges();if(ok){var t=b.textContent;b.textContent="Gekopieerd";setTimeout(function(){b.textContent=t},2000)}});</script>
+<h2>9% of 21% btw op je offerte?</h2>
+<p>Schilderwerk, stukadoren, behangen en isoleren van een woning die ouder is dan twee jaar vallen onder 9% btw. Bij schilderwerk geldt dat ook voor de verf. Schoonmaken binnen in een woning is 9%, een kantoor schoonmaken is 21%. Voor bijna al het andere werk aan een woning reken je 21%. Doe je beide in één klus, splits de posten dan op je offerte en factuur.</p>
 <h2>Prijsposten per vak</h2>
 <div class="tabel"><table><thead><tr><th>Vak</th><th>Voorbeelden van posten</th></tr></thead><tbody>
 <tr><td>Schilder</td><td>Voorbereiden en schuren, kitten, grondverf, aflakken per m² of per kozijn, steigerhuur</td></tr>
@@ -458,7 +513,9 @@ PAGINAS.append(dict(
 <h2>Offertes in minuten in plaats van een uur</h2>
 <p>Een offertetool maakt het concept uit je notities, een ingesproken bericht of de mail van de klant, met jouw prijzen, teksten en huisstijl. Jij leest na en verstuurt. De tool zit in het pakket Website + AI voor €79 per maand, of los op maat vanaf €99 per maand. Prijzen excl. btw. Lees <a href="/offertes-automatiseren-met-ai/">hoe offertes automatiseren werkt</a>.</p>
 <div class="pcta"><a class="btn" href="#aanvragen">Vraag een gratis demo aan</a><a class="btn ghost" href="/offerte-maken-bouw/">Voorbeeld voor de bouw</a></div>''',
- faq=[('Wat moet er in een offerte staan?', 'Je bedrijfsgegevens, de gegevens van de klant, een omschrijving van het werk, de prijs per post, btw en totaal, planning, geldigheid en je voorwaarden.'),
+ faq=[('Mag ik deze voorbeeldoffertes gebruiken?', 'Ja, gratis en zonder e-mailadres. Kopieer het voorbeeld naar Word, Google Docs of je mail en vervang de gegevens en bedragen door die van jou.'),
+      ('Welk btw-tarief zet ik op een offerte?', 'Meestal 21%. Schilderen, stukadoren, behangen en isoleren van een woning ouder dan twee jaar is 9%, net als schoonmaken binnen in een woning.'),
+      ('Wat moet er in een offerte staan?', 'Je bedrijfsgegevens, de gegevens van de klant, een omschrijving van het werk, de prijs per post, btw en totaal, planning, geldigheid en je voorwaarden.'),
       ('Hoe lang is een offerte geldig?', 'Dat bepaal je zelf. Dertig dagen is gebruikelijk. Zet de datum er altijd in.'),
       ('Is een offerte bindend?', 'Zodra de klant akkoord geeft binnen de geldigheid, ben je eraan gebonden. Zet daarom duidelijk wat er wel en niet bij zit.'),
       ('Kan ik een offerte in Word of Excel maken?', 'Ja, maar elke keer opnieuw typen en rekenen kost tijd. Een offertetool maakt het concept met jouw prijzen, jij controleert.'),
@@ -734,9 +791,10 @@ _q['topknoppen'] = '<a class="btn" href="/en/#request">Request a free demo</a><a
 _t = _EN['/en/quote-template/']
 _t.update(
  title='Free quote and estimate template | AI Tool Match',
- desc='A free quote and estimate template to copy: structure, wording and line items for painting, landscaping, roofing, cleaning and service jobs.',
+ datum='2026-12-22',
+ desc='A free quote and estimate template to copy, plus three completed sample quotes for painting, HVAC and cleaning with hours, materials and totals.',
  h1='Quote template and job estimate template',
- answer='A good quote or job estimate follows a fixed structure: your details and the customer’s, a short introduction, a description of the work, the price per line item, tax and total, schedule, validity and your terms. Below is a free template you can copy, plus line items for painting, landscaping, roofing, cleaning and service jobs.')
+ answer='A good quote or job estimate follows a fixed structure: your details and the customer’s, a short introduction, a description of the work, the price per line item, tax and total, schedule, validity and your terms. Below is a free template you can copy, three completed sample quotes, and line items for painting, landscaping, roofing, cleaning and service jobs.')
 _t['inhoud'] = _t['inhoud'].replace('<h2>Writing quotes in minutes</h2>', '''<h2>Free template to copy</h2>
 <pre class="tpl" style="white-space:pre-wrap;background:var(--panel,#f6f8f6);border:1px solid var(--line2,#dfe5e1);border-radius:12px;padding:16px;font-size:15px">[Your business name] · [address] · [phone] · [email]
 QUOTE / ESTIMATE no. [number] · Date: [date] · Valid until: [date]
@@ -758,6 +816,53 @@ Payment: [for example 30% on acceptance, balance on completion]
 
 To accept, reply to this email or sign below.
 Signature: ____________  Date: ________</pre>
+<h2>Sample quotes: painting, HVAC and cleaning</h2>
+<p>Three completed quotes with hours, materials and totals. Copy one, replace the details and use your own prices. Names and amounts are examples.</p>
+<style>.offv{border:1px solid var(--line2,#dfe5e1);border-radius:12px;padding:18px 18px 8px;margin:12px 0 28px}.offv p{margin:0 0 10px}.offv td:last-child,.offv th:last-child{text-align:right;white-space:nowrap}.offv table{min-width:0}@media print{body.offv-print>*:not(#main),body.offv-print .doc>*:not(.offv-nu),body.offv-print .offv-k{display:none!important}body.offv-print .offv-nu{border:0;padding:0}}</style>
+<h3>Painting quote example</h3>
+<div class="offv">
+<p><strong>Quote 2027-014</strong> · January 11, 2027 · valid until February 10, 2027<br>For: Ms Davis, exterior painting</p>
+<p>Thank you for your request. We will paint eight window frames and the front door, including preparation and cleanup.</p>
+<div class="tabel"><table><thead><tr><th>Item</th><th>Description</th><th>Amount</th></tr></thead><tbody>
+<tr><td>1</td><td>Sanding, cleaning and filling, 14 hours × $55</td><td>$770.00</td></tr>
+<tr><td>2</td><td>Primer and two finish coats, 26 hours × $55</td><td>$1,430.00</td></tr>
+<tr><td>3</td><td>Masking and cleanup, 4 hours × $55</td><td>$220.00</td></tr>
+<tr><td>4</td><td>Paint, primer and filler</td><td>$385.00</td></tr>
+<tr><td></td><td><strong>Total before tax</strong></td><td><strong>$2,805.00</strong></td></tr>
+</tbody></table></div>
+<p>Not included: repairing rotten wood. If we find any, we talk to you first. Schedule: four to five working days, from April. Payment: within 14 days of completion.</p>
+<p class="offv-k"><button type="button" class="btn ghost sm" data-offv="kopie">Copy for Word or email</button> <button type="button" class="btn ghost sm" data-offv="print">Print or save as PDF</button></p>
+</div>
+<h3>HVAC quote example</h3>
+<div class="offv">
+<p><strong>Quote 2027-022</strong> · January 11, 2027 · valid until February 10, 2027<br>For: Mr Baker, mini split in the living room</p>
+<p>Thank you for showing us around. We will supply and install one 12,000 BTU mini split, with the outdoor unit on the rear wall.</p>
+<div class="tabel"><table><thead><tr><th>Item</th><th>Description</th><th>Amount</th></tr></thead><tbody>
+<tr><td>1</td><td>Mini split 12,000 BTU, indoor and outdoor unit</td><td>$1,250.00</td></tr>
+<tr><td>2</td><td>Installation materials: line set, brackets and cover</td><td>$290.00</td></tr>
+<tr><td>3</td><td>Installation, 2 technicians × 6 hours × $85</td><td>$1,020.00</td></tr>
+<tr><td>4</td><td>Dedicated electrical circuit</td><td>$320.00</td></tr>
+<tr><td>5</td><td>Vacuum, testing and walkthrough</td><td>$140.00</td></tr>
+<tr><td></td><td><strong>Total before tax</strong></td><td><strong>$3,020.00</strong></td></tr>
+</tbody></table></div>
+<p>Not included: painting and permits. Schedule: one working day. Payment: 30% on acceptance, 70% on completion.</p>
+<p class="offv-k"><button type="button" class="btn ghost sm" data-offv="kopie">Copy for Word or email</button> <button type="button" class="btn ghost sm" data-offv="print">Print or save as PDF</button></p>
+</div>
+<h3>Office cleaning quote example</h3>
+<div class="offv">
+<p><strong>Quote 2027-031</strong> · January 11, 2027 · valid until February 10, 2027<br>For: accounting office, 2,400 sq ft, twice a week</p>
+<p>Thank you for the tour. We will clean every Tuesday and Friday after 6 pm, 2.5 hours per visit.</p>
+<div class="tabel"><table><thead><tr><th>Item</th><th>Description</th><th>Amount</th></tr></thead><tbody>
+<tr><td>1</td><td>Cleaning, 5 hours a week × 52 weeks ÷ 12 × $38</td><td>$823.33</td></tr>
+<tr><td>2</td><td>Cleaning supplies</td><td>$40.00</td></tr>
+<tr><td>3</td><td>Windows inside and outside, once a month</td><td>$110.00</td></tr>
+<tr><td></td><td><strong>Total per month before tax</strong></td><td><strong>$973.33</strong></td></tr>
+</tbody></table></div>
+<p>Not included: paper goods, soap and floor care. Start: February 1, 2027. Notice period: one month. Payment: monthly in arrears.</p>
+<p class="offv-k"><button type="button" class="btn ghost sm" data-offv="kopie">Copy for Word or email</button> <button type="button" class="btn ghost sm" data-offv="print">Print or save as PDF</button></p>
+</div>
+<script>document.addEventListener("click",function(e){var b=e.target.closest("[data-offv]");if(!b)return;var v=b.closest(".offv");if(b.dataset.offv==="print"){v.classList.add("offv-nu");document.body.classList.add("offv-print");window.addEventListener("afterprint",function(){v.classList.remove("offv-nu");document.body.classList.remove("offv-print")},{once:true});window.print();return}var k=v.querySelector(".offv-k"),s=getSelection(),r=document.createRange();r.setStart(v,0);r.setEndBefore(k);s.removeAllRanges();s.addRange(r);var ok=document.execCommand("copy");s.removeAllRanges();if(ok){var t=b.textContent;b.textContent="Copied";setTimeout(function(){b.textContent=t},2000)}});</script>
+<p>Add the sales tax or VAT that applies where you work as a separate line below the total.</p>
 <h2>Line items per trade</h2>
 <div class="tabel"><table><thead><tr><th>Trade</th><th>Typical line items</th></tr></thead><tbody>
 <tr><td>Painting</td><td>Prep and sanding, caulking, primer, finish coats per sq ft or per window, scaffolding</td></tr>

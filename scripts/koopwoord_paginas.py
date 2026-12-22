@@ -45,7 +45,7 @@ def head(p, lang, url, alt):
     home = 'https://aitoolmatch.nl/' + ('' if lang == 'nl' else 'en/')
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Article", "headline": p['h1'], "description": p['desc'], "datePublished": "2026-12-20",
-         "dateModified": "2026-12-20", "author": {"@type": "Person", "name": p['auteur']},
+         "dateModified": p.get('datum', '2026-12-20'), "author": {"@type": "Person", "name": p['auteur']},
          "publisher": {"@type": "Organization", "name": "AI Tool Match", "url": "https://aitoolmatch.nl/"},
          "image": "https://aitoolmatch.nl/og.jpg", "mainEntityOfPage": url, "inLanguage": "nl-NL" if lang == 'nl' else 'en'},
         {"@type": "FAQPage", "mainEntity": faq},
@@ -109,7 +109,8 @@ def pagina(p, lang):
     home = '/' if lang == 'nl' else '/en/'
     door = 'Door' if lang == 'nl' else 'By'
     bij = 'bijgewerkt' if lang == 'nl' else 'updated'
-    datum = '20 december 2026' if lang == 'nl' else '20 December 2026'
+    iso = p.get('datum', '2026-12-20')
+    datum = '%d %s 2026' % (int(iso[8:]), 'december' if lang == 'nl' else 'December')
     faq = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in p['faq'])
     faqkop = 'Veelgestelde vragen' if lang == 'nl' else 'Frequently asked questions'
     meerkop = ('Meer lezen', 'Meer onderwerpen') if lang == 'nl' else ('Read more', 'More topics')
@@ -122,7 +123,7 @@ def pagina(p, lang):
 <article class="doc">
   <nav class="crumbs" aria-label="{kruim}"><a href="{home}">AI Tool Match</a> / <span>{p['crumb']}</span></nav>
   <h1>{p['h1']}</h1>
-  <p class="byline">{door} {p['auteur']} · {bij} <time datetime="2026-12-20">{datum}</time></p>
+  <p class="byline">{door} {p['auteur']} · {bij} <time datetime="{iso}">{datum}</time></p>
   {top}
 {p['inhoud']}
 <h2>{faqkop}</h2>
