@@ -429,7 +429,7 @@ PAGINAS.append(dict(
 
 PAGINAS.append(dict(
  lang='nl', pad='/offerte-voorbeeld/', alt='/en/quote-template/', auteur='Joris Veenstra',
- title='Offerte voorbeeld: opbouw en tekst per vak | AI Tool Match',
+ title='Offerte maken: voorbeeld en opbouw per vak | AI Tool Match',
  desc='Offerte voorbeeld met opbouw, voorbeeldtekst en prijsposten voor schilders, installateurs, schoonmaak en zzp’ers. Plus hoe je sneller offertes maakt.',
  crumb='Offerte voorbeeld',
  h1='Offerte voorbeeld: zo bouw je een offerte op',
