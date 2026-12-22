@@ -64,7 +64,7 @@ doos.innerHTML = `<h3>Je bestelling</h3>
 const WN = doos.querySelector(".wn").textContent;
 const regels = () => {
   const r = [], p = st.per;
-  // Website Compleet (Dave 17-12): één maandprijs voor afmaken, hosting en onderhoud; minimaal 12 maanden. AI-tools blijven losse extra's.
+  // Website Compleet (Dave 17-12): één maandprijs voor afmaken, hosting en onderhoud; maandelijks opzegbaar (Dave 22-12). AI-tools blijven losse extra's.
   r.push({code: st.pakket + "-" + p, naam: PRIJS[st.pakket].naam, bedrag: PRIJS[st.pakket][p], periode: p});
   ADDONS.forEach(k => { if (!st.add.has(k) || inb(k)) return; r.push(PRIJS[k].opMaat ? {code: k, naam: PRIJS[k].naam, bedrag: 0, periode: "op maat"} : {code: k + "-" + p, naam: PRIJS[k].naam, bedrag: PRIJS[k][p], periode: p}); });
   return r;
@@ -109,7 +109,7 @@ const teken = () => {
     // Vooraf het bedrag dat je echt betaalt (incl. 21% btw) en wat je aangaat: geen verrassingen bij de factuur
     + (sa() ? `<div class="s"><span>Startaanbod 2027: de eerste 3 maanden betaal je niets</span></div>` : START && st.pakket !== "pro" ? `<div class="s"><span>Startaanbod 2027: kies per maand en betaal de eerste 3 maanden niets.</span><button type="button" class="wnaar" data-wg-maand="1">Kies per maand</button></div>` : "")
     + `<div class="ib"><span>Nu te betalen${sa() ? "" : ", incl. 21% btw"}</span><span>${sa() ? "€0" : eur(Math.round((d.eenmalig + d.terugkerend) * 121) / 100)}</span></div>`
-    + `<div class="lt"><span>${sa() ? `De eerste 3 maanden na livegang zijn gratis. Daarna ${eur(d.terugkerend)} per maand excl. btw. Maandelijks opzegbaar, ook in de gratis maanden.` : st.per === "jaar" ? "12 maanden, daarna per jaar verlengd. Opzeggen tot 1 maand voor het einde." : st.pakket !== "pro" ? "Per maand, minimaal 12 maanden. Daarna maandelijks opzegbaar." : "Per maand, maandelijks opzegbaar."}${d.regels.some(x => x.periode === "op maat") ? " Koppelingen: prijs op maat, pas na je akkoord." : ""}</span></div>`;
+    + `<div class="lt"><span>${sa() ? `De eerste 3 maanden na livegang zijn gratis. Daarna ${eur(d.terugkerend)} per maand excl. btw. Maandelijks opzegbaar, ook in de gratis maanden.` : st.per === "jaar" ? "12 maanden, daarna per jaar verlengd. Opzeggen tot 1 maand voor het einde." : "Per maand, maandelijks opzegbaar."}${d.regels.some(x => x.periode === "op maat") ? " Koppelingen: prijs op maat, pas na je akkoord." : ""}</span></div>`;
 };
 // Link vanaf een branchepagina: /website-maken/?pakket=ai
 { const u = new URLSearchParams(location.search), q = u.get("pakket"); if (PAKKETTEN.includes(q)) kiesPakket(q); else if (u.has("start")) kiesPakket("afmaken"); }
