@@ -84,7 +84,7 @@ def write(path, s):
 HOME_FAQ = [
     ("What does a custom AI tool cost?", "Start is $99 per month. Pro is $249 per month. Ultra starts at $590 per month. Paying the service fee yearly? Then you pay for 10 months instead of 12. After the demo you get a fixed price that won't change."),
     ("Do I have to pay up front?", "No. The demo is free and without obligation. Happy with it? Then you pay nothing upfront: the monthly fee starts once your tool is live."),
-    ("What do I need to provide?", "A few examples of your work (old quotes, emails or texts). We set up the AI account in your name together."),
+    ("What do I need to provide?", "A few examples of your work (old quotes, emails or copy). We set up the AI account in your name together."),
     ("What if the AI makes a mistake?", "Our tools create drafts that a person checks. We test with your own examples before the tool goes live, and adjust it if something isn't right."),
     ("Can the tool work in other languages?", "Yes. Your tool can write in English, Spanish, German, French and most other major languages, for example quotes in English and replies to customers in their own language."),
     ("What don't you build?", "No tools that assess job applicants or credit, or give medical, legal or financial advice. Those fall under strict rules and belong with a person."),
@@ -151,7 +151,7 @@ def home():
                [("📨", "Client email summarised", "What does the client want, what is still missing?"), ("☑️", "Missing documents", "An automatic checklist per client for the return.")], "administratie")
     s += block("salons", "Salons and hairdressers", "rgba(255,92,138,.12)", "Phone quiet,", "pink", "calendar full.", "purple",
                "An assistant on your website and WhatsApp that answers questions and points to your booking calendar.",
-               [("💬", "24/7 answers", "Prices, opening hours and treatments, also in the evening."), ("📅", "To your calendar", "Sends people to your booking system, such as Fresha, Square or Vagaro.")],
+               [("💬", "24/7 answers", "Prices, opening hours and treatments, even in the evening."), ("📅", "To your calendar", "Sends people to your booking system, such as Fresha, Square or Vagaro.")],
                [("🤖", "Honest about AI", "Customers can see they're talking to an assistant."), ("🙋", "A person on hand", "Tricky question? Then you take over.")], "salon")
     s += """
 
@@ -175,7 +175,7 @@ def home():
     <div class="plan">
       <h3>Start</h3><div class="price">$99 <small>per month</small></div><div class="mo">or $990 per year, nothing upfront</div>
       <p class="ex">One tool for one task</p>
-      <ul><li>Quotes, texts or emails</li><li>Based on your own examples</li><li>2 rounds of revisions</li><li>Live in 5 working days</li></ul>
+      <ul><li>Quotes, copy or emails</li><li>Based on your own examples</li><li>2 rounds of revisions</li><li>Live in 5 working days</li></ul>
       <a class="btn ghost" href="#request" data-pakket="Start">Choose Start</a>
     </div>
     <div class="plan hot">
