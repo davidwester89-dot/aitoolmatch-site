@@ -92,6 +92,7 @@ Kernfeiten:
 - [About AI Tool Match](https://aitoolmatch.nl/en/about/): who we are and how we work, based in the Netherlands
 - [Contact](https://aitoolmatch.nl/en/contact/): info@aitoolmatch.nl, reply within one working day
 
+- [Website built for Van Langen Art](https://aitoolmatch.nl/en/work/van-langen-art/): a live website we built for two painters, with gallery, sales overview and blog
 - [Small business website design](https://aitoolmatch.nl/en/website-for-small-business/): website from $49 a month, copy, hosting and maintenance
 - [Contractor website design](https://aitoolmatch.nl/en/contractor-website-design/): websites for contractors, plumbers, HVAC and roofing
 - [Website maintenance](https://aitoolmatch.nl/en/website-maintenance/): maintenance plan $49 a month
@@ -105,6 +106,7 @@ Kernfeiten:
 - [Muse on WhatsApp](https://aitoolmatch.nl/en/muse-whatsapp/): risks of Meta's AI agent, how to disconnect it and how our website assistant differs
 
 ## Website, telefoon en offertes
+- [Website voor Van Langen Art](https://aitoolmatch.nl/werk/van-langen-art/): een live website die we maakten voor twee schilders, met galerie, verkoopoverzicht en blog
 - [Website laten maken](https://aitoolmatch.nl/website-laten-maken/): complete website vanaf €49 per maand, teksten, hosting en onderhoud
 - [Website laten maken zzp](https://aitoolmatch.nl/website-laten-maken-zzp/): website voor zzp'ers en kleine bedrijven
 - [Website onderhoud](https://aitoolmatch.nl/website-onderhoud/): hosting, updates en wijzigingen voor €49 per maand
