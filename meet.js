@@ -88,4 +88,18 @@
     nieuw.__ktm = 1; window.ktKlik = nieuw;
   };
   hang(); setTimeout(hang, 0); addEventListener("DOMContentLoaded", hang);
+  // Voorbeeldpagina's tonen foto's van de site van de klant zelf. Haalt die een foto weg, dan geen kapot plaatje:
+  // logo wordt de naam, een projecttegel verdwijnt, een andere foto verdwijnt.
+  if (m) {
+    var kapot = function (img) {
+      if (img.__weg) return; img.__weg = 1;
+      if (img.classList.contains("eigenlogo")) {
+        var t = document.createElement("span"); t.className = "name"; t.textContent = img.alt; img.replaceWith(t); return;
+      }
+      var tegel = img.closest(".proj");
+      if (tegel && tegel.parentNode.querySelectorAll(".proj").length > 1) tegel.remove(); else (img.closest(".heroimg") || img).remove();
+    };
+    addEventListener("error", function (e) { if (e.target && e.target.tagName === "IMG") kapot(e.target); }, true);
+    [].forEach.call(document.images, function (i) { if (i.getAttribute("src") && i.complete && !i.naturalWidth && !/\.svg/i.test(i.src)) kapot(i); });
+  }
 })();

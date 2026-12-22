@@ -27,7 +27,7 @@ CTA = lambda anchor: f'<div class="pcta"><a class="btn" href="#{anchor}">Try it 
 DEMO_CTA = '<div class="demo-cta"{st}><p><strong>{q}</strong> {t}</p><a class="btn" href="/en/#request">Request a free demo</a></div>'
 
 def app_ld(name, path):
-    return {"@type": "WebApplication", "name": name, "url": ns["BASE"] + path, "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
+    return {"@type": "WebPage", "name": name, "url": ns["BASE"] + path, "inLanguage": "en", "isAccessibleForFree": True}
 
 # ---------------- price calculator ----------------
 def calculator():

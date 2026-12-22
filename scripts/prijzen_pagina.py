@@ -113,7 +113,7 @@ EN = dict(
            btn=("Try it on my site","/en/assistant/#probeer"), hot=False),
       dict(k="Website with AI", h="We finish your site", p="With your own copy and photos, hosting and maintenance included. Live in 5 working days.",
            rows=[("Website","$49/mo"),("Website + AI assistant and quote tool","$79/mo"),("Website + AI + phone assistant","$149/mo")],
-           btn=("See the website plans","/en/website-builder/#pakketten"), hot=True),
+           btn=("See the website plans","/en/website-builder/#website-pricing"), hot=True),
       dict(k="Custom tool", h="We build your tool", p="For quotes, emails, copy or integrations. First a demo with your own example.",
            rows=[("Start: one task","$99/mo"),("Pro: integration or custom chatbot","$249/mo"),("Ultra: several tasks","from $590/mo")],
            btn=("Request a demo","/en/#request"), hot=False),
