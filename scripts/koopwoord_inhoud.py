@@ -58,7 +58,7 @@ PAGINAS.append(dict(
       ('Wie schrijft de teksten?', 'Wij. Je vertelt kort wat je doet en voor wie, of we gebruiken je huidige site. Jij leest mee en keurt alles goed voordat het live gaat.'),
       ('Is de website ook goed op mobiel?', 'Ja. Elke site is gemaakt voor mobiel, laadt snel en heeft je telefoonnummer en offerteknop altijd in beeld.'),
       ('Wordt mijn website gevonden in Google?', 'We zetten je vak en werkgebied in de titels en teksten en melden de site aan bij Google. Hoe hoog je komt hangt ook af van je concurrenten, maar je begint met een goede basis.'),
-      ('Zit ik ergens aan vast?', 'Met het startaanbod 2027 niet: je kunt elke maand opzeggen, ook in de gratis maanden. Zonder startaanbod geldt een looptijd van 12 maanden.')],
+      ('Zit ik ergens aan vast?', 'Nee, je kunt elke maand opzeggen. Met het startaanbod 2027 kan dat ook in de gratis maanden. Betaal je per jaar, dan loopt je abonnement een jaar.')],
  endkop='Klaar met je oude website?', endtekst='Vraag je website aan. Binnen 1 werkdag hoor je hoe we het aanpakken, en de eerste drie maanden betaal je niets.',
  endknoppen='<a class="btn" href="#aanvragen">Vraag je website aan</a><a class="btn ghost" href="/prijzen/">Bekijk alle prijzen</a>',
  meer=meer(MEER_NL, '/website-laten-maken/')))
@@ -99,7 +99,7 @@ PAGINAS.append(dict(
       ('Kan ik mijn huidige website houden?', 'We maken een nieuwe versie met je bestaande teksten en foto’s, omdat we alleen onderhoud doen op sites die we zelf beheren. Zo weten we zeker dat alles veilig en snel blijft.'),
       ('Houd ik mijn domein en mail?', 'Ja. Je domeinnaam en je mailadressen blijven van jou en blijven werken.'),
       ('Hoe snel worden wijzigingen gedaan?', 'Kleine wijzigingen doen we meestal binnen 1 werkdag na je mail.'),
-      ('Wat als ik wil stoppen?', 'Met het startaanbod 2027 kun je elke maand opzeggen. Zonder startaanbod geldt een looptijd van 12 maanden. Je domein blijft altijd van jou.'),
+      ('Wat als ik wil stoppen?', 'Je kunt elke maand opzeggen. Betaal je per jaar, dan loopt je abonnement een jaar. Je domein blijft altijd van jou.'),
       ('Doen jullie ook WordPress onderhoud?', 'We zetten WordPress-sites over naar een eigen, snelle site met dezelfde inhoud. Losse WordPress-updates op een site die bij een ander staat doen we niet.')],
  endkop='Nooit meer omkijken naar je website', endtekst='Stuur je huidige adres mee. Binnen 1 werkdag krijg je een voorstel, met wat je bespaart op je oude hosting.',
  endknoppen='<a class="btn" href="#aanvragen">Vraag een voorstel aan</a><a class="btn ghost" href="/prijzen/">Bekijk alle prijzen</a>',
@@ -220,7 +220,7 @@ PAGINAS.append(dict(
       ('How fast is my website live?', 'Within 5 working days once we have your logo, photos and information.'),
       ('Can I keep my domain and email?', 'Yes. We put the site on your own domain and your email keeps working as it does now.'),
       ('Who writes the copy?', 'We do. You tell us briefly what you do, or we use your current site. You approve everything before it goes live.'),
-      ('Am I locked in?', 'With the Start 2027 offer you can cancel any month, including during the free months. Without it, the minimum term is 12 months.')],
+      ('Am I locked in?', 'No, you can cancel any month. With the Start 2027 offer that includes the free months. If you pay yearly, your plan runs for a year.')],
  endkop='Done with your old website?', endtekst='Sign up and the first three months are on us.',
  endknoppen='<a class="btn" href="/en/start-2027/">Start 2027: 3 months free</a><a class="btn ghost" href="/en/pricing/">See all prices</a>',
  meer=meer(MEER_EN, '/en/website-for-small-business/')))
@@ -359,7 +359,7 @@ PAGINAS.append(dict(
       ('Heb ik als zzp’er wel een website nodig?', 'Klanten zoeken je eerst op Google voordat ze bellen. Zonder site, of met een verouderde site, kiezen ze sneller voor iemand anders.'),
       ('Kan ik mijn eigen domeinnaam gebruiken?', 'Ja. Heb je er nog geen, dan helpen we je er een te kiezen en vast te leggen.'),
       ('Moet ik zelf teksten schrijven?', 'Nee. Wij schrijven ze op basis van een kort gesprek. Jij leest mee en keurt goed.'),
-      ('Zit ik ergens aan vast?', 'Met het startaanbod 2027 kun je elke maand opzeggen. Zonder startaanbod geldt een looptijd van 12 maanden.')],
+      ('Zit ik ergens aan vast?', 'Nee, je kunt elke maand opzeggen. Betaal je per jaar, dan loopt je abonnement een jaar.')],
  endkop='Een website die klopt, zonder gedoe', endtekst='Vraag je website aan. Binnen 1 werkdag hoor je van ons, en de eerste drie maanden betaal je niets.',
  endknoppen='<a class="btn" href="#aanvragen">Vraag je website aan</a><a class="btn ghost" href="/website-laten-maken/">Meer over websites</a>',
  meer=meer(MEER_NL, '/website-laten-maken-zzp/')))

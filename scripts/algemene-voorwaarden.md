@@ -1,6 +1,6 @@
 # Algemene voorwaarden AI Tool Match
 
-Versie 15, 20 december 2026. Matchcheck (eenmanszaak), KvK 42213411, Nederland.
+Versie 16, 22 december 2026. Matchcheck (eenmanszaak), KvK 42213411, Nederland.
 
 ---
 
@@ -232,11 +232,11 @@ Opzeggen kan per e-mail. Betaalde bedragen worden niet terugbetaald.
 15.6 **Website 30 dagen gratis live.** Voor een website die AI Tool Match op proef online zet geldt:
 - AI Tool Match zet de website na een ‘ja’ van de klant gratis online, op een adres van AI Tool Match of op het eigen domein van de klant als de klant dat zelf koppelt. De proef duurt 30 dagen vanaf de dag dat de site online staat.
 - Tijdens de proef betaalt de klant niets en zit hij nergens aan vast. AI Tool Match stuurt 5 dagen voor het einde een herinnering met een betaallink.
-- Betaalt de klant vóór het einde van de proef, dan gaat het abonnement in dat in de herinnering staat: Website Compleet (€49 per maand of €490 per jaar, minimaal 12 maanden, zoals in artikel 15.7) of Website Zelf (vanaf €179 per jaar, zoals in artikel 15.3). Betaalt hij niet, dan haalt AI Tool Match de site offline en eindigt de proef zonder kosten.
+- Betaalt de klant vóór het einde van de proef, dan gaat het abonnement in dat in de herinnering staat: Website Compleet (€49 per maand of €490 per jaar, zoals in artikel 15.7) of Website Zelf (vanaf €179 per jaar, zoals in artikel 15.3). Betaalt hij niet, dan haalt AI Tool Match de site offline en eindigt de proef zonder kosten.
 - De proef geldt één keer per bedrijf. Tijdens de proef verwerkt AI Tool Match één kleine correctieronde; de site helemaal afmaken met eigen teksten en foto’s valt onder Website Compleet (artikel 15.7).
 - De klant zorgt dat hij de teksten, logo’s en foto’s op de site mag gebruiken. AI Tool Match gebruikt daarvoor alleen wat al op de eigen website van de klant staat of wat de klant aanlevert.
 
-15.7 **Website Compleet.** AI Tool Match maakt de website af met de teksten en foto’s van de klant en verzorgt hosting en onderhoud, voor één maandbedrag (of jaarbedrag) zonder kosten vooraf. Het abonnement loopt minimaal 12 maanden. Bij betaling per jaar geldt daarna artikel 15.3; bij betaling per maand is het na de eerste 12 maanden maandelijks opzegbaar. Stopt de klant binnen de eerste 12 maanden, dan blijven de maandbedragen tot het einde van die 12 maanden verschuldigd. Dit geldt ook voor de pakketten Website + AI (Website Compleet met AI-assistent en offerte- of waardebepalingstool) en Website + AI + telefoon (ook met de telefoonassistent, waarvoor daarnaast artikel 15.8 geldt). Wat in een pakket zit, kan de klant niet los opzeggen; overstappen naar een groter pakket kan altijd.
+15.7 **Website Compleet.** AI Tool Match maakt de website af met de teksten en foto’s van de klant en verzorgt hosting en onderhoud, voor één maandbedrag (of jaarbedrag) zonder kosten vooraf. Bij betaling per maand geldt geen minimale looptijd: de klant kan op elk moment per e-mail opzeggen en het abonnement eindigt aan het einde van de betaalde maand. Bij betaling per jaar geldt artikel 15.3. Dit geldt ook voor de pakketten Website + AI (Website Compleet met AI-assistent en offerte- of waardebepalingstool) en Website + AI + telefoon (ook met de telefoonassistent, waarvoor daarnaast artikel 15.8 geldt). Wat in een pakket zit, kan de klant niet los opzeggen; overstappen naar een groter pakket kan altijd.
 
 15.8 **Telefoonassistent.** Voor een abonnement op de telefoonassistent geldt, naast artikel 15.3:
 - Per kalendermaand zitten 300 belminuten in het abonnement. Belminuten zijn de duur van de gesprekken die de telefoonassistent voert, per seconde opgeteld. Ongebruikte minuten vervallen aan het eind van de maand en schuiven niet door.
@@ -245,7 +245,7 @@ Opzeggen kan per e-mail. Betaalde bedragen worden niet terugbetaald.
 
 15.9 **Startaanbod 2027.** Zolang AI Tool Match dit aanbod doet, geldt voor een klant die een pakket uit artikel 15.7 afneemt via het startaanbod, naast artikel 15.7:
 - De overeenkomst gaat in op de dag dat de klant ‘ja’ zegt of het aanmeldformulier verstuurt. De eerste drie maanden van het gekozen pakket zijn gratis, te rekenen vanaf de dag dat de website live staat.
-- Direct daarna betaalt de klant de pakketprijs per maand, zoals in artikel 15.7. In afwijking van artikel 15.7 geldt geen minimale looptijd: de klant kan het abonnement op elk moment per e-mail opzeggen tegen het einde van de lopende kalendermaand, ook tijdens de gratis maanden. Al betaalde maanden worden niet terugbetaald.
+- Direct daarna betaalt de klant de pakketprijs per maand, zoals in artikel 15.7. Er geldt geen minimale looptijd: de klant kan het abonnement op elk moment per e-mail opzeggen tegen het einde van de lopende kalendermaand, ook tijdens de gratis maanden. Al betaalde maanden worden niet terugbetaald.
 - De klant levert binnen 14 dagen na zijn ja zijn teksten en foto’s aan.
 - AI Tool Match kan de klant na zes weken om een korte evaluatie vragen. Is de klant tevreden en geeft hij toestemming, dan mag AI Tool Match zijn ervaring met naam en logo tonen. De klant is niet verplicht een beoordeling te geven of een review op een ander platform te plaatsen.
 - Bij het pakket met telefoonassistent zitten in de gratis maanden 100 belminuten per kalendermaand in het pakket; voor extra minuten geldt artikel 15.8.
