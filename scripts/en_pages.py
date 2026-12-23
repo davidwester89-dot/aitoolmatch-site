@@ -348,7 +348,7 @@ def demo():
             "Try a free AI tool for your business: turn notes into a quote, answer a customer email or write a product or property text. No account, nothing stored.",
             "Try a free AI tool for your business",
             "With this free AI tool you see straight away what AI does for your business. Choose quote, customer email or text, type your notes or pick an example from your industry. Within ten seconds you have a draft. No account needed, and we store nothing.",
-            body, faq, "article", top_cta=form, scripts='<script src="/demo.js?v=9" defer></script>\n',
+            body, faq, "article", top_cta=form, scripts='<script src="/demo.js?v=10" defer></script>\n',
             extra_ld={"@type": "WebPage", "name": "Free AI tool by AI Tool Match", "url": BASE + "/en/try-ai-free/", "inLanguage": "en", "isAccessibleForFree": True})
 
 def website():
