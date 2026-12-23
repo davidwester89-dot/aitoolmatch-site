@@ -36,7 +36,7 @@ Kernfeiten:
 ## Per branche
 - [AI voor installateurs](https://aitoolmatch.nl/ai-voor-installateurs/)
 - [AI voor aannemers](https://aitoolmatch.nl/ai-voor-aannemers/)
-- [AI voor webshops](https://aitoolmatch.nl/ai-voor-webshops/)
+- [AI voor webshops](https://aitoolmatch.nl/ai-voor-webshops/): productteksten schrijven met drie voorbeelden, SEO-tips en klantvragen beantwoorden
 - [AI voor makelaars](https://aitoolmatch.nl/ai-voor-makelaars/)
 - [AI voor administratiekantoren](https://aitoolmatch.nl/ai-voor-administratiekantoren/)
 - [AI voor kappers en salons](https://aitoolmatch.nl/ai-voor-kappers-en-salons/)
@@ -77,7 +77,7 @@ Kernfeiten:
 - [AI for accounting and bookkeeping firms](https://aitoolmatch.nl/en/ai-for-accounting-firms/)
 - [AI for cleaning companies](https://aitoolmatch.nl/en/ai-for-cleaning-companies/)
 - [AI for transport and logistics companies](https://aitoolmatch.nl/en/ai-for-transport-companies/)
-- [AI for online stores](https://aitoolmatch.nl/en/ai-for-online-stores/)
+- [AI for online stores](https://aitoolmatch.nl/en/ai-for-online-stores/): how to write product descriptions, three examples from specs to text, SEO tips
 - [AI automation for small businesses](https://aitoolmatch.nl/en/ai-automation-for-small-business/)
 - [Price calculator for your website with online approval](https://aitoolmatch.nl/en/price-calculator-for-your-website/)
 - [Client portal in your own branding](https://aitoolmatch.nl/en/client-portal/)
