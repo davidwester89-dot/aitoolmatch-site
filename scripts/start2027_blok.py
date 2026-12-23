@@ -10,7 +10,7 @@ def blok(nl, href, href2):
             "Bestel met startaanbod", "Zo werkt het")
     else:
         k, h, p, b, b2 = ("Start 2027 offer", "Order your website now and pay nothing for the first 3 months",
-            "We finish your site with your own copy and photos, with hosting and maintenance included. After three free months you pay €49 a month, or €79 with the AI assistant and quote tool. Cancel any month, including the free months.",
+            "We finish your site with your own copy and photos, with hosting and maintenance included. After three free months you pay $49 a month, or $79 with the AI assistant and quote tool. Cancel any month, including the free months.",
             "Claim the offer", "How it works")
     extra = ' data-wm-pakket="Website afmaken per maand"' if href.startswith("#") else ""
     return (f'<!--s27--><aside class="s27" style="{ST}"><p style="margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5be07a">{k}</p>'
