@@ -57,7 +57,7 @@ PAGINAS.append(dict(
       ('Kan ik mijn eigen domeinnaam en mail houden?', 'Ja. We zetten de site op je eigen domein en je mail blijft werken zoals nu.'),
       ('Wie schrijft de teksten?', 'Wij. Je vertelt kort wat je doet en voor wie, of we gebruiken je huidige site. Jij leest mee en keurt alles goed voordat het live gaat.'),
       ('Is de website ook goed op mobiel?', 'Ja. Elke site is gemaakt voor mobiel, laadt snel en heeft je telefoonnummer en offerteknop altijd in beeld.'),
-      ('Wordt mijn website gevonden in Google?', 'We zetten je vak en werkgebied in de titels en teksten en melden de site aan bij Google. Hoe hoog je komt hangt ook af van je concurrenten, maar je begint met een goede basis.'),
+      ('Wordt mijn website gevonden in Google?', 'We zetten je vak en werkgebied in de titels en teksten en melden de site aan bij Google. Hoe hoog je komt, hangt ook af van je concurrenten, maar je begint met een goede basis.'),
       ('Zit ik ergens aan vast?', 'Nee, je kunt elke maand opzeggen. Met het startaanbod 2027 kan dat ook in de gratis maanden. Betaal je per jaar, dan loopt je abonnement een jaar.')],
  endkop='Klaar met je oude website?', endtekst='Vraag je website aan. Binnen 1 werkdag hoor je hoe we het aanpakken, en de eerste drie maanden betaal je niets.',
  endknoppen='<a class="btn" href="#aanvragen">Vraag je website aan</a><a class="btn ghost" href="/prijzen/">Bekijk alle prijzen</a>',
@@ -210,14 +210,14 @@ PAGINAS.append(dict(
 <tr><td>Website + AI</td><td>$79</td><td>Plus an assistant that answers visitors’ questions and a quote tool</td></tr>
 <tr><td>Website + AI + phone</td><td>$149</td><td>Plus a phone assistant that answers when you can’t</td></tr>
 </tbody></table></div>
-<p>Prices excl. sales tax/VAT. EU customers pay in euros. Paying yearly, you pay 10 months instead of 12.</p>
+<p>Prices excl. sales tax/VAT. EU customers pay in euros. Pay yearly and you pay for 10 months instead of 12.</p>
 <h2>What is included</h2>
 <ul><li><strong>Copy.</strong> We write it from a short call or your current site. You review and approve.</li><li><strong>Your own photos and projects.</strong> Your work, your van, your team, not stock photos.</li><li><strong>Found on Google.</strong> Every page gets a title and description with your trade and service area, and we submit the site to Google.</li><li><strong>Mobile first.</strong> Fast on phones, with your number always one tap away.</li><li><strong>Contact and quote forms.</strong> Requests land straight in your inbox.</li><li><strong>Hosting, security and maintenance.</strong> Updates and backups are on us.</li></ul>
 <h2>How it works</h2><ol class="stappen"><li><strong>Request.</strong> You sign up. You hear from us within 1 working day.</li><li><strong>Content.</strong> You send your logo, photos and what you do.</li><li><strong>Live.</strong> Within 5 working days your site is on your own domain.</li><li><strong>Updates.</strong> Want a change? Send an email and we make it.</li></ol>
 <h2>For trades, contractors and freelancers</h2>
 <p>Your customers search for your trade and their town, like <em>plumber in Denver</em> or <em>contractor near me</em>. A site that shows up makes it clear what you do, where you work and how fast someone can reach you. See also <a href="/en/ai-for-hvac-and-plumbing/">HVAC and plumbing</a> and <a href="/en/ai-for-contractors/">contractors</a>.</p>''',
  faq=[('What does a website cost?', '$49 per month excl. tax with no upfront fee. Copy, design, hosting, maintenance and small changes are included. With the Start 2027 offer the first three months are free.'),
-      ('How fast is my website live?', 'Within 5 working days once we have your logo, photos and information.'),
+      ('How soon will my website be live?', 'Within 5 working days once we have your logo, photos and information.'),
       ('Can I keep my domain and email?', 'Yes. We put the site on your own domain and your email keeps working as it does now.'),
       ('Who writes the copy?', 'We do. You tell us briefly what you do, or we use your current site. You approve everything before it goes live.'),
       ('Am I locked in?', 'No, you can cancel any month. With the Start 2027 offer that includes the free months. If you pay yearly, your plan runs for a year.')],

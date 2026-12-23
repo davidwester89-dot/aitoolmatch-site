@@ -14,7 +14,7 @@ exec(open("scripts/yt_embed.py", encoding="utf8").read())
 D, DL = "2026-12-17", "17 December 2026"
 
 PHONE_COST = "The phone assistant costs $99.95 per month or $999.50 per year, with 300 call minutes per month."
-PACKS = "Website and AI together is possible too: Website $49, Website + AI $79 and with the phone assistant $149 per month."
+PACKS = "You can also combine a website and AI: Website $49, Website + AI $79 and with the phone assistant $149 per month."
 
 # slug_nl, slug_en, crumb (also footer/link name), data
 P = []
@@ -274,7 +274,7 @@ page(nl="/ai-voor-webshops/", en="/en/ai-for-online-stores/", name="Online store
      helps=[("Product descriptions", "From a line of specs to a selling description with title, text and meta description for Google."),
             ("Customer service", "Draft replies to questions about delivery time, sizes and returns, based on your terms."),
             ("Chatbot on your site", "Answers questions day and night and passes difficult ones on to you."),
-            ("Translation", "Your texts in German, French, Spanish or other languages, so you can sell across borders.")],
+            ("Translation", "Your copy in German, French, Spanish or other languages, so you can sell across borders.")],
      video=None, topic="delivery, returns and sizes",
      save="Say you add 50 products a month at 15 minutes each, and answer 60 customer emails a week. With the tool both take a fraction of the time. That quickly saves 5 to 10 hours a week.",
      faq=[("Does it work with Shopify and WooCommerce?", "Yes. The assistant works on any site. A custom tool can read product data from Shopify, WooCommerce and other platforms."),

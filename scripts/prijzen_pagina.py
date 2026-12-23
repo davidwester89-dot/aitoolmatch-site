@@ -141,7 +141,7 @@ EN = dict(
         ("AI assistant or quote tool with Website Self","$29","$279","On your own site, next to your website","Yourself"),
       ]),
     ],
-    note="All prices excl. sales tax/VAT. EU customers pay in euros. Paying yearly, you pay 10 months instead of 12.",
+    note="All prices excl. sales tax/VAT. EU customers pay in euros. Pay yearly and you pay for 10 months instead of 12.",
     incl_h="Always included", incl=[
       "Hosting, maintenance and updates when AI models change",
       "Support by email, an answer from a human within 1 working day",
