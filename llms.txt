@@ -41,10 +41,10 @@ Kernfeiten:
 - [AI voor administratiekantoren](https://aitoolmatch.nl/ai-voor-administratiekantoren/)
 - [AI voor kappers en salons](https://aitoolmatch.nl/ai-voor-kappers-en-salons/)
 - [AI voor bakkers](https://aitoolmatch.nl/ai-voor-bakkers/)
-- [AI voor advocaten](https://aitoolmatch.nl/ai-voor-advocaten/)
+- [AI voor advocaten](https://aitoolmatch.nl/ai-voor-advocaten/): wat de NOvA adviseert over AI, welke AI bij welk werk past, vragen aan een leverancier
 - [AI voor fysiotherapeuten](https://aitoolmatch.nl/ai-voor-fysiotherapeuten/)
 - [AI voor hoveniers](https://aitoolmatch.nl/ai-voor-hoveniers/)
-- [AI voor notarissen](https://aitoolmatch.nl/ai-voor-notarissen/)
+- [AI voor notarissen](https://aitoolmatch.nl/ai-voor-notarissen/): wat de KNB adviseert over AI in het notariaat, veilige taken, vragen aan een leverancier
 - [AI voor horeca](https://aitoolmatch.nl/ai-voor-horeca/)
 - [AI voor autobedrijven](https://aitoolmatch.nl/ai-voor-autobedrijven/)
 - [AI voor schoonmaakbedrijven](https://aitoolmatch.nl/ai-voor-schoonmaakbedrijven/)
@@ -68,10 +68,10 @@ Kernfeiten:
 - [AI for hair and beauty salons](https://aitoolmatch.nl/en/ai-for-hair-salons/)
 - [AI for auto repair shops and car dealers](https://aitoolmatch.nl/en/ai-for-auto-repair-shops/)
 - [AI for real estate agents](https://aitoolmatch.nl/en/ai-for-real-estate-agents/)
-- [AI for lawyers and law firms](https://aitoolmatch.nl/en/ai-for-law-firms/)
+- [AI for lawyers and law firms](https://aitoolmatch.nl/en/ai-for-law-firms/): AI receptionist for law firms, what ABA Formal Opinion 512 says, which AI fits which work
 - [AI for physiotherapists](https://aitoolmatch.nl/en/ai-for-physiotherapists/)
 - [AI for landscapers and garden designers](https://aitoolmatch.nl/en/ai-for-landscapers/)
-- [AI for notaries](https://aitoolmatch.nl/en/ai-for-notaries/)
+- [AI for notaries](https://aitoolmatch.nl/en/ai-for-notaries/): how a notary office can use AI safely, questions to ask a vendor
 - [AI for HVAC and plumbing contractors](https://aitoolmatch.nl/en/ai-for-hvac-and-plumbing/)
 - [AI for contractors](https://aitoolmatch.nl/en/ai-for-contractors/)
 - [AI for accounting and bookkeeping firms](https://aitoolmatch.nl/en/ai-for-accounting-firms/)
