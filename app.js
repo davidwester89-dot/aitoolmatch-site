@@ -370,3 +370,16 @@ try {
     var h = document.querySelector("header"); if (h && h.parentNode) h.parentNode.insertBefore(b, h); else document.body.insertBefore(b, document.body.firstChild);
   } catch (e) {}
 })();
+
+// Link naar een kop binnen een ingeklapt 'Lees meer'-blok: klap het open en scroll naar de kop.
+(() => {
+  const toon = () => {
+    const doel = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    const blok = doel && doel.closest("details:not([open])");
+    if (!blok) return;
+    blok.open = true;
+    doel.scrollIntoView();
+  };
+  addEventListener("hashchange", toon);
+  toon();
+})();
