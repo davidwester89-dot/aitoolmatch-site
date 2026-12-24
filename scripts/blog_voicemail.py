@@ -95,7 +95,7 @@ NL = dict(
 <tr><td>Odido</td><td>Bel 1233, kies 2 voor de welkomstboodschap en daarna de persoonlijke boodschap</td><td>{bron('https://www.odido.nl/blog/voicemail-instellen', 'Odido')}</td></tr>
 <tr><td>Vodafone</td><td>Bel 1233, toets 11 voor het hoofdmenu, 2 voor persoonlijke instellingen en 1 voor de welkomstboodschap</td><td>{bron('https://community.vodafone.nl/xokyu66525/attachments/xokyu66525/tipsvanvodafone/259/1/Vodafone%20Voicemail_handleiding.pdf', 'Vodafone (pdf)')}</td></tr>
 </tbody></table></div>
-<p>Zit je bij een andere provider, bel dan ook eerst 1233 en luister naar het keuzemenu. KPN heeft ruimte voor twee eigen begroetingen. Handig: zet er een in voor gewone dagen en een voor je vakantie.</p>
+<p>Zit je bij een andere provider, bel dan ook eerst 1233 en luister naar het keuzemenu. KPN heeft ruimte voor twee eigen begroetingen. Handig: zet er één in voor gewone dagen en één voor je vakantie.</p>
 <h2>Voicemail inspreken op iPhone en Samsung</h2>
 <p><strong>iPhone.</strong> Open de Telefoon-app en ga naar Voicemail. Tik op Begroeting, kies Aangepast en neem je tekst op. Heb je de nieuwe weergave van de Telefoon-app, dan zit de begroeting onder Wijzig. Zie je deze knoppen niet, dan loopt het via 1233. De stappen staan ook in de {bron('https://support.apple.com/en-mt/guide/iphone/iph3c99490e/ios', 'iPhone-gebruikershandleiding')}.</p>
 <p><strong>Samsung en andere Android-telefoons.</strong> Bel 1233 en volg het menu. Bij sommige toestellen kan het ook in de Telefoon-app, via de drie puntjes, Instellingen en Voicemail.</p>
@@ -124,7 +124,7 @@ NL = dict(
       ('Wat is een goede zakelijke voicemailtekst?', '“Goedendag, u bent verbonden met de voicemail van [naam] van [bedrijf]. Ik kan nu niet opnemen. Spreek uw naam, nummer en vraag in, dan bel ik u vandaag nog terug.”'),
       ('Hoe lang moet een voicemailtekst zijn?', 'Houd het op 10 tot 15 seconden, dus ongeveer 30 tot 40 woorden. Duurt het langer, dan haken bellers eerder af.'),
       ('Wat spreek ik in als ik met vakantie ben?', 'Noem de datum waarop je weer bereikbaar bent en wie de beller bij spoed kan bellen. Zet na je vakantie meteen je gewone tekst terug.'),
-      ('Kan ik mijn voicemail in het Engels inspreken?', 'Ja. Heb je Nederlandse en Engelse klanten, houd dan beide talen kort en begin met Nederlands. Engelse teksten staan op onze <a href="/en/professional-voicemail-greeting/">Engelse pagina met voorbeelden</a>.'),
+      ('Kan ik mijn voicemail in het Engels inspreken?', 'Ja. Heb je Nederlandse en Engelse klanten, houd dan beide talen kort en begin met het Nederlands. Engelse teksten staan op onze <a href="/en/professional-voicemail-greeting/">Engelse pagina met voorbeelden</a>.'),
       ('Kan iemand anders opnemen in plaats van mijn voicemail?', 'Ja. Je schakelt je telefoon bij geen gehoor door, bijvoorbeeld naar een collega of een telefoonassistent. Onze AI-telefoonassistent kost €99,95 per maand excl. btw met 300 belminuten.')],
  endkop='Laat bellers niet meer bij je voicemail uitkomen', endtekst='Hoor eerst gratis hoe een assistent met jouw bedrijfsnaam klinkt. Daarna beslis je.',
  endknoppen='<a class="btn" href="#aanvragen">Vraag een gratis voorbeeld aan</a><a class="btn ghost" href="/start-2027/">Bekijk het startaanbod 2027</a>',

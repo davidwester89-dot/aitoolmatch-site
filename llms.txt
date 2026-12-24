@@ -25,7 +25,7 @@ Kernfeiten:
 - [AI-telefoonassistent](https://aitoolmatch.nl/telefoonassistent/): neemt de telefoon op, beantwoordt vragen en noteert afspraken, bestellingen en terugbelverzoeken; vanaf €99,95 per maand of €999,50 per jaar, je houdt je eigen nummer
 - [AI-agent laten maken](https://aitoolmatch.nl/ai-agent-laten-maken/): agent die terugkerende taken in stappen voorbereidt
 - [Offertes automatiseren met AI](https://aitoolmatch.nl/offertes-automatiseren-met-ai/): van notities naar een offerte met eigen prijzen
-- [Klantenservice automatiseren met AI](https://aitoolmatch.nl/klantenservice-automatiseren-met-ai/): concept-antwoorden op klantmails en chatbot
+- [Klantenservice automatiseren met AI](https://aitoolmatch.nl/klantenservice-automatiseren-met-ai/): conceptantwoorden op klantmails en chatbot
 - [AI-automatisering voor het mkb](https://aitoolmatch.nl/ai-automatisering-mkb/): welke taken je het eerst automatiseert
 - [Wat kost een AI-tool?](https://aitoolmatch.nl/wat-kost-een-ai-tool/): alle prijzen en wat de prijs bepaalt
 - [Website maken met AI](https://aitoolmatch.nl/website-maken/): gratis websitemaker, Website Zelf en Website Compleet

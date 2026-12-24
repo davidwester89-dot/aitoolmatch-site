@@ -21,7 +21,7 @@ T = {
    ('galerie', 'Het werk staat voorop', 'De galerie toont de schilderijen in lijstjes, met titel, techniek en maat. Wie een werk aanklikt, ziet het groot.', 'Galerie met schilderijen van Lia en Peter van Langen'),
    ('tekoop', 'Te koop, met alle gegevens erbij', 'Bezoekers zoeken op titel, maker of maat en zien bij de meeste werken meteen de prijs, en ook of iets op een expositie hangt. Vragen gaan via één knop naar hun mail.', 'Overzicht van schilderijen te koop met prijs, techniek en maat'),
   ],
-  mobh='Ook goed op je telefoon', mobt='Elk schilderij dat te koop is heeft een eigen pagina. Die leest prettig op een klein scherm en is makkelijk door te sturen.', moba='Pagina van één schilderij op een telefoon',
+  mobh='Ook goed op je telefoon', mobt='Elk schilderij dat te koop is, heeft een eigen pagina. Die leest prettig op een klein scherm en is makkelijk door te sturen.', moba='Pagina van één schilderij op een telefoon',
   onderh='Wat we blijven doen', ondert='Nieuwe stukken komen erbij en prijzen worden bijgewerkt. We schrijven ook blogs over hun werk, art deco en hun exposities. Peter en Lia hoeven de site niet zelf te onderhouden.',
   eh='Zo’n site voor jouw bedrijf?', et='Maak gratis een voorbeeld met je eigen bedrijfsnaam, of vraag je website bij ons aan.',
   c1=('/website-maken/', 'Maak een voorbeeldwebsite'), c2=('/website-laten-maken/', 'Website laten maken'),
