@@ -102,7 +102,7 @@ FAQ = {
 ],
 "law": [
  ("Is an AI receptionist confidential enough for a law firm?", "That depends on what it asks and where the data goes. Our assistant asks for a name, a number and the subject, does not record calls and deletes transcripts after 30 days. Ask every vendor, including us, where the data is processed and put it in a contract before you start."),
- ("Do I need client consent to use AI?", "According to ABA Formal Opinion 512, you need informed consent before you enter client information into a tool that learns from it. For using such a tool without any client information, you don't. Check the rules of your own state or country as well."),
+ ("Do I need client consent to use AI?", "According to ABA Formal Opinion 512, you need informed consent before you enter client information into a tool that learns from it. If you use such a tool without any client information, you don't need it. Check the rules of your own state or country as well."),
 ],
 "nots": [
  ("Can a notary use ChatGPT?", "Don't put anything from a client file into a free, general AI tool. You usually can't tell what happens to what you enter. For a general text without client details, such as a page about your opening hours, it is less of a problem."),

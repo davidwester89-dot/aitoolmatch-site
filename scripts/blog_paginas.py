@@ -184,7 +184,7 @@ BLOGS.append(dict(
       ('Kan Muse al mijn WhatsApp-gesprekken lezen?', 'Nee, niet vanzelf. In WhatsApp ziet Muse het gesprek dat je met hem voert. Je andere chats ziet hij alleen als je die zelf met hem deelt.'),
       ('Kan ik Muse uit WhatsApp verwijderen?', 'Je kunt Muse loskoppelen en de chat verwijderen. Het icoon blijft voorlopig staan. Je gegevens wis je apart in de Muse-app.'),
       ('Kan Muse zonder toestemming iets kopen?', 'Volgens Meta vraagt Muse voor elke aankoop eerst om akkoord. De Consumentenbond waarschuwt dat hij daarbij vaak te weinig uitlegt waar je precies toestemming voor geeft. Lees dus goed wat je goedkeurt.'),
-      ('Werkt de assistent van AI Tool Match ook in WhatsApp?', 'De AI-assistent staat op je website, niet in WhatsApp. Gebruik je WhatsApp Business, dan kunnen we in het Pro-pakket concept-antwoorden klaarzetten die jij zelf verstuurt.'),
+      ('Werkt de assistent van AI Tool Match ook in WhatsApp?', 'De AI-assistent staat op je website, niet in WhatsApp. Gebruik je WhatsApp Business, dan kunnen we in het Pro-pakket conceptantwoorden klaarzetten die jij zelf verstuurt.'),
       ('Wat kost een AI-assistent voor mijn website?', 'Vanaf €49 per maand of €490 per jaar, exclusief btw. Bij een jaarabonnement is de eerste maand gratis. Uitproberen kan zonder account.')],
  endkop='Een assistent die doet wat hij moet doen, en niet meer', endtekst='Probeer hem gratis op je eigen website. Je ziet binnen een minuut wat je klanten te lezen krijgen.',
  endknoppen='<a class="btn" href="/assistent/">Maak mijn assistent</a><a class="btn ghost" href="/prijzen/">Bekijk alle prijzen</a>',
@@ -224,7 +224,7 @@ BLOGS.append(dict(
 <h2>Running a business? Think twice before connecting your work email</h2>
 <p>Your work inbox holds names, addresses, quotes and sometimes sensitive details about customers. Connect it to a personal assistant and you share their data too. Under privacy laws such as the GDPR, that is your responsibility. Agree with your team which AI tools are allowed, and that nobody connects work email or calendars without checking first.</p>
 <h2>What does AI Tool Match do differently?</h2>
-<p>Muse is a personal assistant that takes on as much as possible for you. Our assistant sits on a business website and has one job: answering customers’ questions. That takes very little access, so very little is what it gets. A data processing agreement comes with every plan.</p>
+<p>Muse is a personal assistant that takes on as much as possible for you. Our assistant sits on a business website and has one job: answering customers’ questions. That takes very little access, so it gets very little. A data processing agreement comes with every plan.</p>
 <div class="tabel"><table><thead><tr><th></th><th>Meta’s Muse</th><th>AI Tool Match assistant</th></tr></thead><tbody>
 <tr><td>Who it’s for</td><td>You personally</td><td>The customers on your website</td></tr>
 <tr><td>What it reads</td><td>Whatever you connect, such as email and calendar</td><td>The public pages of your own site</td></tr>
@@ -235,7 +235,7 @@ BLOGS.append(dict(
 <h3>Amounts are checked before your customer sees them</h3>
 <p>Our assistant uses a language model too, and language models make mistakes. That’s why we compare every amount, time and phone number in an answer with the text on your site. If it isn’t there, the answer doesn’t go out. The visitor can leave their details instead, and you get an email.</p>
 <h3>Want to automate more? You keep the final say</h3>
-<p>For quotes and customer emails we also build tools that do work with your inbox. They prepare a draft. You read it and send it yourself. See how that works in <a href="/en/automate-customer-service-with-ai/">automate customer service with AI</a>.</p>
+<p>For quotes and customer emails we also build tools that do work with your inbox. They prepare a draft. You read it and send it yourself. See how to <a href="/en/automate-customer-service-with-ai/">automate customer service with AI</a>.</p>
 {probeer('en', 'Try it on your own website', 'Enter your address and ask what your customers ask. Within a minute you’ll see how the assistant answers, free and without an account.')}""",
  faq=[('Is Muse on WhatsApp safe?', 'Muse isn’t a virus, but it does carry risks. The Dutch Consumentenbond advises against using it for now, because it can make mistakes, can be tricked and can see a lot of personal data once you connect your email.'),
       ('Can Muse read all my WhatsApp chats?', 'Not by default. In WhatsApp, Muse sees the conversation you have with it. It only sees other chats if you share them yourself.'),

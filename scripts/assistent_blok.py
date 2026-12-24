@@ -23,6 +23,9 @@ def blok(slug, onderwerp, kop="Alleen een chatbot op je website?"):
 
 P = {
  "ai-voor-kappers-en-salons": "prijzen, behandelingen en afspraken",
+ "ai-voor-notarissen": "werkwijze, stukken en kosten",
+ "ai-voor-bakkers": "openingstijden, allergenen en taartbestellingen",
+ "ai-voor-hoveniers": "tuinontwerp, onderhoud en planning",
  "ai-voor-horeca": "openingstijden, menu en reserveren",
  "ai-voor-webshops": "verzending, retour en levertijd",
  "ai-voor-makelaars": "aanbod, bezichtigingen en je werkwijze",

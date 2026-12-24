@@ -67,11 +67,11 @@ const DEMOS_NL = {
   ],
   webshop: [
     {q: "Hoi, ik heb vorige week besteld (#10482) maar nog niks ontvangen?",
-     a: "Concept-antwoord:\n\nHoi Sanne,\n\nJe bestelling #10482 is gisteren verzonden met PostNL en wordt morgen tussen 14:00 en 17:00 bezorgd.\n\nTrack & trace: 3SABCD1234567\n\nGroet, Team Lumo\n\n✓ Bestelling gevonden"},
+     a: "Conceptantwoord:\n\nHoi Sanne,\n\nJe bestelling #10482 is gisteren verzonden met PostNL en wordt morgen tussen 14:00 en 17:00 bezorgd.\n\nTrack & trace: 3SABCD1234567\n\nGroet, Team Lumo\n\n✓ Bestelling gevonden"},
     {q: "Kan ik de sneakers in maat 43 nog ruilen voor 44? Heb ze 1x binnen gedragen.",
-     a: "Concept-antwoord:\n\nHoi Mark,\n\nZeker! Binnen 30 dagen kun je gratis ruilen. Maat 44 is op voorraad, ik heb hem voor je gereserveerd.\n\nHet retourlabel staat in je mail.\n\nGroet, Team Lumo\n\n✓ Ruilbeleid toegepast"},
+     a: "Conceptantwoord:\n\nHoi Mark,\n\nZeker! Binnen 30 dagen kun je gratis ruilen. Maat 44 is op voorraad, ik heb hem voor je gereserveerd.\n\nHet retourlabel staat in je mail.\n\nGroet, Team Lumo\n\n✓ Ruilbeleid toegepast"},
     {q: "Mijn pakket kwam beschadigd aan, de vaas is gebroken 😞",
-     a: "Concept-antwoord:\n\nHoi Fatima,\n\nWat vervelend! Stuur je een foto van de schade? Dan sturen we kosteloos een nieuwe vaas, je hoeft niets terug te sturen.\n\nGroet, Team Lumo\n\n⚠ Label: schade · prioriteit hoog"}
+     a: "Conceptantwoord:\n\nHoi Fatima,\n\nWat vervelend! Stuur je een foto van de schade? Dan sturen we kosteloos een nieuwe vaas, je hoeft niets terug te sturen.\n\nGroet, Team Lumo\n\n⚠ Label: schade · prioriteit hoog"}
   ],
   makelaar: [
     {q: "Tussenwoning 1985, 112 m², label A, 3 slpk, zonnepanelen, tuin zuid, nieuwe keuken 2023, rustige straat in Houten.",
