@@ -149,7 +149,7 @@ FOOT_T=f'''<footer class="site">
         <li><a href="https://matchcheck.nl/" rel="noopener">Onderdeel van <b>Matchcheck</b></a> <span>· Alle vergelijkers</span></li>
       </ul>
     </div>
-    <p class="fine">© 2026 AI Tool Match — alle rechten voorbehouden · <a href="mailto:info@aitoolmatch.nl">info@aitoolmatch.nl</a></p>
+    <p class="fine">© 2026 AI Tool Match — alle rechten voorbehouden · <a href="mailto:info@aitoolmatch.nl">info@aitoolmatch.nl</a> · Website: <a href="https://toolmatch.nl/" rel="noopener">ToolMatch.nl</a></p>
   </div>
 </footer>
 {CONSENT_WALL}@@SCRIPTS@@
