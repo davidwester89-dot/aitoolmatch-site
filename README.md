@@ -1,6 +1,8 @@
 # AI Tool Match (aitoolmatch.nl)
 
-De juiste (AI-)tools voor ondernemers. Let op: sinds 25-12-2026 staat deze repo (`toolmatch-site`) live op **aitoolmatch.nl**; repo `aitoolmatch-site` staat live op toolmatch.nl. De namen zijn omgeruild, de repo's niet. Statische site, gehost via GitHub Pages vanaf `main` (CNAME aitoolmatch.nl). De gebouwde HTML staat in de repo.
+De juiste (AI-)tools voor ondernemers. Statische site, gehost via GitHub Pages vanaf `main` (CNAME aitoolmatch.nl). De gebouwde HTML staat in de repo.
+
+**Naamruil 25-12-2026:** de inhoud van deze repo is omgewisseld met `toolmatch-site`; tot die datum heette de vergelijker ToolMatch op toolmatch.nl. De geschiedenis van beide kanten zit in deze repo. Oude paden van de websitekant sturen via Cloudflare door naar toolmatch.nl (lijst `naamruil_2512`); gebruik die paden hier dus niet opnieuw.
 
 - Bouwen: `npm run build` (= `python3 scripts/build.py`; schrijft alle pagina's, `sitemap.xml` en `robots.txt`). Bron: `scripts/build.py` (home, over, privacy, layout) en `scripts/pages.py` (keuzehulp, contact, disclaimer, partnerlinks, 404, sitemap).
 - Testen: `npm test` (bouwt eerst). Altijd groen voor een push.
