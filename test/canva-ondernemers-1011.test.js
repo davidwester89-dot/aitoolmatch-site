@@ -13,7 +13,7 @@ test('canva-ondernemers: title, meta, byline Organization, één og:image', () =
   assert.match(H, /<meta name="description" content="Canva Free vs Pro voor zzp’ers: templates, merkkit, prijzen in euro van Canva, en wanneer Copilot of Gemini genoeg is voor social en presentaties\.">/);
   assert.match(H, /"author": \{\s*"@type": "Person",\s*"name": "(?:Martijn Kuipers|Iris van den Berg|Stefan Koster)"/);
   assert.equal((H.match(/property="og:image"/g) || []).length, 1);
-  assert.ok(H.includes('<link rel="canonical" href="https://toolmatch.nl/gids/canva-voor-ondernemers/">'));
+  assert.ok(H.includes('<link rel="canonical" href="https://aitoolmatch.nl/gids/canva-voor-ondernemers/">'));
 });
 
 test('canva-ondernemers: maandprijs eerst (L1), exacte bedragen, alleen euro, geen actie zonder einddatum', () => {
@@ -69,7 +69,7 @@ test('canva-ondernemers: alleen feitelijke Canva-bronlinks, geen commerciële CT
 test('L7 10-11: nieuwe gids en hub /gids/ blijven 10-11; ontwerp-hub en keuzehulp later 12-11 (Canva-CTA neutraal)', () => {
   const sm = readFileSync('sitemap.xml', 'utf8');
   for (const p of ['/gids/canva-voor-ondernemers/', '/gids/']) {
-    assert.ok(sm.includes(`<loc>https://toolmatch.nl${p}</loc><lastmod>${revisieDatum(p, '2026-11-10')}</lastmod>`), p);
+    assert.ok(sm.includes(`<loc>https://aitoolmatch.nl${p}</loc><lastmod>${revisieDatum(p, '2026-11-10')}</lastmod>`), p);
   }
   const d = revisieDatum('/gids/canva-voor-ondernemers/', '2026-11-18');
   const nl = `${Number(d.slice(8))} ${['oktober', 'november', 'december'][Number(d.slice(5, 7)) - 10]} ${d.slice(0, 4)}`; // auteursnamen 6-12: december mogelijk

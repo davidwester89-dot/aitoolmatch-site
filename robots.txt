@@ -13,4 +13,4 @@ User-agent: Google-Extended
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://toolmatch.nl/sitemap.xml
+Sitemap: https://aitoolmatch.nl/sitemap.xml

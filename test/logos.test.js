@@ -97,6 +97,6 @@ test('L7 30-10: de pagina\'s met logo\'s van 30 oktober hebben dateModified, sit
     assert.match(t, new RegExp(`"dateModified": "${revisieDatum(`/${p}/`, '2026-10-30')}"`), p);
     assert.doesNotMatch(t, /"dateModified": "2026-10-(2\d)"/, p);
     assert.match(t, new RegExp(`<p class="note">Door (?:Martijn Kuipers|Iris van den Berg|Stefan Koster) · [^<]*bijgewerkt op ${({ '2026-11-18': '18 november 2026', '2026-12-03': '3 december 2026', '2026-12-06': '6 december 2026', '2026-12-15': '15 december 2026' })[revisieDatum(`/${p}/`, '2026-10-30')] || '30 oktober 2026'}`), p);
-    assert.ok(sm.includes(`<loc>https://toolmatch.nl/${p}/</loc><lastmod>${revisieDatum(`/${p}/`, '2026-10-30')}</lastmod>`), p);
+    assert.ok(sm.includes(`<loc>https://aitoolmatch.nl/${p}/</loc><lastmod>${revisieDatum(`/${p}/`, '2026-10-30')}</lastmod>`), p);
   }
 });

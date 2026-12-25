@@ -1,5 +1,5 @@
 # Nieuwe gids 10-11-2026: /gids/canva-voor-ondernemers/ (SEO-refresh wk46).
-# Geen /blog/-map op ToolMatch: gids-pad (siteconventie). Wordt uitgevoerd door build.py na ai_presentatie.py.
+# Geen /blog/-map op AI Tool Match: gids-pad (siteconventie). Wordt uitgevoerd door build.py na ai_presentatie.py.
 # Bedragen letterlijk van canva.com/nl_nl/abonnementen/ (NL-IP-capture 2-11-2026, maand/jaar-schakelaar):
 # site-checks/2026-11-02/wk45/src/canva_maand.txt + canva_pricing.txt.
 # Pro € 12/maand, € 110/jaar; Business € 17/maand, € 170/jaar per persoon. Maandprijs eerst (L1). Geen actie zonder einddatum (L4).
@@ -33,12 +33,12 @@ P_CANVA=('Canva: Abonnementen en prijzen','https://www.canva.com/nl_nl/abonnemen
 P_CANVA_HELP=('Canva Help: Abonnementen vergelijken','https://www.canva.com/help/about-canva/')
 P_CANVA_PRIV=('Canva: Privacybeleid','https://www.canva.com/policies/privacy-policy/')
 CANVA_SRC=[P_CANVA,P_CANVA_PRIV,
- ('ToolMatch: AI presentatie maken','https://toolmatch.nl/ai-presentatie-maken/'),
- ('ToolMatch: AI veilig gebruiken','https://toolmatch.nl/gids/ai-veilig-gebruiken/'),
- ('ToolMatch: Wat kosten AI-abonnementen','https://toolmatch.nl/gids/wat-kosten-ai-abonnementen/'),
- ('ToolMatch: ChatGPT vs Copilot','https://toolmatch.nl/vergelijken/chatgpt-vs-copilot/'),
- ('ToolMatch: ChatGPT vs Gemini','https://toolmatch.nl/vergelijken/chatgpt-vs-gemini/')]
-# Alleen Canva-bronnen onderaan de pagina (huisregel: naam + link); interne ToolMatch-links staan in de body.
+ ('AI Tool Match: AI presentatie maken','https://aitoolmatch.nl/ai-presentatie-maken/'),
+ ('AI Tool Match: AI veilig gebruiken','https://aitoolmatch.nl/gids/ai-veilig-gebruiken/'),
+ ('AI Tool Match: Wat kosten AI-abonnementen','https://aitoolmatch.nl/gids/wat-kosten-ai-abonnementen/'),
+ ('AI Tool Match: ChatGPT vs Copilot','https://aitoolmatch.nl/vergelijken/chatgpt-vs-copilot/'),
+ ('AI Tool Match: ChatGPT vs Gemini','https://aitoolmatch.nl/vergelijken/chatgpt-vs-gemini/')]
+# Alleen Canva-bronnen onderaan de pagina (huisregel: naam + link); interne AI Tool Match-links staan in de body.
 CANVA_BRON=[P_CANVA,P_CANVA_PRIV]
 
 def canva_bronnen(srcs):
@@ -90,8 +90,8 @@ CANVA_BODY=f'''      <h2 id="free-vs-pro">Free vs Pro: wat je als zzp’er merkt
 _ct='Canva voor ondernemers: Free vs Pro en prijzen'
 _cd='Canva Free vs Pro voor zzp’ers: templates, merkkit, prijzen in euro van Canva, en wanneer Copilot of Gemini genoeg is voor social en presentaties.'
 _ch1='Canva voor ondernemers: Free vs Pro en wat het kost'
-_cb=CANVA_BODY+faq_html(CANVA_FAQ)+canva_bronnen(CANVA_BRON)+f'      <p class="note">Redactie ToolMatch · bijgewerkt op <time datetime="{CANVA_MOD}">{BUILD_NL()}</time></p>\n'
-_cg=[{"@type":"Article","@id":D+CANVA+"#artikel","headline":_ch1,"description":_cd,"inLanguage":"nl-NL","url":D+CANVA,"mainEntityOfPage":D+CANVA,"datePublished":CANVA_UPD,"dateModified":CANVA_MOD,"image":{"@type":"ImageObject","url":D+"/og.png","width":1200,"height":630},"author":{"@type":"Organization","name":"Redactie ToolMatch","@id":D+"/#organization"},"publisher":ORG},
+_cb=CANVA_BODY+faq_html(CANVA_FAQ)+canva_bronnen(CANVA_BRON)+f'      <p class="note">Redactie AI Tool Match · bijgewerkt op <time datetime="{CANVA_MOD}">{BUILD_NL()}</time></p>\n'
+_cg=[{"@type":"Article","@id":D+CANVA+"#artikel","headline":_ch1,"description":_cd,"inLanguage":"nl-NL","url":D+CANVA,"mainEntityOfPage":D+CANVA,"datePublished":CANVA_UPD,"dateModified":CANVA_MOD,"image":{"@type":"ImageObject","url":D+"/og.png","width":1200,"height":630},"author":{"@type":"Organization","name":"Redactie AI Tool Match","@id":D+"/#organization"},"publisher":ORG},
   crumbs_ld([('Home','/'),('Gidsen','/gids/'),('Canva voor ondernemers',CANVA)]),faq_ld(CANVA,CANVA_FAQ)]
 write(CANVA.strip('/')+'/index.html',page(CANVA,_ct,_cd,'Canva voor ondernemers',_ch1,'Free of Pro voor je bedrijf? Templates, merkkit en prijzen in euro van Canva, plus wanneer Copilot of Gemini genoeg is.',_cb,wide=True,extra=ldscript(_cg)))
 SPOKES.append(CANVA)
@@ -104,18 +104,18 @@ _card='''      <article class="res">
       </article>
 '''
 if '/gids/canva-voor-ondernemers/' not in _gh:
-    _gh=_gh.replace('      </div>\n      <p class="note">Redactie ToolMatch · bijgewerkt op 30 oktober 2026</p>',_card+'      </div>\n      <p class="note">Redactie ToolMatch · bijgewerkt op 10 november 2026</p>',1)
+    _gh=_gh.replace('      </div>\n      <p class="note">Redactie AI Tool Match · bijgewerkt op 30 oktober 2026</p>',_card+'      </div>\n      <p class="note">Redactie AI Tool Match · bijgewerkt op 10 november 2026</p>',1)
 _gh=_gh.replace('"dateModified": "2026-10-30"','"dateModified": "2026-11-10"',1)
 # ItemList: voeg Canva toe als laatste ListItem (position 7)
 if 'canva-voor-ondernemers' not in _gh.split('ItemList')[1][:2000] if 'ItemList' in _gh else True:
     import re as _re
     def _add_li(m):
         pos=7
-        return m.group(0)+f''',\n    {{\n     "@type": "ListItem",\n     "position": {pos},\n     "name": "Canva voor ondernemers: Free vs Pro en wat het kost",\n     "url": "https://toolmatch.nl/gids/canva-voor-ondernemers/"\n    }}'''
+        return m.group(0)+f''',\n    {{\n     "@type": "ListItem",\n     "position": {pos},\n     "name": "Canva voor ondernemers: Free vs Pro en wat het kost",\n     "url": "https://aitoolmatch.nl/gids/canva-voor-ondernemers/"\n    }}'''
     # only add once
     if 'gids/canva-voor-ondernemers/' not in _gh[ _gh.find('ItemList'): _gh.find('ItemList')+2500] if 'ItemList' in _gh else '':
-        _gh=_re.sub(r'("url": "https://toolmatch\.nl/gids/prompts-voor-ondernemers/"\n    \})',
-                    r'\1,\n    {\n     "@type": "ListItem",\n     "position": 7,\n     "name": "Canva voor ondernemers: Free vs Pro en wat het kost",\n     "url": "https://toolmatch.nl/gids/canva-voor-ondernemers/"\n    }',
+        _gh=_re.sub(r'("url": "https://aitoolmatch\.nl/gids/prompts-voor-ondernemers/"\n    \})',
+                    r'\1,\n    {\n     "@type": "ListItem",\n     "position": 7,\n     "name": "Canva voor ondernemers: Free vs Pro en wat het kost",\n     "url": "https://aitoolmatch.nl/gids/canva-voor-ondernemers/"\n    }',
                     _gh, count=1)
 open('gids/index.html','w',encoding='utf-8').write(_gh)
 

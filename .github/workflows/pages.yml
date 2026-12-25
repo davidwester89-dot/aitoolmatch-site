@@ -1,7 +1,7 @@
-# Bouwt ToolMatch en publiceert via GitHub Pages (build_type workflow).
+# Bouwt AI Tool Match en publiceert via GitHub Pages (build_type workflow).
 # Alleen de publieke sitebestanden gaan live (scripts/assemble.py → _site); test/, scripts/, README.md en package.json niet.
 # Vereist: Pages-instelling 'Source: GitHub Actions' (build_type workflow).
-name: Deploy ToolMatch
+name: Deploy AI Tool Match
 on:
   push:
     branches: [main]

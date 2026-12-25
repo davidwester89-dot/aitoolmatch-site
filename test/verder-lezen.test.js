@@ -39,14 +39,14 @@ test('L7 29-10: de 13 gewijzigde pagina\'s hebben dateModified, sitemap-lastmod 
     const t = readFileSync(`${p}/index.html`, 'utf8');
     assert.match(t, new RegExp(`"dateModified": "${revisieDatum(`/${p}/`, '2026-10-29')}"`), p);
     assert.match(t, /<p class="note">Door (?:Martijn Kuipers|Iris van den Berg|Stefan Koster) · [^<]*gecontroleerd op 20 oktober 2026, bijgewerkt op 6 december 2026/, p); // auteursnamen 6-12
-    assert.ok(sm.includes(`<loc>https://toolmatch.nl/${p}/</loc><lastmod>${revisieDatum(`/${p}/`, '2026-10-29')}</lastmod>`), p);
+    assert.ok(sm.includes(`<loc>https://aitoolmatch.nl/${p}/</loc><lastmod>${revisieDatum(`/${p}/`, '2026-10-29')}</lastmod>`), p);
   }
 });
 
 test('techronde 5-11: /ai-tekst-schrijven/ Verder lezen linkt naar /ai-presentatie-maken/, L7 nu 17 november 2026 (CTA neutraal 31926c9, live in de 17-11-push)', () => {
   const t = readFileSync('ai-tekst-schrijven/index.html', 'utf8');
   assert.match(t, /<li><a href="\/ai-presentatie-maken\/">Een presentatie maken met AI<\/a><\/li>/);
-  assert.match(t, /"dateModified": "2026-12-22"/); // taalronde 14-12; eerder audit 6-12: title + AI Tool Match-blok
+  assert.match(t, /"dateModified": "2026-12-22"/); // taalronde 14-12; eerder audit 6-12: title + ToolMatch-blok
   assert.match(t, /bijgewerkt op 22 december 2026/);
   assert.match(readFileSync('sitemap.xml', 'utf8'), /ai-tekst-schrijven\/<\/loc><lastmod>2026-12-22</);
 });

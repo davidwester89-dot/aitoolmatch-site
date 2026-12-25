@@ -1,4 +1,4 @@
-import { revisieDatum, revisieDatumZichtbaar, normaliseerStijl, normaliseerStijlEnFeiten } from './nuchter-datums-helper.mjs'; // Exacte latere stijlrevisie; geen ranking- of datumgate uitgezet.
+import { ruilMerk, revisieDatum, revisieDatumZichtbaar, normaliseerStijl, normaliseerStijlEnFeiten } from './nuchter-datums-helper.mjs'; // Exacte latere stijlrevisie; geen ranking- of datumgate uitgezet.
 // Vier goedgekeurde affiliate-links (17-11): Cal.com, Metricool, SimplyBook.me, Google Workspace/Gemini.
 // Alleen bestaande CTA's, via PARTNERLINKS. Ranking identiek (match.js/tools.js ongewijzigd).
 // Gemini: geen target=_blank, niet framen. Bron-/prijslinks blijven gewone links.
@@ -152,10 +152,10 @@ test('L7 17-11: alleen pagina\'s met bodywijziging; hubs niet gelift; lastmod ni
     '/partnerlinks/': revisieDatum('/partnerlinks/', '2026-10-28'),
   };
   for (const [p, d] of Object.entries({ ...lifted, ...stayed })) {
-    assert.ok(sm.includes(`<loc>https://toolmatch.nl${p}</loc><lastmod>${d}</lastmod>`), `${p} lastmod ${d}`);
+    assert.ok(sm.includes(`<loc>https://aitoolmatch.nl${p}</loc><lastmod>${d}</lastmod>`), `${p} lastmod ${d}`);
   }
-  const parentSm = execFileSync('git', ['show', `${PARENT}:sitemap.xml`], { encoding: 'utf8' });
-  const lastmod = (xml, p) => (xml.match(new RegExp(`<loc>https://toolmatch.nl${p.replace(/\//g, '\\/')}</loc><lastmod>([^<]+)</lastmod>`)) || [])[1];
+  const parentSm = ruilMerk(execFileSync('git', ['show', `${PARENT}:sitemap.xml`], { encoding: 'utf8' }));
+  const lastmod = (xml, p) => (xml.match(new RegExp(`<loc>https://aitoolmatch.nl${p.replace(/\//g, '\\/')}</loc><lastmod>([^<]+)</lastmod>`)) || [])[1];
   for (const p of [...Object.keys(lifted), ...Object.keys(stayed)]) {
     const a = lastmod(parentSm, p);
     const b = lastmod(sm, p);

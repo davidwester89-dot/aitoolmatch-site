@@ -11,7 +11,7 @@ WL_BRON={'https://www.jouwweb.nl/prijzen':'30 oktober 2026','https://www.hosting
 WL_HERCHECK={'/ai-website-maken/':'Hostinger en JouwWeb op 30 oktober 2026'}
 WL_LASTMOD={'/ai-website-maken/':WL_UPD.get('/ai-website-maken/',WL_PUB),'/websitebezoekers-herkennen/':WL_UPD.get('/websitebezoekers-herkennen/',WL_PUB),'/':WL_PUB}
 def wl_datum(iso): y,m,d=iso.split('-'); return f'{int(d)} {MAANDEN[int(m)-1]} {y}'
-WL_EXTRA='<meta name="author" content="Redactie ToolMatch">\n<meta property="og:image:type" content="image/png">\n'
+WL_EXTRA='<meta name="author" content="Redactie AI Tool Match">\n<meta property="og:image:type" content="image/png">\n'
 def wl_bronnen(srcs):
     return '      <h2 id="bronnen">Bronnen</h2>\n      <ul class="bronnen">\n'+''.join(f'        <li>{X(u,E(n))}, bekeken op {WL_BRON.get(u,WL_CHECK)}</li>\n' for n,u in srcs)+'      </ul>\n'
 PLP=json.loads(subprocess.check_output(['node','--input-type=module','-e',
@@ -39,8 +39,8 @@ def wl_tabel(label,cols,rows,slug=None):
       </div>
 '''
 def wl_zet(slug,title,desc,crumb,h1,lead,body,faq,srcs):
-    body=body+faq_html(faq)+wl_bronnen(srcs)+f'      <p class="note">Redactie ToolMatch · gepubliceerd op 27 oktober 2026{(", bijgewerkt op "+wl_datum(WL_UPD[slug])) if slug in WL_UPD else ""}, bronnen bekeken op {WL_CHECK}{(', '+WL_HERCHECK[slug]) if slug in WL_HERCHECK else ''}. Prijzen zoals de aanbieder ze vermeldt.</p>\n'
-    graph=[{"@type":"Article","@id":D+slug+"#artikel","headline":h1,"description":desc,"inLanguage":"nl-NL","url":D+slug,"mainEntityOfPage":D+slug,"datePublished":WL_PUB,"dateModified":WL_UPD.get(slug,WL_PUB),"image":{"@type":"ImageObject","url":D+"/og.png","width":1200,"height":630},"author":{"@type":"Organization","name":"Redactie ToolMatch","@id":D+"/#organization"},"publisher":ORG},
+    body=body+faq_html(faq)+wl_bronnen(srcs)+f'      <p class="note">Redactie AI Tool Match · gepubliceerd op 27 oktober 2026{(", bijgewerkt op "+wl_datum(WL_UPD[slug])) if slug in WL_UPD else ""}, bronnen bekeken op {WL_CHECK}{(', '+WL_HERCHECK[slug]) if slug in WL_HERCHECK else ''}. Prijzen zoals de aanbieder ze vermeldt.</p>\n'
+    graph=[{"@type":"Article","@id":D+slug+"#artikel","headline":h1,"description":desc,"inLanguage":"nl-NL","url":D+slug,"mainEntityOfPage":D+slug,"datePublished":WL_PUB,"dateModified":WL_UPD.get(slug,WL_PUB),"image":{"@type":"ImageObject","url":D+"/og.png","width":1200,"height":630},"author":{"@type":"Organization","name":"Redactie AI Tool Match","@id":D+"/#organization"},"publisher":ORG},
       crumbs_ld([('Home','/'),(crumb,slug)]),faq_ld(slug,faq)]
     write(slug.strip('/')+'/index.html',page(slug,title,desc,crumb,h1,lead,body,wide=True,extra=ldscript(graph)+WL_EXTRA))
     SPOKES.append(slug)
@@ -112,7 +112,7 @@ A_BODY=f'''      <h2 id="wat-het-doet">Wat een AI-websitebouwer wel en niet voor
 A_FAQ=[('Kan ik gratis een website maken met AI?','JouwWeb en Wix hebben een gratis versie: bij JouwWeb zonder eigen domeinnaam, bij Wix met een wixsite.com-adres en Wix-branding. Hostinger is niet gratis, maar de websitebouwer kun je volgens Hostinger 14 dagen gratis proberen.'),
  ('Wat kost een website maken met AI per maand?','Hostinger Premium kost € 9,99 per maand (verlengprijs); de eerste 48 maanden € 1,99 per maand (€ 95,52 vooraf). JouwWeb Lite € 5,50 per maand bij jaarbetaling, beide exclusief btw. Bij Wix begin je met Light; de prijs daarvan zie je op de prijspagina van Wix.'),
  ('Kan ik mijn bestaande domeinnaam gebruiken?','Ja. Hostinger, JouwWeb en Wix noemen allemaal dat je een domein dat je al hebt kunt koppelen. Bij JouwWeb kun je het ook verhuizen.')]
-wl_zet('/ai-website-maken/','Website maken met AI: 4 opties vergeleken | ToolMatch',
+wl_zet('/ai-website-maken/','Website maken met AI: 4 opties vergeleken | AI Tool Match',
  'Een website maken met AI? Hostinger, JouwWeb, Wix en WordPress naast elkaar: prijs per maand, verlengprijs, looptijd, domein, e-mail en webshop.',
  'Website maken met AI','Een website maken met AI: vier opties voor ondernemers',
  'Je beschrijft je bedrijf en de AI zet er een eerste website van in elkaar. Maar wat betaal je per maand, ook na de eerste periode? Vier opties naast elkaar, met de bron bij elk bedrag.',

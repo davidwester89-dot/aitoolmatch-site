@@ -21,7 +21,7 @@ const strip = (s) => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\
 
 test('alle fase-2-pagina’s bestaan en staan in de sitemap', () => {
   const sm = readFileSync(join(ROOT, 'sitemap.xml'), 'utf8');
-  for (const p of ALL) { assert.ok(existsSync(file(p)), p); assert.ok(sm.includes(`<loc>https://toolmatch.nl${p}</loc>`), p); }
+  for (const p of ALL) { assert.ok(existsSync(file(p)), p); assert.ok(sm.includes(`<loc>https://aitoolmatch.nl${p}</loc>`), p); }
 });
 
 test('interne links uit het linkplan staan op de pagina, met het geplande anker', () => {
@@ -91,8 +91,8 @@ test('schema: juiste types per paginatype, geen reviews of ratings, FAQ zichtbaa
   }
 });
 
-test('byline met auteursnaam (geen Redactie ToolMatch), BoekhoudMatch-verwijzing in de tekst alleen op de homepage, geen fiscale woorden op nieuwe pagina’s', () => {
-  for (const p of ALL) assert.ok(!read(p).includes('Redactie ToolMatch'), p); // auteursnamen 6-12
+test('byline met auteursnaam (geen Redactie AI Tool Match), BoekhoudMatch-verwijzing in de tekst alleen op de homepage, geen fiscale woorden op nieuwe pagina’s', () => {
+  for (const p of ALL) assert.ok(!read(p).includes('Redactie AI Tool Match'), p); // auteursnamen 6-12
   // De zusterlink in de footer staat op elke pagina. De inhoudelijke verwijzing blijft alleen op de homepage.
   const mainOf = (f) => (readFileSync(f, 'utf8').split('<main')[1] || '').split('</main>')[0];
   const bm = pages.filter((f) => mainOf(f).includes('boekhoudmatch.nl'));

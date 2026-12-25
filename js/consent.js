@@ -1,4 +1,4 @@
-// Cookiebanner en Google Analytics 4 voor toolmatch.nl (Metings-ID hieronder; data-ga op <body> overschrijft hem).
+// Cookiebanner en Google Analytics 4 voor aitoolmatch.nl (Metings-ID hieronder; data-ga op <body> overschrijft hem).
 // De banner staat in de HTML (geen muur, niets inert). gtag.js wordt pas geladen na "Accepteren".
 // Logica: ./lib/consent.js (getest). Eerste bezoek: Escape sluit niet. Na een keuze mag Escape wel.
 import { createConsent } from './lib/consent.js';

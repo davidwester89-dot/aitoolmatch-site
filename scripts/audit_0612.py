@@ -1,4 +1,4 @@
-# Audit 6-12: exacte zoektermen als kop/titel op pagina's dicht bij pagina 1, en AI Tool Match-blok op AI-teksten.
+# Audit 6-12: exacte zoektermen als kop/titel op pagina's dicht bij pagina 1, en ToolMatch-blok op AI-teksten.
 # Na aeo_0612. Bodywijziging op beide pagina's: datum en lastmod 6-12.
 AUD6_UPD='2026-12-06'
 AUD6_VERVANG={
@@ -6,13 +6,13 @@ AUD6_VERVANG={
    ('<h2 id="hoe-werkt-het">Hoe bedrijfsherkenning werkt</h2>','<h2 id="hoe-werkt-het">Website bezoekers identificeren: zo werkt bedrijfsherkenning</h2>'),
  ],
  '/ai-tekst-schrijven/':[
-   ('<title>AI-tools om Nederlandse teksten te schrijven | ToolMatch</title>','<title>AI tekst schrijven in het Nederlands: tools | ToolMatch</title>'),
-   ('content="AI-tools om Nederlandse teksten te schrijven | ToolMatch"','content="AI tekst schrijven in het Nederlands: tools | ToolMatch"'),
+   ('<title>AI-tools om Nederlandse teksten te schrijven | AI Tool Match</title>','<title>AI tekst schrijven in het Nederlands: tools | AI Tool Match</title>'),
+   ('content="AI-tools om Nederlandse teksten te schrijven | AI Tool Match"','content="AI tekst schrijven in het Nederlands: tools | AI Tool Match"'),
  ],
 }
 AUD6_BLOK={
  '/ai-tekst-schrijven/':('Teksten in jouw eigen stijl laten maken',
-   'Een algemene schrijftool kent jouw producten, prijzen en schrijfstijl niet. Wil je een tool die dat wel doet, zoals productteksten voor je webshop of woningteksten voor makelaars? Bij <a href="https://aitoolmatch.nl/" rel="noopener">AI Tool Match</a> laat je zo’n tool op maat maken, vanaf € 99 per maand en met eerst een gratis demo.'),
+   'Een algemene schrijftool kent jouw producten, prijzen en schrijfstijl niet. Wil je een tool die dat wel doet, zoals productteksten voor je webshop of woningteksten voor makelaars? Bij <a href="https://toolmatch.nl/" rel="noopener">ToolMatch</a> laat je zo’n tool op maat maken, vanaf € 99 per maand en met eerst een gratis demo.'),
 }
 AUD6_PAD=set(AUD6_VERVANG)|set(AUD6_BLOK)
 def audit_0612():
@@ -22,7 +22,7 @@ def audit_0612():
             if b in h: continue
             assert h.count(a)>=1, 'audit 6-12: '+u+' '+a[:40]
             h=h.replace(a,b)
-        if u in AUD6_BLOK and 'aitoolmatch.nl' not in h:
+        if u in AUD6_BLOK and 'id="op-maat"' not in h:
             kop,tekst=AUD6_BLOK[u]
             a='      <h2 id="verder-lezen">'
             assert h.count(a)==1, 'verder-lezen '+u

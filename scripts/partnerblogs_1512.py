@@ -62,8 +62,8 @@ MKP_BODY=_knopblok(MK_KNOP('Begin gratis met Make','boven'))+f'''      <h2 id="h
 '''+_knopblok(MK_KNOP('Probeer Make gratis','slot'))
 _mt='Make voor ondernemers: zo automatiseer je zonder code'
 _md='Wat is Make en wat kost automatiseren? De pakketten Free, Core, Pro en Teams, hoe credits werken en drie voorbeelden voor een klein bedrijf.'
-_mb=MKP_BODY+faq_html(MKP_FAQ)+f'      <p class="note">Redactie ToolMatch · bijgewerkt op <time datetime="{PB1512_UPD}">15 december 2026</time></p>\n'
-_mg=[{"@type":"Article","@id":D+MKP+"#artikel","headline":_mt,"description":_md,"inLanguage":"nl-NL","url":D+MKP,"mainEntityOfPage":D+MKP,"datePublished":PB1512_UPD,"dateModified":PB1512_UPD,"image":{"@type":"ImageObject","url":D+"/og.png","width":1200,"height":630},"author":{"@type":"Organization","name":"Redactie ToolMatch","@id":D+"/#organization"},"publisher":ORG},
+_mb=MKP_BODY+faq_html(MKP_FAQ)+f'      <p class="note">Redactie AI Tool Match · bijgewerkt op <time datetime="{PB1512_UPD}">15 december 2026</time></p>\n'
+_mg=[{"@type":"Article","@id":D+MKP+"#artikel","headline":_mt,"description":_md,"inLanguage":"nl-NL","url":D+MKP,"mainEntityOfPage":D+MKP,"datePublished":PB1512_UPD,"dateModified":PB1512_UPD,"image":{"@type":"ImageObject","url":D+"/og.png","width":1200,"height":630},"author":{"@type":"Organization","name":"Redactie AI Tool Match","@id":D+"/#organization"},"publisher":ORG},
   crumbs_ld([('Home','/'),('Gidsen','/gids/'),('Make voor ondernemers',MKP)]),faq_ld(MKP,MKP_FAQ)]
 write(MKP.strip('/')+'/index.html',page(MKP,_mt,_md,'Make voor ondernemers',_mt,'Met Make koppel je apps aan elkaar, zodat werk vanzelf gaat. Een nieuwe bestelling komt in je boekhouding, een formulier wordt een taak in je planning. Je hoeft niet te programmeren. Hier lees je hoe Make werkt, wat de pakketten zijn en hoe de kosten meegroeien.',_mb,wide=True,extra=ldscript(_mg)))
 SPOKES.append(MKP)
@@ -102,8 +102,8 @@ GWP_BODY=_knopblok(GW_KNOP('Probeer Google Workspace 14 dagen gratis','boven'))+
 '''+_knopblok(GW_KNOP('Probeer Google Workspace gratis','slot'))
 _gt='Gemini in Google Workspace: wat kost het per gebruiker?'
 _gd='Wat kost Google Workspace met Gemini? Business Starter, Standard en Plus per gebruiker, welke AI je krijgt en welk pakket past bij een klein bedrijf.'
-_gb=GWP_BODY+faq_html(GWP_FAQ)+f'      <p class="note">Redactie ToolMatch · bijgewerkt op <time datetime="{PB1512_UPD}">15 december 2026</time></p>\n'
-_gg=[{"@type":"Article","@id":D+GWP+"#artikel","headline":_gt,"description":_gd,"inLanguage":"nl-NL","url":D+GWP,"mainEntityOfPage":D+GWP,"datePublished":PB1512_UPD,"dateModified":PB1512_UPD,"image":{"@type":"ImageObject","url":D+"/og.png","width":1200,"height":630},"author":{"@type":"Organization","name":"Redactie ToolMatch","@id":D+"/#organization"},"publisher":ORG},
+_gb=GWP_BODY+faq_html(GWP_FAQ)+f'      <p class="note">Redactie AI Tool Match · bijgewerkt op <time datetime="{PB1512_UPD}">15 december 2026</time></p>\n'
+_gg=[{"@type":"Article","@id":D+GWP+"#artikel","headline":_gt,"description":_gd,"inLanguage":"nl-NL","url":D+GWP,"mainEntityOfPage":D+GWP,"datePublished":PB1512_UPD,"dateModified":PB1512_UPD,"image":{"@type":"ImageObject","url":D+"/og.png","width":1200,"height":630},"author":{"@type":"Organization","name":"Redactie AI Tool Match","@id":D+"/#organization"},"publisher":ORG},
   crumbs_ld([('Home','/'),('Gidsen','/gids/'),('Gemini in Google Workspace',GWP)]),faq_ld(GWP,GWP_FAQ)]
 write(GWP.strip('/')+'/index.html',page(GWP,_gt,_gd,'Gemini in Google Workspace',_gt,'Gemini zit tegenwoordig in elk pakket van Google Workspace. Je hoeft er dus niet apart voor te betalen. Wat je krijgt verschilt wel per pakket. Hier zie je de prijs per gebruiker, welke AI erin zit en welk pakket past bij een klein bedrijf.',_gb,wide=True,extra=ldscript(_gg)))
 SPOKES.append(GWP)
@@ -130,7 +130,7 @@ def partnerblogs_1512_inlinks():
         a='        <h3><a href="/gids/simplybook-prijzen/">'
         i=h.index(a); j=h.index('      </article>\n',i)+len('      </article>\n')
         h=h[:j]+card+h[j:]
-        h,n=re.subn(r'("url": "https://toolmatch\.nl/gids/simplybook-prijzen/"\n    \})',
+        h,n=re.subn(r'("url": "https://aitoolmatch\.nl/gids/simplybook-prijzen/"\n    \})',
                lambda m: m[1]+f',\n    {{\n     "@type": "ListItem",\n     "position": 11,\n     "name": "{_mt}",\n     "url": "{D+MKP}"\n    }},\n    {{\n     "@type": "ListItem",\n     "position": 12,\n     "name": "{_gt}",\n     "url": "{D+GWP}"\n    }}',h,count=1)
         assert n==1, 'ItemList /gids/'
         open(g,'w',encoding='utf-8').write(h)

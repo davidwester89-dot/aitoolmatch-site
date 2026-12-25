@@ -1,4 +1,4 @@
-# Auteursnamen 6-12 (Dave): bij artikelen een gewone Nederlandse naam in plaats van "Redactie ToolMatch".
+# Auteursnamen 6-12 (Dave): bij artikelen een gewone Nederlandse naam in plaats van "Redactie AI Tool Match".
 # Vaste naam per pagina (zelfde hash als de andere matchsites), alleen de naam: geen functie, bio of foto.
 # Loopt als laatste stap: byline, meta author en schema-auteur (Person). Pagina's met een gewijzigde byline krijgen datum en lastmod 6-12.
 AUT_UPD='2026-12-06'
@@ -19,11 +19,11 @@ def auteurs_0612():
             h=open(f,encoding='utf-8').read(); o=h
             naam=auteur_voor(u)
             if u in AUT_GEEN_NAAM:
-                h=re.sub(r'<p class="note">Redactie ToolMatch · (\w)', lambda m: '<p class="note">'+m[1].upper(), h)
+                h=re.sub(r'<p class="note">Redactie AI Tool Match · (\w)', lambda m: '<p class="note">'+m[1].upper(), h)
             else:
-                h=h.replace('<p class="note">Redactie ToolMatch · ', f'<p class="note">Door {naam} · ')
-            h=h.replace('<meta name="author" content="Redactie ToolMatch">', f'<meta name="author" content="{naam}">')
-            h=re.sub(r'"author": \{\n(\s*)"@type": "Organization",\n\s*"name": "Redactie ToolMatch",\n\s*"@id": "https://toolmatch\.nl/#organization"\n(\s*)\}',
+                h=h.replace('<p class="note">Redactie AI Tool Match · ', f'<p class="note">Door {naam} · ')
+            h=h.replace('<meta name="author" content="Redactie AI Tool Match">', f'<meta name="author" content="{naam}">')
+            h=re.sub(r'"author": \{\n(\s*)"@type": "Organization",\n\s*"name": "Redactie AI Tool Match",\n\s*"@id": "https://aitoolmatch\.nl/#organization"\n(\s*)\}',
                      lambda m: '"author": {\n'+m[1]+'"@type": "Person",\n'+m[1]+'"name": "'+naam+'"\n'+m[2]+'}', h)
             if h!=o:
                 if '<p class="note">' in o and o.split('<p class="note">')!=h.split('<p class="note">'):

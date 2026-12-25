@@ -49,8 +49,8 @@ CRMB_BODY=f'''      <p class="note"><strong>Direct verder:</strong> drie CRM's v
 '''+_kaart('Leadinfo','Zie welke bedrijven je website bezoeken en zet ze door naar je CRM. 14 dagen gratis proberen, zonder creditcard.',LI_KNOP('Probeer Leadinfo 14 dagen gratis','crm_kaart'))
 _cbt='Wat is een CRM-systeem? Betekenis, voorbeelden en kosten'
 _cbd='Wat is een CRM-systeem en wat betekent CRM? Wat het doet, wanneer je het nodig hebt, welke soorten er zijn en wat een CRM voor een klein bedrijf kost.'
-_cbb=CRMB_BODY+faq_html(CRMB_FAQ)+f'      <p class="note">Redactie ToolMatch · bijgewerkt op <time datetime="{CRMB_UPD}">21 december 2026</time></p>\n'
-_cbg=[{"@type":"Article","@id":D+CRMB+"#artikel","headline":_cbt,"description":_cbd,"inLanguage":"nl-NL","url":D+CRMB,"mainEntityOfPage":D+CRMB,"datePublished":CRMB_UPD,"dateModified":CRMB_UPD,"image":{"@type":"ImageObject","url":D+"/og.png","width":1200,"height":630},"author":{"@type":"Organization","name":"Redactie ToolMatch","@id":D+"/#organization"},"publisher":ORG},
+_cbb=CRMB_BODY+faq_html(CRMB_FAQ)+f'      <p class="note">Redactie AI Tool Match · bijgewerkt op <time datetime="{CRMB_UPD}">21 december 2026</time></p>\n'
+_cbg=[{"@type":"Article","@id":D+CRMB+"#artikel","headline":_cbt,"description":_cbd,"inLanguage":"nl-NL","url":D+CRMB,"mainEntityOfPage":D+CRMB,"datePublished":CRMB_UPD,"dateModified":CRMB_UPD,"image":{"@type":"ImageObject","url":D+"/og.png","width":1200,"height":630},"author":{"@type":"Organization","name":"Redactie AI Tool Match","@id":D+"/#organization"},"publisher":ORG},
   crumbs_ld([('Home','/'),('Gidsen','/gids/'),('Wat is een CRM-systeem',CRMB)]),faq_ld(CRMB,CRMB_FAQ)]
 write(CRMB.strip('/')+'/index.html',page(CRMB,'Wat is een CRM-systeem? Betekenis en voorbeelden',_cbd,'Wat is een CRM-systeem',_cbt,'Een CRM-systeem is software waarin je al je klanten, contactmomenten, offertes en verkoopkansen op één plek bijhoudt. CRM staat voor Customer Relationship Management. Zo zie je in één oogopslag wie je moet nabellen en welke offerte nog openstaat, ook als je met meer mensen werkt.',_cbb,wide=True,extra=ldscript(_cbg)))
 SPOKES.append(CRMB)
@@ -67,7 +67,7 @@ def crm_blog_2112_inlinks():
         a=f'        <h3><a href="{HWP}">'
         i=h.index(a); j=h.index('      </article>\n',i)+len('      </article>\n')
         h=h[:j]+card+h[j:]
-        h,n=re.subn(r'("url": "https://toolmatch\.nl/gids/hostinger-vs-wix/"\n    \})',
+        h,n=re.subn(r'("url": "https://aitoolmatch\.nl/gids/hostinger-vs-wix/"\n    \})',
                lambda m: m[1]+f',\n    {{\n     "@type": "ListItem",\n     "position": 17,\n     "name": "{_cbt}",\n     "url": "{D+CRMB}"\n    }}',h,count=1)
         assert n==1, 'ItemList /gids/'
         open(g,'w',encoding='utf-8').write(h)

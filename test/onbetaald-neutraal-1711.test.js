@@ -42,7 +42,7 @@ async function renderAlle() {
   const el = () => ({ prepend() {}, after() {}, remove() {}, focus() {}, innerHTML: '', dataset: {}, classList: { add() {}, remove() {}, toggle() {} }, append() {}, appendChild() {}, setAttribute() {}, addEventListener() {}, querySelector: () => null, querySelectorAll: () => [], contains: () => false, style: {}, hidden: true });
   globalThis.document = { body: el(), head: el(), cookie: '', getElementById: (id) => (id === 'form' ? form : id === 'resultaat' ? out : null), createElement: el, addEventListener() {}, querySelector: () => null, querySelectorAll: () => [], contains: () => false, activeElement: null };
   globalThis.window = globalThis; globalThis.localStorage = { getItem: () => null, setItem() {} };
-  globalThis.location = { search: '', hostname: 'toolmatch.nl' };
+  globalThis.location = { search: '', hostname: 'aitoolmatch.nl' };
   globalThis.history = { replaceState() {} };
   const ks = Object.keys(VRAGEN); const all = [];
   (function rec(i, a) { if (i === ks.length) return all.push({ ...a }); for (const v of VRAGEN[ks[i]]) rec(i + 1, { ...a, [ks[i]]: v }); })(0, {});

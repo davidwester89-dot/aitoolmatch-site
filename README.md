@@ -1,6 +1,6 @@
-# ToolMatch (toolmatch.nl)
+# AI Tool Match (aitoolmatch.nl)
 
-De juiste (AI-)tools voor ondernemers. Statische site, gehost via GitHub Pages vanaf `main` (CNAME toolmatch.nl). De gebouwde HTML staat in de repo.
+De juiste (AI-)tools voor ondernemers. Let op: sinds 25-12-2026 staat deze repo (`toolmatch-site`) live op **aitoolmatch.nl**; repo `aitoolmatch-site` staat live op toolmatch.nl. De namen zijn omgeruild, de repo's niet. Statische site, gehost via GitHub Pages vanaf `main` (CNAME aitoolmatch.nl). De gebouwde HTML staat in de repo.
 
 - Bouwen: `npm run build` (= `python3 scripts/build.py`; schrijft alle pagina's, `sitemap.xml` en `robots.txt`). Bron: `scripts/build.py` (home, over, privacy, layout) en `scripts/pages.py` (keuzehulp, contact, disclaimer, partnerlinks, 404, sitemap).
 - Testen: `npm test` (bouwt eerst). Altijd groen voor een push.
@@ -8,6 +8,6 @@ De juiste (AI-)tools voor ondernemers. Statische site, gehost via GitHub Pages v
 - Keuzehulp: `js/lib/match.js` (puur, getest; leest nooit partnerlinks) + `js/keuzehulp.js` (UI, `quiz_complete`-event na toestemming).
 - Partnerlinks: alleen in `js/lib/partnerlinks.js` (leeg tot goedkeuring; `rel="sponsored nofollow noopener"` + label "partnerlink"; nooit invloed op de volgorde).
 - Cookiemelding + GA4 (`G-Y7V72FDMBZ`): `js/consent.js` + `js/lib/consent.js`; gtag laadt pas na Accepteren.
-- Niet weghalen: `CNAME`, `google78d915054efb904d.html` (Search Console), `8815e9457be69edb8e23cf7f4e3a5486.txt` (IndexNow).
+- Niet weghalen: `CNAME`, `google78d915054efb904d.html` (Search Console), `1a0656c79c9a24d7b207ef23fc275cf4.txt` (IndexNow).
 
-Contact: info@toolmatch.nl
+Contact: info@aitoolmatch.nl

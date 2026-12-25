@@ -35,6 +35,6 @@ const name = home.site || home.t.split(/\s[|·–—]\s/).pop();
 const order = ['', ...[...groups.keys()].filter((k) => k && k !== 'over'), 'over'];
 let txt = `# ${name}\n\n> ${home.d}\n\nWebsite: ${home.u}\n`;
 for (const k of order) if (groups.has(k)) txt += `\n## ${k === 'over' ? 'Over deze site' : LABEL[k] || k}\n${groups.get(k).join('\n')}\n`;
-// ToolMatch: naamgrep (test/l7-naamgrep) staat 'Gmail' alleen in html/js toe; in llms.txt de volledige productnaam.
+// AI Tool Match: naamgrep (test/l7-naamgrep) staat 'Gmail' alleen in html/js toe; in llms.txt de volledige productnaam.
 writeFileSync(join(OUT, 'llms.txt'), txt.replace(/Gmail/g, 'Google Mail'));
 console.log(`llms.txt: ${urls.length} URL's in sitemap, ${[...groups.values()].flat().length + 1} opgenomen`);

@@ -82,7 +82,7 @@ test('GitHub Pages /blog/ alias: canonical + noindex + immediate redirect, never
   const html = read('blog/index.html');
   assert.match(html, /<meta name="robots" content="noindex, follow">/);
   assert.match(html, /<meta http-equiv="refresh" content="0; url=\/gids\/">/);
-  assert.match(html, /<link rel="canonical" href="https:\/\/toolmatch\.nl\/gids\/">/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/aitoolmatch\.nl\/gids\/">/);
   assert.match(html, /<a href="\/gids\/">Gidsen<\/a>/);
-  assert.doesNotMatch(read('sitemap.xml'), /<loc>https:\/\/toolmatch\.nl\/blog\//);
+  assert.doesNotMatch(read('sitemap.xml'), /<loc>https:\/\/aitoolmatch\.nl\/blog\//);
 });

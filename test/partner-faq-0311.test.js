@@ -9,13 +9,13 @@ const OUD = /Er kunnen partnerlinks op de site komen|Komen er partnerlinks/;
 test('partner-FAQ actueel op / en /over/', () => {
   const home = readFileSync('index.html', 'utf8'); const over = readFileSync('over/index.html', 'utf8');
   for (const h of [home, over]) assert.doesNotMatch(h, OUD);
-  assert.match(home, /"name": "Verdient ToolMatch aan de tools die jullie noemen\?"[\s\S]{0,80}"text": "Soms\. Bij een deel van de knoppen staat een partnerlink/);
+  assert.match(home, /"name": "Verdient AI Tool Match aan de tools die jullie noemen\?"[\s\S]{0,80}"text": "Soms\. Bij een deel van de knoppen staat een partnerlink/);
   assert.doesNotMatch(home.match(/<script type="application\/ld\+json">[\s\S]*?<\/script>/)[0], /<a /, 'geen HTML in FAQPage-tekst');
   assert.ok(readFileSync('ai-website-maken/index.html', 'utf8').includes('rel="sponsored nofollow noopener"'), 'de genoemde partnerlink bestaat');
   const sm = readFileSync('sitemap.xml', 'utf8');
   for (const [p, h] of [['/', home], ['/over/', over]]) {
-    assert.ok(sm.includes(`<loc>https://toolmatch.nl${p}</loc><lastmod>${revisieDatum(p, p === '/' ? '2026-12-03' : '2026-12-02')}</lastmod>`), p); // partners eerst 2-12; home 3-12 euroteken
-    assert.match(h, /ijgewerkt op 6 december 2026/, p); // auteursnamen 6-12
+    assert.ok(sm.includes(`<loc>https://aitoolmatch.nl${p}</loc><lastmod>${revisieDatum(p, p === '/' ? '2026-12-03' : '2026-12-02')}</lastmod>`), p); // partners eerst 2-12; home 3-12 euroteken
+    assert.match(h, /ijgewerkt op 25 december 2026/, p); // naamruil 25-12
   }
 });
 

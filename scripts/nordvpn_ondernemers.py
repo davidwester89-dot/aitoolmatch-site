@@ -60,8 +60,8 @@ NVPN_BODY=f'''      <h2 id="waarom">Waarom een VPN als ondernemer</h2>
 _nt='NordVPN voor ondernemers: abonnementen en prijzen'
 _nd='NordVPN voor zzp’ers en kleine bedrijven: wat Basic, Complete en Ultimate Max bieden, wat ze per maand en per jaar kosten en wanneer NordLayer beter past.'
 _nh1='NordVPN voor ondernemers: abonnementen en prijzen'
-_nb=NVPN_BODY+faq_html(NVPN_FAQ)+f'      <p class="note">Redactie ToolMatch · bijgewerkt op <time datetime="{NVPN_UPD}">3 december 2026</time></p>\n'
-_ng=[{"@type":"Article","@id":D+NVPN+"#artikel","headline":_nh1,"description":_nd,"inLanguage":"nl-NL","url":D+NVPN,"mainEntityOfPage":D+NVPN,"datePublished":NVPN_UPD,"dateModified":NVPN_UPD,"image":{"@type":"ImageObject","url":D+"/og.png","width":1200,"height":630},"author":{"@type":"Organization","name":"Redactie ToolMatch","@id":D+"/#organization"},"publisher":ORG},
+_nb=NVPN_BODY+faq_html(NVPN_FAQ)+f'      <p class="note">Redactie AI Tool Match · bijgewerkt op <time datetime="{NVPN_UPD}">3 december 2026</time></p>\n'
+_ng=[{"@type":"Article","@id":D+NVPN+"#artikel","headline":_nh1,"description":_nd,"inLanguage":"nl-NL","url":D+NVPN,"mainEntityOfPage":D+NVPN,"datePublished":NVPN_UPD,"dateModified":NVPN_UPD,"image":{"@type":"ImageObject","url":D+"/og.png","width":1200,"height":630},"author":{"@type":"Organization","name":"Redactie AI Tool Match","@id":D+"/#organization"},"publisher":ORG},
   crumbs_ld([('Home','/'),('Gidsen','/gids/'),('NordVPN voor ondernemers',NVPN)]),faq_ld(NVPN,NVPN_FAQ)]
 write(NVPN.strip('/')+'/index.html',page(NVPN,_nt,_nd,'NordVPN voor ondernemers',_nh1,'Veilig werken op de wifi van een hotel, de trein of een klant. Dit zijn de drie abonnementen van NordVPN, wat ze kosten en welke past bij je bedrijf.',_nb,wide=True,extra=ldscript(_ng)))
 SPOKES.append(NVPN)
@@ -74,8 +74,8 @@ if NVPN not in _gh:
         <p>Veilig werken op openbare wifi: de drie abonnementen van NordVPN en wat ze in euro kosten.</p>
       </article>
 '''
-    _gh=_gh.replace('      </div>\n      <p class="note">Redactie ToolMatch · bijgewerkt op 10 november 2026</p>',_card+'      </div>\n      <p class="note">Redactie ToolMatch · bijgewerkt op 3 december 2026</p>',1)
+    _gh=_gh.replace('      </div>\n      <p class="note">Redactie AI Tool Match · bijgewerkt op 10 november 2026</p>',_card+'      </div>\n      <p class="note">Redactie AI Tool Match · bijgewerkt op 3 december 2026</p>',1)
     _gh=_gh.replace('"dateModified": "2026-11-10"','"dateModified": "2026-12-03"',1)
-    _gh=re.sub(r'("url": "https://toolmatch\.nl/gids/canva-voor-ondernemers/"\n    \})',
-               r'\1,\n    {\n     "@type": "ListItem",\n     "position": 8,\n     "name": "NordVPN voor ondernemers: abonnementen en prijzen",\n     "url": "https://toolmatch.nl/gids/nordvpn-voor-ondernemers/"\n    }',_gh,count=1)
+    _gh=re.sub(r'("url": "https://aitoolmatch\.nl/gids/canva-voor-ondernemers/"\n    \})',
+               r'\1,\n    {\n     "@type": "ListItem",\n     "position": 8,\n     "name": "NordVPN voor ondernemers: abonnementen en prijzen",\n     "url": "https://aitoolmatch.nl/gids/nordvpn-voor-ondernemers/"\n    }',_gh,count=1)
     open('gids/index.html','w',encoding='utf-8').write(_gh)

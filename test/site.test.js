@@ -24,7 +24,7 @@ test('per pagina: title ≤60, meta ≤155, canonical, één h1, lang nl, viewpo
     const d = h.match(/<meta name="description" content="([^"]*)"/)[1]; assert.ok(d.length <= 155 && d.length >= 70, `${f} meta ${d.length}`);
     assert.equal((h.match(/<h1[\s>]/g) || []).length, 1, f);
     assert.ok(h.includes('<html lang="nl">') && h.includes('name="viewport"'));
-    if (!f.endsWith('404.html')) assert.ok(h.includes(`<link rel="canonical" href="https://toolmatch.nl${url(f)}">`), f);
+    if (!f.endsWith('404.html')) assert.ok(h.includes(`<link rel="canonical" href="https://aitoolmatch.nl${url(f)}">`), f);
   }
 });
 
@@ -54,7 +54,7 @@ test('huisregels: geen concept, geen gmail, geen persoonsnamen; footer met recht
     const h = read(f);
     assert.ok(!/concept/i.test(h), f + ' concept'); assert.ok(!/@gmail|gmail\.com/i.test(h), f + ' gmail-adres');
     assert.ok(!NAMEN.test(h) && !NAMEN_I.test(h), f + ' persoonsnaam');
-    assert.ok(h.includes('alle rechten voorbehouden') && h.includes('mailto:info@toolmatch.nl'), f + ' footer');
+    assert.ok(h.includes('alle rechten voorbehouden') && h.includes('mailto:info@aitoolmatch.nl'), f + ' footer');
     for (const p of ['/contact/', '/disclaimer/', '/partnerlinks/', '/privacy/', '/keuzehulp/']) assert.ok(h.includes(`href="${p}"`), f + ' ' + p);
   }
 });
@@ -110,7 +110,7 @@ test('cookiebanner: Alleen essentieel en Accepteren even groot, zelfde class, op
 });
 
 test('externe links: noopener; partnerlinks nooit zonder sponsored', () => {
-  for (const f of pages) for (const m of read(f).matchAll(/<a [^>]*href="https?:\/\/(?!toolmatch\.nl)[^"]*"[^>]*>/g)) {
+  for (const f of pages) for (const m of read(f).matchAll(/<a [^>]*href="https?:\/\/(?!aitoolmatch\.nl)[^"]*"[^>]*>/g)) {
     assert.ok(/rel="[^"]*noopener/.test(m[0]), f + ' ' + m[0]);
     if (/data-cta="partner"/.test(m[0])) assert.ok(/sponsored nofollow/.test(m[0]));
   }
@@ -135,16 +135,16 @@ test('partnerlinks: rel exact "sponsored nofollow noopener" en p.pnoot direct na
 
 test('sitemap en robots: alle indexeerbare pagina’s, geen 404', () => {
   const sm = read(join(ROOT, 'sitemap.xml'));
-  for (const f of pages) if (!f.endsWith('404.html')) assert.ok(sm.includes(`<loc>https://toolmatch.nl${url(f)}</loc>`), f);
+  for (const f of pages) if (!f.endsWith('404.html')) assert.ok(sm.includes(`<loc>https://aitoolmatch.nl${url(f)}</loc>`), f);
   assert.ok(!sm.includes('404'));
-  assert.ok(read(join(ROOT, 'robots.txt')).includes('Sitemap: https://toolmatch.nl/sitemap.xml'));
+  assert.ok(read(join(ROOT, 'robots.txt')).includes('Sitemap: https://aitoolmatch.nl/sitemap.xml'));
   assert.match(read(join(ROOT, '404.html')), /noindex/);
 });
 
 test('verificatiebestand, IndexNow-sleutel en CNAME blijven staan', () => {
   assert.equal(read(join(ROOT, 'google78d915054efb904d.html')), 'google-site-verification: google78d915054efb904d.html');
-  assert.equal(read(join(ROOT, '8815e9457be69edb8e23cf7f4e3a5486.txt')), '8815e9457be69edb8e23cf7f4e3a5486');
-  assert.equal(read(join(ROOT, 'CNAME')).trim(), 'toolmatch.nl');
+  assert.equal(read(join(ROOT, '1a0656c79c9a24d7b207ef23fc275cf4.txt')), '1a0656c79c9a24d7b207ef23fc275cf4');
+  assert.equal(read(join(ROOT, 'CNAME')).trim(), 'aitoolmatch.nl');
 });
 
 test('kopteksten van de eigenaar blijven staan', () => {

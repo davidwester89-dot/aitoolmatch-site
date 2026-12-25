@@ -1,4 +1,4 @@
-import { revisieDatum, normaliseerStijl, normaliseerStijlEnFeiten } from './nuchter-datums-helper.mjs'; // Exacte latere stijlrevisie; geen ranking- of datumgate uitgezet.
+import { ruilMerk, revisieDatum, normaliseerStijl, normaliseerStijlEnFeiten } from './nuchter-datums-helper.mjs'; // Exacte latere stijlrevisie; geen ranking- of datumgate uitgezet.
 // CTA-neutralisatie: Canva, Power Automate, Copilot en Power BI (12-11)
 // plus twaalf vendors zonder betaalde route (16-11). Knoppen worden gewone bronlinks.
 // Ranking, teksten en prijzen blijven gelijk. Lopende/aanvraagbare merken (o.a. Zapier, n8n,
@@ -51,7 +51,7 @@ const NET = `    <div class="net">
 const metMobielMenu = (html) => html
   .replace('<link rel="stylesheet" href="/style.css">\n', '<link rel="stylesheet" href="/style.css">\n<script src="/js/nav.js" defer></script>\n')
   .replace('    <nav class="main" aria-label="Hoofdmenu">', '    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-menu" hidden>Menu</button>\n    <nav class="main" id="main-menu" aria-label="Hoofdmenu">')
-  .replace('          <li><a href="mailto:info@toolmatch.nl">info@toolmatch.nl</a></li>\n        </ul>\n      </nav>\n    </div>\n    <p class="fine">', '          <li><a href="mailto:info@toolmatch.nl">info@toolmatch.nl</a></li>\n        </ul>\n      </nav>\n    </div>\n' + NET + '    <p class="fine">');
+  .replace('          <li><a href="mailto:info@aitoolmatch.nl">info@aitoolmatch.nl</a></li>\n        </ul>\n      </nav>\n    </div>\n    <p class="fine">', '          <li><a href="mailto:info@aitoolmatch.nl">info@aitoolmatch.nl</a></li>\n        </ul>\n      </nav>\n    </div>\n' + NET + '    <p class="fine">');
 const gedeeldeMuur = (huidig) => {
   const csp = huidig.match(/<meta http-equiv="Content-Security-Policy"[^>]*>/)[0];
   const stub = huidig.match(/<script>\(function\(\)\{[\s\S]*?\}\)\(\);<\/script>/)[0];
@@ -270,7 +270,7 @@ test('Zapier- en n8n-knoppen waren byte-gelijk tot 17-11; sinds 17-11 neutrale b
   const auto = readFileSync(join(ROOT, 'automatiseren-zonder-code/index.html'), 'utf8');
   const vs = readFileSync(join(ROOT, 'vergelijken/zapier-vs-make-vs-n8n/index.html'), 'utf8');
   const khJs = readFileSync(join(ROOT, 'js/keuzehulp.js'), 'utf8');
-  const parentVs = execFileSync('git', ['show', `${PARENT_NEUTRAAL}:vergelijken/zapier-vs-make-vs-n8n/index.html`], { cwd: ROOT, encoding: 'utf8' });
+  const parentVs = ruilMerk(execFileSync('git', ['show', `${PARENT_NEUTRAAL}:vergelijken/zapier-vs-make-vs-n8n/index.html`], { cwd: ROOT, encoding: 'utf8' }));
   const parentAuto = execFileSync('git', ['show', `${PARENT_NEUTRAAL}:automatiseren-zonder-code/index.html`], { cwd: ROOT, encoding: 'utf8' });
   const zapierParent = (parentAuto.match(/<p class="go"><a class="btn ghost" href="https:\/\/zapier\.com\/"[^<]+<\/a><\/p>/) || [])[0];
   const n8nParent = (parentAuto.match(/<p class="go"><a class="btn ghost" href="https:\/\/n8n\.io\/"[^<]+<\/a><\/p>/) || [])[0];
@@ -286,8 +286,8 @@ test('Zapier- en n8n-knoppen waren byte-gelijk tot 17-11; sinds 17-11 neutrale b
   // Auteursnamen 6-12: byline, schema-auteur en datum terug naar de vorige stand; verder byte-gelijk.
   // Favicon-tags 13-12: .ico en apple-touch-icon erbij; verder byte-gelijk.
   // 15-12: inlink naar de Make-gids en datum 15-12 terug naar de vorige stand.
-  const vsOud = vs.replace(' Hoe je met Make begint, staat in <a href="/gids/make-voor-ondernemers/">Make voor ondernemers</a>.', '').replaceAll('2026-12-15', '2026-12-06').replaceAll('15 december 2026', '6 december 2026').replace('<link rel="icon" href="/favicon.ico" sizes="32x32">\n', '').replace('<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n', '').replace(/Door (?:Martijn Kuipers|Iris van den Berg|Stefan Koster) · /g, 'Redactie ToolMatch · ').replace(/"author": \{\n(\s*)"@type": "Person",\n\s*"name": "[^"]+"\n(\s*)\}/, (m, a, b) => `"author": {\n${a}"@type": "Organization",\n${a}"name": "Redactie ToolMatch",\n${a}"@id": "https://toolmatch.nl/#organization"\n${b}}`).replaceAll('2026-12-06', '2026-12-03').replaceAll('6 december 2026', '3 december 2026');
-  assert.equal(vsOud, metGedeeldeLayout(nootKort(parentVs).replace(' Door Redactie ToolMatch.</p>', '</p>'), vsOud));
+  const vsOud = vs.replace(' Hoe je met Make begint, staat in <a href="/gids/make-voor-ondernemers/">Make voor ondernemers</a>.', '').replaceAll('2026-12-15', '2026-12-06').replaceAll('15 december 2026', '6 december 2026').replace('<link rel="icon" href="/favicon.ico" sizes="32x32">\n', '').replace('<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n', '').replace(/Door (?:Martijn Kuipers|Iris van den Berg|Stefan Koster) · /g, 'Redactie AI Tool Match · ').replace(/"author": \{\n(\s*)"@type": "Person",\n\s*"name": "[^"]+"\n(\s*)\}/, (m, a, b) => `"author": {\n${a}"@type": "Organization",\n${a}"name": "Redactie AI Tool Match",\n${a}"@id": "https://aitoolmatch.nl/#organization"\n${b}}`).replaceAll('2026-12-06', '2026-12-03').replaceAll('6 december 2026', '3 december 2026');
+  assert.equal(vsOud, metGedeeldeLayout(nootKort(parentVs).replace(' Door Redactie AI Tool Match.</p>', '</p>'), vsOud));
   assert.match(vs, /pc=toolmatch/);
   assert.match(vs, /"dateModified": "2026-12-15"/); // inlink Make-gids 15-12
   // Keuzehulp: geen uitzondering per merk; Zapier en n8n vallen onder !o.partner (bronlink).
@@ -301,9 +301,9 @@ test('Zapier- en n8n-knoppen waren byte-gelijk tot 17-11; sinds 17-11 neutrale b
 
 test('L7: automatiseren 17-11 (Zapier/n8n-bronlink); gids, /gids/ en vs-Make blijven 10-11', () => {
   const sm = readFileSync(join(ROOT, 'sitemap.xml'), 'utf8');
-  assert.ok(sm.includes(`<loc>https://toolmatch.nl/automatiseren-zonder-code/</loc><lastmod>2026-12-15</lastmod>`)); // 15-12 inlink Make-gids; 4-12 aitoolmatch-sectie // auteursnamen 6-12
+  assert.ok(sm.includes(`<loc>https://aitoolmatch.nl/automatiseren-zonder-code/</loc><lastmod>2026-12-15</lastmod>`)); // 15-12 inlink Make-gids; 4-12 aitoolmatch-sectie // auteursnamen 6-12
   for (const p of ['/gids/canva-voor-ondernemers/', '/gids/', '/vergelijken/zapier-vs-make-vs-n8n/', '/vergelijken/']) {
-    assert.ok(sm.includes(`<loc>https://toolmatch.nl${p}</loc><lastmod>${revisieDatum(p, '2026-11-10')}</lastmod>`), p);
+    assert.ok(sm.includes(`<loc>https://aitoolmatch.nl${p}</loc><lastmod>${revisieDatum(p, '2026-11-10')}</lastmod>`), p);
   }
   const auto = readFileSync(join(ROOT, 'automatiseren-zonder-code/index.html'), 'utf8');
   assert.match(auto, /"dateModified": "2026-12-15"/); // 15-12 inlink Make-gids
@@ -317,7 +317,7 @@ test('L7: pagina\'s van de 12 vendors (16-11) staan sinds de onbetaald-neutraal-
   const sm = readFileSync(join(ROOT, 'sitemap.xml'), 'utf8');
   const pages = ['/ai-afbeeldingen-en-ontwerp/', '/ai-data-analyse/', '/ai-vertalen/', '/ai-tekst-schrijven/', '/ai-chatbot-website/', '/ai-notuleren/', '/ai-website-maken/', '/websitebezoekers-herkennen/'];
   for (const p of pages) {
-    assert.ok(sm.includes(`<loc>https://toolmatch.nl${p}</loc><lastmod>${revisieDatum(p, '2026-11-16')}</lastmod>`), p);
+    assert.ok(sm.includes(`<loc>https://aitoolmatch.nl${p}</loc><lastmod>${revisieDatum(p, '2026-11-16')}</lastmod>`), p);
   }
   const a = readFileSync(join(ROOT, 'ai-afbeeldingen-en-ontwerp/index.html'), 'utf8');
   assert.match(a, /"dateModified": "2026-12-06"/); // auteursnamen 6-12

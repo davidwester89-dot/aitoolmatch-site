@@ -72,8 +72,8 @@ PRES_BODY=f'''      <h2 id="wat-ai-doet">Wat AI wel en niet doet bij een present
 _pt='AI presentatie maken: tools en prijzen voor ondernemers'
 _pd='Presentatie maken met AI? Canva, Copilot in PowerPoint en Gemini in Google Slides naast elkaar: wat gratis kan, wat het kost en of het Nederlands kan.'
 _ph1='AI presentatie maken: Canva, Copilot en Gemini vergeleken'
-_pb=PRES_BODY+faq_html(PRES_FAQ)+pres_bronnen(PRES_SRC)+'      <p class="note">Redactie ToolMatch · bijgewerkt op <time datetime="2026-11-17">17 november 2026</time></p>\n'
-_pg=[{"@type":"Article","@id":D+PRES+"#artikel","headline":_ph1,"description":_pd,"inLanguage":"nl-NL","url":D+PRES,"mainEntityOfPage":D+PRES,"datePublished":PRES_PUB,"dateModified":PRES_UPD,"image":{"@type":"ImageObject","url":D+"/og.png","width":1200,"height":630},"author":{"@type":"Organization","name":"Redactie ToolMatch","@id":D+"/#organization"},"publisher":ORG},
+_pb=PRES_BODY+faq_html(PRES_FAQ)+pres_bronnen(PRES_SRC)+'      <p class="note">Redactie AI Tool Match · bijgewerkt op <time datetime="2026-11-17">17 november 2026</time></p>\n'
+_pg=[{"@type":"Article","@id":D+PRES+"#artikel","headline":_ph1,"description":_pd,"inLanguage":"nl-NL","url":D+PRES,"mainEntityOfPage":D+PRES,"datePublished":PRES_PUB,"dateModified":PRES_UPD,"image":{"@type":"ImageObject","url":D+"/og.png","width":1200,"height":630},"author":{"@type":"Organization","name":"Redactie AI Tool Match","@id":D+"/#organization"},"publisher":ORG},
   crumbs_ld([('Home','/'),('AI presentatie maken',PRES)]),faq_ld(PRES,PRES_FAQ)]
 write(PRES.strip('/')+'/index.html',page(PRES,_pt,_pd,'AI presentatie maken',_ph1,'Een eerste versie van je presentatie in een paar minuten. Hier staan Canva, Copilot en Gemini naast elkaar, met wat gratis kan, wat het per maand kost en hoe het met Nederlands zit.',_pb,wide=True,extra=ldscript(_pg)+WL_EXTRA))
 SPOKES.append(PRES)

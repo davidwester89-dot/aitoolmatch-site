@@ -22,8 +22,8 @@ const jar = () => {
   };
 };
 const setup = (storage = mem(), doc = jar()) => {
-  const loads = []; const win = { location: { href: 'https://toolmatch.nl/keuzehulp/?doel=data' } };
-  const c = createConsent({ gaId: 'G-Y7V72FDMBZ', storage, doc, win, hostname: 'toolmatch.nl', load: (s) => loads.push(s) });
+  const loads = []; const win = { location: { href: 'https://aitoolmatch.nl/keuzehulp/?doel=data' } };
+  const c = createConsent({ gaId: 'G-Y7V72FDMBZ', storage, doc, win, hostname: 'aitoolmatch.nl', load: (s) => loads.push(s) });
   return { c, loads, win, storage, doc };
 };
 const cmds = (win) => [...(win.dataLayer || [])].map((a) => [...a]);
@@ -109,6 +109,6 @@ test('keuze verloopt na 12 maanden; ongeldige data telt niet', () => {
 });
 
 test('URL zonder querystring, alleen korte tekstparameters', () => {
-  assert.equal(cleanUrl('https://toolmatch.nl/keuzehulp/?doel=data#resultaat'), 'https://toolmatch.nl/keuzehulp/');
+  assert.equal(cleanUrl('https://aitoolmatch.nl/keuzehulp/?doel=data#resultaat'), 'https://aitoolmatch.nl/keuzehulp/');
   assert.deepEqual(cleanParams({ a: 'x', n: 5, e: '' }), { a: 'x' });
 });

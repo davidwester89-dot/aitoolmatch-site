@@ -128,6 +128,8 @@ export function stripPageDates(s) {
   for (const [a, b] of cut) { if (a < pos) continue; out += s.slice(pos, a) + '‹datum›'; pos = b; }
   return out + s.slice(pos);
 }
+// Naamruil 25-12 (ToolMatch <-> AI Tool Match, Dave): alleen een andere merknaam of een ander eigen domein is geen bodywijziging.
+export const merkNeutraal = (s) => s.replace(/AI Tool Match|ToolMatch/g, '‹merk›').replace(/(?:ai)?toolmatch\.nl/g, '‹domein›');
 // cfg.stripBlocks: [RegExp] op de ruwe html van <main>, voor automatisch gegenereerde teaserlijsten (alleen met SC-OK).
 export function bodyFingerprint(html, cfg = {}) {
   let b = (cfg.stripBlocks || []).reduce((t, re) => t.replace(re, ' ‹teaser› '), mainHtml(html))
@@ -138,12 +140,12 @@ export function bodyFingerprint(html, cfg = {}) {
     .replace(/<(img|source)\b[^>]*>/gi, (t) => isLogoImg(t) ? ' ' : ` [img ${(t.match(/\ssrc="([^"]*)"/i) || [, ''])[1]} ${(t.match(/\salt="([^"]*)"/i) || [, ''])[1]}] `)
     .replace(/<a\b[^>]*?\shref="([^"]*)"[^>]*>/gi, ' [→$1] ')
     .replace(/<[^>]+>/g, ' ');
-  return stripPageDates(decode(b).replace(/\s+/g, ' ')).replace(/\s+/g, ' ').trim();
+  return merkNeutraal(stripPageDates(decode(b).replace(/\s+/g, ' ')).replace(/\s+/g, ' ').trim());
 }
 
 // Logo's tellen niet: alleen de logo-tokens zelf (import van een logomodule, ${logo…(…)}-interpolatie, logo-property) gaan eruit,
 // niet de hele regel. Een regel met logo én prijs/tekst blijft dus meetellen (SC 30-10, mutatie c2).
-export const jsFingerprint = (src) => src
+export const jsFingerprint = (src) => merkNeutraal(src)
   .replace(/\/\*[\s\S]*?\*\//g, ' ')
   .split('\n').map((l) => l.replace(/(^|[^:'"`\\])\/\/.*$/, '$1'))
   .map((l) => l.replace(/^\s*import\b[^;]*['"][^'"]*logo[^'"]*['"]\s*;?\s*$/i, ' ')

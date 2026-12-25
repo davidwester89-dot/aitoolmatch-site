@@ -52,8 +52,8 @@ TRP_BODY=_knopblok(TR_KNOP('Vraag een demo van Trengo aan','boven'))+'''      <h
 '''+_knopblok(TR_KNOP('Vraag een demo van Trengo aan','slot'))
 _tt='Trengo prijzen: wat kost een gedeelde inbox voor klantenservice?'
 _td='Wat kost Trengo? Base, Boost en Pro per maand, hoeveel gesprekken en gebruikers erin zitten en wanneer AI en automatisering lonen.'
-_tb=TRP_BODY+faq_html(TRP_FAQ)+f'      <p class="note">Redactie ToolMatch · bijgewerkt op <time datetime="{PB1712_UPD}">17 december 2026</time></p>\n'
-_tg=[{"@type":"Article","@id":D+TRP+"#artikel","headline":_tt,"description":_td,"inLanguage":"nl-NL","url":D+TRP,"mainEntityOfPage":D+TRP,"datePublished":PB1712_UPD,"dateModified":PB1712_UPD,"image":{"@type":"ImageObject","url":D+"/og.png","width":1200,"height":630},"author":{"@type":"Organization","name":"Redactie ToolMatch","@id":D+"/#organization"},"publisher":ORG},
+_tb=TRP_BODY+faq_html(TRP_FAQ)+f'      <p class="note">Redactie AI Tool Match · bijgewerkt op <time datetime="{PB1712_UPD}">17 december 2026</time></p>\n'
+_tg=[{"@type":"Article","@id":D+TRP+"#artikel","headline":_tt,"description":_td,"inLanguage":"nl-NL","url":D+TRP,"mainEntityOfPage":D+TRP,"datePublished":PB1712_UPD,"dateModified":PB1712_UPD,"image":{"@type":"ImageObject","url":D+"/og.png","width":1200,"height":630},"author":{"@type":"Organization","name":"Redactie AI Tool Match","@id":D+"/#organization"},"publisher":ORG},
   crumbs_ld([('Home','/'),('Gidsen','/gids/'),('Trengo prijzen',TRP)]),faq_ld(TRP,TRP_FAQ)]
 write(TRP.strip('/')+'/index.html',page(TRP,'Trengo prijzen: wat kost een gedeelde inbox?',_td,'Trengo prijzen',_tt,'Trengo zet al je klantvragen in één inbox: mail, WhatsApp, chat op je website, Instagram en Facebook. Je team ziet wie wat oppakt, en niets blijft liggen. Hier lees je wat Trengo kost, hoeveel gesprekken erin zitten en welk pakket past.',_tb,wide=True,extra=ldscript(_tg)))
 SPOKES.append(TRP)
@@ -111,8 +111,8 @@ HWP_BODY=_knopblok(HO_KNOP('Bekijk Hostinger','boven')+' '+WX_KNOP('Bekijk Wix',
 '''+_knopblok(HO_KNOP('Begin met Hostinger','slot')+' '+WX_KNOP('Begin met Wix','slot'))
 _ht='Hostinger vs Wix: welke AI-websitebouwer past bij jou?'
 _hd='Hostinger of Wix voor je bedrijfswebsite? Prijzen na de actieperiode, wat de AI doet, webshopmogelijkheden en voor wie elk past.'
-_hb=HWP_BODY+faq_html(HWP_FAQ)+f'      <p class="note">Redactie ToolMatch · bijgewerkt op <time datetime="{PB1712_UPD}">17 december 2026</time></p>\n'
-_hg=[{"@type":"Article","@id":D+HWP+"#artikel","headline":_ht,"description":_hd,"inLanguage":"nl-NL","url":D+HWP,"mainEntityOfPage":D+HWP,"datePublished":PB1712_UPD,"dateModified":PB1712_UPD,"image":{"@type":"ImageObject","url":D+"/og.png","width":1200,"height":630},"author":{"@type":"Organization","name":"Redactie ToolMatch","@id":D+"/#organization"},"publisher":ORG},
+_hb=HWP_BODY+faq_html(HWP_FAQ)+f'      <p class="note">Redactie AI Tool Match · bijgewerkt op <time datetime="{PB1712_UPD}">17 december 2026</time></p>\n'
+_hg=[{"@type":"Article","@id":D+HWP+"#artikel","headline":_ht,"description":_hd,"inLanguage":"nl-NL","url":D+HWP,"mainEntityOfPage":D+HWP,"datePublished":PB1712_UPD,"dateModified":PB1712_UPD,"image":{"@type":"ImageObject","url":D+"/og.png","width":1200,"height":630},"author":{"@type":"Organization","name":"Redactie AI Tool Match","@id":D+"/#organization"},"publisher":ORG},
   crumbs_ld([('Home','/'),('Gidsen','/gids/'),('Hostinger vs Wix',HWP)]),faq_ld(HWP,HWP_FAQ)]
 write(HWP.strip('/')+'/index.html',page(HWP,_ht,_hd,'Hostinger vs Wix',_ht,'Hostinger en Wix laten je allebei een website maken met AI. Je beschrijft je bedrijf, en binnen een paar minuten staat er een eerste versie. Maar de prijs, de vrijheid en wat je later kunt uitbreiden verschillen flink. Hier zie je de verschillen en voor wie welke past.',_hb,wide=True,extra=ldscript(_hg)))
 SPOKES.append(HWP)
@@ -133,7 +133,7 @@ def partnerblogs_1712_inlinks():
         a=f'        <h3><a href="{MCP}">'
         i=h.index(a); j=h.index('      </article>\n',i)+len('      </article>\n')
         h=h[:j]+card+h[j:]
-        h,n=re.subn(r'("url": "https://toolmatch\.nl/gids/metricool-prijzen/"\n    \})',
+        h,n=re.subn(r'("url": "https://aitoolmatch\.nl/gids/metricool-prijzen/"\n    \})',
                lambda m: m[1]+f',\n    {{\n     "@type": "ListItem",\n     "position": 15,\n     "name": "{_tt}",\n     "url": "{D+TRP}"\n    }},\n    {{\n     "@type": "ListItem",\n     "position": 16,\n     "name": "{_ht}",\n     "url": "{D+HWP}"\n    }}',h,count=1)
         assert n==1, 'ItemList /gids/'
         open(g,'w',encoding='utf-8').write(h)

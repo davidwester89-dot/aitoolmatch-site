@@ -17,7 +17,7 @@ const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return
 const files = walk(OUT);
 
 test('artefact: elke sitemap-URL staat erin', () => {
-  const locs = [...readFileSync(join(ROOT, 'sitemap.xml'), 'utf8').matchAll(/<loc>https:\/\/toolmatch\.nl(\/[^<]*)<\/loc>/g)].map((m) => m[1]);
+  const locs = [...readFileSync(join(ROOT, 'sitemap.xml'), 'utf8').matchAll(/<loc>https:\/\/aitoolmatch\.nl(\/[^<]*)<\/loc>/g)].map((m) => m[1]);
   assert.ok(locs.length >= 20);
   for (const p of locs) {
     const f = p.endsWith('/') ? p.slice(1) + 'index.html' : p.slice(1);
@@ -26,9 +26,9 @@ test('artefact: elke sitemap-URL staat erin', () => {
 });
 
 test('artefact: sleutel, verificatie, CNAME, robots, 404 en assets staan erin', () => {
-  for (const f of ['8815e9457be69edb8e23cf7f4e3a5486.txt', 'CNAME', 'robots.txt', 'sitemap.xml', '404.html', 'favicon.svg', 'og.png', 'style.css', 'js/consent.js', 'js/keuzehulp.js', 'fonts/inter-800.woff2']) assert.ok(files.includes(f), f + ' ontbreekt');
+  for (const f of ['1a0656c79c9a24d7b207ef23fc275cf4.txt', 'CNAME', 'robots.txt', 'sitemap.xml', '404.html', 'favicon.svg', 'og.png', 'style.css', 'js/consent.js', 'js/keuzehulp.js', 'fonts/inter-800.woff2']) assert.ok(files.includes(f), f + ' ontbreekt');
   for (const f of readdirSync(ROOT).filter((x) => /^google[0-9a-f]+\.html$/.test(x))) assert.ok(files.includes(f), f + ' ontbreekt');
-  assert.equal(readFileSync(join(OUT, 'CNAME'), 'utf8').trim(), 'toolmatch.nl');
+  assert.equal(readFileSync(join(OUT, 'CNAME'), 'utf8').trim(), 'aitoolmatch.nl');
 });
 
 test('artefact: elke html-pagina uit de repo staat erin', () => {
@@ -54,8 +54,8 @@ test('artefact: elke lokale href/src/srcset/url() uit html en css bestaat in het
       .concat([...t.matchAll(/<meta (?:property|name)="(?:og:image|twitter:image)" content="([^"]+)"/g)].map((m) => m[1]));
     for (const r of refs) {
       if (/^(data:|mailto:|tel:|#|javascript:)/.test(r)) continue;
-      const u = new URL(r, 'https://toolmatch.nl/' + f);
-      if (u.hostname !== 'toolmatch.nl') continue;
+      const u = new URL(r, 'https://aitoolmatch.nl/' + f);
+      if (u.hostname !== 'aitoolmatch.nl') continue;
       let p = decodeURIComponent(u.pathname).slice(1);
       if (p === '' || p.endsWith('/')) p += 'index.html';
       if (!files.includes(p)) missing.push(`${f} -> ${u.pathname}`);

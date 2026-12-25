@@ -59,5 +59,5 @@ test('Wix-CTA L7: keuzehulp-datum mee, uitslagbestand ongemoeid', () => {
   assert.match(kh, new RegExp(`"dateModified": "${revisieDatum('/keuzehulp/', '2026-11-18')}"`));
   assert.match(kh, new RegExp(`bijgewerkt op ${revisieDatumZichtbaar('/keuzehulp/', '2026-11-18')}`));
   assert.match(kh, /gecontroleerd op 20 oktober 2026/);
-  assert.ok(readFileSync('sitemap.xml', 'utf8').includes(`<loc>https://toolmatch.nl/keuzehulp/</loc><lastmod>${revisieDatum('/keuzehulp/', '2026-11-18')}</lastmod>`));
+  assert.ok(readFileSync('sitemap.xml', 'utf8').includes(`<loc>https://aitoolmatch.nl/keuzehulp/</loc><lastmod>${revisieDatum('/keuzehulp/', '2026-11-18')}</lastmod>`));
 });

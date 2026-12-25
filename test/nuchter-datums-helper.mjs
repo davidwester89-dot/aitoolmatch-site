@@ -41,11 +41,11 @@ for (const p of ['/', '/ai-afbeeldingen-en-ontwerp/', '/ai-assistenten/', '/ai-c
 LATERE_REVISIE['/gids/'] = '2026-12-03'; LATERE_REVISIE['/gids/ai-veilig-gebruiken/'] = '2026-12-03';
 // 4-12 partnerblog Leadinfo prijs: kaart op hub /gids/ en inlinks op websitebezoekers-herkennen en crm-klein-bedrijf (bodywijziging).
 for (const p of ['/gids/', '/websitebezoekers-herkennen/', '/crm-klein-bedrijf/']) LATERE_REVISIE[p] = '2026-12-04';
-// 4-12 kruisbestuiving naar aitoolmatch.nl: eigen sectie vóór 'Verder lezen' (bodywijziging).
+// 4-12 kruisbestuiving naar toolmatch.nl: eigen sectie vóór 'Verder lezen' (bodywijziging).
 for (const p of ['/ai-chatbot-website/', '/ai-mail-en-offertes/', '/automatiseren-zonder-code/', '/ai-assistenten/']) LATERE_REVISIE[p] = '2026-12-04';
 // 6-12 SEO/AEO-ronde: direct antwoord als lead op /social-media-inplannen/ (bodywijziging).
 LATERE_REVISIE['/social-media-inplannen/'] = '2026-12-06';
-// 6-12 auteursnamen (Dave): byline 'Door <naam>' i.p.v. 'Redactie ToolMatch' (bodywijziging op deze pagina's).
+// 6-12 auteursnamen (Dave): byline 'Door <naam>' i.p.v. 'Redactie AI Tool Match' (bodywijziging op deze pagina's).
 export const AUTEUR_TEST = new Set(['/', '/keuzehulp/', '/over/', '/partnerlinks/', '/disclaimer/', '/privacy/', '/ai-assistenten/', '/ai-mail-en-offertes/', '/ai-notuleren/', '/crm-klein-bedrijf/', '/online-afspraken-plannen/', '/ai-afbeeldingen-en-ontwerp/', '/automatiseren-zonder-code/', '/ai-chatbot-website/', '/ai-data-analyse/', '/vergelijken/chatgpt-vs-copilot/', '/vergelijken/chatgpt-vs-gemini/', '/vergelijken/chatgpt-vs-claude/', '/vergelijken/zapier-vs-make-vs-n8n/', '/vergelijken/', '/gids/ai-gebruiken-in-je-bedrijf/', '/gids/ai-veilig-gebruiken/', '/gids/ai-act-ondernemers/', '/gids/ai-beleid-opstellen/', '/gids/wat-kosten-ai-abonnementen/', '/ai-vertalen/', '/gids/prompts-voor-ondernemers/', '/gids/', '/ai-website-maken/', '/ai-presentatie-maken/', '/gids/canva-voor-ondernemers/', '/boekingssysteem-salon/', '/gids/nordvpn-voor-ondernemers/', '/gids/leadinfo-prijs/']);
 for (const p of AUTEUR_TEST) LATERE_REVISIE[p] = '2026-12-06';
 export const revisieDatum = (pad, vorige) => {
@@ -89,7 +89,7 @@ const SIMPLYBOOK_PRIJS_NIEUW = "Basic; betalingen, aanbetalingen en fooien bij h
 // Stijlregel 3-12-2026 (Dave): euroteken met spatie (€ 25). Geen feitelijke of rankingwijziging, dus hier gelijkgetrokken.
 export const normaliseerSimplybookPrijs = (code) => code.replaceAll(SIMPLYBOOK_PRIJS_OUD, SIMPLYBOOK_PRIJS_NIEUW).replace(/€ (?=\d)/g, '€');
 export const normaliseerStijlEnFeiten = (code) => normaliseerSimplybookPrijs(normaliseerStijl(code));
-// 6-12 audit: exacte zoekterm als H2 (websitebezoekers) en AI Tool Match-blok + title (ai-tekst-schrijven), bodywijziging.
+// 6-12 audit: exacte zoekterm als H2 (websitebezoekers) en ToolMatch-blok + title (ai-tekst-schrijven), bodywijziging.
 LATERE_REVISIE['/websitebezoekers-herkennen/'] = '2026-12-06';
 LATERE_REVISIE['/ai-tekst-schrijven/'] = '2026-12-06';
 // 12-12 AITM-prijs in de kruislink (€950 -> €895): bodywijziging op deze twee pagina's.
@@ -118,3 +118,6 @@ for (const p of ['/websitebezoekers-herkennen/', '/ai-data-analyse/']) LATERE_RE
 for (const p of ['/ai-mail-en-offertes/', '/websitebezoekers-herkennen/']) LATERE_REVISIE[p] = '2026-12-23'; // taalronde 23-12
 for (const p of ['/ai-assistenten/', '/online-afspraken-plannen/']) LATERE_REVISIE[p] = '2026-12-24'; // taalronde 24-12
 LATERE_REVISIE['/gids/ai-act-ondernemers/'] = '2026-12-25'; // taalronde 25-12
+for (const p of ['/', '/over/']) LATERE_REVISIE[p] = '2026-12-25'; // naamruil ToolMatch -> AI Tool Match (Dave 25-12)
+// Naamruil 25-12: html van vóór de ruil (uit git) vergelijken onder de nieuwe naam en het nieuwe domein.
+export const ruilMerk = (s) => s.replaceAll('Tool<b>Match</b>', 'AI Tool <b>Match</b>').replaceAll('ToolMatch', 'AI Tool Match').replaceAll('toolmatch.nl', 'aitoolmatch.nl');

@@ -48,8 +48,8 @@ CCP_BODY=_knopblok(CC_KNOP('Begin gratis met Cal.com','boven'))+'''      <h2 id=
 '''+_knopblok(CC_KNOP('Probeer Cal.com gratis','slot'))
 _ct='Cal.com: gratis of betaald, wat heb je nodig?'
 _cd='Is Cal.com gratis? Wat de gratis versie kan, wanneer je Teams nodig hebt en hoe Cal.com zich verhoudt tot Calendly.'
-_cb=CCP_BODY+faq_html(CCP_FAQ)+f'      <p class="note">Redactie ToolMatch · bijgewerkt op <time datetime="{PB1612_UPD}">16 december 2026</time></p>\n'
-_cg=[{"@type":"Article","@id":D+CCP+"#artikel","headline":_ct,"description":_cd,"inLanguage":"nl-NL","url":D+CCP,"mainEntityOfPage":D+CCP,"datePublished":PB1612_UPD,"dateModified":PB1612_UPD,"image":{"@type":"ImageObject","url":D+"/og.png","width":1200,"height":630},"author":{"@type":"Organization","name":"Redactie ToolMatch","@id":D+"/#organization"},"publisher":ORG},
+_cb=CCP_BODY+faq_html(CCP_FAQ)+f'      <p class="note">Redactie AI Tool Match · bijgewerkt op <time datetime="{PB1612_UPD}">16 december 2026</time></p>\n'
+_cg=[{"@type":"Article","@id":D+CCP+"#artikel","headline":_ct,"description":_cd,"inLanguage":"nl-NL","url":D+CCP,"mainEntityOfPage":D+CCP,"datePublished":PB1612_UPD,"dateModified":PB1612_UPD,"image":{"@type":"ImageObject","url":D+"/og.png","width":1200,"height":630},"author":{"@type":"Organization","name":"Redactie AI Tool Match","@id":D+"/#organization"},"publisher":ORG},
   crumbs_ld([('Home','/'),('Gidsen','/gids/'),('Cal.com gratis of betaald',CCP)]),faq_ld(CCP,CCP_FAQ)]
 write(CCP.strip('/')+'/index.html',page(CCP,_ct,_cd,'Cal.com gratis of betaald',_ct,'Cal.com is een planningstool waarmee klanten zelf een afspraak kiezen in je agenda. Veel mensen gebruiken het als gratis alternatief voor Calendly. De gratis versie kan voor één persoon bijna alles. Hier lees je wat je gratis krijgt en wanneer betalen zin heeft.',_cb,wide=True,extra=ldscript(_cg)))
 SPOKES.append(CCP)
@@ -88,8 +88,8 @@ MCP_BODY=_knopblok(MC_KNOP('Begin gratis met Metricool','boven'))+'''      <h2 i
 '''+_knopblok(MC_KNOP('Probeer Metricool gratis','slot'))
 _mct='Metricool prijzen: gratis, Starter of Advanced?'
 _mcd='Wat kost Metricool? De gratis versie, Starter en Advanced in euro, wat je per pakket krijgt en welk pakket past bij een klein bedrijf.'
-_mcb=MCP_BODY+faq_html(MCP_FAQ)+f'      <p class="note">Redactie ToolMatch · bijgewerkt op <time datetime="{PB1612_UPD}">16 december 2026</time></p>\n'
-_mcg=[{"@type":"Article","@id":D+MCP+"#artikel","headline":_mct,"description":_mcd,"inLanguage":"nl-NL","url":D+MCP,"mainEntityOfPage":D+MCP,"datePublished":PB1612_UPD,"dateModified":PB1612_UPD,"image":{"@type":"ImageObject","url":D+"/og.png","width":1200,"height":630},"author":{"@type":"Organization","name":"Redactie ToolMatch","@id":D+"/#organization"},"publisher":ORG},
+_mcb=MCP_BODY+faq_html(MCP_FAQ)+f'      <p class="note">Redactie AI Tool Match · bijgewerkt op <time datetime="{PB1612_UPD}">16 december 2026</time></p>\n'
+_mcg=[{"@type":"Article","@id":D+MCP+"#artikel","headline":_mct,"description":_mcd,"inLanguage":"nl-NL","url":D+MCP,"mainEntityOfPage":D+MCP,"datePublished":PB1612_UPD,"dateModified":PB1612_UPD,"image":{"@type":"ImageObject","url":D+"/og.png","width":1200,"height":630},"author":{"@type":"Organization","name":"Redactie AI Tool Match","@id":D+"/#organization"},"publisher":ORG},
   crumbs_ld([('Home','/'),('Gidsen','/gids/'),('Metricool prijzen',MCP)]),faq_ld(MCP,MCP_FAQ)]
 write(MCP.strip('/')+'/index.html',page(MCP,_mct,_mcd,'Metricool prijzen',_mct,'Met Metricool plan je posts vooruit voor al je social media en zie je wat ze opleveren. Er is een gratis versie en twee betaalde pakketten. De prijs hangt af van hoeveel merken je beheert. Hier lees je wat elk pakket kost en wat je ervoor krijgt.',_mcb,wide=True,extra=ldscript(_mcg)))
 SPOKES.append(MCP)
@@ -110,7 +110,7 @@ def partnerblogs_1612_inlinks():
         a=f'        <h3><a href="{GWP}">'
         i=h.index(a); j=h.index('      </article>\n',i)+len('      </article>\n')
         h=h[:j]+card+h[j:]
-        h,n=re.subn(r'("url": "https://toolmatch\.nl/gids/gemini-google-workspace-prijs/"\n    \})',
+        h,n=re.subn(r'("url": "https://aitoolmatch\.nl/gids/gemini-google-workspace-prijs/"\n    \})',
                lambda m: m[1]+f',\n    {{\n     "@type": "ListItem",\n     "position": 13,\n     "name": "{_ct}",\n     "url": "{D+CCP}"\n    }},\n    {{\n     "@type": "ListItem",\n     "position": 14,\n     "name": "{_mct}",\n     "url": "{D+MCP}"\n    }}',h,count=1)
         assert n==1, 'ItemList /gids/'
         open(g,'w',encoding='utf-8').write(h)

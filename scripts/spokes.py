@@ -78,21 +78,21 @@ def nagelezen(t):
     b=sorted({BRON_BEKEKEN[u] for _,u in t['bronnen'] if u in BRON_BEKEKEN and BRON_BEKEKEN[u]!=kaartdatum(t)})
     return (f'; Nederlandse prijspagina bekeken op {d[0]}' if len(d)==1 else '')+(f'; prijspagina bekeken op {b[0]}' if len(b)==1 and not d else '')
 def byline(slug=None):
-    if slug in DR_PAD: return '      <p class="note">Redactie ToolMatch · gecontroleerd op 20 oktober 2026, bijgewerkt op 2 december 2026. Prijzen zoals de aanbieder ze vermeldt; wat de aanbieder je bij het afsluiten aanbiedt, gaat voor.</p>\n'  # partners eerst 2-12
-    if slug in SALON_INLINK_PAD: return f'      <p class="note">Redactie ToolMatch · gecontroleerd op 20 oktober 2026, bijgewerkt op {BUILD_NL()}. Prijzen zoals de aanbieder ze vermeldt; wat de aanbieder je bij het afsluiten aanbiedt, gaat voor.</p>\n'  # inlink boekingssysteem salon (L7): datum = BUILD_DATE
+    if slug in DR_PAD: return '      <p class="note">Redactie AI Tool Match · gecontroleerd op 20 oktober 2026, bijgewerkt op 2 december 2026. Prijzen zoals de aanbieder ze vermeldt; wat de aanbieder je bij het afsluiten aanbiedt, gaat voor.</p>\n'  # partners eerst 2-12
+    if slug in SALON_INLINK_PAD: return f'      <p class="note">Redactie AI Tool Match · gecontroleerd op 20 oktober 2026, bijgewerkt op {BUILD_NL()}. Prijzen zoals de aanbieder ze vermeldt; wat de aanbieder je bij het afsluiten aanbiedt, gaat voor.</p>\n'  # inlink boekingssysteem salon (L7): datum = BUILD_DATE
     if slug in TRENGO_PAD and slug not in ('/keuzehulp/','/privacy/'):
-        return f'      <p class="note">Redactie ToolMatch · gecontroleerd op 20 oktober 2026, bijgewerkt op {BUILD_NL()}. Prijzen zoals de aanbieder ze vermeldt; wat de aanbieder je bij het afsluiten aanbiedt, gaat voor.</p>\n'  # Trengo-partnerlink (L7): datum = BUILD_DATE
-    if slug in CTA_NEUTRAAL_PAD: return '      <p class="note">Redactie ToolMatch · gecontroleerd op 20 oktober 2026, bijgewerkt op 17 november 2026. Prijzen zoals de aanbieder ze vermeldt; wat de aanbieder je bij het afsluiten aanbiedt, gaat voor.</p>\n'  # onbetaalde CTA's neutraal 17-11 (L7)
-    if slug in AFFILIATES_PAD and slug not in ('/keuzehulp/','/privacy/','/ai-presentatie-maken/'): return '      <p class="note">Redactie ToolMatch · gecontroleerd op 20 oktober 2026, bijgewerkt op 17 november 2026. Prijzen zoals de aanbieder ze vermeldt; wat de aanbieder je bij het afsluiten aanbiedt, gaat voor.</p>\n'  # affiliate-CTA 17-11 (L7)
-    if slug in ('/ai-afbeeldingen-en-ontwerp/', '/ai-data-analyse/', '/ai-vertalen/', '/ai-tekst-schrijven/', '/ai-chatbot-website/', '/ai-notuleren/'): return '      <p class="note">Redactie ToolMatch · gecontroleerd op 20 oktober 2026, bijgewerkt op 16 november 2026. Prijzen zoals de aanbieder ze vermeldt; wat de aanbieder je bij het afsluiten aanbiedt, gaat voor.</p>\n'  # CTA neutraal 16-11 (12 vendors, L7)
-    if slug in ('/automatiseren-zonder-code/',): return '      <p class="note">Redactie ToolMatch · gecontroleerd op 20 oktober 2026, bijgewerkt op 12 november 2026. Prijzen zoals de aanbieder ze vermeldt; wat de aanbieder je bij het afsluiten aanbiedt, gaat voor.</p>\n'  # geen nieuwe bodywijziging 16-11; blijft 12-11 (PA-CTA)
-    if slug in MAKE_UPD: return '      <p class="note">Redactie ToolMatch · gecontroleerd op 20 oktober 2026, bijgewerkt op 10 november 2026. Prijzen zoals de aanbieder ze vermeldt; wat de aanbieder je bij het afsluiten aanbiedt, gaat voor.</p>\n'  # register-URL 10-11 (L7)
-    if slug in INBOUND_UPD: return '      <p class="note">Redactie ToolMatch · gecontroleerd op 20 oktober 2026, bijgewerkt op 5 november 2026. Prijzen zoals de aanbieder ze vermeldt; wat de aanbieder je bij het afsluiten aanbiedt, gaat voor.</p>\n'
-    if slug in LOGO_UPD: return '      <p class="note">Redactie ToolMatch · gecontroleerd op 20 oktober 2026, bijgewerkt op 30 oktober 2026. Prijzen zoals de aanbieder ze vermeldt; wat de aanbieder je bij het afsluiten aanbiedt, gaat voor.</p>\n'
-    if slug in NOTULY_UPD: return '      <p class="note">Redactie ToolMatch · gecontroleerd op 20 oktober 2026, bijgewerkt op 30 oktober 2026. Prijzen zoals de aanbieder ze vermeldt; wat de aanbieder je bij het afsluiten aanbiedt, gaat voor.</p>\n'
-    if slug in VERDER: return '      <p class="note">Redactie ToolMatch · gecontroleerd op 20 oktober 2026, bijgewerkt op 29 oktober 2026. Prijzen zoals de aanbieder ze vermeldt; wat de aanbieder je bij het afsluiten aanbiedt, gaat voor.</p>\n'
-    if slug in VALUTA_UPD: return '      <p class="note">Redactie ToolMatch · gecontroleerd op 20 oktober 2026, bijgewerkt op 27 oktober 2026. Prijzen zoals de aanbieder ze vermeldt; wat de aanbieder je bij het afsluiten aanbiedt, gaat voor.</p>\n'
-    return f'      <p class="note">Redactie ToolMatch · gecontroleerd op {GCN}. Prijzen zoals de aanbieder ze vermeldt; wat de aanbieder je bij het afsluiten aanbiedt, gaat voor.</p>\n'
+        return f'      <p class="note">Redactie AI Tool Match · gecontroleerd op 20 oktober 2026, bijgewerkt op {BUILD_NL()}. Prijzen zoals de aanbieder ze vermeldt; wat de aanbieder je bij het afsluiten aanbiedt, gaat voor.</p>\n'  # Trengo-partnerlink (L7): datum = BUILD_DATE
+    if slug in CTA_NEUTRAAL_PAD: return '      <p class="note">Redactie AI Tool Match · gecontroleerd op 20 oktober 2026, bijgewerkt op 17 november 2026. Prijzen zoals de aanbieder ze vermeldt; wat de aanbieder je bij het afsluiten aanbiedt, gaat voor.</p>\n'  # onbetaalde CTA's neutraal 17-11 (L7)
+    if slug in AFFILIATES_PAD and slug not in ('/keuzehulp/','/privacy/','/ai-presentatie-maken/'): return '      <p class="note">Redactie AI Tool Match · gecontroleerd op 20 oktober 2026, bijgewerkt op 17 november 2026. Prijzen zoals de aanbieder ze vermeldt; wat de aanbieder je bij het afsluiten aanbiedt, gaat voor.</p>\n'  # affiliate-CTA 17-11 (L7)
+    if slug in ('/ai-afbeeldingen-en-ontwerp/', '/ai-data-analyse/', '/ai-vertalen/', '/ai-tekst-schrijven/', '/ai-chatbot-website/', '/ai-notuleren/'): return '      <p class="note">Redactie AI Tool Match · gecontroleerd op 20 oktober 2026, bijgewerkt op 16 november 2026. Prijzen zoals de aanbieder ze vermeldt; wat de aanbieder je bij het afsluiten aanbiedt, gaat voor.</p>\n'  # CTA neutraal 16-11 (12 vendors, L7)
+    if slug in ('/automatiseren-zonder-code/',): return '      <p class="note">Redactie AI Tool Match · gecontroleerd op 20 oktober 2026, bijgewerkt op 12 november 2026. Prijzen zoals de aanbieder ze vermeldt; wat de aanbieder je bij het afsluiten aanbiedt, gaat voor.</p>\n'  # geen nieuwe bodywijziging 16-11; blijft 12-11 (PA-CTA)
+    if slug in MAKE_UPD: return '      <p class="note">Redactie AI Tool Match · gecontroleerd op 20 oktober 2026, bijgewerkt op 10 november 2026. Prijzen zoals de aanbieder ze vermeldt; wat de aanbieder je bij het afsluiten aanbiedt, gaat voor.</p>\n'  # register-URL 10-11 (L7)
+    if slug in INBOUND_UPD: return '      <p class="note">Redactie AI Tool Match · gecontroleerd op 20 oktober 2026, bijgewerkt op 5 november 2026. Prijzen zoals de aanbieder ze vermeldt; wat de aanbieder je bij het afsluiten aanbiedt, gaat voor.</p>\n'
+    if slug in LOGO_UPD: return '      <p class="note">Redactie AI Tool Match · gecontroleerd op 20 oktober 2026, bijgewerkt op 30 oktober 2026. Prijzen zoals de aanbieder ze vermeldt; wat de aanbieder je bij het afsluiten aanbiedt, gaat voor.</p>\n'
+    if slug in NOTULY_UPD: return '      <p class="note">Redactie AI Tool Match · gecontroleerd op 20 oktober 2026, bijgewerkt op 30 oktober 2026. Prijzen zoals de aanbieder ze vermeldt; wat de aanbieder je bij het afsluiten aanbiedt, gaat voor.</p>\n'
+    if slug in VERDER: return '      <p class="note">Redactie AI Tool Match · gecontroleerd op 20 oktober 2026, bijgewerkt op 29 oktober 2026. Prijzen zoals de aanbieder ze vermeldt; wat de aanbieder je bij het afsluiten aanbiedt, gaat voor.</p>\n'
+    if slug in VALUTA_UPD: return '      <p class="note">Redactie AI Tool Match · gecontroleerd op 20 oktober 2026, bijgewerkt op 27 oktober 2026. Prijzen zoals de aanbieder ze vermeldt; wat de aanbieder je bij het afsluiten aanbiedt, gaat voor.</p>\n'
+    return f'      <p class="note">Redactie AI Tool Match · gecontroleerd op {GCN}. Prijzen zoals de aanbieder ze vermeldt; wat de aanbieder je bij het afsluiten aanbiedt, gaat voor.</p>\n'
 JN=lambda v: 'Ja' if v is True else ('Nee' if v is False else 'Niet gecontroleerd')
 EUL={'ja':'In de EU','deels':'Vooral in de EU'}
 DPA={'ja':'Ja','team':'Vanaf Team'}
@@ -177,7 +177,7 @@ CAT=[]
 def cat(slug,title,desc,crumb,h1,lead,intro,tools,kies,faq,extra_src=(),na=''):
     CAT.append(dict(slug=slug,title=title,desc=desc,crumb=crumb,h1=h1,lead=lead,intro=intro,tools=tools,kies=kies,faq=faq,src=list(extra_src),na=na))
 
-cat('/ai-assistenten/','AI-assistent kiezen: ChatGPT en alternatieven | ToolMatch',
+cat('/ai-assistenten/','AI-assistent: ChatGPT en alternatieven | AI Tool Match',
  'Welke AI-assistent past bij je bedrijf? ChatGPT, Claude, Copilot, Gemini en Le Chat: prijs per gebruiker en of het in Microsoft 365 of Google past.',
  'AI-assistenten','AI-assistenten: ChatGPT en de alternatieven',
  'ChatGPT is de bekendste, maar niet de enige. Hier staan de algemene AI-assistenten naast elkaar: wat ze kosten, waar ze in je werk passen en wat er met je gegevens gebeurt.',
@@ -198,7 +198,7 @@ cat('/ai-assistenten/','AI-assistent kiezen: ChatGPT en alternatieven | ToolMatc
   ('Welke AI-assistent slaat gegevens op in Europa?','Van de assistenten op deze pagina zegt alleen Mistral (Le Chat) dat gegevens standaard in de EU staan. Bij de andere hebben we de opslaglocatie niet kunnen bevestigen op de pagina\'s die we bekeken.'),
   ('Mag ik klantgegevens in een AI-assistent zetten?','Alleen als je weet wat de aanbieder ermee doet en je afspraken hebt gemaakt, zoals een verwerkersovereenkomst. Bij twijfel: laat namen en andere persoonsgegevens weg.')])
 
-cat('/ai-tekst-schrijven/','AI-tools om Nederlandse teksten te schrijven | ToolMatch',
+cat('/ai-tekst-schrijven/','AI-tools om Nederlandse teksten te schrijven | AI Tool Match',
  'Welke AI-tool schrijft goed Nederlands voor je website, blog of LinkedIn? Vergelijk schrijfassistenten op prijs, kwaliteit van het Nederlands en privacy.',
  'Tekst schrijven','AI-tools voor Nederlandse teksten',
  'Een eerste versie van een webtekst, blog of LinkedIn-post laten schrijven, of je eigen tekst laten verbeteren. Dit zijn de tools, met prijs en wat er met je tekst gebeurt.',
@@ -217,7 +217,7 @@ cat('/ai-tekst-schrijven/','AI-tools om Nederlandse teksten te schrijven | ToolM
   ('Kan ik een AI-tekst zomaar op mijn website zetten?','Je bent zelf verantwoordelijk voor wat je publiceert. Lees de tekst na op fouten en verzonnen feiten, en pas hem aan zodat hij klinkt als jouw bedrijf.'),
   ('Wat is het verschil tussen DeepL en ChatGPT?','DeepL is gemaakt voor vertalen en het verbeteren van bestaande tekst. ChatGPT is een algemene assistent die ook nieuwe teksten schrijft en andere taken doet.')])
 
-cat('/ai-mail-en-offertes/','AI voor offertes en zakelijke mail: welke tool? | ToolMatch',
+cat('/ai-mail-en-offertes/','AI voor offertes en mail: welke tool? | AI Tool Match',
  'Sneller een offerte, voorstel of zakelijke mail opstellen met AI. Zie welke tools in Outlook of Gmail werken, wat ze kosten en wat je zelf moet checken.',
  'Mail en offertes','AI voor offertes en zakelijke mail',
  'Een offertetekst, een voorstel of een lastige mail sneller op papier. Hier zie je welke AI-tools in je mailprogramma zitten en welke los werken.',
@@ -235,7 +235,7 @@ cat('/ai-mail-en-offertes/','AI voor offertes en zakelijke mail: welke tool? | T
   ('Werkt Copilot ook in de gratis Outlook?','Copilot Business is een betaalde invoegtoepassing bij een geschikt Microsoft 365 Business-abonnement. Wat er in andere versies van Outlook zit, hebben we niet gecontroleerd.'),
   ('Is het veilig om klantmails in een AI-tool te plakken?','Daar staan namen en andere persoonsgegevens in. Doe dat alleen met een zakelijk abonnement waarvan je weet wat er met je gegevens gebeurt, of haal die gegevens eerst weg.')])
 
-cat('/ai-notuleren/','AI-notulist kiezen: notuleren en transcriptie | ToolMatch',
+cat('/ai-notuleren/','AI-notulist: notuleren en transcriptie | AI Tool Match',
  'Meetings laten notuleren met AI, in Teams of aan tafel. Vergelijk AI-notulisten op Nederlands, waar je opnames staan, verwerkersovereenkomst en prijs.',
  'Notuleren','AI-notulist kiezen: notuleren en transcriptie',
  'Een meeting laten uitschrijven en samenvatten, online of aan tafel. Zo vergelijk je AI-notulisten op prijs, opslag van je opnames en afspraken over je gegevens.',
@@ -254,7 +254,7 @@ cat('/ai-notuleren/','AI-notulist kiezen: notuleren en transcriptie | ToolMatch'
   ('Mag ik een meeting opnemen met AI?','Vertel deelnemers vooraf dat je opneemt en waarvoor. In een opname staan persoonsgegevens, dus dan geldt ook de AVG.'),
   ('Is er een gratis AI-notulist?','Notta, Notuly, Otter en tl;dv hebben een gratis versie met beperkingen; bij Notuly zijn dat 3 gesprekken per maand. Bij Amberscript zagen we geen gratis versie op de prijspagina.')])
 
-cat('/crm-klein-bedrijf/','CRM voor kleine bedrijven en zzp, ook gratis | ToolMatch',
+cat('/crm-klein-bedrijf/','CRM voor kleine bedrijven en zzp, ook gratis | AI Tool Match',
  'Een eenvoudig CRM-systeem voor je kleine bedrijf of als zzp\'er: HubSpot, Pipedrive en Zoho naast elkaar. Welke is gratis en wat kost betaald per gebruiker?',
  'CRM','CRM voor een klein bedrijf',
  'Klantgegevens, contactmomenten en lopende offertes op één plek. Voor een klein bedrijf of zzp\'er is een eenvoudig CRM vaak genoeg. Dit zijn de opties.',
@@ -271,7 +271,7 @@ cat('/crm-klein-bedrijf/','CRM voor kleine bedrijven en zzp, ook gratis | ToolMa
   ('Is er een gratis CRM?','HubSpot heeft een gratis basis en Zoho CRM is gratis voor maximaal 3 gebruikers, volgens de aanbieders. Bij Pipedrive zagen we een proefperiode van 14 dagen.'),
   ('Waar staan mijn klantgegevens in een CRM?','Dat verschilt per aanbieder. Op de pagina\'s die we bekeken, hebben we de opslaglocatie niet kunnen bevestigen. Vraag het na bij de aanbieder, en vraag om een verwerkersovereenkomst.')])
 
-cat('/online-afspraken-plannen/','Online afspraken laten plannen door klanten | ToolMatch',
+cat('/online-afspraken-plannen/','Online afspraken laten plannen door klanten | AI Tool Match',
  'Laat klanten zelf een afspraak kiezen in je agenda. Vergelijk tools voor online afspraken plannen op koppelingen, herinneringen, betalen vooraf en prijs.',
  'Afspraken plannen','Online afspraken laten plannen door klanten',
  'Met een online afsprakenplanner kiezen klanten zelf een tijd in je agenda en krijgen jullie allebei een bevestiging. Calendly, Cal.com en SimplyBook.me hebben een gratis versie, dus je kunt zonder kosten beginnen. Wil je dat klanten vooraf betalen, dan kan dat bij SimplyBook.me vanaf het Basic-plan. Acuity Scheduling heeft een proefperiode van 7 dagen.',
@@ -291,7 +291,7 @@ cat('/online-afspraken-plannen/','Online afspraken laten plannen door klanten | 
   ('Krijgen klanten een herinnering?','De meeste planners sturen een bevestiging. Of herinneringen in jouw abonnement zitten, verschilt per tool en plan; check dat op de prijspagina.'),
   ('Wat kost Calendly?','Calendly Standard kost € 12 per gebruiker per maand bij maandelijks betalen en € 10 per maand bij jaarbetaling. Calendly heeft ook een gratis versie. De prijspagina vermeldt niet of btw inbegrepen is.')])
 
-cat('/ai-afbeeldingen-en-ontwerp/','AI voor afbeeldingen, logo’s en presentaties | ToolMatch',
+cat('/ai-afbeeldingen-en-ontwerp/','AI voor afbeeldingen, logo’s en presentaties | AI Tool Match',
  'Beelden, een logo of een presentatie maken met AI. Vergelijk ontwerptools op wat de gratis versie kan, de prijs en of je het beeld zakelijk mag gebruiken.',
  'Afbeeldingen en ontwerp','AI voor afbeeldingen, logo’s en presentaties',
  'Een beeld voor je website, een eerste logo-idee of een presentatie voor een klant. Dit zijn de tools waarvan we de prijs konden controleren.',
@@ -311,7 +311,7 @@ cat('/ai-afbeeldingen-en-ontwerp/','AI voor afbeeldingen, logo’s en presentati
   ('Moet ik vermelden dat een beeld met AI is gemaakt?','De AI-verordening bevat transparantieregels voor AI die beeld maakt. Volgens de Autoriteit Persoonsgegevens gelden die vanaf augustus 2026 in bepaalde gevallen, bijvoorbeeld bij een deepfake of een AI-beeld dat echt lijkt. Lees de details in onze gids over de AI Act.')],
  extra_src=[('Autoriteit Persoonsgegevens: Risicogroepen AI-verordening','https://www.autoriteitpersoonsgegevens.nl/themas/algoritmes-ai/ai-verordening/risicogroepen-ai-verordening')])
 
-cat('/social-media-inplannen/','Social media inplannen: planners vergeleken | ToolMatch',
+cat('/social-media-inplannen/','Social media inplannen: planners vergeleken | AI Tool Match',
  'Je posts voor LinkedIn, Instagram en Facebook vooruit inplannen. Vergelijk social media planners op kanalen, gratis versie, AI-hulp en prijs per maand.',
  'Social media inplannen','Social media inplannen: planners vergeleken',
  'Eén keer per week je posts klaarzetten in plaats van elke dag. Dit zijn de planners, met wat de gratis versie kan en wat je per maand betaalt.',
@@ -328,7 +328,7 @@ cat('/social-media-inplannen/','Social media inplannen: planners vergeleken | To
   ('Kan ik LinkedIn-posts inplannen?','Buffer en Metricool noemen LinkedIn als kanaal; bij Metricool zit LinkedIn volgens de prijspagina niet in de gratis versie. Welke soorten posts precies kunnen, verschilt per tool.'),
   ('Wat kost een social media planner?','Metricool Starter kost vanaf € 16 per maand. Buffer Essentials reken je per kanaal per maand; dat bedrag en de prijs van Hootsuite Standard zie je op de prijspagina van de aanbieder. Zie de bronnen voor de details.')])
 
-cat('/automatiseren-zonder-code/','Automatiseren zonder code: Zapier, Make en meer | ToolMatch',
+cat('/automatiseren-zonder-code/','Automatiseren zonder code: Zapier en Make | AI Tool Match',
  'Terugkerend werk vanzelf laten gaan door je apps te koppelen, zonder code. Zie welke automatiseringstool past en hoe de kosten meegroeien met je taken.',
  'Automatiseren','Automatiseren zonder code',
  'Een formulier dat vanzelf in je CRM belandt, een mail die automatisch vertrekt. Zo koppel je apps zonder te programmeren, en dit kost het.',
@@ -345,7 +345,7 @@ cat('/automatiseren-zonder-code/','Automatiseren zonder code: Zapier, Make en me
   ('Is er een gratis automatiseringstool?','Zapier en Make hebben een gratis versie met beperkingen; Power Automate heeft een gratis proefversie van 30 dagen. n8n kun je volgens de aanbieder zelf hosten met de Community Edition; de door n8n gehoste versie is betaald.'),
   ('Wat kost automatiseren?','Power Automate Premium kost € 13,00 per gebruiker per maand bij jaarbetaling (excl. btw) en n8n Starter € 20 per maand bij jaarbetaling, volgens de aanbieders. Het bedrag van Zapier Professional (750 taken) zie je op de prijspagina van Zapier. De prijs van Make konden we niet controleren.')])
 
-cat('/ai-chatbot-website/','Chatbot op je website: kosten en tools | ToolMatch',
+cat('/ai-chatbot-website/','Chatbot op je website: kosten en tools | AI Tool Match',
  'Wat kost een chatbot op je website? Trengo, Intercom en Tidio naast elkaar: per maand, per gebruiker of per opgeloste vraag, en overdracht naar een mens.',
  'Chatbot op je website','Een AI-chatbot voor je website',
  'Een chatbot die veelgestelde vragen beantwoordt, ook buiten kantoortijd. Dit zijn de tools, en zo rekenen ze: per maand, per gebruiker of per opgeloste vraag.',
@@ -363,7 +363,7 @@ cat('/ai-chatbot-website/','Chatbot op je website: kosten en tools | ToolMatch',
   ('Kan een chatbot Nederlands?','Dat verschilt per tool en hebben we niet gecontroleerd. Test het met echte vragen van je klanten.')],
  extra_src=[('Autoriteit Persoonsgegevens: Risicogroepen AI-verordening','https://www.autoriteitpersoonsgegevens.nl/themas/algoritmes-ai/ai-verordening/risicogroepen-ai-verordening')])
 
-cat('/ai-data-analyse/','AI voor data-analyse en dashboards: welke tool? | ToolMatch',
+cat('/ai-data-analyse/','AI-tools voor data-analyse en dashboards | AI Tool Match',
  'Je cijfers laten analyseren met AI of in een dashboard zetten. Vergelijk ChatGPT, Looker Studio en Power BI op prijs, koppelingen en benodigde kennis.',
  'Data-analyse','AI voor data-analyse en dashboards',
  'Je verkoopcijfers, websitebezoek of klantenlijst begrijpen zonder dat je data-analist bent. Dit zijn de tools: van een AI-assistent tot een dashboard.',
@@ -437,7 +437,7 @@ VS=[]
 def vs(slug,title,desc,crumb,h1,lead,cols,rows,intro,secties,faq,srcs):
     VS.append(dict(slug=slug,title=title,desc=desc,crumb=crumb,h1=h1,lead=lead,cols=cols,rows=rows,intro=intro,secties=secties,faq=faq,src=srcs))
 
-vs('/vergelijken/chatgpt-vs-copilot/','ChatGPT vs Copilot: verschil, prijs en keuze | ToolMatch',
+vs('/vergelijken/chatgpt-vs-copilot/','ChatGPT vs Copilot: verschil, prijs en keuze | AI Tool Match',
  'ChatGPT of Copilot Business voor je bedrijf? We zetten prijs, koppeling met Word, Outlook en Teams, en wat er met je gegevens gebeurt naast elkaar.',
  'ChatGPT vs Copilot','ChatGPT vs Copilot voor je bedrijf',
  'De ene is een losse assistent, de andere zit in Word, Outlook en Teams. Zo verschillen ChatGPT en Copilot Business in prijs, koppelingen en omgang met je gegevens.',
@@ -468,7 +468,7 @@ vs('/vergelijken/chatgpt-vs-copilot/','ChatGPT vs Copilot: verschil, prijs en ke
   ('Wordt mijn invoer gebruikt om de AI te trainen?','Bij ChatGPT kun je dat uitzetten. Bij Copilot Business worden prompts en antwoorden volgens Microsoft niet gebruikt voor training.')],
  [CHATGPT_SRC,('Microsoft: Copilot voor kleine bedrijven','https://www.microsoft.com/nl-nl/microsoft-365/copilot/business'),AP_HULP])
 
-vs('/vergelijken/chatgpt-vs-gemini/','ChatGPT vs Gemini: welke past bij je bedrijf? | ToolMatch',
+vs('/vergelijken/chatgpt-vs-gemini/','ChatGPT vs Gemini voor je bedrijf: welke? | AI Tool Match',
  'ChatGPT of Google Gemini? Vergelijk prijs, wat de gratis versie kan, koppeling met Gmail, Docs en Drive, en hoe goed beide Nederlands schrijven.',
  'ChatGPT vs Gemini','ChatGPT vs Gemini voor je bedrijf',
  'Werk je in Gmail en Google Docs, dan zit Gemini er misschien al in. Zo verschillen ChatGPT en Gemini in prijs, koppelingen en wat je per gebruiker betaalt.',
@@ -493,7 +493,7 @@ vs('/vergelijken/chatgpt-vs-gemini/','ChatGPT vs Gemini: welke past bij je bedri
   ('Schrijft Gemini goed Nederlands?','Dat hebben we niet gemeten. Probeer het met een echte tekst uit je werk, bijvoorbeeld in de proefperiode van Workspace.')],
  [CHATGPT_SRC,('Google Workspace voor bedrijven: abonnementen (NL-pagina van de aanbieder)','https://workspace.google.com/intl/nl/business/'),('Google Workspace: prijzen','https://workspace.google.com/intl/nl/pricing')])
 
-vs('/vergelijken/chatgpt-vs-claude/','ChatGPT vs Claude: verschil voor ondernemers | ToolMatch',
+vs('/vergelijken/chatgpt-vs-claude/','ChatGPT vs Claude: verschil voor ondernemers | AI Tool Match',
  'ChatGPT of Claude? We vergelijken de prijs per maand, schrijven in het Nederlands, werken met lange documenten en de zakelijke abonnementen.',
  'ChatGPT vs Claude','ChatGPT vs Claude voor ondernemers',
  'OpenAI en Anthropic bieden elk een losse AI-assistent met een gratis versie en een betaald abonnement voor één persoon. Zo verschillen ze in prijs, zakelijke plannen en wat er met je gesprekken gebeurt.',
@@ -519,7 +519,7 @@ vs('/vergelijken/chatgpt-vs-claude/','ChatGPT vs Claude: verschil voor onderneme
   ('Gebruikt Claude mijn gesprekken voor training?','Bij Free, Pro en Max kun je dat uitzetten. Bij de zakelijke plannen traint Anthropic volgens de prijspagina standaard niet op je inhoud.')],
  [CHATGPT_SRC,('Claude Pricing','https://claude.com/pricing')])
 
-vs('/vergelijken/zapier-vs-make-vs-n8n/','Zapier vs Make vs n8n: welke past bij jou? | ToolMatch',
+vs('/vergelijken/zapier-vs-make-vs-n8n/','Zapier vs Make vs n8n: welke past bij jou? | AI Tool Match',
  'Zapier, Make of n8n? Vergelijk gemak, prijs per taak of operatie, waar je gegevens staan en wat je zelf moet beheren als je n8n zelf host.',
  'Zapier vs Make vs n8n','Zapier vs Make vs n8n',
  'Drie tools om apps te koppelen zonder te programmeren. Ze rekenen elk op een andere manier: per taak, per credit of per uitvoering. Zo kies je.',
@@ -562,7 +562,7 @@ for v in VS:
 '''
     body=v['intro']+tbl+''.join(f'      <h2>{h}</h2>\n{b}' for h,b in v['secties'])+faq_html(v['faq'])+bronnen_html(v['src'])+byline(v['slug'])
     crumb=f'<a href="/vergelijken/">Vergelijken</a> › {v["crumb"]}'
-    graph=[{"@type":"Article","@id":D+v['slug']+"#artikel","headline":v['h1'],"description":v['desc'],"inLanguage":"nl-NL","url":D+v['slug'],"mainEntityOfPage":D+v['slug'],"datePublished":PUB,"dateModified":MAKE_UPD.get(v['slug']) or LOGO_UPD.get(v['slug']) or VALUTA_UPD.get(v['slug'],SCHEMA_UPD),"image":{"@type":"ImageObject","url":D+"/og.png","width":1200,"height":630},"author":{"@type":"Organization","name":"Redactie ToolMatch","@id":D+"/#organization"},"publisher":ORG},
+    graph=[{"@type":"Article","@id":D+v['slug']+"#artikel","headline":v['h1'],"description":v['desc'],"inLanguage":"nl-NL","url":D+v['slug'],"mainEntityOfPage":D+v['slug'],"datePublished":PUB,"dateModified":MAKE_UPD.get(v['slug']) or LOGO_UPD.get(v['slug']) or VALUTA_UPD.get(v['slug'],SCHEMA_UPD),"image":{"@type":"ImageObject","url":D+"/og.png","width":1200,"height":630},"author":{"@type":"Organization","name":"Redactie AI Tool Match","@id":D+"/#organization"},"publisher":ORG},
       crumbs_ld([('Home','/'),('Vergelijken','/vergelijken/'),(v['crumb'],v['slug'])]),faq_ld(v['slug'],v['faq'])]
     zet(v['slug'],v['title'],v['desc'],crumb,v['h1'],v['lead'],body,graph)
 
@@ -576,13 +576,13 @@ def hub(path,title,desc,crumb,h1,lead,intro,items,outro=''):
         <p>{E(t)}</p>
       </article>
 ''' for p,n,t in items)
-    body=intro+f'      <h2 id="overzicht">{"Kies een vergelijking" if path=="/vergelijken/" else "Alle gidsen"}</h2>\n      <div class="results">\n'+li+'      </div>\n'+outro+f'      <p class="note">Redactie ToolMatch · bijgewerkt op {datum_nl(HUB_UPD[path]) if path in HUB_UPD else GCN}</p>\n'
+    body=intro+f'      <h2 id="overzicht">{"Kies een vergelijking" if path=="/vergelijken/" else "Alle gidsen"}</h2>\n      <div class="results">\n'+li+'      </div>\n'+outro+f'      <p class="note">Redactie AI Tool Match · bijgewerkt op {datum_nl(HUB_UPD[path]) if path in HUB_UPD else GCN}</p>\n'
     graph=[{"@type":"CollectionPage","@id":D+path,"url":D+path,"name":h1,"description":desc,"inLanguage":"nl-NL","isPartOf":{"@id":D+"/#website"},"publisher":ORG,**({"dateModified":HUB_UPD[path]} if path in HUB_UPD else {})},
       {"@type":"ItemList","name":h1,"itemListOrder":"https://schema.org/ItemListUnordered","itemListElement":[{"@type":"ListItem","position":n+1,"name":nm,"url":D+p} for n,(p,nm,_) in enumerate(items)]},
       crumbs_ld([('Home','/'),(crumb,path)])]
     zet(path,title,desc,crumb,h1,lead,body,graph)
-hub('/vergelijken/','AI-tools vergelijken: alle vergelijkingen | ToolMatch',
- 'Alle vergelijkingen van ToolMatch op een rij: ChatGPT tegen Copilot, Gemini en Claude, en Zapier tegen Make en n8n. Met prijzen, bronnen en datum.',
+hub('/vergelijken/','AI-tools vergelijken: alle vergelijkingen | AI Tool Match',
+ 'Alle vergelijkingen van AI Tool Match op een rij: ChatGPT tegen Copilot, Gemini en Claude, en Zapier tegen Make en n8n. Met prijzen, bronnen en datum.',
  'Vergelijken','Alle vergelijkingen',
  'Twee of drie bekende tools naast elkaar: wat ze kosten, waar ze in je werk passen en wat er met je gegevens gebeurt. Met de bron en de datum bij elk gegeven.',
  '''      <p>In een vergelijking zetten we alleen naast elkaar wat we op de sites van de aanbieders konden controleren. Konden we iets niet bevestigen, dan staat er "niet gecontroleerd". We geven geen cijfers of sterren: welke tool past, hangt af van je situatie. Zoek je liever per soort werk? Bekijk dan <a href="/#categorieen">de categorieën</a>.</p>
@@ -593,7 +593,7 @@ GIDS=[]
 def gids(slug,title,desc,crumb,h1,lead,body,faq,srcs):
     GIDS.append(dict(slug=slug,title=title,desc=desc,crumb=crumb,h1=h1,lead=lead,body=body,faq=faq,src=srcs))
 
-gids('/gids/ai-gebruiken-in-je-bedrijf/','AI gebruiken in je bedrijf: een stappenplan | ToolMatch',
+gids('/gids/ai-gebruiken-in-je-bedrijf/','AI gebruiken in je bedrijf: een stappenplan | AI Tool Match',
  'Zo begin je met AI in je bedrijf: kies de taken die tijd kosten, test met echt werk, regel privacy en houd de abonnementen klein. Met praktijkvoorbeelden.',
  'AI gebruiken in je bedrijf','AI gebruiken in je bedrijf: een stappenplan',
  'Niet beginnen bij de tool, maar bij het werk. In zes stappen van "we moeten iets met AI" naar een paar tools die echt tijd schelen.',
@@ -615,7 +615,7 @@ gids('/gids/ai-gebruiken-in-je-bedrijf/','AI gebruiken in je bedrijf: een stappe
   ('Moet mijn team een AI-training volgen?','Organisaties die AI gebruiken, moeten volgens de Autoriteit Persoonsgegevens zorgen dat medewerkers AI-geletterd zijn. Welke maatregelen dat zijn, staat niet in de wet; dat hangt af van hoe je AI gebruikt.')],
  [AP_GESL,('Microsoft: Copilot voor kleine bedrijven','https://www.microsoft.com/nl-nl/microsoft-365/copilot/business'),('Google Workspace: prijzen','https://workspace.google.com/intl/nl/pricing')])
 
-gids('/gids/ai-veilig-gebruiken/','ChatGPT en AI veilig gebruiken in je bedrijf | ToolMatch',
+gids('/gids/ai-veilig-gebruiken/','ChatGPT en AI veilig gebruiken in je bedrijf | AI Tool Match',
  'Wat mag je wel en niet in ChatGPT of Copilot typen? Zo zet je training uit, kies je een zakelijk abonnement en regel je een verwerkersovereenkomst.',
  'AI veilig gebruiken','ChatGPT en AI veilig gebruiken in je bedrijf',
  'Wat je in een AI-tool typt, verlaat je computer. Zo houd je gegevens van klanten veilig: wat je niet invoert, welke instellingen je aanzet en welke afspraken je maakt.',
@@ -647,7 +647,7 @@ gids('/gids/ai-veilig-gebruiken/','ChatGPT en AI veilig gebruiken in je bedrijf 
   ('Wat is een verwerkersovereenkomst?','Een schriftelijke overeenkomst met een partij die persoonsgegevens voor jou verwerkt. De AVG verplicht die in artikel 28. Er staat in wat de verwerker met de gegevens mag doen, hoe ze beveiligd worden en wat er gebeurt na afloop.')],
  [CHATGPT_SRC,('Claude Pricing','https://claude.com/pricing'),('Microsoft: Copilot voor kleine bedrijven','https://www.microsoft.com/nl-nl/microsoft-365/copilot/business'),('DeepL Pro','https://www.deepl.com/en/pro'),('n8n Pricing','https://n8n.io/pricing/'),AP_VWO,AP_HULP])
 
-gids('/gids/ai-act-ondernemers/','AI Act voor ondernemers: wat moet je regelen? | ToolMatch',
+gids('/gids/ai-act-ondernemers/','AI Act voor ondernemers: wat moet je doen? | AI Tool Match',
  'Wat vraagt de AI-verordening van jou als je AI-tools gebruikt? Over AI-geletterdheid, de data uit de wet en wat een klein bedrijf echt moet doen.',
  'AI Act voor ondernemers','AI Act voor ondernemers: wat moet je regelen?',
  'De Europese AI-verordening (AI Act) geldt ook voor bedrijven die AI alleen gebruiken. Wat betekent dat voor een klein bedrijf? Op basis van officiële bronnen.',
@@ -676,7 +676,7 @@ gids('/gids/ai-act-ondernemers/','AI Act voor ondernemers: wat moet je regelen? 
   ('Wanneer is de AI Act helemaal van kracht?','Op 2 augustus 2027, volgens de Autoriteit Persoonsgegevens. Delen gelden al eerder.')],
  [AP_AIV,AP_GESL,AP_RISK,EURLEX])
 
-gids('/gids/ai-beleid-opstellen/','AI-beleid opstellen, met voorbeeld | ToolMatch',
+gids('/gids/ai-beleid-opstellen/','AI-beleid opstellen, met voorbeeld | AI Tool Match',
  'Een kort AI-beleid voor je team: welke tools mogen, welke gegevens nooit in een AI-tool gaan en wie controleert. Met een voorbeeld dat je kunt aanpassen.',
  'AI-beleid opstellen','AI-beleid opstellen, met voorbeeld',
  'Eén pagina is genoeg. Een kort AI-beleid zegt welke tools je team mag gebruiken, welke gegevens nooit in een AI-tool gaan en wie het resultaat controleert.',
@@ -715,7 +715,7 @@ gids('/gids/ai-beleid-opstellen/','AI-beleid opstellen, met voorbeeld | ToolMatc
 PRIJZEN=[('chatgpt','ChatGPT'),('claude','Claude'),('lechat','Le Chat'),('copilot','Copilot Business'),('gemini','Gemini in Google Workspace'),('deepl','DeepL')]
 prijsrows=''.join(f'''          <tr><th scope="row">{LG(i)}{E(n)}</th><td>{JN(T[i]['gratis'])}</td><td>{E(T[i]['prijs'])}</td><td>{', '.join(X(u,E(b)) for b,u in T[i]['bronnen'])}</td></tr>
 ''' for i,n in PRIJZEN)
-gids('/gids/wat-kosten-ai-abonnementen/','Wat kost ChatGPT Plus? AI-abonnementen 2026 | ToolMatch',
+gids('/gids/wat-kosten-ai-abonnementen/','Wat kost ChatGPT Plus? AI-abonnementen 2026 | AI Tool Match',
  'ChatGPT Plus kost € 23 per maand (btw niet vermeld), Claude Pro € 18 excl. btw. Ook Copilot en Gemini, privé en zakelijk, met bron en datum per prijs.',
  'Wat kosten AI-abonnementen','Wat kosten ChatGPT, Copilot en andere AI-tools?',
  'De prijzen van de bekende AI-assistenten op een rij, zoals de aanbieders ze vermelden. Met waar je op moet letten: valuta, btw, jaarbetaling en prijs per gebruiker.',
@@ -750,16 +750,16 @@ gids('/gids/wat-kosten-ai-abonnementen/','Wat kost ChatGPT Plus? AI-abonnementen
 
 for g in GIDS:
     upd=LOGO_UPD.get(g['slug']) or PRIJS_UPD.get(g['slug']) or VALUTA_UPD.get(g['slug'])
-    body=g['body']+faq_html(g['faq'])+bronnen_html(g['src'])+(f'      <p class="note">Redactie ToolMatch · gepubliceerd op {GCN}, gecontroleerd op {GCN}, bijgewerkt op {datum_nl(upd)}. Prijzen zoals de aanbieder ze vermeldt; wat de aanbieder je bij het afsluiten aanbiedt, gaat voor.</p>\n' if upd else f'      <p class="note">Redactie ToolMatch · gepubliceerd op {GCN}, gecontroleerd op {GCN}{", bijgewerkt op 29 oktober 2026" if g["slug"] in VERDER_GIDS else ""}</p>\n')
+    body=g['body']+faq_html(g['faq'])+bronnen_html(g['src'])+(f'      <p class="note">Redactie AI Tool Match · gepubliceerd op {GCN}, gecontroleerd op {GCN}, bijgewerkt op {datum_nl(upd)}. Prijzen zoals de aanbieder ze vermeldt; wat de aanbieder je bij het afsluiten aanbiedt, gaat voor.</p>\n' if upd else f'      <p class="note">Redactie AI Tool Match · gepubliceerd op {GCN}, gecontroleerd op {GCN}{", bijgewerkt op 29 oktober 2026" if g["slug"] in VERDER_GIDS else ""}</p>\n')
     crumb=f'<a href="/gids/">Gidsen</a> › {g["crumb"]}'
-    graph=[{"@type":"Article","@id":D+g['slug']+"#artikel","headline":g['h1'],"description":g['desc'],"inLanguage":"nl-NL","url":D+g['slug'],"mainEntityOfPage":D+g['slug'],"datePublished":PUB,"dateModified":upd or (VERDER_UPD if g['slug'] in VERDER_GIDS else SCHEMA_UPD),"image":{"@type":"ImageObject","url":D+"/og.png","width":1200,"height":630},"author":{"@type":"Organization","name":"Redactie ToolMatch","@id":D+"/#organization"},"publisher":ORG},
+    graph=[{"@type":"Article","@id":D+g['slug']+"#artikel","headline":g['h1'],"description":g['desc'],"inLanguage":"nl-NL","url":D+g['slug'],"mainEntityOfPage":D+g['slug'],"datePublished":PUB,"dateModified":upd or (VERDER_UPD if g['slug'] in VERDER_GIDS else SCHEMA_UPD),"image":{"@type":"ImageObject","url":D+"/og.png","width":1200,"height":630},"author":{"@type":"Organization","name":"Redactie AI Tool Match","@id":D+"/#organization"},"publisher":ORG},
       crumbs_ld([('Home','/'),('Gidsen','/gids/'),(g['crumb'],g['slug'])]),faq_ld(g['slug'],g['faq'])]
     zet(g['slug'],g['title'],g['desc'],crumb,g['h1'],g['lead'],body,graph)
 
 
 # ======================= VRIJDAG: VERTALEN + PROMPTS =======================
 DEEPL_NL=('DeepL Pro (Nederlandse prijspagina)','https://www.deepl.com/nl/pro')
-vt=dict(slug='/ai-vertalen/',title='AI-vertaaltools voor je bedrijf: DeepL en meer | ToolMatch',
+vt=dict(slug='/ai-vertalen/',title='AI-vertaaltools: DeepL en alternatieven | AI Tool Match',
  desc='Zakelijke teksten en documenten vertalen met AI. Vergelijk DeepL, Google Translate en AI-assistenten op kwaliteit, privacy van je bestanden en prijs.',
  crumb='Vertalen',h1='AI-vertaaltools voor je bedrijf',
  lead='Een offerte in het Engels, een webpagina in het Duits of een document van een buitenlandse klant. Zo vergelijk je vertaaltools op prijs en wat er met je bestanden gebeurt.',
@@ -817,16 +817,16 @@ PR=f'''      <h2 id="zo-werkt-het">Zo haal je meer uit een prompt</h2>
 PF=[('Werken deze prompts in elke AI-tool?','Ja, het zijn gewone opdrachten in het Nederlands. Ze werken in elke algemene AI-assistent, zoals ChatGPT, Claude, Le Chat, Copilot of Gemini. Het resultaat verschilt per tool.'),
  ('Mag ik klantgegevens in een prompt zetten?','Liever niet. Gebruik [klantnaam] of een andere plaatshouder en vul de echte gegevens daarna zelf in. Zo komen er geen persoonsgegevens in de AI-tool.'),
  ('Waarom krijg ik steeds een ander antwoord?','AI-assistenten geven bij dezelfde vraag vaak een iets ander antwoord. Vraag om drie varianten en kies de beste, of geef een voorbeeld mee van wat je wilt.')]
-g=dict(slug='/gids/prompts-voor-ondernemers/',title='AI-prompts voor ondernemers: voorbeelden | ToolMatch',
+g=dict(slug='/gids/prompts-voor-ondernemers/',title='AI-prompts voor ondernemers: voorbeelden | AI Tool Match',
  desc='Kant-en-klare prompts voor je werk: een offertemail, een LinkedIn-post, een samenvatting van een meeting. Kopieer, pas aan en controleer het resultaat.',
  crumb='Prompts voor ondernemers',h1='AI-prompts voor ondernemers: voorbeelden',
  lead='Prompts die je meteen kunt gebruiken voor mail, social media, meetings en je website. Vul de plekken tussen [haken] in en controleer altijd wat eruit komt.')
-body=PR+faq_html(PF)+f'      <p class="note">Redactie ToolMatch · gepubliceerd op {GCN}</p>\n'
-graph=[{"@type":"Article","@id":D+g['slug']+"#artikel","headline":g['h1'],"description":g['desc'],"inLanguage":"nl-NL","url":D+g['slug'],"mainEntityOfPage":D+g['slug'],"datePublished":PUB,"dateModified":SCHEMA_UPD,"image":{"@type":"ImageObject","url":D+"/og.png","width":1200,"height":630},"author":{"@type":"Organization","name":"Redactie ToolMatch","@id":D+"/#organization"},"publisher":ORG},
+body=PR+faq_html(PF)+f'      <p class="note">Redactie AI Tool Match · gepubliceerd op {GCN}</p>\n'
+graph=[{"@type":"Article","@id":D+g['slug']+"#artikel","headline":g['h1'],"description":g['desc'],"inLanguage":"nl-NL","url":D+g['slug'],"mainEntityOfPage":D+g['slug'],"datePublished":PUB,"dateModified":SCHEMA_UPD,"image":{"@type":"ImageObject","url":D+"/og.png","width":1200,"height":630},"author":{"@type":"Organization","name":"Redactie AI Tool Match","@id":D+"/#organization"},"publisher":ORG},
   crumbs_ld([('Home','/'),('Gidsen','/gids/'),(g['crumb'],g['slug'])]),faq_ld(g['slug'],PF)]
 zet(g['slug'],g['title'],g['desc'],f'<a href="/gids/">Gidsen</a> › {g["crumb"]}',g['h1'],g['lead'],body,graph)
 GIDS.append(dict(slug=g['slug'],h1=g['h1'],lead=g['lead']))
-hub('/gids/','Gidsen: AI veilig en slim gebruiken | ToolMatch',
+hub('/gids/','Gidsen: AI veilig en slim gebruiken | AI Tool Match',
  'Praktische gidsen voor ondernemers: AI veilig gebruiken, wat de AI Act van je vraagt, een AI-beleid opstellen en wat AI-abonnementen echt kosten.',
  'Gidsen','Gidsen: AI veilig en slim gebruiken',
  'Praktische uitleg voor ondernemers: hoe je begint met AI, hoe je gegevens veilig houdt, wat de wet vraagt en wat het kost.',

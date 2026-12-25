@@ -82,8 +82,8 @@ BS_BODY=f'''      <h2 id="wat-moet-het-kunnen">Wat een salon-boekingssysteem moe
 _bt='Boekingssysteem salon: zo kies je voor kapper of beauty'
 _bd='Een boekingssysteem voor je salon kiezen? Waar je op let: online boeken via je website, herinneringen tegen no-shows, aanbetaling en kosten per maand.'
 _bh1='Boekingssysteem salon: zo kies je voor kapper of beauty'
-_bb=BS_BODY+faq_html(BS_FAQ)+bs_bronnen(BS_SRC)+f'      <p class="note">Redactie ToolMatch · bijgewerkt op <time datetime="{BS_UPD}">19 november 2026</time></p>\n'
-_bg=[{"@type":"Article","@id":D+BS+"#artikel","headline":_bh1,"description":_bd,"inLanguage":"nl-NL","url":D+BS,"mainEntityOfPage":D+BS,"datePublished":BS_PUB,"dateModified":BS_UPD,"image":{"@type":"ImageObject","url":D+"/og.png","width":1200,"height":630},"author":{"@type":"Organization","name":"Redactie ToolMatch","@id":D+"/#organization"},"publisher":ORG},
+_bb=BS_BODY+faq_html(BS_FAQ)+bs_bronnen(BS_SRC)+f'      <p class="note">Redactie AI Tool Match · bijgewerkt op <time datetime="{BS_UPD}">19 november 2026</time></p>\n'
+_bg=[{"@type":"Article","@id":D+BS+"#artikel","headline":_bh1,"description":_bd,"inLanguage":"nl-NL","url":D+BS,"mainEntityOfPage":D+BS,"datePublished":BS_PUB,"dateModified":BS_UPD,"image":{"@type":"ImageObject","url":D+"/og.png","width":1200,"height":630},"author":{"@type":"Organization","name":"Redactie AI Tool Match","@id":D+"/#organization"},"publisher":ORG},
   crumbs_ld([('Home','/'),('Boekingssysteem salon',BS)]),faq_ld(BS,BS_FAQ)]
 write(BS.strip('/')+'/index.html',page(BS,_bt,_bd,'Boekingssysteem salon',_bh1,'Minder lege stoelen en minder telefoontjes tijdens het knippen. Zo kies je een boekingssysteem voor je kapsalon of beautysalon: online boeken, herinneringen, aanbetaling en wat het kost.',_bb,wide=True,extra=ldscript(_bg)+WL_EXTRA))
 SPOKES.append(BS)

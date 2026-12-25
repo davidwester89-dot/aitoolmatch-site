@@ -1,3 +1,11 @@
+// Oude ankers van de websitekant (tot 25-12-2026 op dit domein) horen nu bij toolmatch.nl.
+(() => {
+  const plek = globalThis.location;
+  if (plek?.pathname === '/' && /^#(aanvragen|prijzen|werkwijze|tools|bewijs|ervaringen|afspraken|verschil|installateurs|webshops|makelaars|administratie|salons)$/.test(plek.hash)) {
+    plek.replace(`https://toolmatch.nl/${plek.search}${plek.hash}`);
+  }
+})();
+
 // The links remain visible if JavaScript is disabled or this script cannot load.
 (() => {
   const button = document.querySelector('.nav-toggle');

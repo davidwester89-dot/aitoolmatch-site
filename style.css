@@ -21,6 +21,7 @@ p{margin:0 0 1em}
 /* header */
 header.site{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid rgba(15,110,110,.12)}
 header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px}
+.verhuisd{background:var(--brand-l);border-bottom:1px solid var(--line)}.verhuisd p{max-width:1200px;margin:0 auto;padding:11px 24px;font-size:.97rem;line-height:1.5;color:var(--ink)}.verhuisd a{font-weight:700;color:var(--brand-d)}
 .logo{display:inline-flex;align-items:center;gap:10px;font:800 1.25rem/1 var(--sans);color:var(--ink);text-decoration:none;letter-spacing:-.02em;min-height:48px}
 .logo b{color:var(--brand)}.logo svg{width:36px;height:36px;flex:none}
 nav.main{display:flex;align-items:center;gap:4px}

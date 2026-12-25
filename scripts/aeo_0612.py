@@ -3,8 +3,8 @@
 # /online-afspraken-plannen/ alleen een scherpere title (geen bodywijziging, datum blijft).
 AEO6_UPD='2026-12-06'
 AEO6_TITELS={
- '/social-media-inplannen/':('Social media inplannen: planners vergeleken | ToolMatch','Social media inplannen: 3 planners vergeleken | ToolMatch'),
- '/online-afspraken-plannen/':('Online afspraken laten plannen door klanten | ToolMatch','Online afsprakenplanner vergelijken | ToolMatch'),
+ '/social-media-inplannen/':('Social media inplannen: planners vergeleken | AI Tool Match','Social media inplannen: 3 tools vergeleken | AI Tool Match'),
+ '/online-afspraken-plannen/':('Online afspraken laten plannen door klanten | AI Tool Match','Online afsprakenplanner vergelijken | AI Tool Match'),
 }
 AEO6_LEADS={
  '/social-media-inplannen/':('Eén keer per week je posts klaarzetten in plaats van elke dag. Dit zijn de planners, met wat de gratis versie kan en wat je per maand betaalt.',

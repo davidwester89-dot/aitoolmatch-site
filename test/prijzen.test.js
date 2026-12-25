@@ -7,7 +7,7 @@
 //    - tekst in attributen die een lezer of zoekmachine ziet: content= van meta description/og:/twitter:, alt=, title=, aria-label=, placeholder=;
 //    - JSON-LD: elke stringwaarde (recursief), en priceCurrency moet 'EUR' zijn.
 //    Gewoon JavaScript (inline <script> zonder ld+json, onclick-attributen, js/*.js) telt niet mee: daar is '$' code.
-//    EN-pagina's (lang="en…") slaan R1 over; R2-R4 gelden daar wel. Op dit moment heeft ToolMatch geen EN-pagina's.
+//    EN-pagina's (lang="en…") slaan R1 over; R2-R4 gelden daar wel. Op dit moment heeft AI Tool Match geen EN-pagina's.
 // R2 Prijsvolgorde (L1). Eenheid = blok (<p>, <li>, <td>, <th>, <dd>, <figcaption>) of een JSON-LD-stringwaarde, opgesplitst in zinnen
 //    (splitsen na . ! ? gevolgd door spatie en hoofdletter/cijfer/aanhalingsteken; 'excl. btw' splitst dus niet).
 //    Een promozin bevat een bedrag (€, $, euro, EUR) én een promowoord: 'actie(prijs|prijzen|periode)', 'intro(ductie)(prijs|tarief|aanbieding)',
@@ -51,8 +51,8 @@ const FIXTURE_HTML = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <title>Bewust foute fixture voor test/prijzen.test.js</title>
-<meta property="og:image" content="https://toolmatch.nl/og.png">
-<meta property="og:image" content="https://toolmatch.nl/og-2.png">
+<meta property="og:image" content="https://aitoolmatch.nl/og.png">
+<meta property="og:image" content="https://aitoolmatch.nl/og-2.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Offer","price":"9","priceCurrency":"USD","description":"Vanaf $9 per maand"}</script>
 </head>
 <body>

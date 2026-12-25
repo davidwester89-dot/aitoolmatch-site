@@ -16,9 +16,12 @@ def PRIVACY_NL():
 # Trengo-partnerlink: alleen pagina's met een echte wijziging in deze hash.
 # /ai-chatbot-website/: body (knop + partnerzin). /keuzehulp/: client-side via partnerlinks.js.
 # Hubs niet tillen. lastmod gaat niet achteruit (beide stonden op 18-11).
+# 25-12: aitoolmatch.nl en toolmatch.nl zijn omgeruild (Dave). Wie hier nog de website- en AI-toolbouwer zoekt, moet meteen door kunnen.
+GSC='<meta name="google-site-verification" content="oKaIuVFGYCDGy6tOWLq2SslWQOawxiagnHZHnkjXnl4">\n'  # Search Console aitoolmatch.nl
+VERHUISD='<div class="verhuisd"><p>Website of AI-tool laten maken? Dat doen we nu als <strong>ToolMatch</strong>. <a href="https://toolmatch.nl/" rel="noopener">Ga naar toolmatch.nl</a></p></div>\n'
 TRENGO_PAD=('/ai-chatbot-website/','/keuzehulp/')
 os.chdir(ROOT)
-D='https://toolmatch.nl'
+D='https://aitoolmatch.nl'
 # Inline in <head>: Consent Mode v2 staat standaard op denied, en een bekende keuze verbergt de muur vóór de eerste paint.
 # Versie 2 moet gelijk blijven aan CONSENT_VERSION in js/lib/consent.js. gtag.js zit hier niet in.
 CONSENT_SRC="""(function(){
@@ -47,7 +50,7 @@ CONSENT_WALL='''<section id="consent" class="consent" aria-labelledby="consent-t
 </section>
 '''
 # BreadcrumbList voor de losse pagina's (Home › pagina), gelijk aan het zichtbare kruimelpad.
-BC_LOSSE={'/over/':'Over ToolMatch','/partnerlinks/':'Partnerlinks','/contact/':'Contact','/disclaimer/':'Disclaimer','/privacy/':'Privacy en cookies'}
+BC_LOSSE={'/over/':'Over AI Tool Match','/partnerlinks/':'Partnerlinks','/contact/':'Contact','/disclaimer/':'Disclaimer','/privacy/':'Privacy en cookies'}
 def bc_losse(path):
     if path not in BC_LOSSE: return ''
     crumb={"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":D+"/"},{"@type":"ListItem","position":2,"name":BC_LOSSE[path],"item":D+path}]}
@@ -66,7 +69,7 @@ def head(path,title,desc,ogt,extra=''):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 {CSP}
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="impact-site-verification" value="4cedf3a1-b7d3-4bae-8898-6a31939e1d08">
+{GSC if path=='/' else ''}<meta name="impact-site-verification" value="4cedf3a1-b7d3-4bae-8898-6a31939e1d08">
 <meta name="e08923fead07e26" content="c805cc3c2262098e1a99fce841da04b0" />
 <title>{title}</title>
 <meta name="description" content="{desc}">
@@ -76,7 +79,7 @@ def head(path,title,desc,ogt,extra=''):
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:site_name" content="ToolMatch">
+<meta property="og:site_name" content="AI Tool Match">
 <meta property="og:locale" content="nl_NL">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{ogt}">
@@ -85,7 +88,7 @@ def head(path,title,desc,ogt,extra=''):
 <meta property="og:image" content="{D}/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="ToolMatch: de juiste (AI-)tools voor ondernemers">
+<meta property="og:image:alt" content="AI Tool Match: de juiste (AI-)tools voor ondernemers">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
@@ -96,7 +99,7 @@ def head(path,title,desc,ogt,extra=''):
 <a class="skip" href="#inhoud">Naar de inhoud</a>
 <header class="site">
   <div class="wrap">
-    <a class="logo" href="/" aria-label="ToolMatch, naar de homepage">{MARK}<span>Tool<b>Match</b></span></a>
+    <a class="logo" href="/" aria-label="AI Tool Match, naar de homepage">{MARK}<span>AI Tool <b>Match</b></span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-menu" hidden>Menu</button>
     <nav class="main" id="main-menu" aria-label="Hoofdmenu">
       <a href="/#categorieen">Categorieën</a>
@@ -107,19 +110,19 @@ def head(path,title,desc,ogt,extra=''):
     </nav>
   </div>
 </header>
-'''
+{VERHUISD if path in ('/','/contact/') else ''}'''
 FOOT_T=f'''<footer class="site">
   <div class="wrap">
     <div class="cols">
       <div>
-        <a class="logo" href="/" aria-label="ToolMatch, naar de homepage">{MARK}<span>Tool<b>Match</b></span></a>
+        <a class="logo" href="/" aria-label="AI Tool Match, naar de homepage">{MARK}<span>AI Tool <b>Match</b></span></a>
         <p>De juiste (AI-)tools voor ondernemers: onafhankelijk, met echte kosten en privacy als criterium.</p>
       </div>
-      <nav aria-label="Over ToolMatch">
-        <p class="fh">ToolMatch</p>
+      <nav aria-label="Over AI Tool Match">
+        <p class="fh">AI Tool Match</p>
         <ul>
           <li><a href="/keuzehulp/">Keuzehulp</a></li>
-          <li><a href="/over/">Over ToolMatch</a></li>
+          <li><a href="/over/">Over AI Tool Match</a></li>
           <li><a href="/#zo-vergelijken-we">Zo vergelijken wij</a></li>
           <li><a href="/partnerlinks/">Partnerlinks</a></li>
           <li><a href="/#faq">Veelgestelde vragen</a></li>
@@ -132,20 +135,21 @@ FOOT_T=f'''<footer class="site">
           <li><a href="/privacy/">Privacy en cookies</a></li>
           <li><a href="/disclaimer/">Disclaimer</a></li>
           <li><a href="/privacy/#cookies" data-consent-open>Cookie-instellingen</a></li>
-          <li><a href="mailto:info@toolmatch.nl">info@toolmatch.nl</a></li>
+          <li><a href="mailto:info@aitoolmatch.nl">info@aitoolmatch.nl</a></li>
         </ul>
       </nav>
     </div>
     <div class="net">
       <p class="fh">Ook van ons</p>
       <ul>
+        <li><a href="https://toolmatch.nl/" rel="noopener">Tool<b>Match</b>.nl</a> <span>· Website of AI-tool laten maken</span></li>
         <li><a href="https://boekhoudmatch.nl/" rel="noopener">Boekhoud<b>Match</b>.nl</a> <span>· Boekhoudprogramma kiezen</span></li>
         <li><a href="https://shopmatch.nl/" rel="noopener">Shop<b>Match</b>.nl</a> <span>· Webshopplatform kiezen</span></li>
         <li><a href="https://kassamatch.nl/" rel="noopener">Kassa<b>Match</b>.nl</a> <span>· Kassasysteem kiezen</span></li>
         <li><a href="https://matchcheck.nl/" rel="noopener">Onderdeel van <b>Matchcheck</b></a> <span>· Alle vergelijkers</span></li>
       </ul>
     </div>
-    <p class="fine">© 2026 ToolMatch — alle rechten voorbehouden · <a href="mailto:info@toolmatch.nl">info@toolmatch.nl</a></p>
+    <p class="fine">© 2026 AI Tool Match — alle rechten voorbehouden · <a href="mailto:info@aitoolmatch.nl">info@aitoolmatch.nl</a></p>
   </div>
 </footer>
 {CONSENT_WALL}@@SCRIPTS@@
@@ -183,15 +187,15 @@ QS=[
 ('Past het bij wat je al gebruikt?','Een tool die niet koppelt met je mail, agenda of boekhouding levert vaak extra werk op. Kijk welke koppelingen er zijn, en of die in jouw abonnement zitten.'),
 ]
 FAQ=[
-('Wat is ToolMatch?','ToolMatch is een Nederlandse site die ondernemers helpt om de juiste (AI-)tools te kiezen: voor tekst, offertes, facturatie, planning, klantbeheer, notuleren, ontwerp en automatisering. We kijken naar wat je werk vraagt, wat een tool echt per maand kost en hoe er met je gegevens wordt omgegaan.'),
-('Voor wie is ToolMatch bedoeld?','Voor ondernemers die zelf hun tools kiezen: van zzp\'ers en freelancers tot kleine bedrijven met een paar mensen. Je hebt geen technische kennis nodig.'),
-('Kost ToolMatch iets?','Nee. ToolMatch is gratis te gebruiken en je hebt geen account nodig.'),
-('Verdient ToolMatch aan de tools die jullie noemen?','Soms. Bij een deel van de knoppen staat een partnerlink, bijvoorbeeld de knop naar Hostinger op <a href="/ai-website-maken/">AI website maken</a>. Klik je daarop en neem je een abonnement, dan kan ToolMatch een vergoeding krijgen; voor jou verandert de prijs daardoor niet. Bij zo\'n knop staat een korte vermelding. In overzichten staan partners bovenaan, met de tag Partner. Partnerlinks tellen niet mee in de uitkomst van de keuzehulp. Meer uitleg staat op <a href="/partnerlinks/">partnerlinks</a>.'),
+('Wat is AI Tool Match?','AI Tool Match is een Nederlandse site die ondernemers helpt om de juiste (AI-)tools te kiezen: voor tekst, offertes, facturatie, planning, klantbeheer, notuleren, ontwerp en automatisering. We kijken naar wat je werk vraagt, wat een tool echt per maand kost en hoe er met je gegevens wordt omgegaan.'),
+('Voor wie is AI Tool Match bedoeld?','Voor ondernemers die zelf hun tools kiezen: van zzp\'ers en freelancers tot kleine bedrijven met een paar mensen. Je hebt geen technische kennis nodig.'),
+('Kost AI Tool Match iets?','Nee. AI Tool Match is gratis te gebruiken en je hebt geen account nodig.'),
+('Verdient AI Tool Match aan de tools die jullie noemen?','Soms. Bij een deel van de knoppen staat een partnerlink, bijvoorbeeld de knop naar Hostinger op <a href="/ai-website-maken/">AI website maken</a>. Klik je daarop en neem je een abonnement, dan kan AI Tool Match een vergoeding krijgen; voor jou verandert de prijs daardoor niet. Bij zo\'n knop staat een korte vermelding. In overzichten staan partners bovenaan, met de tag Partner. Partnerlinks tellen niet mee in de uitkomst van de keuzehulp. Meer uitleg staat op <a href="/partnerlinks/">partnerlinks</a>.'),
 ('Mag ik gegevens van klanten in een AI-tool zetten?','Dat hangt af van de tool en van wat je erin zet. Gaat het om persoonsgegevens, dan geldt de AVG en ben jij verantwoordelijk voor wat ermee gebeurt. Kijk daarom of de aanbieder een verwerkersovereenkomst biedt, waar de gegevens worden opgeslagen en of je invoer wordt gebruikt om het AI-model te trainen. Twijfel je, laat persoonsgegevens dan weg.'),
 ]
 ld={"@context":"https://schema.org","@graph":[
-{"@type":"Organization","@id":D+"/#organization","name":"ToolMatch","url":D+"/","logo":D+"/favicon.svg","email":"info@toolmatch.nl","description":"Onafhankelijke Nederlandse site die ondernemers helpt de juiste (AI-)tools te kiezen.","contactPoint":{"@type":"ContactPoint","email":"info@toolmatch.nl","contactType":"customer support","availableLanguage":"nl"}},
-{"@type":"WebSite","@id":D+"/#website","url":D+"/","name":"ToolMatch","description":"De juiste (AI-)tools voor ondernemers.","inLanguage":"nl-NL","publisher":{"@id":D+"/#organization"}},
+{"@type":"Organization","@id":D+"/#organization","name":"AI Tool Match","url":D+"/","logo":D+"/favicon.svg","email":"info@aitoolmatch.nl","description":"Onafhankelijke Nederlandse site die ondernemers helpt de juiste (AI-)tools te kiezen.","contactPoint":{"@type":"ContactPoint","email":"info@aitoolmatch.nl","contactType":"customer support","availableLanguage":"nl"}},
+{"@type":"WebSite","@id":D+"/#website","url":D+"/","name":"AI Tool Match","description":"De juiste (AI-)tools voor ondernemers.","inLanguage":"nl-NL","publisher":{"@id":D+"/#organization"}},
 {"@type":"FAQPage","@id":D+"/#faq","inLanguage":"nl-NL","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":re.sub(r'<[^>]+>','',a)}} for q,a in FAQ]}]}
 LD='<script type="application/ld+json">\n'+json.dumps(ld,ensure_ascii=False,indent=1)+'\n</script>\n'
 CHECK='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#0f6e6e"/><path d="m7.5 12.5 3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -255,16 +259,16 @@ HBAND='''  <section class="sec" id="klaar" aria-labelledby="h-klaar">
     </div>
   </section>
 '''
-TITLE="AI-tools voor ondernemers: kies wat past | ToolMatch"
-DESC="Welke (AI-)tools heb je als ondernemer echt nodig? ToolMatch helpt je kiezen op wat je doet, wat het per maand kost en waar je gegevens staan."
-idx=head('/',TITLE,DESC,"ToolMatch: de juiste (AI-)tools voor ondernemers",LD)+f'''
+TITLE="AI-tools voor ondernemers: kies wat past | AI Tool Match"
+DESC="Welke (AI-)tools heb je als ondernemer echt nodig? AI Tool Match helpt je kiezen op wat je doet, wat het per maand kost en waar je gegevens staan."
+idx=head('/',TITLE,DESC,"AI Tool Match: de juiste (AI-)tools voor ondernemers",LD)+f'''
 <main id="inhoud">
   <section class="hero" aria-labelledby="h1">
     <div class="wrap">
       <div>
-        <p class="h1-brand">Tool<b>Match</b>.nl</p>
+        <p class="h1-brand">AI Tool <b>Match</b></p>
         <h1 id="h1">Kies de <span class="hl">(AI-)tools</span> die je werk écht lichter maken</h1>
-        <p class="lead">Er komen steeds nieuwe AI-tools bij, en veel ervan werken met een maandabonnement. ToolMatch helpt je als ondernemer kiezen wat je echt nodig hebt. Zo verspil je geen geld aan dubbele abonnementen en geen tijd aan tools die niet bij je werk passen.</p>
+        <p class="lead">Er komen steeds nieuwe AI-tools bij, en veel ervan werken met een maandabonnement. AI Tool Match helpt je als ondernemer kiezen wat je echt nodig hebt. Zo verspil je geen geld aan dubbele abonnementen en geen tijd aan tools die niet bij je werk passen.</p>
         <div class="actions">
           <a class="btn" href="/keuzehulp/">Start de keuzehulp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="btn ghost" href="#categorieen">Bekijk de categorieën</a>
@@ -326,7 +330,7 @@ idx=head('/',TITLE,DESC,"ToolMatch: de juiste (AI-)tools voor ondernemers",LD)+f
         <span class="eyebrow">Veelgestelde vragen</span>
         <h2 id="h-faq">Goed om te weten</h2>
       </div>
-{faq}      <p class="note">Redactie ToolMatch · bijgewerkt op 2 december 2026</p>
+{faq}      <p class="note">Redactie AI Tool Match · bijgewerkt op 2 december 2026</p>
     </div>
   </section>
 
@@ -336,9 +340,9 @@ idx=head('/',TITLE,DESC,"ToolMatch: de juiste (AI-)tools voor ondernemers",LD)+f
       <div class="cta-band">
         <div>
           <h2 id="h-contact">Een vraag, een tip of een fout gezien?</h2>
-          <p>Mail ons op info@toolmatch.nl. We lezen alles en werken de site bij als iets niet klopt.</p>
+          <p>Mail ons op info@aitoolmatch.nl. We lezen alles en werken de site bij als iets niet klopt.</p>
         </div>
-        <a class="btn" href="mailto:info@toolmatch.nl">Mail info@toolmatch.nl</a>
+        <a class="btn" href="mailto:info@aitoolmatch.nl">Mail info@aitoolmatch.nl</a>
       </div>
     </div>
   </section>
@@ -374,7 +378,7 @@ PRIV=f'''      <h2 id="cookies">Cookies en statistieken</h2>
       <p>We hebben Google Analytics zo ingesteld dat er geen advertentiegegevens worden gedeeld: Google-signalen en advertentiepersonalisatie staan uit, en meten start pas na Accepteren. We sturen alleen het adres van de pagina mee, zonder de extra tekst achter het vraagteken.</p>
       <div class="tbl">
         <table class="cookies">
-          <caption class="sr">Cookies op ToolMatch</caption>
+          <caption class="sr">Cookies op AI Tool Match</caption>
           <thead>
             <tr><th>Cookie</th><th>Doel</th><th>Bewaartermijn</th></tr>
           </thead>
@@ -392,21 +396,21 @@ PRIV=f'''      <h2 id="cookies">Cookies en statistieken</h2>
 
       <h2>Links naar aanbieders</h2>
       <p>Klik je door naar een aanbieder of neem je daar een abonnement, dan geldt de privacyverklaring van die aanbieder.</p>
-      <p>Partnerlinks worden bij de knoppen vermeld. Sommige lopen via een affiliatenetwerk (Daisycon of Impact). Dat netwerk plaatst op zijn eigen domein een cookie of klik-ID, om vast te leggen dat je via ToolMatch kwam. Andere partnerlinks gaan rechtstreeks naar de aanbieder (nu Make, Cal.com, Metricool en SimplyBook.me, via een trackingcode in de link); dan kan de aanbieder zelf op het eigen domein een cookie of klik-ID zetten. Sluit je iets af, dan kunnen wij daardoor een vergoeding krijgen. Het netwerk of de aanbieder is zelf verantwoordelijk voor die gegevens; zie het privacybeleid van <a href="https://daisycon.com/en/legal-information/privacy-policy/" rel="noopener">Daisycon</a>, <a href="https://impact.com/privacy-policy/" rel="noopener">Impact</a>, <a href="https://www.make.com/en/privacy-notice" rel="noopener">Make</a>, <a href="https://cal.com/privacy" rel="noopener">Cal.com</a>, <a href="https://metricool.com/privacy-policy/" rel="noopener">Metricool</a> en <a href="https://simplybook.me/en/policy" rel="noopener">SimplyBook.me</a>.</p>
+      <p>Partnerlinks worden bij de knoppen vermeld. Sommige lopen via een affiliatenetwerk (Daisycon of Impact). Dat netwerk plaatst op zijn eigen domein een cookie of klik-ID, om vast te leggen dat je via AI Tool Match kwam. Andere partnerlinks gaan rechtstreeks naar de aanbieder (nu Make, Cal.com, Metricool en SimplyBook.me, via een trackingcode in de link); dan kan de aanbieder zelf op het eigen domein een cookie of klik-ID zetten. Sluit je iets af, dan kunnen wij daardoor een vergoeding krijgen. Het netwerk of de aanbieder is zelf verantwoordelijk voor die gegevens; zie het privacybeleid van <a href="https://daisycon.com/en/legal-information/privacy-policy/" rel="noopener">Daisycon</a>, <a href="https://impact.com/privacy-policy/" rel="noopener">Impact</a>, <a href="https://www.make.com/en/privacy-notice" rel="noopener">Make</a>, <a href="https://cal.com/privacy" rel="noopener">Cal.com</a>, <a href="https://metricool.com/privacy-policy/" rel="noopener">Metricool</a> en <a href="https://simplybook.me/en/policy" rel="noopener">SimplyBook.me</a>.</p>
       <p><strong>Klikteller.</strong> Klik je op een link naar een aanbieder, dan tellen we die klik anoniem: alleen de datum, de pagina en de aanbieder. Zonder cookies en zonder IP-adres of ander kenmerk van jou, dus ook zonder toestemming. Grond: gerechtvaardigd belang (artikel 6 lid 1 sub f AVG), namelijk weten welke vergelijkingen bezoekers echt verder helpen. De telling loopt via Cloudflare (Cloudflare, Inc. doet mee aan het EU-US Data Privacy Framework). Cloudflare ziet technisch je IP-adres om het verzoek af te handelen, maar wij ontvangen en bewaren het niet.</p>
 
       <h2>Als je ons mailt</h2>
-      <p>Mail je naar <a href="mailto:info@toolmatch.nl">info@toolmatch.nl</a>, dan gebruiken we je mailadres en je bericht alleen om je te antwoorden. We delen ze met niemand.</p>
+      <p>Mail je naar <a href="mailto:info@aitoolmatch.nl">info@aitoolmatch.nl</a>, dan gebruiken we je mailadres en je bericht alleen om je te antwoorden. We delen ze met niemand.</p>
 
       <h2>Hosting</h2>
       <p>De site draait op GitHub Pages. Zoals bij elke website verwerkt de hostingpartij technische gegevens, zoals je IP-adres, om de pagina's te kunnen tonen en de site te beveiligen.</p>
 
       <h2>Je rechten</h2>
-      <p>Je mag vragen welke gegevens we van je hebben en vragen om ze te laten verwijderen. Mail daarvoor naar <a href="mailto:info@toolmatch.nl">info@toolmatch.nl</a>. Ben je het niet eens met hoe we met je gegevens omgaan, dan kun je een klacht indienen bij de <a href="https://www.autoriteitpersoonsgegevens.nl/" rel="noopener">Autoriteit Persoonsgegevens</a>.</p>
+      <p>Je mag vragen welke gegevens we van je hebben en vragen om ze te laten verwijderen. Mail daarvoor naar <a href="mailto:info@aitoolmatch.nl">info@aitoolmatch.nl</a>. Ben je het niet eens met hoe we met je gegevens omgaan, dan kun je een klacht indienen bij de <a href="https://www.autoriteitpersoonsgegevens.nl/" rel="noopener">Autoriteit Persoonsgegevens</a>.</p>
 
-      <p class="note">Redactie ToolMatch · bijgewerkt op {PRIVACY_NL()}</p>'''
+      <p class="note">Redactie AI Tool Match · bijgewerkt op {PRIVACY_NL()}</p>'''
 OVER='''      <h2>Wie we zijn</h2>
-      <p>Bij ToolMatch zoeken we uit wat tools echt doen, wat ze per maand kosten en hoe ze met je gegevens omgaan. Dat zetten we in gewone taal op een rij, voor ondernemers die zelf hun tools kiezen: van zzp'ers tot kleine teams.</p>
+      <p>Bij AI Tool Match zoeken we uit wat tools echt doen, wat ze per maand kosten en hoe ze met je gegevens omgaan. Dat zetten we in gewone taal op een rij, voor ondernemers die zelf hun tools kiezen: van zzp'ers tot kleine teams.</p>
 
       <h2>Zo werken we</h2>
       <ul>
@@ -416,12 +420,15 @@ OVER='''      <h2>Wie we zijn</h2>
         <li><strong>Privacy telt mee.</strong> Waar je gegevens staan en wat een tool ermee doet, weegt mee in onze vergelijkingen.</li>
       </ul>
 
-      <h2>Contact</h2>
-      <p>Een vraag, een tip of een fout gezien? Mail naar <a href="mailto:info@toolmatch.nl">info@toolmatch.nl</a>.</p>
+      <h2>Nieuwe naam sinds december 2026</h2>
+      <p>Deze site heette eerst ToolMatch. Die naam gebruiken we nu voor onze websites en AI-tools op maat: <a href="https://toolmatch.nl/" rel="noopener">toolmatch.nl</a>.</p>
 
-      <p class="note">Redactie ToolMatch · bijgewerkt op 2 december 2026</p>'''
-open('privacy/index.html','w').write(sub('/privacy/','Privacy en cookies | ToolMatch','Hoe ToolMatch met je gegevens omgaat: statistieken alleen na Accepteren, en je keuze 12 maanden in browser en cookie.','Privacy en cookies','Privacy en cookies','ToolMatch verzamelt zo min mogelijk. Tot je een keuze maakt plaatsen we geen cookies en meten we niets.',PRIV))
-open('over/index.html','w').write(sub('/over/','Over ToolMatch: wie we zijn en hoe we werken','ToolMatch helpt ondernemers de juiste (AI-)tools kiezen. Lees hoe ToolMatch werkt: onafhankelijk, met echte prijzen en privacy als criterium.','Over ToolMatch','Over ToolMatch','ToolMatch helpt ondernemers de juiste (AI-)tools te kiezen, zonder geld en tijd te verspillen aan abonnementen die niet bij hun werk passen.',OVER))
+      <h2>Contact</h2>
+      <p>Een vraag, een tip of een fout gezien? Mail naar <a href="mailto:info@aitoolmatch.nl">info@aitoolmatch.nl</a>.</p>
+
+      <p class="note">Redactie AI Tool Match · bijgewerkt op 2 december 2026</p>'''
+open('privacy/index.html','w').write(sub('/privacy/','Privacy en cookies | AI Tool Match','Hoe AI Tool Match met je gegevens omgaat: statistieken alleen na Accepteren, en je keuze 12 maanden in browser en cookie.','Privacy en cookies','Privacy en cookies','AI Tool Match verzamelt zo min mogelijk. Tot je een keuze maakt plaatsen we geen cookies en meten we niets.',PRIV))
+open('over/index.html','w').write(sub('/over/','Over AI Tool Match: wie we zijn en hoe we werken','AI Tool Match helpt ondernemers de juiste (AI-)tools kiezen. Lees hoe AI Tool Match werkt: onafhankelijk, met echte prijzen en privacy als criterium.','Over AI Tool Match','Over AI Tool Match','AI Tool Match helpt ondernemers de juiste (AI-)tools te kiezen, zonder geld en tijd te verspillen aan abonnementen die niet bij hun werk passen.',OVER))
 exec(open('scripts/pages.py').read())
 exec(open('scripts/spokes.py').read())
 exec(open('scripts/website_leads.py').read())
@@ -489,13 +496,13 @@ write('blog/index.html', f'''<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 {CSP}
-<title>Gidsen | ToolMatch</title>
+<title>Gidsen | AI Tool Match</title>
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="{D}/gids/">
 <meta http-equiv="refresh" content="0; url=/gids/">
 </head>
 <body>
-<p>De blogs van ToolMatch staan bij <a href="/gids/">Gidsen</a>.</p>
+<p>De blogs van AI Tool Match staan bij <a href="/gids/">Gidsen</a>.</p>
 </body>
 </html>
 ''')
@@ -543,10 +550,10 @@ _sm=open('sitemap.xml').read()
 for _u in NOOT_PAD: _sm=re.sub(r'(<loc>'+re.escape(D+_u)+r'</loc><lastmod>)[^<]+', lambda m: m[1]+NOOT_UPD, _sm)
 open('sitemap.xml','w').write(_sm)
 leadinfo_inlinks()  # 4-12 partnerblog Leadinfo: hubkaart, inlinks en datum (na NOOT-datums)
-aitoolmatch_inlinks()  # 4-12 kruisbestuiving naar aitoolmatch.nl (na leadinfo_inlinks)
+aitoolmatch_inlinks()  # 4-12 kruisbestuiving naar toolmatch.nl (na leadinfo_inlinks)
 aeo_0612()  # 6-12 SEO/AEO-ronde: titels + direct antwoord (na aitoolmatch_inlinks)
-audit_0612()  # 6-12 audit: exacte zoektermen + AI Tool Match-blok op AI-teksten (na aeo_0612)
-auteurs_0612()  # 6-12 auteursnamen i.p.v. Redactie ToolMatch (laatste stap)
+audit_0612()  # 6-12 audit: exacte zoektermen + ToolMatch-blok op AI-teksten (na aeo_0612)
+auteurs_0612()  # 6-12 auteursnamen i.p.v. Redactie AI Tool Match (laatste stap)
 # 12-12 AITM-prijs in de kruislink (vanaf €895): bodywijziging, dus datum en lastmod 12-12 op deze twee pagina's.
 PRIJS1212_UPD='2026-12-12'
 for _u in ('/ai-mail-en-offertes/','/ai-tekst-schrijven/'):
@@ -642,5 +649,14 @@ for _u in TAAL2512_PAD:
     open(_f,'w',encoding='utf-8').write(nuchter_html(_h, vloer=TAAL2512_UPD))
 _sm=open('sitemap.xml').read()
 for _u in TAAL2512_PAD: _sm=re.sub(r'(<loc>'+re.escape(D+_u)+r'</loc><lastmod>)[^<]+', lambda m: m[1]+TAAL2512_UPD, _sm)
+open('sitemap.xml','w').write(_sm)
+# Naamruil 25-12 (Dave): ToolMatch heet nu AI Tool Match (aitoolmatch.nl). Uitleg op /over/, woordmerk op home. L7.
+RUIL_UPD='2026-12-25'
+RUIL_PAD=('/','/over/')
+for _u in RUIL_PAD:
+    _f=(_u.strip('/')+'/index.html').lstrip('/'); _h=open(_f,encoding='utf-8').read()
+    open(_f,'w',encoding='utf-8').write(nuchter_html(_h, vloer=RUIL_UPD))
+_sm=open('sitemap.xml').read()
+for _u in RUIL_PAD: _sm=re.sub(r'(<loc>'+re.escape(D+_u)+r'</loc><lastmod>)[^<]+', lambda m: m[1]+RUIL_UPD, _sm)
 open('sitemap.xml','w').write(_sm)
 subprocess.run(['node', 'scripts/llms.mjs', '.'], check=True)  # llms.txt voor AI-antwoordmachines uit sitemap + titles (XXL AEO-ronde 17-12-2026)

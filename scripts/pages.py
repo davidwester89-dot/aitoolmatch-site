@@ -66,7 +66,7 @@ KH=f'''    <div class="kh-wrap">
         <li><strong>Prijzen in euro.</strong> Met of zonder btw zoals de aanbieder het vermeldt. Konden we op een Nederlandse prijspagina geen europrijs nalezen, dan noemen we alleen het pakket; het bedrag zie je dan op de prijspagina bij de bron. Bij "per maand bij jaarbetaling" betaal je per jaar vooruit.</li>
       </ul>
       <h2 id="alle-tools">Alle tools in de keuzehulp</h2>
-      <p>Gecontroleerd op {GCN}; de europrijzen van Google Workspace en DeepL hebben we op 26 oktober 2026 nagelezen op hun Nederlandse prijspagina. Die van ChatGPT, Claude en Notta hebben we op 30 oktober 2026 nagelezen, vanuit Nederland. Klopt er iets niet meer? Mail naar <a href="mailto:info@toolmatch.nl">info@toolmatch.nl</a>.</p>
+      <p>Gecontroleerd op {GCN}; de europrijzen van Google Workspace en DeepL hebben we op 26 oktober 2026 nagelezen op hun Nederlandse prijspagina. Die van ChatGPT, Claude en Notta hebben we op 30 oktober 2026 nagelezen, vanuit Nederland. Klopt er iets niet meer? Mail naar <a href="mailto:info@aitoolmatch.nl">info@aitoolmatch.nl</a>.</p>
       <div class="tbl" role="region" aria-labelledby="alle-tools" tabindex="0">
         <table>
           <thead><tr><th scope="col">Tool</th><th scope="col">Geschikt voor</th><th scope="col">Gratis versie</th><th scope="col">Betaald vanaf</th><th scope="col">Gegevens</th><th scope="col">Instap</th><th scope="col">Bron</th></tr></thead>
@@ -74,29 +74,29 @@ KH=f'''    <div class="kh-wrap">
 {rows}          </tbody>
         </table>
       </div>
-{KH_FAQ_HTML}      <p class="note">Redactie ToolMatch · gecontroleerd op 20 oktober 2026, bijgewerkt op {BUILD_NL()}. De keuzehulp is een hulpmiddel, geen persoonlijk advies.</p>
+{KH_FAQ_HTML}      <p class="note">Redactie AI Tool Match · gecontroleerd op 20 oktober 2026, bijgewerkt op {BUILD_NL()}. De keuzehulp is een hulpmiddel, geen persoonlijk advies.</p>
     </div>'''
 KH_LD='<script type="application/ld+json">\n'+json.dumps({"@context":"https://schema.org","@graph":[
  {"@type":"WebPage","@id":D+"/keuzehulp/","url":D+"/keuzehulp/","name":"Keuzehulp: welke (AI-)tool past bij jou?","inLanguage":"nl-NL","isPartOf":{"@id":D+"/#website"},"publisher":{"@id":D+"/#organization"},"dateModified":BUILD_ISO()},
  {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":D+"/"},{"@type":"ListItem","position":2,"name":"Keuzehulp","item":D+"/keuzehulp/"}]},
  {"@type":"FAQPage","@id":D+"/keuzehulp/#faq","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in KH_FAQ]}]},ensure_ascii=False,indent=1)+'\n</script>\n'
-write('keuzehulp/index.html',page('/keuzehulp/','Keuzehulp: welke (AI-)tool past bij jou? | ToolMatch',
+write('keuzehulp/index.html',page('/keuzehulp/','Keuzehulp: welke (AI-)tool past bij jou? | AI Tool Match',
  'Beantwoord 5 vragen en zie welke (AI-)tools passen bij je doel, budget, team en privacy-eisen. Gratis, zonder account, met bronnen.',
  'Keuzehulp','Welke (AI-)tool past bij jou?','Vijf korte vragen over je doel, budget, team, privacy en techniek. Je ziet direct welke tools het best passen, met prijs en bron.',KH,js='/js/keuzehulp.js',wide=True,extra=KH_LD))
 
 # ---------- contact ----------
-write('contact/index.html',page('/contact/','Contact | ToolMatch','Een vraag, een tip of een fout gezien op ToolMatch? Mail naar info@toolmatch.nl. We passen de site aan als iets niet klopt.',
- 'Contact','Contact','Een vraag, een fout gezien of een prijs die veranderd is? Mail ons op <a href="mailto:info@toolmatch.nl">info@toolmatch.nl</a>.','''      <ul>
+write('contact/index.html',page('/contact/','Contact | AI Tool Match','Een vraag, een tip of een fout gezien op AI Tool Match? Mail naar info@aitoolmatch.nl. We passen de site aan als iets niet klopt.',
+ 'Contact','Contact','Een vraag, een fout gezien of een prijs die veranderd is? Mail ons op <a href="mailto:info@aitoolmatch.nl">info@aitoolmatch.nl</a>.','''      <ul>
         <li><strong>Fout of verouderde prijs:</strong> stuur de link naar de bron mee, dan passen we het snel aan.</li>
         <li><strong>Aanbieder?</strong> Je mag ons wijzen op nieuwe prijzen of functies. Een plek in de keuzehulp of in de volgorde kun je niet kopen.</li>
         <li><strong>Persoonlijk advies</strong> over je bedrijf, je contracten of je belastingen geven we niet.</li>
       </ul>
       <p>We gebruiken je mailadres en je bericht alleen om je te antwoorden. Lees meer in onze <a href="/privacy/">privacyverklaring</a>.</p>
-      <p><a class="btn" href="mailto:info@toolmatch.nl">Mail info@toolmatch.nl</a></p>'''))
+      <p><a class="btn" href="mailto:info@aitoolmatch.nl">Mail info@aitoolmatch.nl</a></p>'''))
 
 # ---------- disclaimer ----------
-write('disclaimer/index.html',page('/disclaimer/','Disclaimer | ToolMatch','ToolMatch geeft een overzicht van (AI-)tools op basis van wat aanbieders zelf publiceren. Zo lees je prijzen, de keuzehulp en partnerlinks.',
- 'Disclaimer','Disclaimer','ToolMatch geeft een overzicht van (AI-)tools op basis van wat de aanbieders zelf publiceren. We doen ons best om alles juist en actueel te houden, en zetten bij de gegevens de datum van de laatste controle.',f'''      <h2>Prijzen en functies</h2>
+write('disclaimer/index.html',page('/disclaimer/','Disclaimer | AI Tool Match','AI Tool Match geeft een overzicht van (AI-)tools op basis van wat aanbieders zelf publiceren. Zo lees je prijzen, de keuzehulp en partnerlinks.',
+ 'Disclaimer','Disclaimer','AI Tool Match geeft een overzicht van (AI-)tools op basis van wat de aanbieders zelf publiceren. We doen ons best om alles juist en actueel te houden, en zetten bij de gegevens de datum van de laatste controle.',f'''      <h2>Prijzen en functies</h2>
       <p>Alle bedragen en functies komen van de sites van de aanbieders, op de datum die erbij staat. Aanbieders kunnen hun prijzen, abonnementen en voorwaarden wijzigen. Wat de aanbieder je bij het afsluiten aanbiedt, gaat altijd voor.</p>
       <h2>De keuzehulp</h2>
       <p>De keuzehulp is een hulpmiddel op basis van vaste regels en je antwoorden. Het is een eerste selectie, geen persoonlijk advies over je bedrijf. Lees <a href="/keuzehulp/#zo-werkt-het">hoe de keuzehulp werkt</a>.</p>
@@ -105,15 +105,15 @@ write('disclaimer/index.html',page('/disclaimer/','Disclaimer | ToolMatch','Tool
       <h2>Partnerlinks</h2>
       <p>Bij sommige aanbieders kunnen we een vergoeding krijgen als je via ons een abonnement neemt. Partnerlinks worden bij de knoppen vermeld. Partnerlinks hebben geen invloed op de keuzehulp of de volgorde. Meer uitleg staat op <a href="/partnerlinks/">partnerlinks</a>.</p>
       <h2>Merken</h2>
-      <p>Merknamen zijn van de betreffende aanbieders. ToolMatch is onafhankelijk en geen onderdeel van deze aanbieders.</p>
+      <p>Merknamen zijn van de betreffende aanbieders. AI Tool Match is onafhankelijk en geen onderdeel van deze aanbieders.</p>
       <h2>Fout gezien?</h2>
-      <p>Mail naar <a href="mailto:info@toolmatch.nl">info@toolmatch.nl</a>, dan passen we het aan.</p>
-      <p class="note">Redactie ToolMatch · bijgewerkt op {GCN}</p>'''))
+      <p>Mail naar <a href="mailto:info@aitoolmatch.nl">info@aitoolmatch.nl</a>, dan passen we het aan.</p>
+      <p class="note">Redactie AI Tool Match · bijgewerkt op {GCN}</p>'''))
 
 # ---------- partnerlinks ----------
-write('partnerlinks/index.html',page('/partnerlinks/','Partnerlinks: zo verdient ToolMatch geld','ToolMatch is gratis. Hoe verdienen we geld? Met partnerlinks die altijd herkenbaar zijn en nooit de keuzehulp beïnvloeden.',
- 'Partnerlinks','Partnerlinks: zo verdienen we geld','ToolMatch is gratis en je hebt geen account nodig. Om de site te kunnen maken, kunnen we partnerlinks gebruiken. Hier lees je wat dat betekent.',f'''      <h2>Wat is een partnerlink?</h2>
-      <p>Een partnerlink is een link naar een aanbieder waarbij ToolMatch een vergoeding kan krijgen als je via die link een abonnement neemt. Voor jou verandert de prijs daardoor niet.</p>
+write('partnerlinks/index.html',page('/partnerlinks/','Partnerlinks: zo verdient AI Tool Match geld','AI Tool Match is gratis. Hoe verdienen we geld? Met partnerlinks die altijd herkenbaar zijn en nooit de keuzehulp beïnvloeden.',
+ 'Partnerlinks','Partnerlinks: zo verdienen we geld','AI Tool Match is gratis en je hebt geen account nodig. Om de site te kunnen maken, kunnen we partnerlinks gebruiken. Hier lees je wat dat betekent.',f'''      <h2>Wat is een partnerlink?</h2>
+      <p>Een partnerlink is een link naar een aanbieder waarbij AI Tool Match een vergoeding kan krijgen als je via die link een abonnement neemt. Voor jou verandert de prijs daardoor niet.</p>
       <h2>Zo herken je ze</h2>
       <ul>
         <li>Partnerlinks worden bij de knoppen vermeld.</li>
@@ -125,12 +125,12 @@ write('partnerlinks/index.html',page('/partnerlinks/','Partnerlinks: zo verdient
       <h2>Stand van zaken</h2>
       <p>Sommige knoppen naar aanbieders zijn partnerlinks; direct daaronder staat dan een korte zin dat het om partnerlinks gaat. Alle andere links naar aanbieders zijn gewone links naar hun eigen site.</p>
       <h2>Vragen?</h2>
-      <p>Mail naar <a href="mailto:info@toolmatch.nl">info@toolmatch.nl</a>.</p>
-      <p class="note">Redactie ToolMatch · bijgewerkt op 2 december 2026</p>'''))
+      <p>Mail naar <a href="mailto:info@aitoolmatch.nl">info@aitoolmatch.nl</a>.</p>
+      <p class="note">Redactie AI Tool Match · bijgewerkt op 2 december 2026</p>'''))
 
 # ---------- 404 ----------
-write('404.html',page('/404.html','Pagina niet gevonden | ToolMatch','Deze pagina bestaat niet (meer). Ga naar de homepage of start de keuzehulp.','Niet gevonden','Pagina niet gevonden','Deze pagina bestaat niet (meer).','''      <p><a class="btn" href="/keuzehulp/">Start de keuzehulp</a></p>
-      <p>Of ga naar de <a href="/">homepage</a>.</p>''',robots='noindex, follow').replace(f'<link rel="canonical" href="{D}/404.html">\n',''))
+write('404.html',page('/404.html','Pagina niet gevonden | AI Tool Match','Deze pagina bestaat niet (meer). Ga naar de homepage of start de keuzehulp.','Niet gevonden','Pagina niet gevonden','Deze pagina bestaat niet (meer).','''      <p><a class="btn" href="/keuzehulp/">Start de keuzehulp</a></p>
+      <p>Of ga naar de <a href="/">homepage</a>. Zoek je een website of AI-tool op maat? Dan moet je bij <a href="https://toolmatch.nl/" rel="noopener">ToolMatch</a> zijn.</p>''',robots='noindex, follow').replace(f'<link rel="canonical" href="{D}/404.html">\n',''))
 
 # ---------- sitemap + robots ----------
 URLS=['/','/keuzehulp/','/over/','/partnerlinks/','/contact/','/disclaimer/','/privacy/']
