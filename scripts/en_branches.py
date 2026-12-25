@@ -36,7 +36,7 @@ page(nl="/ai-voor-bakkers/", en="/en/ai-for-bakeries/", name="Bakeries", sing="b
           ("Does the assistant know which allergens are in a product?", "Only if you give it that information. We add your own allergen list. If something isn't in it, it says so honestly and notes the question for you."),
           ("Do I keep my own phone number?", "Yes. Your number stays the same. Only calls you don't answer go to the assistant."),
           ("What does it cost for a bakery?", PHONE_COST + " The AI assistant on your website starts at $49 per month. A custom tool for orders or social posts starts at $99 per month."),
-          ("Does it work early in the morning and at weekends?", "Yes. The assistant answers day and night. After every call you get a short summary by email and you call back when it suits you.")])
+          ("Does it work early in the morning and on weekends?", "Yes. The assistant answers day and night. After every call you get a short summary by email and you call back when it suits you.")])
 
 page(nl="/ai-voor-horeca/", en="/en/ai-for-restaurants/", name="Restaurants", sing="restaurant",
      title="AI for restaurants and cafés: bookings, reviews and group quotes",
@@ -72,7 +72,7 @@ page(nl="/ai-voor-kappers-en-salons/", en="/en/ai-for-hair-salons/", name="Hair 
           ("Do I keep my own phone number?", "Yes. Only calls you don't answer go to the assistant."),
           ("Does it say that it is AI?", "Yes. It introduces itself as a digital assistant. That is fair to your clients and required in many countries."),
           ("What does it cost for a salon?", PHONE_COST + " The AI assistant on your website starts at $49 per month. A custom tool for social posts or reminders starts at $99 per month."),
-          ("Does it work in the evening and at weekends?", "Yes. It answers day and night, and after every call you get a short summary by email.")])
+          ("Does it work in the evening and on weekends?", "Yes. It answers day and night, and after every call you get a short summary by email.")])
 
 page(nl="/ai-voor-autobedrijven/", en="/en/ai-for-auto-repair-shops/", stitle="AI for auto repair shops: phone, quotes and listings", name="Auto repair shops and dealers", sing="garage",
      title="AI for auto repair shops and car dealers: phone, quotes and listings",
@@ -86,7 +86,7 @@ page(nl="/ai-voor-autobedrijven/", en="/en/ai-for-auto-repair-shops/", stitle="A
      topic="servicing, test drives and opening hours",
      save="Say 35 calls a week come in while you are in the workshop. Every missed call can be a service job or a test drive. If the assistant catches just two extra jobs a month, it has paid for itself.",
      faq=[("Can it give a price for a repair?", "Only fixed prices you give it, such as a standard service. For everything else it takes the request and you call back with a price."),
-          ("Can it schedule appointments?", "It takes the request with preferred day and time. You confirm the appointment. With Pro we can connect it to your planning system."),
+          ("Can it schedule appointments?", "It takes the request with preferred day and time. You confirm the appointment. With Pro we can connect it to your scheduling system."),
           ("Do I keep my own phone number?", "Yes. Only calls you don't answer go to the assistant."),
           ("Does it write listings for every car?", "Yes, from the specs you enter. You check the facts before it goes online."),
           ("What does it cost for a garage?", PHONE_COST + " The AI assistant on your website starts at $49 per month. A custom tool for listings starts at $99 per month."),
@@ -134,7 +134,7 @@ page(nl="/ai-voor-fysiotherapeuten/", en="/en/ai-for-physiotherapists/", name="P
      answer="A physiotherapist spends the whole day with patients and can't answer the phone during a treatment. AI takes over the work around it: a phone assistant that answers and notes appointment requests, an assistant on your website that answers questions about treatments and insurance, and help with new registrations. You stay with your patient.",
      helps=[("Answering the phone", "The phone assistant notes who is calling, the complaint in a few words and a callback number, while you are treating."),
             ("Questions on your website", "Treatments, insurance cover, referrals and opening hours, in the evening too."),
-            ("Registrations in one place", "New patients from email and phone as a short overview, ready for your planning."),
+            ("Registrations in one place", "New patients from email and phone as a short overview, ready for your schedule."),
             ("Exercise sheets and explanations", "A first draft of an exercise sheet or an explanation in plain language, which you review.")],
      video=("physio-en.mp4", "poster-physio-en.jpg"), vtext="You are with a patient and the phone rings. The phone assistant answers with the name of your practice and notes the appointment request.",
      topic="treatments, insurance and opening hours",
@@ -149,20 +149,20 @@ page(nl="/ai-voor-fysiotherapeuten/", en="/en/ai-for-physiotherapists/", name="P
 page(nl="/ai-voor-hoveniers/", en="/en/ai-for-landscapers/", stitle="AI for landscapers: phone, job requests and quotes", name="Landscapers", sing="landscaping business",
      title="AI for landscapers and garden designers: phone, job requests and quotes",
      desc="AI for landscapers: a phone assistant that takes job requests while you work in a garden, and a website assistant for questions. From $99.95 per month.",
-     answer="A landscaper spends the whole day in a garden, gloves on and a wheelbarrow full of soil. Meanwhile the phone rings. AI takes over the work around it: a phone assistant that answers and notes job requests, an assistant on your website that answers questions about design, maintenance and planning, and help with quotes. You keep working.",
+     answer="A landscaper spends the whole day in a garden, gloves on and a wheelbarrow full of soil. Meanwhile the phone rings. AI takes over the work around it: a phone assistant that answers and notes job requests, an assistant on your website that answers questions about design, maintenance and scheduling, and help with quotes. You keep working.",
      helps=[("Answering the phone", "The phone assistant notes who is calling, what the job is, the address and a callback number, while your hands are in the soil."),
             ("Questions on your website", "Garden design, maintenance, planting, paving and when you have room in your schedule, in the evening too."),
             ("Quotes from your notes", "From a few lines after a garden visit to a neat quote with your prices per square meter and per meter."),
-            ("Job requests in one place", "New jobs from email and phone as a short overview, ready for your planning.")],
+            ("Job requests in one place", "New jobs from email and phone as a short overview, ready for your schedule.")],
      video=("landscaper-en.mp4", "poster-landscaper-en.jpg"), vtext="You are working in a garden with your hands full and the phone rings. The phone assistant answers with the name of your business and notes the job request.",
-     topic="garden design, maintenance and planning",
+     topic="garden design, maintenance and scheduling",
      save="Say 25 calls a week come in while you are working in a garden. Some of them are new jobs, like a garden design or a new fence. If the assistant brings in one extra job a month, it has paid for itself.",
      faq=[("Does the phone assistant really answer the phone?", "Yes. You turn on call forwarding when you don't answer or the line is busy. The assistant answers with the name of your business, says it is a digital assistant and notes the request with name, address and number."),
           ("Does it give prices?", "Only fixed prices you give it, such as a call-out fee or hourly maintenance rate. For everything else it notes the request and you call back with a price."),
           ("Can it schedule a garden visit?", "It notes the preferred day and address. You confirm the appointment, so your schedule stays right."),
           ("Do I keep my own phone number?", "Yes. Only calls you don't answer go to the assistant."),
           ("What does it cost for a landscaper?", PHONE_COST + " The AI assistant on your website starts at $49 per month. A quote tool with your prices starts at $99 per month."),
-          ("Does it work in the evening and at weekends?", "Yes. It answers day and night, and after every call you get a short summary by email.")])
+          ("Does it work in the evening and on weekends?", "Yes. It answers day and night, and after every call you get a short summary by email.")])
 
 page(nl="/ai-voor-notarissen/", en="/en/ai-for-notaries/", stitle="AI for notaries: phone, appointments and questions", name="Notaries", sing="notary office",
      title="AI for notaries: phone, appointments and client questions without the hassle",
@@ -180,24 +180,24 @@ page(nl="/ai-voor-notarissen/", en="/en/ai-for-notaries/", stitle="AI for notari
           ("What about confidentiality?", "Calls are not recorded. You get a short summary by email after each call and the transcript is deleted after 30 days. The assistant only asks for what is needed to call back."),
           ("Do I keep my own phone number?", "Yes. Only calls you don't answer go to the assistant."),
           ("What does it cost for a notary office?", PHONE_COST + " The AI assistant on your website starts at $49 per month. A custom intake tool starts at $99 per month."),
-          ("Does it work in the evening and at weekends?", "Yes. It answers day and night, and after every call you get a short summary by email.")])
+          ("Does it work in the evening and on weekends?", "Yes. It answers day and night, and after every call you get a short summary by email.")])
 
 page(nl="/ai-voor-installateurs/", en="/en/ai-for-hvac-and-plumbing/", name="HVAC and plumbing", sing="business",
      title="AI for HVAC companies and plumbers: quotes from site notes",
      desc="AI for HVAC and plumbing contractors: turn site visit notes into a professional quote with your own price list and hourly rate in minutes. From $99 per month.",
      answer="An AI tool for HVAC and plumbing contractors turns your notes from a site visit into a professional quote, with your own price list, hourly rate and a clear explanation of rebates and tax. You check and send. A quote goes from an hour of typing to a few minutes, without switching software.",
-     helps=[("Quotes from site notes", "Type or dictate what you saw. The tool turns it into line items with parts, labour and total."),
+     helps=[("Quotes from site notes", "Type or dictate what you saw. The tool turns it into line items with parts, labor and total."),
             ("Clear explanations", "A short, honest explanation for the customer of the system, rebates and next steps."),
-            ("Customer emails", "Draft replies to questions about planning, maintenance and follow-ups."),
+            ("Customer emails", "Draft replies to questions about scheduling, maintenance and follow-ups."),
             ("Maintenance reminders", "A friendly reminder to customers whose system is due for service.")],
-     video=None, topic="services, planning and maintenance",
+     video=None, topic="services, scheduling and maintenance",
      save="Say you write 8 quotes a week and each one takes 45 minutes. With the tool you check a draft in about 10 minutes. That saves almost 5 hours a week, and because you reply faster, you win more jobs.",
      faq=[("Will the AI make up prices?", "No. It only uses your own price list and hourly rate. If a price is missing, it writes [fill in price]."),
           ("Do I need new software?", "No. The tool writes the quote as a PDF in your house style or prepares it in the software you already use."),
           ("Can I dictate a quote on my phone?", "Yes. Speak a few lines after the site visit and the tool turns it into a quote."),
           ("Can I edit the quote?", "Yes. The tool makes a draft. You change what you want and send it yourself."),
           ("What does it cost?", "Start: $99 per month. Integration with your accounting or CRM: Pro, $249 per month. Prices exclude tax."),
-          ("How fast is it live?", "A Start tool is live within 5 working days after you approve the demo.")])
+          ("How soon will it be live?", "A Start tool is live within 5 working days after you approve the demo.")])
 
 page(nl="/ai-voor-aannemers/", en="/en/ai-for-contractors/", name="Contractors", sing="business",
      title="AI for contractors: quotes, change orders and handover reports",
@@ -205,16 +205,16 @@ page(nl="/ai-voor-aannemers/", en="/en/ai-for-contractors/", name="Contractors",
      answer="An AI tool for contractors turns your notes, photos and voice memos into a quote, change order or handover report. It calculates with your own prices and hourly rates, and you check everything before it goes to the customer. That way the paperwork doesn't pile up until the weekend.",
      helps=[("Quotes from a voice memo", "Describe what you saw at the customer's. The tool turns it into line items with materials, hours and total."),
             ("Change orders on the spot", "A photo and two sentences become a neat change order the customer signs digitally."),
-            ("Handover reports", "From photos and keywords to a report with open items per room."),
-            ("Customer updates", "A short message to the customer about planning or delays, in your tone.")],
-     video=None, topic="your services, planning and quotes",
+            ("Handover reports", "From photos and short notes to a report with open items per room."),
+            ("Customer updates", "A short message to the customer about scheduling or delays, in your tone.")],
+     video=None, topic="your services, scheduling and quotes",
      save="Say you write 5 quotes and 3 change orders a week, at 45 minutes each. With the tool each one takes about 10 minutes to check. That saves over 4 hours a week, time you can spend on site.",
      faq=[("Will the AI make up prices?", "No. It only calculates with your own prices and hourly rates. Missing prices are marked so you can fill them in."),
           ("Can customers sign a change order digitally?", "Yes. The change order gets a link where the customer approves it with a signature."),
           ("Do I need new software?", "No. The tool works next to what you already use, or connects to it with Pro."),
           ("Can I use it on site?", "Yes. It works on your phone: dictate, take a photo and the draft is ready."),
           ("What does it cost?", "Start: $99 per month. With integrations: Pro, $249 per month. Prices exclude tax."),
-          ("How fast is it live?", "A Start tool is live within 5 working days after you approve the demo.")])
+          ("How soon will it be live?", "A Start tool is live within 5 working days after you approve the demo.")])
 
 page(nl="/ai-voor-administratiekantoren/", en="/en/ai-for-accounting-firms/", stitle="AI for accounting firms: inbox, receipts and reminders", name="Accounting firms", sing="firm",
      title="AI for accounting and bookkeeping firms: inbox, receipts and reminders",
@@ -239,23 +239,23 @@ page(nl="/ai-voor-schoonmaakbedrijven/", en="/en/ai-for-cleaning-companies/", st
      answer="An AI tool for cleaning companies writes quotes based on square footage, frequency and type of space, writes clear work instructions per site and answers recurring customer questions. It calculates with your rates, and you check every quote before it is sent.",
      helps=[("Quotes in minutes", "From area, frequency and type of space to a quote with your rates and terms."),
             ("Work instructions", "A clear instruction per site for your team, in their own language if needed."),
-            ("Customer questions", "Draft replies about planning, extra jobs and invoices."),
+            ("Customer questions", "Draft replies about scheduling, extra jobs and invoices."),
             ("Answering the phone", "The phone assistant takes requests for new quotes with name, address and number.")],
-     video=None, topic="your services, rates and planning",
+     video=None, topic="your services, rates and scheduling",
      save="Say you write 6 quotes a week at 40 minutes each. With the tool you check a draft in 10 minutes. That saves 3 hours a week, and customers get their quote the same day.",
      faq=[("Will the AI make up prices?", "No. It only uses your own rates. Missing prices are marked."),
           ("Can work instructions be in other languages?", "Yes. Instructions can be written in the languages your team speaks."),
           ("Do I need new software?", "No. The quote comes as a PDF in your house style or in the software you already use."),
           ("Can I edit the quote?", "Yes. You always check, change and send it yourself."),
           ("What does it cost?", "Start: $99 per month. With integrations: Pro, $249 per month. " + PHONE_COST),
-          ("How fast is it live?", "A Start tool is live within 5 working days after you approve the demo.")])
+          ("How soon will it be live?", "A Start tool is live within 5 working days after you approve the demo.")])
 
 page(nl="/ai-voor-transportbedrijven/", en="/en/ai-for-transport-companies/", stitle="AI for transport companies: quotes, orders and updates", name="Transport and logistics", sing="business",
      title="AI for transport and logistics companies: quotes, orders and updates",
-     desc="AI for transport companies: trip quotes with your rates, orders from email and PDF into your planning and delivery updates for customers. From $99 per month.",
-     answer="An AI tool for a transport company turns a request into a trip quote with your rates, takes orders from email and PDF into your planning and prepares a proposal for the route planning. It drafts replies to questions like 'where is my delivery?' and sends customers an update when there is a delay. The planner stays in charge.",
+     desc="AI for transport companies: trip quotes with your rates, orders from email and PDF into your schedule and delivery updates for customers. From $99 per month.",
+     answer="An AI tool for a transport company turns a request into a trip quote with your rates, takes orders from email and PDF into your schedule and prepares a proposal for the route planning. It drafts replies to questions like 'where is my delivery?' and sends customers an update when there is a delay. The planner stays in charge.",
      helps=[("Trip quotes", "From a request to a quote with distance, rates and surcharges."),
-            ("Orders from email and PDF", "Reads the order and puts it in your planning, ready to check."),
+            ("Orders from email and PDF", "Reads the order and puts it in your schedule, ready to check."),
             ("Delivery updates", "A short update to the customer when a delivery is late."),
             ("Customer questions", "Draft replies to 'where is my delivery?' and other recurring questions.")],
      video=None, topic="your services, rates and delivery times",

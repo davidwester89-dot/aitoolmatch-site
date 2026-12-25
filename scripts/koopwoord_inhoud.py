@@ -259,7 +259,7 @@ PAGINAS.append(dict(
  crumb='Answering service',
  h1='An answering service for small businesses, always picked up',
  answer='An answering service picks up when you can’t. At AI Tool Match an AI phone assistant does it: it answers with your business name, handles common questions, takes the caller’s name, number and request, and emails you a summary straight away. It costs $99.95 per month with 300 call minutes and no per-call fees. You keep your own number.',
- voordelen=[('phone', 'Always answered', 'On a job, in the evening and at weekends.'),
+ voordelen=[('phone', 'Always answered', 'On a job, in the evening and on weekends.'),
             ('euro', 'Fixed price', '$99.95 a month, 300 minutes included.'),
             ('check', 'Makes nothing up', 'Only answers that are on your own site.')],
  topknoppen='<a class="btn" href="/en/phone-assistant/">Hear your own assistant</a><a class="btn ghost" href="/en/pricing/">See pricing</a>',
@@ -272,7 +272,7 @@ PAGINAS.append(dict(
 </tbody></table></div>
 <p>Extra minutes are $0.25 per minute. Prices excl. sales tax/VAT; EU customers pay in euros.</p>
 <h2>What it does</h2>
-<ul><li>Answers with your business name and says honestly that it is a digital assistant.</li><li>Answers common questions about your area, hours and services.</li><li>Takes call-back requests, breakdowns, quote requests and appointment wishes.</li><li>Emails you a short summary after every call.</li></ul>
+<ul><li>Answers with your business name and says honestly that it is a digital assistant.</li><li>Answers common questions about your area, hours and services.</li><li>Takes callback requests, breakdowns, quote requests and appointment wishes.</li><li>Emails you a short summary after every call.</li></ul>
 <h2>How to switch it on</h2>
 <ol class="stappen"><li><strong>Your website.</strong> We build an assistant that knows your business.</li><li><strong>Call forwarding.</strong> Forward calls on no answer or busy. You keep your number.</li><li><strong>Live.</strong> Every call gets answered and lands in your inbox.</li></ol>''',
  faq=[('What does an answering service cost?', '$99.95 per month excl. tax with 300 call minutes, or $999.50 per year. Extra minutes are $0.25 each. No per-call fees.'),
@@ -626,7 +626,7 @@ PAGINAS.append(dict(
             ('check', 'Straight to your inbox', 'Name, number, request and urgency.')],
  topknoppen='<a class="btn" href="/en/phone-assistant/">Hear your own receptionist</a><a class="btn ghost" href="/en/pricing/">See pricing</a>',
  inhoud='''<h2>What a virtual receptionist does</h2>
-<ul><li>Answers with your business name and says it is a digital assistant.</li><li>Answers questions about your services, area and hours.</li><li>Takes call-back requests, breakdowns and quote requests with name, number and address.</li><li>Emails you a summary after every call.</li></ul>
+<ul><li>Answers with your business name and says it is a digital assistant.</li><li>Answers questions about your services, area and hours.</li><li>Takes callback requests, breakdowns and quote requests with name, number and address.</li><li>Emails you a summary after every call.</li></ul>
 <h2>What does it cost?</h2>
 <p>A traditional receptionist service usually charges a subscription plus a fee per call, with extra for out-of-hours calls. Ours is $99.95 a month or $999.50 a year with 300 call minutes, about 150 two-minute calls. Extra minutes are $0.25. Prices excl. sales tax/VAT; EU customers pay in euros.</p>
 <h2>How to switch it on</h2>
@@ -650,7 +650,7 @@ PAGINAS.append(dict(
             ('euro', 'Your prices', 'The tool only uses your own price list.')],
  topknoppen='<a class="btn" href="/en/#request">Request a free demo</a><a class="btn ghost" href="/en/construction-quote/">Construction example</a>',
  inhoud='''<h2>Structure of a quote</h2>
-<ol class="stappen"><li><strong>Header.</strong> Logo, business details, quote number and date.</li><li><strong>Customer.</strong> Name, address and site address.</li><li><strong>Introduction.</strong> One or two sentences about the request.</li><li><strong>Scope.</strong> What you will do, with which materials, and what is excluded.</li><li><strong>Prices.</strong> Per line item, labour and materials separately, with tax and total.</li><li><strong>Schedule and validity.</strong> When you start and how long the quote stands.</li><li><strong>Closing.</strong> How to accept, your terms and contact details.</li></ol>
+<ol class="stappen"><li><strong>Header.</strong> Logo, business details, quote number and date.</li><li><strong>Customer.</strong> Name, address and site address.</li><li><strong>Introduction.</strong> One or two sentences about the request.</li><li><strong>Scope.</strong> What you will do, with which materials, and what is excluded.</li><li><strong>Prices.</strong> Per line item, labor and materials separately, with tax and total.</li><li><strong>Schedule and validity.</strong> When you start and how long the quote stands.</li><li><strong>Closing.</strong> How to accept, your terms and contact details.</li></ol>
 <h2>Example wording</h2>
 <p><em>Opening:</em> Dear Ms Davis, thank you for your request and our conversation on Tuesday. Please find our quote for the exterior painting of your home below.</p>
 <p><em>Closing:</em> This quote is valid for 30 days. To accept, simply reply to this email. We will then agree a start date together.</p>
@@ -882,7 +882,7 @@ _a.update(
  h1='AI answering service for small business, day and night',
  answer='An AI answering service picks up when you can’t, also after hours. It answers with your business name, handles common questions, takes the caller’s name, number and request, and emails you a summary straight away. With AI Tool Match it costs $99.95 per month with 300 call minutes and no per-call fees. You keep your own number.')
 _a['inhoud'] = _a['inhoud'].replace('<h2>What it does</h2>', '''<h2>After-hours answering service</h2>
-<p>Most missed calls happen in the evening, at weekends and when you are on a job. An after-hours answering service makes sure an urgent caller gets an answer and you get the details at once. It works for HVAC and plumbing emergencies, property management, law firms and any business that cannot pick up around the clock.</p>
+<p>Most missed calls happen in the evening, on weekends and when you are on a job. An after-hours answering service makes sure an urgent caller gets an answer and you get the details at once. It works for HVAC and plumbing emergencies, property management, law firms and any business that cannot pick up around the clock.</p>
 <h2>What it does</h2>''').replace('Prices excl. sales tax/VAT; EU customers pay in euros.', 'Traditional answering services often charge around a dollar a minute or more. Prices excl. sales tax/VAT; EU customers pay in euros.')
 _a['faq'].insert(1, ('Does it work as an after-hours answering service?', 'Yes. It answers 24/7, so you can forward calls only after hours, only when you are busy, or all the time.'))
 

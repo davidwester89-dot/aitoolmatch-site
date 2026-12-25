@@ -42,7 +42,7 @@ body = '''<h2>Wat is een klantportaal?</h2>
 
 <h2>Voor wie is een klantportaal?</h2>
 <div class="tabel"><table><thead><tr><th>Branche</th><th>Fases in het portaal</th><th>Wat de klant er doet</th></tr></thead><tbody>
-<tr><td>Aannemer of verbouwer</td><td>Ontwerp, vergunning, bouw, oplevering</td><td>Tekeningen goedkeuren, meerwerk akkoord, opleverpunten melden</td></tr>
+<tr><td>Aannemer of verbouwer</td><td>Ontwerp, vergunning, bouw, oplevering</td><td>Tekeningen goedkeuren, meerwerk goedkeuren, opleverpunten melden</td></tr>
 <tr><td>Installateur</td><td>Advies, offerte, installatie, inregelen</td><td>Offerte tekenen, foto's van de meterkast uploaden, storing melden</td></tr>
 <tr><td>Webbureau of ontwerper</td><td>Ontwerp, bouw, testen, livegang</td><td>Feedback per fase, teksten aanleveren, bugs melden</td></tr>
 <tr><td>Administratiekantoor</td><td>Stukken, verwerking, controle, aangifte</td><td>Bonnen uploaden, vragen beantwoorden, aangifte goedkeuren</td></tr>
@@ -65,7 +65,7 @@ faq = [("Wat is het verschil met een gedeelde map of mail?", "In een portaal hee
        ("Kan het portaal in mijn eigen huisstijl?", "Ja. Naam, logo, kleuren en contactgegevens stellen we in op jouw huisstijl, en het portaal draait op je eigen domein."),
        ("Welke fases kan ik gebruiken?", "Die bepaal je zelf. We zetten de stappen van jouw werkwijze erin, met per fase de onderdelen waar de klant op moet reageren."),
        ("Kan ik het koppelen aan mijn software?", "Ja. Koppelingen met bijvoorbeeld je agenda, boekhouding of CRM bouwen we op maat. Dat valt onder het Ultra-pakket."),
-       ("Wordt er in deze demo iets bewaard?", "Nee. De demo draait helemaal in je browser met verzonnen gegevens. Een bestand dat je kiest wordt niet geüpload.")]
+       ("Wordt er in deze demo iets bewaard?", "Nee. De demo draait helemaal in je browser met verzonnen gegevens. Een bestand dat je kiest, wordt niet geüpload.")]
 bouw('/klantportaal-laten-maken/', 'Klantportaal', 'Klantportaal laten maken in je eigen huisstijl | AI Tool Match', 'Klantportaal laten maken in je eigen huisstijl',
      'Een klantportaal in je eigen huisstijl: klanten volgen de voortgang, keuren fases goed, delen bestanden en melden vragen als ticket. Probeer de demo.',
      'Klantportaal laten maken in je eigen huisstijl',

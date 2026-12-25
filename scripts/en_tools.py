@@ -63,7 +63,7 @@ def calculator():
     body = nl_css("/prijscalculator-website/") + demo + '''
   <h2>What does a price calculator do for your business?</h2>
   <p>Many customers drop out when they first have to fill in a form and then wait days for a price. With a calculator they see the cost right away. Whoever still sends a request already knows the price and is serious. That saves you calls, calculations and quotes that never turn into work.</p>
-  <ul><li><strong>More requests.</strong> A price on your site lowers the threshold, in the evening and at weekends too.</li><li><strong>Better requests.</strong> You get the measurements, wishes and an approval in one go.</li><li><strong>Less calculating.</strong> The calculator uses your rates and standards, the same way every time.</li><li><strong>Faster approval.</strong> The customer signs online and you schedule the job.</li></ul>
+  <ul><li><strong>More requests.</strong> A price on your site lowers the threshold, in the evening and on weekends too.</li><li><strong>Better requests.</strong> You get the measurements, wishes and an approval in one go.</li><li><strong>Less calculating.</strong> The calculator uses your rates and standards, the same way every time.</li><li><strong>Faster approval.</strong> The customer signs online and you schedule the job.</li></ul>
   ''' + CTA("calc") + '''
   <h2>How it works</h2>
   <ol class="stappen"><li><strong>The customer answers a few questions.</strong> For example area, number of windows or how often per week.</li><li><strong>The calculator uses your rates.</strong> Hourly rate, standards, fixed items and tax, exactly the way you calculate.</li><li><strong>AI writes the quote.</strong> A neat text in your tone, with all items and terms.</li><li><strong>The customer approves online.</strong> Name, signature and a tick. You get the quote and the proof of approval by email.</li></ol>
@@ -115,7 +115,7 @@ def portal():
 ''' + DEMO_CTA.format(st="", q="A portal in your branding, for your clients?", t="A free demo with your logo and project phases within 48 hours.") + "\n"
     body = nl_css("/klantportaal-laten-maken/") + demo + '''
   <h2>What is a client portal?</h2>
-  <p>A client portal is a private, secure place where your client sees the progress of their project, finds files, gives feedback and asks questions. No more loose emails, chat messages and attachments, but everything in one place. Your client signs in with a link in their email and only sees their own project.</p>
+  <p>A client portal is a private, secure place where your client sees the progress of their project, finds files, gives feedback and asks questions. No more loose emails, chat messages and attachments, just everything in one place. Your client signs in with a link in their email and only sees their own project.</p>
   <ul><li><strong>Fewer emails and calls.</strong> Clients see for themselves how far along it is and what they need to respond to.</li><li><strong>Approval per phase.</strong> Every approval is recorded with date and time. No discussion afterwards.</li><li><strong>All files together.</strong> Drawings, quotes, photos and the handover in fixed folders.</li><li><strong>Tickets instead of loose questions.</strong> Questions, bugs and requests with priority and status.</li><li><strong>In your branding.</strong> Your name, logo and colors, on your own domain.</li></ul>
   <h2>Who is a client portal for?</h2>
   <div class="tabel"><table><thead><tr><th>Industry</th><th>Phases in the portal</th><th>What the client does there</th></tr></thead><tbody>
@@ -132,14 +132,14 @@ def portal():
   <h2>Secure and yours</h2>
   <p>Your client signs in with a one-time link in their email, without a password that can leak. Each client only sees their own project. The portal runs on your own domain, for example portal.yourbusiness.com.</p>
   <h2>Example: what does a client portal save?</h2>
-  <p>Say you have 12 running projects and each client emails or calls about twice a week about status, a file or an approval. At 5 minutes per contact that is 2 hours a week. When clients see progress and files themselves in the portal, often less than half of that remains. That is over 50 hours a year, and every approval is recorded with date and time.</p>
+  <p>Say you have 12 active projects and each client emails or calls about twice a week about status, a file or an approval. At 5 minutes per contact that is 2 hours a week. When clients see progress and files themselves in the portal, often less than half of that remains. That is over 50 hours a year, and every approval is recorded with date and time.</p>
   <h2>What does a client portal cost?</h2>
-  <p>A client portal with phases, files and tickets is part of the Pro plan: $249 per month. Want to connect it to your planning, accounting or CRM, or work with several teams and permissions? Then it is Ultra: from $590 per month. Prices exclude tax. You see a free demo in your own branding first. See <a href="/en/ai-tool-pricing/">all plans and prices</a>, or combine it with a <a href="/en/price-calculator-for-your-website/">price calculator with online approval</a>.</p>
+  <p>A client portal with phases, files and tickets is part of the Pro plan: $249 per month. Want to connect it to your scheduling, accounting or CRM software, or work with several teams and permissions? Then it is Ultra: from $590 per month. Prices exclude tax. You see a free demo in your own branding first. See <a href="/en/ai-tool-pricing/">all plans and prices</a>, or combine it with a <a href="/en/price-calculator-for-your-website/">price calculator with online approval</a>.</p>
 '''
     faq = [("What is a client portal?", "A private place where your client sees project progress, approves phases, finds files and asks questions as tickets, in your branding."),
            ("Do my clients need a password?", "No. They sign in with a one-time link in their email and only see their own project."),
            ("Can it run on my own domain?", "Yes. The portal runs on your own domain, with your name, logo and colors."),
-           ("Can I connect it to my other software?", "Yes. With Ultra we connect the portal to your planning, accounting or CRM where an integration exists."),
+           ("Can I connect it to my other software?", "Yes. With Ultra we connect the portal to your scheduling, accounting or CRM software where an integration exists."),
            ("What does it cost?", "Pro: $249 per month for phases, files and tickets. Ultra with integrations: from $590 per month. Prices exclude tax."),
            ("Is my data stored in this demo?", "No. The demo runs in your browser with made-up data. Nothing is sent or stored.")]
     ns["article"](p, "Client portal", "Client portal software for small business | AI Tool Match",
