@@ -66,7 +66,7 @@ Kernfeiten:
 - [Try a free AI tool](https://aitoolmatch.nl/en/try-ai-free/)
 - [Business website built with AI](https://aitoolmatch.nl/en/website-builder/)
 - [AI assistant for your website](https://aitoolmatch.nl/en/assistant/): ready-made, from $49 per month
-- [AI phone assistant](https://aitoolmatch.nl/en/phone-assistant/): answers the phone, answers questions and takes appointments, orders and call-back requests, from $99.95 per month
+- [AI phone assistant](https://aitoolmatch.nl/en/phone-assistant/): answers the phone, answers questions and takes appointments, orders and callback requests, from $99.95 per month
 - [Chatbase alternative](https://aitoolmatch.nl/en/assistant/chatbase-alternative/): price and feature comparison
 - [Tidio alternative](https://aitoolmatch.nl/en/assistant/tidio-alternative/): price and conversation comparison
 - [AI for bakeries](https://aitoolmatch.nl/en/ai-for-bakeries/)

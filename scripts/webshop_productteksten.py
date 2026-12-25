@@ -136,7 +136,7 @@ if __name__ == "__main__":
         ("AI voor webshops: productteksten en klantvragen in jouw toon", H1),
         ("AI-tool voor webshops: productteksten in jouw stijl, antwoorden op klantvragen en retourmails. Vaste prijs vanaf €99 per maand, eerst een gratis demo.", DS),
         ("Dat is beter voor Google, want dubbele teksten scoren slecht.", "Dat is beter voor Google, want bij gelijke teksten kiest Google meestal één versie om te tonen."),
-        ('AI-chatbot laten maken</a><a href="/assistent/">AI-assistent voor je website</a>.</p>', 'AI-chatbot laten maken</a> of over de <a href="/assistent/">AI-assistent voor je website</a>.</p>'),
+        ('AI-chatbot laten maken</a> of de <a href="/assistent/">AI-assistent voor je website</a>.</p>', 'AI-chatbot laten maken</a> of over de <a href="/assistent/">AI-assistent voor je website</a>.</p>'),
         ("conceptantwoorden en producttekstjes uit de tool", "conceptantwoorden en productteksten uit de tool"),
     ], {"headline": H1, "description": DS}, "23 december 2026")
     pagina("en/ai-for-online-stores/index.html", "<!--assistent-blok-1-->", EN, EN_FAQ, [], {}, "23 December 2026")
