@@ -268,3 +268,7 @@ h3 .tlogo{width:32px;height:32px;vertical-align:-7px;margin-right:10px}
 
 /* 3-12-2026: geen kleine bron-/uitlegtekstjes zichtbaar (bronregels, Bronnen-blokken, "(onze indeling)", onderschriften). */
 p.src,ul.bronnen,#bronnen,dd>small,figcaption{display:none!important}
+/* Partnerknop bovenaan (25-12) */
+.topknop{margin:22px 0 10px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.topknop p{margin:0 0 12px}.topknop .topknop-k{margin:0;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+@media(max-width:699px){.topknop .btn{width:100%}}
