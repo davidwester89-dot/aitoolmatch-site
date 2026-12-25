@@ -9,7 +9,7 @@ def BUILD_NL():
     return f"{int(d)} {MAANDEN_NL[int(m)-1]} {y}"
 # Cookiemuur: alleen /privacy/ heeft een bodywijziging (L7). Vast de mergedag, niet BUILD_DATE,
 # anders herschrijft de L7-check de datum en glipt een verkeerde fallback erdoor.
-PRIVACY_UPDATED='2026-12-03'
+PRIVACY_UPDATED='2026-12-25'
 def PRIVACY_NL():
     y,m,d=PRIVACY_UPDATED.split('-')
     return f"{int(d)} {MAANDEN_NL[int(m)-1]} {y}"
@@ -397,7 +397,7 @@ PRIV=f'''      <h2 id="cookies">Cookies en statistieken</h2>
       <h2>Links naar aanbieders</h2>
       <p>Klik je door naar een aanbieder of neem je daar een abonnement, dan geldt de privacyverklaring van die aanbieder.</p>
       <p>Partnerlinks worden bij de knoppen vermeld. Sommige lopen via een affiliatenetwerk (Daisycon of Impact). Dat netwerk plaatst op zijn eigen domein een cookie of klik-ID, om vast te leggen dat je via AI Tool Match kwam. Andere partnerlinks gaan rechtstreeks naar de aanbieder (nu Make, Cal.com, Metricool en SimplyBook.me, via een trackingcode in de link); dan kan de aanbieder zelf op het eigen domein een cookie of klik-ID zetten. Sluit je iets af, dan kunnen wij daardoor een vergoeding krijgen. Het netwerk of de aanbieder is zelf verantwoordelijk voor die gegevens; zie het privacybeleid van <a href="https://daisycon.com/en/legal-information/privacy-policy/" rel="noopener">Daisycon</a>, <a href="https://impact.com/privacy-policy/" rel="noopener">Impact</a>, <a href="https://www.make.com/en/privacy-notice" rel="noopener">Make</a>, <a href="https://cal.com/privacy" rel="noopener">Cal.com</a>, <a href="https://metricool.com/privacy-policy/" rel="noopener">Metricool</a> en <a href="https://simplybook.me/en/policy" rel="noopener">SimplyBook.me</a>.</p>
-      <p><strong>Klikteller.</strong> Klik je op een link naar een aanbieder, dan tellen we die klik anoniem: alleen de datum, de pagina en de aanbieder. Zonder cookies en zonder IP-adres of ander kenmerk van jou, dus ook zonder toestemming. Grond: gerechtvaardigd belang (artikel 6 lid 1 sub f AVG), namelijk weten welke vergelijkingen bezoekers echt verder helpen. De telling loopt via Cloudflare (Cloudflare, Inc. doet mee aan het EU-US Data Privacy Framework). Cloudflare ziet technisch je IP-adres om het verzoek af te handelen, maar wij ontvangen en bewaren het niet.</p>
+      <p><strong>Klik- en bezoekteller.</strong> We tellen anoniem hoe vaak een pagina bekeken wordt en hoe vaak er op een link naar een aanbieder geklikt wordt: alleen het moment, de pagina, de aanbieder en de aangeklikte link, de soort bron (bijvoorbeeld Google), het soort apparaat en het land. Zonder cookies en zonder IP-adres of ander kenmerk van jou, dus ook zonder toestemming. Grond: gerechtvaardigd belang (artikel 6 lid 1 sub f AVG), namelijk weten welke vergelijkingen bezoekers echt verder helpen. De telling loopt via Cloudflare (Cloudflare, Inc. doet mee aan het EU-US Data Privacy Framework). Cloudflare ziet technisch je IP-adres om het verzoek af te handelen, maar wij ontvangen en bewaren het niet.</p>
 
       <h2>Als je ons mailt</h2>
       <p>Mail je naar <a href="mailto:info@aitoolmatch.nl">info@aitoolmatch.nl</a>, dan gebruiken we je mailadres en je bericht alleen om je te antwoorden. We delen ze met niemand.</p>
@@ -652,7 +652,7 @@ for _u in TAAL2512_PAD: _sm=re.sub(r'(<loc>'+re.escape(D+_u)+r'</loc><lastmod>)[
 open('sitemap.xml','w').write(_sm)
 # Naamruil 25-12 (Dave): ToolMatch heet nu AI Tool Match (aitoolmatch.nl). Uitleg op /over/, woordmerk op home. L7.
 RUIL_UPD='2026-12-25'
-RUIL_PAD=('/','/over/')
+RUIL_PAD=('/','/over/','/privacy/')  # /privacy/: bezoekteller 25-12
 for _u in RUIL_PAD:
     _f=(_u.strip('/')+'/index.html').lstrip('/'); _h=open(_f,encoding='utf-8').read()
     open(_f,'w',encoding='utf-8').write(nuchter_html(_h, vloer=RUIL_UPD))

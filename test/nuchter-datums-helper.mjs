@@ -118,6 +118,6 @@ for (const p of ['/websitebezoekers-herkennen/', '/ai-data-analyse/']) LATERE_RE
 for (const p of ['/ai-mail-en-offertes/', '/websitebezoekers-herkennen/']) LATERE_REVISIE[p] = '2026-12-23'; // taalronde 23-12
 for (const p of ['/ai-assistenten/', '/online-afspraken-plannen/']) LATERE_REVISIE[p] = '2026-12-24'; // taalronde 24-12
 LATERE_REVISIE['/gids/ai-act-ondernemers/'] = '2026-12-25'; // taalronde 25-12
-for (const p of ['/', '/over/']) LATERE_REVISIE[p] = '2026-12-25'; // naamruil ToolMatch -> AI Tool Match (Dave 25-12)
+for (const p of ['/', '/over/', '/privacy/']) LATERE_REVISIE[p] = '2026-12-25'; // /privacy/: bezoekteller 25-12; // naamruil ToolMatch -> AI Tool Match (Dave 25-12)
 // Naamruil 25-12: html van vóór de ruil (uit git) vergelijken onder de nieuwe naam en het nieuwe domein.
 export const ruilMerk = (s) => s.replaceAll('Tool<b>Match</b>', 'AI Tool <b>Match</b>').replaceAll('ToolMatch', 'AI Tool Match').replaceAll('toolmatch.nl', 'aitoolmatch.nl');

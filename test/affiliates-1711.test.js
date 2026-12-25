@@ -171,7 +171,7 @@ test('L7 17-11: alleen pagina\'s met bodywijziging; hubs niet gelift; lastmod ni
     ['ai-mail-en-offertes/index.html', /"dateModified": "2026-12-23"/, /bijgewerkt op 23 december 2026/] /* AITM-prijs 22-12 */ /* taalronde 14-12 */ /* auteursnamen 6-12 */, // euroteken 3-12, aitoolmatch-sectie 4-12
     ['ai-presentatie-maken/index.html', /"datePublished": "2026-11-03",\s*"dateModified": "2026-12-06"/, /bijgewerkt op <time datetime="2026-12-06">6 december 2026<\/time>/] /* auteursnamen 6-12 */, // 2-12: partnerzin kort
     ['keuzehulp/index.html', new RegExp(`"dateModified": "${revisieDatum('/keuzehulp/', '2026-11-18')}"`), new RegExp(`bijgewerkt op ${revisieDatumZichtbaar('/keuzehulp/', '2026-11-18')}`)],
-    ['privacy/index.html', /"dateModified": "2026-12-06"/, /ijgewerkt op 6 december 2026/] /* auteursnamen 6-12 */,
+    ['privacy/index.html', /"dateModified": "2026-12-25"/, /ijgewerkt op 25 december 2026/] /* bezoekteller 25-12 */,
   ];
   for (const [f, dm, bij] of vis) {
     const h = readFileSync(f, 'utf8');
