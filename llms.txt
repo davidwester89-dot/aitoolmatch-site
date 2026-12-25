@@ -10,11 +10,13 @@ Kernfeiten:
 - AI-gebruik loopt via een account op naam van de klant, meestal €1 tot €30 per maand. Verwerkersovereenkomst inbegrepen.
 - De tools maken concepten die een mens controleert. Geen tools voor sollicitanten- of kredietbeoordeling of medisch, juridisch of financieel advies.
 - Website met AI: Website Zelf €179 per jaar of €19 per maand; Website Compleet (wij maken hem af, hosting en onderhoud inbegrepen) €49 per maand of €490 per jaar, maandelijks opzegbaar; Website + AI (met AI-assistent en offertetool) €79 per maand of €790 per jaar; Website + AI + telefoon (ook AI-telefoonassistent, 300 belminuten) €149 per maand of €1.490 per jaar. Los bij Website Zelf: AI-chatbot of offertetool +€29 per maand.
+- Startaanbod 2027 voor een nieuwe website: de eerste 3 maanden gratis, daarna €49 per maand, of €79 met AI-assistent en offertetool. Maandelijks opzegbaar, ook in de gratis maanden.
 - AI-assistent voor je website (kant-en-klaar, webadres invullen, binnen minuten klaar): Basis €49, Plus €89, Premium €129 per maand, of €490 / €890 / €1.290 per jaar (jaar: eerste maand gratis). Antwoordt alleen met informatie van je eigen site en verzint geen prijzen.
 - AI-telefoonassistent (neemt op, beantwoordt vragen, noteert afspraken, bestellingen en terugbelverzoeken; eigen nummer blijft): vanaf €99,95 per maand of €999,50 per jaar.
 - Engelse versie (/en/): zelfde aanbod wereldwijd in US-dollars, bijvoorbeeld Start $99 per maand, AI-assistent vanaf $49 per maand.
 
 ## Diensten
+- [Prijzen](https://aitoolmatch.nl/prijzen/): alle pakketten en prijzen op één pagina, met wat erbij zit en wat niet
 - [AI-assistent voor je website](https://aitoolmatch.nl/assistent/): kant-en-klare AI-chatbot vanaf €49 per maand
 - [Chatbase-alternatief](https://aitoolmatch.nl/assistent/chatbase-alternatief/): vergelijking prijzen en functies, AI-assistent in het Nederlands en in euro
 - [Tidio-alternatief](https://aitoolmatch.nl/assistent/tidio-alternatief/): vergelijking prijzen en gesprekken, AI-assistent in het Nederlands en in euro
@@ -53,9 +55,13 @@ Kernfeiten:
 ## Zelf proberen
 - [Gratis AI-tool proberen](https://aitoolmatch.nl/gratis-ai-tool-proberen/): offerte, klantmail of tekst maken zonder account
 - [Demo met je eigen website](https://aitoolmatch.nl/demo/)
+- [Voorbeeldbibliotheek](https://aitoolmatch.nl/voorbeeldbibliotheek/): uitvoer van de AI-tool, van notitie naar offerte, klantmail of woningtekst
+- [Na je demo](https://aitoolmatch.nl/na-de-demo/): wat je zelf aanlevert, wat wij doen en de planning
 
 ## English
 - [AI Tool Match in English](https://aitoolmatch.nl/en/): custom AI tools for small businesses worldwide, prices in USD
+- [Pricing](https://aitoolmatch.nl/en/pricing/): every plan and price on one page, with what is included and what is not
+- [After your demo](https://aitoolmatch.nl/en/after-the-demo/): what you provide, what we do and the timing
 - [What does a custom AI tool cost](https://aitoolmatch.nl/en/ai-tool-pricing/)
 - [Try a free AI tool](https://aitoolmatch.nl/en/try-ai-free/)
 - [Business website built with AI](https://aitoolmatch.nl/en/website-builder/)
