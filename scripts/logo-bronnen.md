@@ -9,6 +9,12 @@ Gebruiksrecht nagekeken op 30-10-2026 (merkrichtlijn of perskit van de maker). B
 strenge merkregels; een logo gaat er alleen uit als het merk daarom vraagt (dan de tool-id in ZONDER_LOGO in js/lib/logos.js: neutrale letter).
 Copilot, Power BI en Power Automate delen het Microsoft-logo.
 
+Update 27-12-2026: 21 van deze logo's komen nu uit een vectorversie van hetzelfde merkicoon (iconify `logos` en `simple-icons`,
+LobeHub-iconen, svgl), omdat het favicon op 64 px onscherp was: buffer, calendly, canva, chatgpt, claude, copilot, deepl, gemini,
+googlecloudtranslate, hootsuite, hostinger, hubspot, intercom, lechat, make, n8n, pitch, powerautomate, powerbi, wix en wordpress.
+De SVG staat in img/icoon/, de WebP in logos/ is daaruit gemaakt op 128 × 128 px. Vorm en kleuren zijn die van het merk.
+Gebruiksrecht en afspraken in de tabel blijven gelden; voor deze 21 is de bron-URL in de tabel de oude.
+
 ## Logo's
 
 | Bestand | Bron | Gebruiksrecht (richtlijn) | Status |

@@ -28,7 +28,7 @@ export function plaatsTopknop(html, pad) {
     if (!m) throw new Error(`topknop: geen partnerknop ${id} op ${pad}`);
     return `<a class="btn" href="${m[1]}" rel="sponsored nofollow noopener" target="_blank" data-vendor="${id}" data-pos="top" data-cta="partner" aria-label="Bekijk ${naam} (opent in een nieuw tabblad)">Bekijk ${naam}</a>${PTAG}`;
   });
-  return html.replace(ANKER, () => `${ANKER}      <div class="topknop"><p>${tekst}</p><p class="topknop-k">${knoppen.join(' ')}</p></div>\n      ${NOOT}\n`);
+  return html.replace(ANKER, () => `${ANKER}      <div class="topknop"><p>${tekst.replace(/€ /g, '€\u00a0')}</p><p class="topknop-k">${knoppen.join(' ')}</p></div>\n      ${NOOT}\n`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

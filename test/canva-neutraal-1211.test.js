@@ -59,9 +59,12 @@ const gedeeldeMuur = (huidig) => {
   const mod = huidig.indexOf('<script type="module"', foot);
   return { csp, stub, wall: huidig.slice(foot + '</footer>\n'.length, mod) };
 };
+// Nieuwe vormgeving 27-12: stylesheetlink, themakleur, kop en voettekst zijn gedeelde layout; de inhoud van de pagina blijft byte-exact.
+const metNieuweLayout = (html, huidig) => [/<meta name="theme-color"[^>]*>/, /<link rel="preload"[^>]*>\n<link rel="stylesheet"[^>]*>/, /<header class="site">[\s\S]*?<\/header>/, /<footer class="site">[\s\S]*?<\/footer>/]
+  .reduce((h, re) => { assert.match(h, re); return h.replace(re, () => huidig.match(re)[0]); }, html);
 const metGedeeldeLayout = (html, huidig) => {
   const g = gedeeldeMuur(huidig);
-  return metMobielMenu(html)
+  return metNieuweLayout(metMobielMenu(html), huidig)
     .replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/, g.csp)
     .replace('<script src="/js/nav.js" defer></script>\n', `<script src="/js/nav.js" defer></script>\n${g.stub}\n`)
     .replace('</footer>\n', `</footer>\n${g.wall}`)
