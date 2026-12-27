@@ -333,14 +333,14 @@ cat('/automatiseren-zonder-code/','Automatiseren zonder code: Zapier en Make | A
  'Automatiseren','Automatiseren zonder code',
  'Een formulier dat vanzelf in je CRM belandt, een mail die automatisch vertrekt. Zo koppel je apps zonder te programmeren, en dit kost het.',
  f'''      <p>Met een automatiseringstool zeg je: <em>als</em> dit gebeurt, doe <em>dan</em> dat. Een nieuw formulier op je site wordt een contact in je CRM. Een nieuwe afspraak levert een herinnering op. Zo hoef je niet steeds hetzelfde over te typen.</p>
-'''+met_noot(f'''      <p>De kosten groeien mee met hoe vaak je automatiseringen draaien: Zapier telt taken, Make credits en n8n uitvoeringen. Make staat hier niet als kaart: de prijs konden we op de prijspagina niet controleren. Wel staat Make in de vergelijking. Welk merk het best past, lees je in {L('/vergelijken/zapier-vs-make-vs-n8n/','Zapier, Make en n8n vergeleken')}. En denk aan de {L('/gids/ai-veilig-gebruiken/','gegevens die door je koppelingen gaan')}: die gaan via een extra partij. {partner_tekst('make','Naar Make')}</p>
+'''+met_noot(f'''      <p>De kosten groeien mee met hoe vaak je automatiseringen draaien: Zapier telt taken, Make credits en n8n uitvoeringen. Make staat hier niet als kaart: de prijs konden we op de prijspagina niet controleren. Wel staat Make in de vergelijking. Welk merk het best past, lees je in {L('/vergelijken/zapier-vs-make-vs-n8n/','Zapier, Make en n8n vergeleken')}. En denk aan de {L('/gids/ai-veilig-gebruiken/','gegevens die door je koppelingen gaan')}: die lopen via een extra partij. {partner_tekst('make','Naar Make')}</p>
 '''),
  [('powerautomate','je al in Microsoft 365 werkt en ook taken op je pc wilt automatiseren.'),
   ('n8n','je gegevens in de EU wilt of zelf wilt hosten, en het niet erg vindt om iets technischer te werken.'),
   ('zapier','je snel wilt beginnen en veel verschillende apps wilt koppelen.')],
  ['<strong>Begin met één taak.</strong> Kies het klusje dat je het vaakst handmatig doet en automatiseer alleen dat.',
   '<strong>Reken met je volume.</strong> Schat hoe vaak de automatisering per maand draait. Dat bepaalt welk abonnement je nodig hebt.',
-  '<strong>Kijk waar je gegevens langs gaan.</strong> n8n geeft EU-opslag (Frankfurt) op als het bedrijf host; bij Zapier en Power Automate hebben we de locatie niet gecontroleerd.'],
+  '<strong>Kijk waar je gegevens langsgaan.</strong> n8n geeft EU-opslag (Frankfurt) op als het bedrijf host; bij Zapier en Power Automate hebben we de locatie niet gecontroleerd.'],
  [('Wat is no-code automatiseren?','Apps aan elkaar koppelen met een visuele bouwer, zonder te programmeren. Je kiest een trigger (als dit gebeurt) en een actie (doe dan dat).'),
   ('Is er een gratis automatiseringstool?','Zapier en Make hebben een gratis versie met beperkingen; Power Automate heeft een gratis proefversie van 30 dagen. n8n kun je volgens de aanbieder zelf hosten met de Community Edition; de door n8n gehoste versie is betaald.'),
   ('Wat kost automatiseren?','Power Automate Premium kost € 13,00 per gebruiker per maand bij jaarbetaling (excl. btw) en n8n Starter € 20 per maand bij jaarbetaling, volgens de aanbieders. Het bedrag van Zapier Professional (750 taken) zie je op de prijspagina van Zapier. De prijs van Make konden we niet controleren.')])
@@ -352,7 +352,7 @@ cat('/ai-chatbot-website/','Chatbot op je website: kosten en tools | AI Tool Mat
  f'''      <p>Een AI-chatbot op je website beantwoordt vragen op basis van je eigen informatie, zoals je veelgestelde vragen of je helpcenter. Kan de bot iets niet, dan moet de vraag bij een mens terechtkomen. Dat kan via een gedeelde inbox, of je kunt {L('/automatiseren-zonder-code/','vragen doorzetten naar je mail of CRM')}.</p>
       <p>De Autoriteit Persoonsgegevens schrijft voor dat je mensen vanaf augustus 2026 in bepaalde gevallen informeert dat ze met AI te maken hebben, bijvoorbeeld bij een chatbot of deepfake. In onze gids over de AI Act lees je wanneer je moet {L('/gids/ai-act-ondernemers/','melden dat klanten met een bot praten')}.</p>
 ''',
- [('intercom','je een uitgebreid klantenservice-platform wilt en betalen per opgeloste vraag past bij je volume.'),
+ [('intercom','je een uitgebreid klantenserviceplatform wilt en betalen per opgeloste vraag past bij je volume.'),
   ('tidio','je een webshop of kleine site hebt en met een gratis versie wilt beginnen.'),
   ('trengo','je mail, WhatsApp, chat en social in één inbox wilt, met een team.')],
  ['<strong>Kijk hoe er gerekend wordt.</strong> Intercom noemt op de prijspagina naast een prijs per gebruiker ook een bedrag per opgeloste vraag van de AI-agent Fin. Trengo heeft een maandprijs met 10 gebruikers inbegrepen.',
@@ -524,7 +524,7 @@ vs('/vergelijken/zapier-vs-make-vs-n8n/','Zapier vs Make vs n8n: welke past bij 
  'Zapier vs Make vs n8n','Zapier vs Make vs n8n',
  'Drie tools om apps te koppelen zonder te programmeren. Ze rekenen elk op een andere manier: per taak, per credit of per uitvoering. Zo kies je.',
  ['Zapier','Make','n8n'],
- [('Wat het is','Koppelt duizenden apps; snel te beginnen.','Visuele bouwer met veel controle over elke stap.','Automatiseren met AI-agents en code-stappen; ook zelf te hosten.'),
+ [('Wat het is','Koppelt duizenden apps; snel te beginnen.','Visuele bouwer met veel controle over elke stap.','Automatiseren met AI-agents en codestappen; ook zelf te hosten.'),
   ('Gratis versie','Ja (met beperkingen).','Ja: 1.000 credits per maand.','Zelf hosten met de Community Edition; de door n8n gehoste versie is betaald.'),
   ('Betaald vanaf','Professional, met 750 taken; het bedrag zie je op de prijspagina van Zapier.','Niet gecontroleerd.','Starter: € 20 per maand bij jaarbetaling.'),
   ('Hoe het telt','Per taak.','Per credit.','Per uitvoering.'),

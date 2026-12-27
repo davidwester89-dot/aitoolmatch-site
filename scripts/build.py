@@ -650,6 +650,15 @@ for _u in TAAL2512_PAD:
 _sm=open('sitemap.xml').read()
 for _u in TAAL2512_PAD: _sm=re.sub(r'(<loc>'+re.escape(D+_u)+r'</loc><lastmod>)[^<]+', lambda m: m[1]+TAAL2512_UPD, _sm)
 open('sitemap.xml','w').write(_sm)
+# Taalronde 27-12: aaneenschrijven (klantenserviceplatform, codestappen, langsgaan). L7.
+TAAL2712_UPD='2026-12-27'
+TAAL2712_PAD=('/ai-chatbot-website/','/automatiseren-zonder-code/','/keuzehulp/','/vergelijken/zapier-vs-make-vs-n8n/')
+for _u in TAAL2712_PAD:
+    _f=_u.strip('/')+'/index.html'; _h=open(_f,encoding='utf-8').read()
+    open(_f,'w',encoding='utf-8').write(nuchter_html(_h, vloer=TAAL2712_UPD))
+_sm=open('sitemap.xml').read()
+for _u in TAAL2712_PAD: _sm=re.sub(r'(<loc>'+re.escape(D+_u)+r'</loc><lastmod>)[^<]+', lambda m: m[1]+TAAL2712_UPD, _sm)
+open('sitemap.xml','w').write(_sm)
 # Naamruil 25-12 (Dave): ToolMatch heet nu AI Tool Match (aitoolmatch.nl). Uitleg op /over/, woordmerk op home. L7.
 RUIL_UPD='2026-12-25'
 RUIL_PAD=('/','/over/','/privacy/')  # /privacy/: bezoekteller 25-12
