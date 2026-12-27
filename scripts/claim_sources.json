@@ -2586,8 +2586,8 @@
         "unit": 3,
         "tag": "p",
         "kind": "reviewed multi-provider body/FAQ claim",
-        "before": "De kosten groeien mee met hoe vaak je automatiseringen draaien: Zapier telt taken, Make credits en n8n uitvoeringen. Make staat hier niet als kaart: de prijs konden we op de prijspagina niet controleren. Wel staat Make in de vergelijking. Welk merk het best past, lees je in <a href=\"/vergelijken/zapier-vs-make-vs-n8n/\">Zapier, Make en n8n vergeleken</a>. En denk aan de <a href=\"/gids/ai-veilig-gebruiken/\">gegevens die door je koppelingen gaan</a>: die gaan via een extra partij. <a href=\"https://www.make.com/en/register?pc=toolmatch\" rel=\"sponsored nofollow noopener\" target=\"_blank\" data-cta=\"partner\" aria-label=\"Naar Make (opent in een nieuw tabblad)\">Naar Make</a>",
-        "after": "De kosten groeien mee met hoe vaak je automatiseringen draaien: <a class=\"claim-source\" href=\"https://zapier.com/pricing\" rel=\"noopener\">Zapier</a> telt taken, Make credits en <a class=\"claim-source\" href=\"https://n8n.io/pricing/\" rel=\"noopener\">n8n</a> uitvoeringen. Make staat hier niet als kaart: de prijs konden we op de prijspagina niet controleren. Wel staat Make in de vergelijking. Welk merk het best past, lees je in <a href=\"/vergelijken/zapier-vs-make-vs-n8n/\">Zapier, Make en n8n vergeleken</a>. En denk aan de <a href=\"/gids/ai-veilig-gebruiken/\">gegevens die door je koppelingen gaan</a>: die gaan via een extra partij. <a href=\"https://www.make.com/en/register?pc=toolmatch\" rel=\"sponsored nofollow noopener\" target=\"_blank\" data-cta=\"partner\" aria-label=\"Naar Make (opent in een nieuw tabblad)\">Naar Make</a>",
+        "before": "De kosten groeien mee met hoe vaak je automatiseringen draaien: Zapier telt taken, Make credits en n8n uitvoeringen. Make staat hier niet als kaart: de prijs konden we op de prijspagina niet controleren. Wel staat Make in de vergelijking. Welk merk het best past, lees je in <a href=\"/vergelijken/zapier-vs-make-vs-n8n/\">Zapier, Make en n8n vergeleken</a>. En denk aan de <a href=\"/gids/ai-veilig-gebruiken/\">gegevens die door je koppelingen gaan</a>: die lopen via een extra partij. <a href=\"https://www.make.com/en/register?pc=toolmatch\" rel=\"sponsored nofollow noopener\" target=\"_blank\" data-cta=\"partner\" aria-label=\"Naar Make (opent in een nieuw tabblad)\">Naar Make</a>",
+        "after": "De kosten groeien mee met hoe vaak je automatiseringen draaien: <a class=\"claim-source\" href=\"https://zapier.com/pricing\" rel=\"noopener\">Zapier</a> telt taken, Make credits en <a class=\"claim-source\" href=\"https://n8n.io/pricing/\" rel=\"noopener\">n8n</a> uitvoeringen. Make staat hier niet als kaart: de prijs konden we op de prijspagina niet controleren. Wel staat Make in de vergelijking. Welk merk het best past, lees je in <a href=\"/vergelijken/zapier-vs-make-vs-n8n/\">Zapier, Make en n8n vergeleken</a>. En denk aan de <a href=\"/gids/ai-veilig-gebruiken/\">gegevens die door je koppelingen gaan</a>: die lopen via een extra partij. <a href=\"https://www.make.com/en/register?pc=toolmatch\" rel=\"sponsored nofollow noopener\" target=\"_blank\" data-cta=\"partner\" aria-label=\"Naar Make (opent in een nieuw tabblad)\">Naar Make</a>",
         "sources": [
           "https://zapier.com/pricing",
           "https://n8n.io/pricing/"
@@ -2657,8 +2657,8 @@
         "unit": 19,
         "tag": "p",
         "kind": "tool card: feature/plan/limit",
-        "before": "Automatiseren met AI-agents en code-stappen; ook zelf te hosten (Community Edition).",
-        "after": "<a class=\"claim-source\" href=\"https://n8n.io/pricing/\" rel=\"noopener\">Automatiseren met AI-agents en code-stappen; ook zelf te hosten (Community Edition).</a>",
+        "before": "Automatiseren met AI-agents en codestappen; ook zelf te hosten (Community Edition).",
+        "after": "<a class=\"claim-source\" href=\"https://n8n.io/pricing/\" rel=\"noopener\">Automatiseren met AI-agents en codestappen; ook zelf te hosten (Community Edition).</a>",
         "sources": [
           "https://n8n.io/pricing/"
         ]
@@ -2777,8 +2777,8 @@
         "unit": 53,
         "tag": "li",
         "kind": "reviewed body/FAQ claim",
-        "before": "<strong>Kijk waar je gegevens langs gaan.</strong> n8n geeft EU-opslag (Frankfurt) op als het bedrijf host; bij Zapier en Power Automate hebben we de locatie niet gecontroleerd.",
-        "after": "<a class=\"claim-source\" href=\"https://n8n.io/pricing/\" rel=\"noopener\"><strong>Kijk waar je gegevens langs gaan.</strong> n8n geeft EU-opslag (Frankfurt) op als het bedrijf host; bij Zapier en Power Automate hebben we de locatie niet gecontroleerd.</a>",
+        "before": "<strong>Kijk waar je gegevens langsgaan.</strong> n8n geeft EU-opslag (Frankfurt) op als het bedrijf host; bij Zapier en Power Automate hebben we de locatie niet gecontroleerd.",
+        "after": "<a class=\"claim-source\" href=\"https://n8n.io/pricing/\" rel=\"noopener\"><strong>Kijk waar je gegevens langsgaan.</strong> n8n geeft EU-opslag (Frankfurt) op als het bedrijf host; bij Zapier en Power Automate hebben we de locatie niet gecontroleerd.</a>",
         "sources": [
           "https://n8n.io/pricing/"
         ]
@@ -2887,8 +2887,8 @@
         "unit": 18,
         "tag": "p",
         "kind": "tool card: feature/plan/limit",
-        "before": "Klantenservice-platform met inbox, helpcenter en AI-agent Fin.",
-        "after": "<a class=\"claim-source\" href=\"https://www.intercom.com/pricing\" rel=\"noopener\">Klantenservice-platform met inbox, helpcenter en AI-agent Fin.</a>",
+        "before": "Klantenserviceplatform met inbox, helpcenter en AI-agent Fin.",
+        "after": "<a class=\"claim-source\" href=\"https://www.intercom.com/pricing\" rel=\"noopener\">Klantenserviceplatform met inbox, helpcenter en AI-agent Fin.</a>",
         "sources": [
           "https://www.intercom.com/pricing"
         ]

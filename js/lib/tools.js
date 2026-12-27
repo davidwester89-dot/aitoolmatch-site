@@ -69,7 +69,7 @@ export const TOOLS = [
     eu: 'deels', privacy: 'Gegevens worden vooral binnen de EER verwerkt; het contract loopt via een Amerikaanse entiteit.',
     bronnen: [['Tidio Pricing', 'https://www.tidio.com/pricing/'], ['Tidio Privacy Policy', 'https://www.tidio.com/privacy-policy/']] },
   { id: 'intercom', naam: 'Intercom', url: 'https://www.intercom.com/', doelen: ['klantcontact'],
-    wat: 'Klantenservice-platform met inbox, helpcenter en AI-agent Fin.',
+    wat: 'Klantenserviceplatform met inbox, helpcenter en AI-agent Fin.',
     gratis: false, prijs: 'Essential: per gebruiker per maand, plus een bedrag per opgeloste Fin-vraag (de bedragen zie je op de prijspagina van Intercom)', prijsMaand: 29, prijsMaandBron: 'intern', prijsPer: 'gebruiker', team: true, instap: 'gemiddeld', // INTERN budgetgetal: alleen voor de budgetvraag, nooit tonen. Geen europrijs op een NL-pagina; getal van de prijspagina zoals eerder gecontroleerd, niet omgerekend.
     eu: null, privacy: null,
     bronnen: [['Intercom Pricing', 'https://www.intercom.com/pricing']] },
@@ -84,7 +84,7 @@ export const TOOLS = [
     eu: null, privacy: null,
     bronnen: [['Make Pricing', 'https://www.make.com/en/pricing'], ['Make vs Zapier (Make)', 'https://www.make.com/en/compare/make-vs-zapier']] },
   { id: 'n8n', naam: 'n8n', url: 'https://n8n.io/', doelen: ['automatiseren'],
-    wat: 'Automatiseren met AI-agents en code-stappen; ook zelf te hosten (Community Edition).',
+    wat: 'Automatiseren met AI-agents en codestappen; ook zelf te hosten (Community Edition).',
     gratis: false, prijs: 'Starter: € 20 per maand bij jaarbetaling', prijsMaand: 20, prijsMaandBron: 'pagina', prijsPer: 'team', team: true, instap: 'technisch',
     eu: 'ja', privacy: 'Bij hosting door n8n staan gegevens in de EU (Frankfurt). Zelf hosten kan ook.',
     bronnen: [['n8n Pricing', 'https://n8n.io/pricing/']] },
