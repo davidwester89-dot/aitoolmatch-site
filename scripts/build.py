@@ -21,7 +21,7 @@ GSC='<meta name="google-site-verification" content="oKaIuVFGYCDGy6tOWLq2SslWQOaw
 VERHUISD='<div class="verhuisd"><p>Website of tool laten maken? <a class="meer" href="https://toolmatch.nl/" rel="noopener">Dat doet ToolMatch</a></p></div>\n'
 TRENGO_PAD=('/ai-chatbot-website/','/keuzehulp/')
 os.chdir(ROOT)
-STIJL_V='2712a'  # versie in de links naar style.css, home.css en js/home.js: ophogen bij elke wijziging daarin (cache)
+STIJL_V='2712b'  # versie in de links naar style.css, home.css en js/home.js: ophogen bij elke wijziging daarin (cache)
 D='https://aitoolmatch.nl'
 # Inline in <head>: Consent Mode v2 staat standaard op denied, en een bekende keuze verbergt de muur vóór de eerste paint.
 # Versie 2 moet gelijk blijven aan CONSENT_VERSION in js/lib/consent.js. gtag.js zit hier niet in.
