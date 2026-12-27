@@ -18,9 +18,10 @@ def PRIVACY_NL():
 # Hubs niet tillen. lastmod gaat niet achteruit (beide stonden op 18-11).
 # 25-12: aitoolmatch.nl en toolmatch.nl zijn omgeruild (Dave). Wie hier nog de website- en AI-toolbouwer zoekt, moet meteen door kunnen.
 GSC='<meta name="google-site-verification" content="oKaIuVFGYCDGy6tOWLq2SslWQOawxiagnHZHnkjXnl4">\n'  # Search Console aitoolmatch.nl
-VERHUISD='<div class="verhuisd"><p>Website of AI-tool laten maken? Dat doen we nu als <strong>ToolMatch</strong>. <a href="https://toolmatch.nl/" rel="noopener">Ga naar toolmatch.nl</a></p></div>\n'
+VERHUISD='<div class="verhuisd"><p>Website of tool laten maken? <a class="meer" href="https://toolmatch.nl/" rel="noopener">Dat doet ToolMatch</a></p></div>\n'
 TRENGO_PAD=('/ai-chatbot-website/','/keuzehulp/')
 os.chdir(ROOT)
+STIJL_V='2712a'  # versie in de links naar style.css, home.css en js/home.js: ophogen bij elke wijziging daarin (cache)
 D='https://aitoolmatch.nl'
 # Inline in <head>: Consent Mode v2 staat standaard op denied, en een bekende keuze verbergt de muur vóór de eerste paint.
 # Versie 2 moet gelijk blijven aan CONSENT_VERSION in js/lib/consent.js. gtag.js zit hier niet in.
@@ -38,7 +39,6 @@ if(read())document.documentElement.classList.add('consent-known');
 CONSENT_HASH=base64.b64encode(hashlib.sha256(CONSENT_SRC.encode()).digest()).decode()
 CONSENT_TAG='<script>'+CONSENT_SRC+'</script>'
 CSP=f'''<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-{CONSENT_HASH}' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://klikteller.matchteller.workers.dev; base-uri 'self'; form-action 'self'; object-src 'none'">'''
-MARK='<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0f6e6e"/><path d="M11 21.5l6 6 12-13" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 4.5l1.3 3.2 3.2 1.3-3.2 1.3L31 13.5l-1.3-3.2L26.5 9l3.2-1.3z" fill="#f0a83c"/></svg>'
 CONSENT_WALL='''<section id="consent" class="consent" aria-labelledby="consent-title" aria-describedby="consent-text">
   <div class="consent-in">
     <p id="consent-text"><strong id="consent-title">Cookies</strong> Mogen we bezoeken meten met Google Analytics? Zonder toestemming plaatsen we geen statistiekcookies. <a href="/privacy/#cookies">Privacy en cookies</a></p>
@@ -75,7 +75,7 @@ def head(path,title,desc,ogt,extra=''):
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{D}{path}">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#0f6e6e">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -90,8 +90,8 @@ def head(path,title,desc,ogt,extra=''):
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="AI Tool Match: de juiste (AI-)tools voor ondernemers">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="/fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css">
+<link rel="preload" href="/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v={STIJL_V}">
 <script src="/js/nav.js" defer></script>
 {CONSENT_TAG}
 {extra}</head>
@@ -99,14 +99,17 @@ def head(path,title,desc,ogt,extra=''):
 <a class="skip" href="#inhoud">Naar de inhoud</a>
 <header class="site">
   <div class="wrap">
-    <a class="logo" href="/" aria-label="AI Tool Match, naar de homepage">{MARK}<span>AI Tool <b>Match</b></span></a>
+    <a class="logo" href="/" aria-label="AI Tool Match, naar de homepage"><span>AI Tool <b>Match</b></span></a>
+    <a class="kop-cta" href="/keuzehulp/">Keuzehulp</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-menu" hidden>Menu</button>
     <nav class="main" id="main-menu" aria-label="Hoofdmenu">
-      <a href="/#categorieen">Categorieën</a>
+      <a href="/#categorieen">Tools</a>
+      <a href="/#kosten">Kosten</a>
+      <a href="/#gegevens">Privacy</a>
       <a href="/vergelijken/">Vergelijken</a>
       <a href="/gids/">Gidsen</a>
       <a href="/over/">Over</a>
-      <a class="nav-cta" href="/keuzehulp/">Start&nbsp;<span class="nm">de&nbsp;</span>keuzehulp</a>
+      <a class="nav-cta" href="/keuzehulp/">Keuzehulp</a>
     </nav>
   </div>
 </header>
@@ -114,42 +117,45 @@ def head(path,title,desc,ogt,extra=''):
 FOOT_T=f'''<footer class="site">
   <div class="wrap">
     <div class="cols">
-      <div>
-        <a class="logo" href="/" aria-label="AI Tool Match, naar de homepage">{MARK}<span>AI Tool <b>Match</b></span></a>
-        <p>De juiste (AI-)tools voor ondernemers: onafhankelijk, met echte kosten en privacy als criterium.</p>
-      </div>
+      <nav aria-label="Kiezen">
+        <p class="fh">Kiezen</p>
+        <ul>
+          <li><a href="/keuzehulp/">Keuzehulp</a></li>
+          <li><a href="/#categorieen">Alle tools</a></li>
+          <li><a href="/vergelijken/">Vergelijken</a></li>
+          <li><a href="/gids/">Gidsen</a></li>
+        </ul>
+      </nav>
       <nav aria-label="Over AI Tool Match">
         <p class="fh">AI Tool Match</p>
         <ul>
-          <li><a href="/keuzehulp/">Keuzehulp</a></li>
-          <li><a href="/over/">Over AI Tool Match</a></li>
+          <li><a href="/over/">Over ons</a></li>
           <li><a href="/#zo-vergelijken-we">Zo vergelijken wij</a></li>
           <li><a href="/partnerlinks/">Partnerlinks</a></li>
           <li><a href="/#faq">Veelgestelde vragen</a></li>
-        </ul>
-      </nav>
-      <nav aria-label="Privacy en contact">
-        <p class="fh">Privacy en contact</p>
-        <ul>
           <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Privacy en voorwaarden">
+        <p class="fh">Privacy</p>
+        <ul>
           <li><a href="/privacy/">Privacy en cookies</a></li>
-          <li><a href="/disclaimer/">Disclaimer</a></li>
           <li><a href="/privacy/#cookies" data-consent-open>Cookie-instellingen</a></li>
-          <li><a href="mailto:info@aitoolmatch.nl">info@aitoolmatch.nl</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Ook van ons">
+        <p class="fh">Ook van ons</p>
+        <ul>
+          <li><a href="https://toolmatch.nl/" rel="noopener">ToolMatch: website of tool laten maken</a></li>
+          <li><a href="https://boekhoudmatch.nl/" rel="noopener">BoekhoudMatch</a></li>
+          <li><a href="https://shopmatch.nl/" rel="noopener">ShopMatch</a></li>
+          <li><a href="https://kassamatch.nl/" rel="noopener">KassaMatch</a></li>
+          <li><a href="https://matchcheck.nl/" rel="noopener">Matchcheck</a></li>
         </ul>
       </nav>
     </div>
-    <div class="net">
-      <p class="fh">Ook van ons</p>
-      <ul>
-        <li><a href="https://toolmatch.nl/" rel="noopener">Tool<b>Match</b>.nl</a> <span>· Website of AI-tool laten maken</span></li>
-        <li><a href="https://boekhoudmatch.nl/" rel="noopener">Boekhoud<b>Match</b>.nl</a> <span>· Boekhoudprogramma kiezen</span></li>
-        <li><a href="https://shopmatch.nl/" rel="noopener">Shop<b>Match</b>.nl</a> <span>· Webshopplatform kiezen</span></li>
-        <li><a href="https://kassamatch.nl/" rel="noopener">Kassa<b>Match</b>.nl</a> <span>· Kassasysteem kiezen</span></li>
-        <li><a href="https://matchcheck.nl/" rel="noopener">Onderdeel van <b>Matchcheck</b></a> <span>· Alle vergelijkers</span></li>
-      </ul>
-    </div>
-    <p class="fine">© 2026 AI Tool Match — alle rechten voorbehouden · <a href="mailto:info@aitoolmatch.nl">info@aitoolmatch.nl</a> · Website: <a href="https://toolmatch.nl/" rel="noopener">ToolMatch.nl</a></p>
+    <p class="fine">© 2026 AI Tool Match, alle rechten voorbehouden. Onderdeel van Matchcheck. Uit Nederland. KvK 42213411. <a href="mailto:info@aitoolmatch.nl">info@aitoolmatch.nl</a></p>
   </div>
 </footer>
 {CONSENT_WALL}@@SCRIPTS@@
@@ -158,199 +164,6 @@ FOOT_T=f'''<footer class="site">
 '''
 def foot(js='/js/consent.js'): return FOOT_T.replace('@@SCRIPTS@@',f'<script type="module" src="{js}"></script>')
 FOOT=foot()
-def ico(p): return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg>'
-CATS=[
-('AI-assistenten','<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>','Een algemene AI-assistent voor schrijven, samenvatten en uitzoeken. Kijk eerst wat er al in je Microsoft 365 of Google Workspace zit.',[('/ai-assistenten/','AI-assistenten zoals ChatGPT en Copilot')],''),
-('AI-schrijf- en tekstassistenten','<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>','Hulp bij het schrijven en herschrijven van teksten voor je website, blog of LinkedIn. Handig als eerste opzet, maar je eigen controle blijft nodig.',[('/ai-tekst-schrijven/','AI-schrijf- en tekstassistenten')],''),
-('AI voor offertes en mail','<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>','Tools die je helpen sneller een offerte, voorstel of zakelijke mail op te stellen. Vaak zitten ze al in je mailprogramma.',[('/ai-mail-en-offertes/','AI voor offertes en mail')],''),
-('Facturatie &amp; boekhouding','<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/>','Facturen maken, bonnetjes verwerken en je btw-aangifte voorbereiden. Sommige pakketten gebruiken AI om bonnetjes en banktransacties te herkennen.',[],'<span class="xlink">Ben je zzp\'er en zoek je een boekhoudprogramma? Op <a href="https://boekhoudmatch.nl/boekhoudprogramma-kiezen/" rel="noopener">BoekhoudMatch</a> vergelijk je ze op prijs en functies.</span>'),
-('Planning &amp; agenda','<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>','Klanten zelf een moment laten kiezen in je agenda. Let op koppelingen met de agenda die je nu al gebruikt.',[('/online-afspraken-plannen/','afspraken laten inplannen')],''),
-('CRM &amp; klantbeheer','<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M17 11h5M19.5 8.5v5"/>','Klantgegevens, contactmomenten en lopende offertes op één plek. Voor een klein bedrijf is een eenvoudig systeem vaak genoeg.',[('/crm-klein-bedrijf/','CRM voor een klein bedrijf')],''),
-('Transcriptie &amp; notuleren','<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/>','Gesprekken en online meetings laten uitschrijven en samenvatten. Check hoe goed een tool Nederlands verstaat en waar de opnames worden bewaard.',[('/ai-notuleren/','meetings laten notuleren')],''),
-('Ontwerp &amp; social media','<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>','Visuals, presentaties en posts maken en inplannen. Vaak is er een gratis versie, met extra\'s alleen in het betaalde abonnement.',[('/ai-afbeeldingen-en-ontwerp/','visuals en presentaties maken'),('/ai-presentatie-maken/','presentaties maken met AI'),('/social-media-inplannen/','posts vooruit inplannen')],''),
-('Automatisering (no-code)','<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>','Losse apps aan elkaar koppelen zodat terugkerend werk vanzelf gaat, zonder te programmeren. Kijk goed hoe de kosten meegroeien met het aantal taken.',[('/automatiseren-zonder-code/','apps koppelen zonder code')],''),
-('Chatbot op je website','<circle cx="12" cy="12" r="9"/><path d="M8 10h.01M12 10h.01M16 10h.01"/><path d="M8 15c1.2 1 2.5 1.5 4 1.5s2.8-.5 4-1.5"/>','Een chatbot die vragen van klanten beantwoordt, ook buiten kantoortijd. Regel wel dat een klant altijd een mens kan bereiken.',[('/ai-chatbot-website/','een chatbot op je website')],''),
-('Vertalen','<path d="M4 5h8M8 3v2M5 11c2-1 4-3.5 5-6M6 7c1 2 3 3.5 5 4"/><path d="m12 21 4.5-10 4.5 10M13.5 18h6"/>','Mails, teksten en documenten vertalen met AI. Laat een belangrijke vertaling altijd nalezen door iemand die de taal goed kent.',[('/ai-vertalen/','teksten en documenten vertalen')],''),
-('Website &amp; bezoekers','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>','Een website maken met AI, en zien welke bedrijven hem bezoeken. Let op de verlengprijs en op wat de AVG van je vraagt.',[('/ai-website-maken/','een website maken met AI'),('/websitebezoekers-herkennen/','websitebezoekers herkennen')],''),
-('Data &amp; analyse','<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>','Je cijfers laten analyseren met AI of in een dashboard zetten, zonder dat je data-analist bent.',[('/ai-data-analyse/','je cijfers in een dashboard')],''),
-]
-METH=[
-('Onafhankelijk','<path d="M12 3v18M5 7h14"/><path d="M5 7l-3 7a3.5 3.5 0 0 0 6 0zM19 7l-3 7a3.5 3.5 0 0 0 6 0z"/>','De volgorde volgt uit wat bij jouw situatie past. Een vergoeding van een aanbieder verandert daar niets aan. Partnerlinks worden bij de knoppen vermeld.'),
-('Privacy en AVG','<path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/>','We kijken waar een tool je gegevens opslaat (in de EU of daarbuiten), of er een verwerkersovereenkomst is en of je invoer wordt gebruikt om AI te trainen. Dat kan net zo zwaar wegen als de prijs.'),
-('Echte kosten per maand','<rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/>','We rekenen met wat je echt betaalt: per maand, inclusief of exclusief btw zoals de aanbieder het vermeldt, en met de beperkingen van een gratis versie. Bij elke prijs staat de bron en de datum waarop we keken.'),
-]
-QS=[
-('Wat gebeurt er met je gegevens?','Lees waar de gegevens worden opgeslagen, of de aanbieder je invoer gebruikt om zijn AI-model te trainen en of je dat kunt uitzetten. Werk je met gegevens van klanten, vraag dan naar een verwerkersovereenkomst. Lees <a href="/gids/ai-veilig-gebruiken/">wat er met je gegevens gebeurt</a> en wat je kunt instellen.'),
-('Wat kost het echt?','Kijk verder dan de prijs op de homepage. Gaat het om een maand- of jaarprijs, is het met of zonder btw, en wat zit er niet in de gratis versie? Tel ook mee wat je al betaalt: misschien zit de functie al in een tool die je hebt. Zie <a href="/gids/wat-kosten-ai-abonnementen/">wat AI-abonnementen echt kosten</a>.'),
-('Hoe kom je er weer vanaf?','Check de opzegtermijn, of een jaarabonnement automatisch verlengt en of je je eigen gegevens kunt exporteren voordat je stopt.'),
-('Werkt het goed in het Nederlands?','Niet elke tool schrijft, verstaat of vat Nederlands even goed samen. Probeer het met een echte opdracht uit je eigen werk, liefst in een gratis proefperiode.'),
-('Past het bij wat je al gebruikt?','Een tool die niet koppelt met je mail, agenda of boekhouding levert vaak extra werk op. Kijk welke koppelingen er zijn, en of die in jouw abonnement zitten.'),
-]
-FAQ=[
-('Wat is AI Tool Match?','AI Tool Match is een Nederlandse site die ondernemers helpt om de juiste (AI-)tools te kiezen: voor tekst, offertes, facturatie, planning, klantbeheer, notuleren, ontwerp en automatisering. We kijken naar wat je werk vraagt, wat een tool echt per maand kost en hoe er met je gegevens wordt omgegaan.'),
-('Voor wie is AI Tool Match bedoeld?','Voor ondernemers die zelf hun tools kiezen: van zzp\'ers en freelancers tot kleine bedrijven met een paar mensen. Je hebt geen technische kennis nodig.'),
-('Kost AI Tool Match iets?','Nee. AI Tool Match is gratis te gebruiken en je hebt geen account nodig.'),
-('Verdient AI Tool Match aan de tools die jullie noemen?','Soms. Bij een deel van de knoppen staat een partnerlink, bijvoorbeeld de knop naar Hostinger op <a href="/ai-website-maken/">AI website maken</a>. Klik je daarop en neem je een abonnement, dan kan AI Tool Match een vergoeding krijgen; voor jou verandert de prijs daardoor niet. Bij zo\'n knop staat een korte vermelding. In overzichten staan partners bovenaan, met de tag Partner. Partnerlinks tellen niet mee in de uitkomst van de keuzehulp. Meer uitleg staat op <a href="/partnerlinks/">partnerlinks</a>.'),
-('Mag ik gegevens van klanten in een AI-tool zetten?','Dat hangt af van de tool en van wat je erin zet. Gaat het om persoonsgegevens, dan geldt de AVG en ben jij verantwoordelijk voor wat ermee gebeurt. Kijk daarom of de aanbieder een verwerkersovereenkomst biedt, waar de gegevens worden opgeslagen en of je invoer wordt gebruikt om het AI-model te trainen. Twijfel je, laat persoonsgegevens dan weg.'),
-]
-ld={"@context":"https://schema.org","@graph":[
-{"@type":"Organization","@id":D+"/#organization","name":"AI Tool Match","url":D+"/","logo":D+"/favicon.svg","email":"info@aitoolmatch.nl","description":"Onafhankelijke Nederlandse site die ondernemers helpt de juiste (AI-)tools te kiezen.","contactPoint":{"@type":"ContactPoint","email":"info@aitoolmatch.nl","contactType":"customer support","availableLanguage":"nl"}},
-{"@type":"WebSite","@id":D+"/#website","url":D+"/","name":"AI Tool Match","description":"De juiste (AI-)tools voor ondernemers.","inLanguage":"nl-NL","publisher":{"@id":D+"/#organization"}},
-{"@type":"FAQPage","@id":D+"/#faq","inLanguage":"nl-NL","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":re.sub(r'<[^>]+>','',a)}} for q,a in FAQ]}]}
-LD='<script type="application/ld+json">\n'+json.dumps(ld,ensure_ascii=False,indent=1)+'\n</script>\n'
-CHECK='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#0f6e6e"/><path d="m7.5 12.5 3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-ART=open('scripts/hero.svg').read()
-def catlinks(ls): return ('\n          <ul class="go-l">'+''.join(f'<li><a href="{h}">{a}</a></li>' for h,a in ls)+'</ul>') if ls else ''
-cats=''.join(f'''        <article class="cat">
-          <div class="ico">{ico(p)}</div>
-          <h3>{t}</h3>
-          <p>{d}</p>{catlinks(ls)}{x}
-        </article>
-''' for t,p,d,ls,x in CATS)
-meth=''.join(f'''        <div class="m">
-          <span class="num" data-n="0{i+1}" aria-hidden="true"></span>
-          <div class="mi">{ico(p)}</div>
-          <h3>{t}</h3>
-          <p>{d}</p>
-        </div>
-''' for i,(t,p,d) in enumerate(METH))
-qs=''.join(f'          <li><div><h3>{q}</h3><p>{a}</p></div></li>\n' for q,a in QS)
-faq=''.join(f'      <details>\n        <summary>{q}</summary>\n        <p>{a}</p>\n      </details>\n' for q,a in FAQ)
-# Home in de volgorde van BoekhoudMatch (2-12-2026): vraag 1, tools per situatie (partners, met tag), categorieën, werkwijze.
-HPTAG='<span class="ptag">Partner<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 10.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
-Q1_OPTS=[('schrijven','Teksten schrijven'),('notuleren','Vergaderen en notuleren'),('klantcontact','Klantcontact en chatbot'),('automatiseren','Werk automatiseren'),('beeld','Beeld en design'),('data','Data en analyse')]
-Q1=f'''  <div class="wrap qwrap"><div class="hero-q"><p class="hero-q-step">Vraag 1 van 5</p><p class="hero-q-title" id="hq">Waar wil je vooral hulp bij?</p><div class="hero-q-opts" role="group" aria-labelledby="hq">{''.join(f'<a class="choice" href="/keuzehulp/?doel={v}" rel="nofollow" data-cta="home_q1"><span class="choice-lbl">{l}</span></a>' for v,l in Q1_OPTS)}</div></div></div>
-'''
-# (id, situatie, naam, prijsregel, punten, vergelijkingspagina, knoptekst). Feiten uit js/lib/tools.js; partnerlink uit js/lib/partnerlinks.js.
-HPICKS=[
-('calcom','Afspraken laten inplannen','Cal.com','Gratis versie voor één persoon',['Plannen voor teams','Klanten kiezen zelf een moment'],'/online-afspraken-plannen/','Bekijk Cal.com'),
-('simplybook','Boekingen voor je salon','SimplyBook.me','Gratis versie',['Eigen boekingswebsite','In hogere plannen ook betalingen en aanbetalingen'],'/boekingssysteem-salon/','Bekijk SimplyBook.me'),
-('metricool','Social media inplannen','Metricool','Gratis versie voor één merk',['Plannen en analyseren','Starter: vanaf € 16 per maand bij jaarbetaling'],'/social-media-inplannen/','Bekijk Metricool'),
-('make','Werk automatiseren','Make','Gratis versie',['Visuele bouwer voor automatiseringen','Veel controle over elke stap'],'/automatiseren-zonder-code/','Bekijk Make'),
-('gemini','AI in Gmail en Documenten','Gemini in Google Workspace','Business Starter: € 8,10 per gebruiker per maand',['Vanaf Business Starter in Gmail en als chat','Vanaf Business Standard ook in Documenten en Meet'],'/ai-assistenten/','Bekijk Gemini'),
-('trengo','Eén inbox voor klantcontact','Trengo','Boost: € 299 per maand bij jaarbetaling',['Mail, WhatsApp, chat en social in één inbox','10 gebruikers inbegrepen'],'/ai-chatbot-website/','Bekijk Trengo'),
-]
-def _hpick(i,sit,naam,prijs,pts,pag,knop):
-    # Knop naar de vergelijking: daar staat de partner vooraan, met partnerknop en partnerzin (geen extra uitgaande links op home).
-    return f'''        <article class="pick"><p class="pick-badge">{sit}</p><h3 class="pick-name">{naam}{HPTAG}</h3><p class="pick-price">{prijs}</p><ul class="pick-pts">{''.join(f'<li>{p}</li>' for p in pts)}</ul><div class="pick-act"><a class="btn" href="{pag}">{knop}</a></div></article>
-'''
-HPICKS_HTML=f'''  <section class="sec picks-sec" aria-labelledby="h-picks">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Per situatie</span>
-        <h2 id="h-picks">Tools per situatie</h2>
-        <p>Wat bij jou past, zie je in de vergelijking per categorie of in de keuzehulp.</p>
-      </div>
-      <div class="picks out">
-{''.join(_hpick(*x) for x in HPICKS)}        <article class="pick pick-q"><p class="pick-badge">Twijfel je nog?</p><h3 class="pick-name">De keuzehulp</h3><p class="pick-price">5 vragen</p><ul class="pick-pts"><li>Wat je wilt doen</li><li>Budget en aantal mensen</li><li>Opslag in de EU</li></ul><div class="pick-act"><a class="btn" href="/keuzehulp/" data-cta="home_pick">Start de keuzehulp</a></div></article>
-      </div>
-    </div>
-  </section>
-'''
-HBAND='''  <section class="sec" id="klaar" aria-labelledby="h-klaar">
-    <div class="wrap">
-      <div class="cta-band">
-        <div>
-          <h2 id="h-klaar">Klaar om te kiezen?</h2>
-          <p>Vijf vragen over je werk, je budget en je gegevens. Je ziet direct welke tools passen.</p>
-        </div>
-        <a class="btn" href="/keuzehulp/" data-cta="home_band">Start de keuzehulp</a>
-      </div>
-    </div>
-  </section>
-'''
-TITLE="AI-tools voor ondernemers: kies wat past | AI Tool Match"
-DESC="Welke (AI-)tools heb je als ondernemer echt nodig? AI Tool Match helpt je kiezen op wat je doet, wat het per maand kost en waar je gegevens staan."
-idx=head('/',TITLE,DESC,"AI Tool Match: de juiste (AI-)tools voor ondernemers",LD)+f'''
-<main id="inhoud">
-  <section class="hero" aria-labelledby="h1">
-    <div class="wrap">
-      <div>
-        <p class="h1-brand">AI Tool <b>Match</b></p>
-        <h1 id="h1">Kies de <span class="hl">(AI-)tools</span> die je werk écht lichter maken</h1>
-        <p class="lead">Er komen steeds nieuwe AI-tools bij, en veel ervan werken met een maandabonnement. AI Tool Match helpt je als ondernemer kiezen wat je echt nodig hebt. Zo verspil je geen geld aan dubbele abonnementen en geen tijd aan tools die niet bij je werk passen.</p>
-        <div class="actions">
-          <a class="btn" href="/keuzehulp/">Start de keuzehulp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn ghost" href="#categorieen">Bekijk de categorieën</a>
-        </div>
-        <ul class="trust">
-          <li>{CHECK}Onafhankelijk</li>
-          <li>{CHECK}Echte kosten per maand</li>
-          <li>{CHECK}Privacy en AVG als criterium</li>
-        </ul>
-      </div>
-      <div class="hero-art">
-{ART}
-      </div>
-    </div>
-  </section>
-{Q1}
-{HPICKS_HTML}
-  <section class="sec" id="categorieen" aria-labelledby="h-cat">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Categorieën</span>
-        <h2 id="h-cat">Kies een categorie</h2>
-        <p>Per categorie zetten we de tools naast elkaar, met wat ze kosten, waar je gegevens staan en de bron bij elke prijs. Weet je nog niet waar je moet beginnen? <a href="/keuzehulp/">Doe de keuzehulp in 5 vragen</a>.</p>
-      </div>
-      <div class="cats">
-{cats}      </div>
-      <p class="hub-l">Twee bekende tools naast elkaar? Bekijk <a href="/vergelijken/">alle vergelijkingen</a>.</p>
-    </div>
-  </section>
-
-  <section class="sec tint" id="zo-vergelijken-we" aria-labelledby="h-zo">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Werkwijze</span>
-        <h2 id="h-zo">Zo vergelijken wij</h2>
-        <p>Een vergelijking heb je alleen iets aan als je hem kunt vertrouwen. Daarom houden we ons aan drie vaste regels.</p>
-      </div>
-      <div class="method">
-{meth}      </div>
-      <div class="pledge">{ico('<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/>')}<p>We verzinnen geen cijfers, beoordelingen of reviews. Weten we iets niet zeker, dan schrijven we dat erbij.</p></div>
-    </div>
-  </section>
-
-  <section class="sec warm" id="vijf-vragen" aria-labelledby="h-vragen">
-    <div class="wrap split">
-      <div class="sec-head">
-        <span class="eyebrow">Checklist</span>
-        <h2 id="h-vragen">5 vragen voordat je een AI-tool kiest</h2>
-        <p>Een proefperiode is snel gestart, een abonnement nog sneller vergeten. Loop deze vragen even langs voordat je ergens je gegevens of je creditcard invult. Meer uitleg staat in onze <a href="/gids/">gidsen over veilig en slim AI gebruiken</a>.</p>
-      </div>
-      <ol class="qs">
-{qs}      </ol>
-    </div>
-  </section>
-
-  <section class="sec" id="faq" aria-labelledby="h-faq">
-    <div class="wrap faq">
-      <div class="sec-head">
-        <span class="eyebrow">Veelgestelde vragen</span>
-        <h2 id="h-faq">Goed om te weten</h2>
-      </div>
-{faq}      <p class="note">Redactie AI Tool Match · bijgewerkt op 2 december 2026</p>
-    </div>
-  </section>
-
-{HBAND}
-  <section class="sec tint" id="contact" aria-labelledby="h-contact">
-    <div class="wrap">
-      <div class="cta-band">
-        <div>
-          <h2 id="h-contact">Een vraag, een tip of een fout gezien?</h2>
-          <p>Mail ons op info@aitoolmatch.nl. We lezen alles en werken de site bij als iets niet klopt.</p>
-        </div>
-        <a class="btn" href="mailto:info@aitoolmatch.nl">Mail info@aitoolmatch.nl</a>
-      </div>
-    </div>
-  </section>
-</main>
-
-'''+FOOT
-open('index.html','w').write(idx)
-
 def sub(path,title,desc,crumb,h1,lead,body):
     return head(path,title,desc,title)+f'''
 <main id="inhoud">
@@ -430,6 +243,7 @@ OVER='''      <h2>Wie we zijn</h2>
 open('privacy/index.html','w').write(sub('/privacy/','Privacy en cookies | AI Tool Match','Hoe AI Tool Match met je gegevens omgaat: statistieken alleen na Accepteren, en je keuze 12 maanden in browser en cookie.','Privacy en cookies','Privacy en cookies','AI Tool Match verzamelt zo min mogelijk. Tot je een keuze maakt plaatsen we geen cookies en meten we niets.',PRIV))
 open('over/index.html','w').write(sub('/over/','Over AI Tool Match: wie we zijn en hoe we werken','AI Tool Match helpt ondernemers de juiste (AI-)tools kiezen. Lees hoe AI Tool Match werkt: onafhankelijk, met echte prijzen en privacy als criterium.','Over AI Tool Match','Over AI Tool Match','AI Tool Match helpt ondernemers de juiste (AI-)tools te kiezen, zonder geld en tijd te verspillen aan abonnementen die niet bij hun werk passen.',OVER))
 exec(open('scripts/pages.py').read())
+exec(open('scripts/home.py').read())  # homepage; gebruikt TL en DL uit pages.py
 exec(open('scripts/spokes.py').read())
 exec(open('scripts/website_leads.py').read())
 exec(open('scripts/ai_presentatie.py').read())
@@ -661,11 +475,16 @@ for _u in TAAL2712_PAD: _sm=re.sub(r'(<loc>'+re.escape(D+_u)+r'</loc><lastmod>)[
 open('sitemap.xml','w').write(_sm)
 # Naamruil 25-12 (Dave): ToolMatch heet nu AI Tool Match (aitoolmatch.nl). Uitleg op /over/, woordmerk op home. L7.
 RUIL_UPD='2026-12-25'
-RUIL_PAD=('/','/over/','/privacy/')  # /privacy/: bezoekteller 25-12
+RUIL_PAD=('/over/','/privacy/')  # /privacy/: bezoekteller 25-12
 for _u in RUIL_PAD:
     _f=(_u.strip('/')+'/index.html').lstrip('/'); _h=open(_f,encoding='utf-8').read()
     open(_f,'w',encoding='utf-8').write(nuchter_html(_h, vloer=RUIL_UPD))
 _sm=open('sitemap.xml').read()
 for _u in RUIL_PAD: _sm=re.sub(r'(<loc>'+re.escape(D+_u)+r'</loc><lastmod>)[^<]+', lambda m: m[1]+RUIL_UPD, _sm)
 open('sitemap.xml','w').write(_sm)
+# Nieuwe homepage 27-12 (Dave: hele site in Apple-stijl); de andere pagina's hebben alleen een andere vormgeving, dus geen nieuwe datum. L7.
+HOME_UPD='2026-12-27'
+_h=open('index.html',encoding='utf-8').read(); open('index.html','w',encoding='utf-8').write(nuchter_html(_h, vloer=HOME_UPD))
+_sm=open('sitemap.xml').read()
+open('sitemap.xml','w').write(re.sub(r'(<loc>'+re.escape(D+'/')+r'</loc><lastmod>)[^<]+', lambda m: m[1]+HOME_UPD, _sm))
 subprocess.run(['node', 'scripts/llms.mjs', '.'], check=True)  # llms.txt voor AI-antwoordmachines uit sitemap + titles (XXL AEO-ronde 17-12-2026)
