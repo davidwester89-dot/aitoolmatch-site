@@ -9,6 +9,8 @@ rec(0, {});
 console.log(JSON.stringify(out, (k, v) => (/logo|^prijsMaand/i.test(k) ? undefined : v)));`;
 const keuzehulpUitslag = (outDir) => execFileSync('node', ['--input-type=module', '-e', UITSLAG], { cwd: outDir, encoding: 'utf8', maxBuffer: 1 << 28 });
 export const CFG = {
+  // Aankleding 28-12 (scripts/aankleding.py): beeld in de kop, op kaarten en in het slotblok. Alleen vormgeving, de tekst blijft gelijk.
+  stripCta: [/<!--a-->[\s\S]*?<!--\/a-->/g],
   // Geen datumlift door alleen een gewijzigd kind; bij eigen body geldt de gewone L7-plicht.
   bodyOnlyHubs: ["/gids/", "/vergelijken/"],
   // build.py schrijft de html in de repo; assemble.py zet alleen publieke bestanden (allowlist via git ls-files) in _site.

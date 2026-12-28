@@ -183,6 +183,31 @@ html:not(.consent-known) body,html.consent-open body{padding-bottom:var(--consen
 @media(max-width:599px){.consent-btns{flex:1 1 100%}.consent .consent-btn{min-width:0;padding:10px 8px}}
 @media print{.consent{display:none!important}}
 
+/* Aankleding van de subpagina's (28-12-2026, scripts/aankleding.py): kop met beeld, beeld op kaarten, in de tekst en in het slotblok */
+.page-hero:has(.hero-b){margin-bottom:clamp(40px,5vw,64px);padding-block:clamp(30px,4vw,48px);background:var(--vlak);text-align:left}
+.page-hero:has(.hero-b) :is(h1,.lead){margin-inline:0}
+.hero-b{display:grid;place-items:center;margin-top:24px}.hero-b img{display:block;width:auto;max-width:100%;height:auto;max-height:220px}
+@media(min-width:900px){
+  .page-hero>.wrap:has(>.hero-b){position:relative;display:flex;flex-direction:column;justify-content:center;width:min(1080px,100% - 80px);min-height:360px;padding-right:min(500px,46%)}
+  .page-hero:has(.hero-b) h1{font-size:clamp(38px,4.3vw,56px)}
+  .hero-b{position:absolute;top:0;right:0;bottom:0;width:min(450px,42%);margin:0}.hero-b img{max-height:360px}
+}
+.res:has(>.kaartb){display:flex;flex-direction:column}
+.kaartb{display:grid;place-items:center;height:160px;margin:-6px 0 20px}.kaartb img{display:block;width:auto;max-width:100%;height:auto;max-height:160px}
+.middenb{display:grid;place-items:center;margin-top:clamp(52px,6.4vw,80px);padding:28px;border-radius:32px;background:var(--vlak)}.middenb img{display:block;width:auto;max-width:min(100%,460px);height:auto;max-height:320px}
+.middenb+h2{margin-top:clamp(36px,4.4vw,52px)}
+.slotb,.slotpartner{position:relative;margin-top:clamp(52px,6.4vw,80px);padding:30px 26px;border-radius:32px;background:var(--vlak)}
+.slotpartner{margin-top:32px}.slotpartner .results{display:block;margin:0}.slotpartner .results p{margin:0}
+.slotb-b{display:grid;place-items:center;margin-bottom:20px}.slotb-b img{display:block;width:auto;max-width:100%;height:auto;max-height:190px}
+.slotb-kop{margin:0 0 .45em;font-size:clamp(26px,3.2vw,36px);font-weight:600;letter-spacing:-.035em;line-height:1.1;text-wrap:balance}
+.slotb p:not(.slotb-kop){color:var(--grijs)}
+@media(min-width:760px){
+  .slotb,.slotpartner{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:300px;padding:48px 44% 48px 52px}
+  .slotpartner{min-height:220px}
+  .slotb-b{position:absolute;top:24px;right:30px;bottom:24px;width:38%;margin:0}.slotb-b img{max-height:250px}.slotpartner .slotb-b img{max-height:190px}
+}
+@media print{.hero-b,.kaartb,.middenb,.slotb-b{display:none}}
+
 /* Geen kleine bron- en uitlegregels in beeld (3-12-2026). */
 p.src,ul.bronnen,#bronnen,dd>small,figcaption{display:none!important}
 /* Tapdoelen op touchschermen minimaal 44x44 px. */

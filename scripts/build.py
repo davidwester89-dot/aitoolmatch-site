@@ -21,7 +21,7 @@ GSC='<meta name="google-site-verification" content="oKaIuVFGYCDGy6tOWLq2SslWQOaw
 VERHUISD='<div class="verhuisd"><p>Website of tool laten maken? <a class="meer" href="https://toolmatch.nl/" rel="noopener">Dat doet ToolMatch</a></p></div>\n'
 TRENGO_PAD=('/ai-chatbot-website/','/keuzehulp/')
 os.chdir(ROOT)
-STIJL_V='2712b'  # versie in de links naar style.css, home.css en js/home.js: ophogen bij elke wijziging daarin (cache)
+STIJL_V='2812a'  # versie in de links naar style.css, home.css en js/home.js: ophogen bij elke wijziging daarin (cache)
 D='https://aitoolmatch.nl'
 # Inline in <head>: Consent Mode v2 staat standaard op denied, en een bekende keuze verbergt de muur vóór de eerste paint.
 # Versie 2 moet gelijk blijven aan CONSENT_VERSION in js/lib/consent.js. gtag.js zit hier niet in.
@@ -496,4 +496,5 @@ HOME_UPD='2026-12-27'
 _h=open('index.html',encoding='utf-8').read(); open('index.html','w',encoding='utf-8').write(nuchter_html(_h, vloer=HOME_UPD))
 _sm=open('sitemap.xml').read()
 open('sitemap.xml','w').write(re.sub(r'(<loc>'+re.escape(D+'/')+r'</loc><lastmod>)[^<]+', lambda m: m[1]+HOME_UPD, _sm))
+exec(open('scripts/aankleding.py').read())  # beeld in de kop, op kaarten en in het slotblok; de tekst blijft gelijk
 subprocess.run(['node', 'scripts/llms.mjs', '.'], check=True)  # llms.txt voor AI-antwoordmachines uit sitemap + titles (XXL AEO-ronde 17-12-2026)
