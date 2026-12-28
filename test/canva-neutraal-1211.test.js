@@ -336,8 +336,8 @@ test('L7: pagina\'s van de 12 vendors (16-11) staan sinds de onbetaald-neutraal-
   assert.match(chatbot, /"dateModified": "2026-12-27"/); // inlink Trengo-gids 17-12; auteursnamen 6-12 // partners eerst 2-12; 4-12 aitoolmatch-sectie
   assert.match(chatbot, /bijgewerkt op 27 december 2026/); // inlink Trengo-gids 17-12; auteursnamen 6-12
   const site = readFileSync(join(ROOT, 'ai-website-maken/index.html'), 'utf8');
-  assert.match(site, /"datePublished": "2026-10-27",\s*"dateModified": "2026-12-17"/); // inlink Hostinger vs Wix 17-12; auteursnamen 6-12
-  assert.match(site, /bijgewerkt op 17 december 2026/); // inlink Hostinger vs Wix 17-12; auteursnamen 6-12
+  assert.match(site, /"datePublished": "2026-10-27",\s*"dateModified": "2026-12-28"/); // taalronde 28-12; inlink Hostinger vs Wix 17-12; auteursnamen 6-12
+  assert.match(site, /bijgewerkt op 28 december 2026/); // taalronde 28-12; inlink Hostinger vs Wix 17-12; auteursnamen 6-12
   const leads = readFileSync(join(ROOT, 'websitebezoekers-herkennen/index.html'), 'utf8');
   assert.match(leads, /"dateModified": "2026-12-23"/); // 21-12 zoekvolume (title/H1/FAQ); eerder 6-12 audit (H2 zoekterm)
   assert.match(leads, /bijgewerkt op 23 december 2026/);
