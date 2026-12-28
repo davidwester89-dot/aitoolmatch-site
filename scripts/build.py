@@ -473,6 +473,15 @@ for _u in TAAL2712_PAD:
 _sm=open('sitemap.xml').read()
 for _u in TAAL2712_PAD: _sm=re.sub(r'(<loc>'+re.escape(D+_u)+r'</loc><lastmod>)[^<]+', lambda m: m[1]+TAAL2712_UPD, _sm)
 open('sitemap.xml','w').write(_sm)
+# Taalronde 28-12: 'wordt automatisch verlengd' (/ai-website-maken/). L7.
+TAAL2812_UPD='2026-12-28'
+TAAL2812_PAD=('/ai-website-maken/',)
+for _u in TAAL2812_PAD:
+    _f=_u.strip('/')+'/index.html'; _h=open(_f,encoding='utf-8').read()
+    open(_f,'w',encoding='utf-8').write(nuchter_html(_h, vloer=TAAL2812_UPD))
+_sm=open('sitemap.xml').read()
+for _u in TAAL2812_PAD: _sm=re.sub(r'(<loc>'+re.escape(D+_u)+r'</loc><lastmod>)[^<]+', lambda m: m[1]+TAAL2812_UPD, _sm)
+open('sitemap.xml','w').write(_sm)
 # Naamruil 25-12 (Dave): ToolMatch heet nu AI Tool Match (aitoolmatch.nl). Uitleg op /over/, woordmerk op home. L7.
 RUIL_UPD='2026-12-25'
 RUIL_PAD=('/over/','/privacy/')  # /privacy/: bezoekteller 25-12

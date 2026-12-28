@@ -4273,8 +4273,8 @@
         "unit": 22,
         "tag": "td",
         "kind": "comparison table: provider fact",
-        "before": "Maandbetaling: 1 maand opzegtermijn. Jaarbetaling verlengt automatisch, tenzij je minstens 1 maand vooraf opzegt.",
-        "after": "<a class=\"claim-source\" href=\"https://www.jouwweb.nl/prijzen\" rel=\"noopener\">Maandbetaling: 1 maand opzegtermijn. Jaarbetaling verlengt automatisch, tenzij je minstens 1 maand vooraf opzegt.</a>",
+        "before": "Maandbetaling: 1 maand opzegtermijn. Jaarbetaling wordt automatisch verlengd, tenzij je minstens 1 maand vooraf opzegt.",
+        "after": "<a class=\"claim-source\" href=\"https://www.jouwweb.nl/prijzen\" rel=\"noopener\">Maandbetaling: 1 maand opzegtermijn. Jaarbetaling wordt automatisch verlengd, tenzij je minstens 1 maand vooraf opzegt.</a>",
         "sources": [
           "https://www.jouwweb.nl/prijzen"
         ]
