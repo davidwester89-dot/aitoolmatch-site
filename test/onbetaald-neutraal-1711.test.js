@@ -133,7 +133,9 @@ test('17-11 geneutraliseerde merken: Bron-link op de kaart, geen knop; Trengo is
   const BODY_ONLY = '  // Geen datumlift door alleen een gewijzigd kind; bij eigen body geldt de gewone L7-plicht.\n  bodyOnlyHubs: ["/gids/", "/vergelijken/"],\n';
   const cfgNu = readFileSync(join(ROOT, 'scripts/l7.config.mjs'), 'utf8');
   assert.ok(cfgNu.split(BODY_ONLY).length <= 2, 'bodyOnlyHubs hooguit één keer');
-  assert.equal(cfgNu.replace(BODY_ONLY, ''), ouder('scripts/l7.config.mjs'), 'ALLOW_NAME/l7.config ongewijzigd');
+  // Aankleding 28-12: stripCta slaat alleen het beeld van scripts/aankleding.py over (geen datumvrijstelling voor tekst).
+  const AANKLEDING = /  \/\/ Aankleding 28-12 [^\n]*\n  stripCta: \[[^\n]*\],\n/;
+  assert.equal(cfgNu.replace(BODY_ONLY, '').replace(AANKLEDING, ''), ouder('scripts/l7.config.mjs'), 'ALLOW_NAME/l7.config ongewijzigd');
 });
 
 test('ranking: match.js byte-gelijk aan f4dccde (na exacte stijlrevisie 18-11); tools.js alleen SimplyBook-prijsclaim gewijzigd; partnerlinks beïnvloeden de volgorde niet', () => {
