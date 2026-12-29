@@ -530,7 +530,7 @@ vs('/vergelijken/zapier-vs-make-vs-n8n/','Zapier vs Make vs n8n: welke past bij 
   ('Hoe het telt','Per taak.','Per credit.','Per uitvoering.'),
   ('Gegevens','Niet gecontroleerd.','Niet gecontroleerd.','In de EU (Frankfurt) als n8n host; zelf hosten kan ook.'),
   ('Instap (onze indeling)','Eenvoudig.','Gemiddeld.','Technisch.')],
- '''      <p>Alle drie koppelen ze apps: als er in de ene app iets gebeurt, doet de andere iets. Het verschil zit in <strong>gemak</strong>, <strong>hoe de prijs meegroeit</strong> en <strong>waar je gegevens langs gaan</strong>.</p>
+ '''      <p>Alle drie koppelen ze apps: als er in de ene app iets gebeurt, doet de andere iets. Het verschil zit in <strong>gemak</strong>, <strong>hoe de prijs meegroeit</strong> en <strong>waar je gegevens langsgaan</strong>.</p>
 ''',
  [('Zelf hosten met n8n','''      <p>n8n kun je zelf hosten. Dan staan je gegevens op je eigen server, maar ben je zelf verantwoordelijk voor updates, beveiliging en back-ups. Kun je dat niet zelf, dan is de door n8n gehoste versie of een van de andere twee eenvoudiger.</p>
 '''),
