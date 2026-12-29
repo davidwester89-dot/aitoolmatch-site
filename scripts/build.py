@@ -482,6 +482,15 @@ for _u in TAAL2812_PAD:
 _sm=open('sitemap.xml').read()
 for _u in TAAL2812_PAD: _sm=re.sub(r'(<loc>'+re.escape(D+_u)+r'</loc><lastmod>)[^<]+', lambda m: m[1]+TAAL2812_UPD, _sm)
 open('sitemap.xml','w').write(_sm)
+# Taalronde 29-12: 'langsgaan' (/vergelijken/zapier-vs-make-vs-n8n/). L7.
+TAAL2912_UPD='2026-12-29'
+TAAL2912_PAD=('/vergelijken/zapier-vs-make-vs-n8n/',)
+for _u in TAAL2912_PAD:
+    _f=_u.strip('/')+'/index.html'; _h=open(_f,encoding='utf-8').read()
+    open(_f,'w',encoding='utf-8').write(nuchter_html(_h, vloer=TAAL2912_UPD))
+_sm=open('sitemap.xml').read()
+for _u in TAAL2912_PAD: _sm=re.sub(r'(<loc>'+re.escape(D+_u)+r'</loc><lastmod>)[^<]+', lambda m: m[1]+TAAL2912_UPD, _sm)
+open('sitemap.xml','w').write(_sm)
 # Naamruil 25-12 (Dave): ToolMatch heet nu AI Tool Match (aitoolmatch.nl). Uitleg op /over/, woordmerk op home. L7.
 RUIL_UPD='2026-12-25'
 RUIL_PAD=('/over/','/privacy/')  # /privacy/: bezoekteller 25-12
@@ -492,7 +501,7 @@ _sm=open('sitemap.xml').read()
 for _u in RUIL_PAD: _sm=re.sub(r'(<loc>'+re.escape(D+_u)+r'</loc><lastmod>)[^<]+', lambda m: m[1]+RUIL_UPD, _sm)
 open('sitemap.xml','w').write(_sm)
 # Nieuwe homepage 27-12 (Dave: hele site in Apple-stijl); de andere pagina's hebben alleen een andere vormgeving, dus geen nieuwe datum. L7.
-HOME_UPD='2026-12-27'
+HOME_UPD='2026-12-29'  # taalronde 29-12: 'automatisch wordt verlengd'; nieuwe opbouw 27-12
 _h=open('index.html',encoding='utf-8').read(); open('index.html','w',encoding='utf-8').write(nuchter_html(_h, vloer=HOME_UPD))
 _sm=open('sitemap.xml').read()
 open('sitemap.xml','w').write(re.sub(r'(<loc>'+re.escape(D+'/')+r'</loc><lastmod>)[^<]+', lambda m: m[1]+HOME_UPD, _sm))

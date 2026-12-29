@@ -15,7 +15,7 @@ test('partner-FAQ actueel op / en /over/', () => {
   const sm = readFileSync('sitemap.xml', 'utf8');
   for (const [p, h] of [['/', home], ['/over/', over]]) {
     assert.ok(sm.includes(`<loc>https://aitoolmatch.nl${p}</loc><lastmod>${revisieDatum(p, p === '/' ? '2026-12-03' : '2026-12-02')}</lastmod>`), p); // partners eerst 2-12; home 3-12 euroteken
-    assert.match(h, p === '/' ? /ijgewerkt op 27 december 2026/ : /ijgewerkt op 25 december 2026/, p); // naamruil 25-12; nieuwe homepage 27-12
+    assert.match(h, p === '/' ? /ijgewerkt op 29 december 2026/ : /ijgewerkt op 25 december 2026/, p); // naamruil 25-12; nieuwe homepage 27-12
   }
 });
 
