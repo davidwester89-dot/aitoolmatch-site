@@ -10,9 +10,9 @@ CRMB_PAD={u:CRMB_UPD for u in (CRMB,'/gids/','/crm-klein-bedrijf/')}
 CRMB_FAQ=[
  ('Wat is een CRM-systeem?','Een CRM-systeem is software waarin je al je klanten, contactmomenten, offertes en verkoopkansen op één plek bijhoudt. CRM staat voor Customer Relationship Management: het beheren van je klantrelaties.'),
  ('Wat betekent CRM?','CRM betekent Customer Relationship Management, in het Nederlands klantrelatiebeheer. Meestal bedoelen mensen er de software mee waarin je dat doet.'),
- ('Heb ik als zzp\'er een CRM nodig?','Niet altijd. Met een handvol vaste klanten is een spreadsheet vaak genoeg. Een CRM helpt als je veel offertes, contactmomenten en opvolgacties tegelijk bijhoudt, of met meer mensen dezelfde klanten bedient.'),
+ ('Heb ik als zzp\'er een CRM nodig?','Niet altijd. Met een handvol vaste klanten is een spreadsheet vaak genoeg. Een CRM helpt als je veel offertes, contactmomenten en opvolgacties tegelijk bijhoudt, of met meerdere mensen dezelfde klanten bedient.'),
  ('Is er een gratis CRM?','Ja. HubSpot heeft een gratis basis en Zoho CRM is gratis voor maximaal 3 gebruikers, volgens de aanbieders. Pipedrive heeft een proefperiode van 14 dagen.'),
- ('Wat is het verschil tussen een CRM en een spreadsheet?','In een spreadsheet zet je gegevens. Een CRM herinnert je ook aan opvolgacties, toont welke deals in welke fase zitten en bewaart mails en notities per klant. Met meer mensen in één systeem raak je minder snel iets kwijt.'),
+ ('Wat is het verschil tussen een CRM en een spreadsheet?','In een spreadsheet zet je gegevens. Een CRM herinnert je ook aan opvolgacties, toont welke deals in welke fase zitten en bewaart mails en notities per klant. Met meerdere mensen in één systeem raak je minder snel iets kwijt.'),
 ]
 CRMB_BODY=f'''      <p class="note"><strong>Direct verder:</strong> drie CRM's voor kleine bedrijven naast elkaar zie je in {L('/crm-klein-bedrijf/','CRM voor een klein bedrijf')}, of {L('/keuzehulp/','doe de keuzehulp')}.</p>
       <h2 id="betekenis">Wat betekent CRM?</h2>
@@ -52,7 +52,7 @@ _cbd='Wat is een CRM-systeem en wat betekent CRM? Wat het doet, wanneer je het n
 _cbb=CRMB_BODY+faq_html(CRMB_FAQ)+f'      <p class="note">Redactie AI Tool Match · bijgewerkt op <time datetime="{CRMB_UPD}">21 december 2026</time></p>\n'
 _cbg=[{"@type":"Article","@id":D+CRMB+"#artikel","headline":_cbt,"description":_cbd,"inLanguage":"nl-NL","url":D+CRMB,"mainEntityOfPage":D+CRMB,"datePublished":CRMB_UPD,"dateModified":CRMB_UPD,"image":{"@type":"ImageObject","url":D+"/og.png","width":1200,"height":630},"author":{"@type":"Organization","name":"Redactie AI Tool Match","@id":D+"/#organization"},"publisher":ORG},
   crumbs_ld([('Home','/'),('Gidsen','/gids/'),('Wat is een CRM-systeem',CRMB)]),faq_ld(CRMB,CRMB_FAQ)]
-write(CRMB.strip('/')+'/index.html',page(CRMB,'Wat is een CRM-systeem? Betekenis en voorbeelden',_cbd,'Wat is een CRM-systeem',_cbt,'Een CRM-systeem is software waarin je al je klanten, contactmomenten, offertes en verkoopkansen op één plek bijhoudt. CRM staat voor Customer Relationship Management. Zo zie je in één oogopslag wie je moet nabellen en welke offerte nog openstaat, ook als je met meer mensen werkt.',_cbb,wide=True,extra=ldscript(_cbg)))
+write(CRMB.strip('/')+'/index.html',page(CRMB,'Wat is een CRM-systeem? Betekenis en voorbeelden',_cbd,'Wat is een CRM-systeem',_cbt,'Een CRM-systeem is software waarin je al je klanten, contactmomenten, offertes en verkoopkansen op één plek bijhoudt. CRM staat voor Customer Relationship Management. Zo zie je in één oogopslag wie je moet nabellen en welke offerte nog openstaat, ook als je met meerdere mensen werkt.',_cbb,wide=True,extra=ldscript(_cbg)))
 SPOKES.append(CRMB)
 
 def crm_blog_2112_inlinks():

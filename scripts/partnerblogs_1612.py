@@ -32,7 +32,7 @@ CCP_BODY=_knopblok(CC_KNOP('Begin gratis met Cal.com','boven'))+'''      <h2 id=
       </ul>
       <p>Voor een zzp’er is dat vaak alles wat nodig is.</p>
 '''+_kaart('Cal.com','Planningslinks voor je agenda. Gratis voor één gebruiker, zonder tijdslimiet.',CC_KNOP('Maak een gratis Cal.com-account','kaart'))+f'''      <h2 id="teams">Wanneer heb je Teams nodig?</h2>
-      <p>Het betaalde pakket Teams is voor als je met meer mensen afspraken deelt. Je betaalt per gebruiker per maand, en per jaar ben je 25% goedkoper uit. Je krijgt onder meer:</p>
+      <p>Het betaalde pakket Teams is voor als je met meerdere mensen afspraken deelt. Je betaalt per gebruiker per maand, en per jaar ben je 25% goedkoper uit. Je krijgt onder meer:</p>
       <ul>
         <li>gedeelde beschikbaarheid: een klant ziet wanneer iemand van het team vrij is;</li>
         <li>round robin: afspraken worden eerlijk verdeeld over het team;</li>
