@@ -118,6 +118,7 @@ for (const p of ['/ai-mail-en-offertes/', '/ai-tekst-schrijven/']) LATERE_REVISI
 for (const p of ['/websitebezoekers-herkennen/', '/ai-data-analyse/']) LATERE_REVISIE[p] = '2026-12-22';
 for (const p of ['/ai-mail-en-offertes/', '/websitebezoekers-herkennen/']) LATERE_REVISIE[p] = '2026-12-23'; // taalronde 23-12
 for (const p of ['/ai-assistenten/', '/online-afspraken-plannen/']) LATERE_REVISIE[p] = '2026-12-24'; // taalronde 24-12
+for (const p of ['/gids/wat-is-een-crm-systeem/', '/gids/cal-com-gratis-of-betaald/', '/gids/ai-gebruiken-in-je-bedrijf/']) LATERE_REVISIE[p] = '2026-12-30'; // taalronde 30-12
 LATERE_REVISIE['/gids/ai-act-ondernemers/'] = '2026-12-25'; // taalronde 25-12
 for (const p of ['/', '/over/', '/privacy/']) LATERE_REVISIE[p] = '2026-12-25'; // /privacy/: bezoekteller 25-12; // naamruil ToolMatch -> AI Tool Match (Dave 25-12)
 for (const p of ['/ai-chatbot-website/', '/automatiseren-zonder-code/', '/keuzehulp/', '/vergelijken/zapier-vs-make-vs-n8n/']) LATERE_REVISIE[p] = '2026-12-27'; // taalronde 27-12

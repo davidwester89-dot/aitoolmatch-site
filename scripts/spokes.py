@@ -604,7 +604,7 @@ gids('/gids/ai-gebruiken-in-je-bedrijf/','AI gebruiken in je bedrijf: een stappe
       <h2 id="stap-3">3. Test met echt werk</h2>
       <p>Neem één taak en probeer twee tools met dezelfde opdracht, liefst in een gratis versie of proefperiode. Kijk naar wat je echt bespaart: hoeveel moet je nog herschrijven of controleren? Weet je niet waar je moet beginnen, dan helpt {L('/keuzehulp/','de keuzehulp')} met een eerste selectie.</p>
       <h2 id="stap-4">4. Regel privacy en afspraken</h2>
-      <p>Bepaal vooraf welke gegevens wel en niet in een AI-tool mogen. Gaat het om persoonsgegevens van klanten, dan geldt de AVG en heb je afspraken met de aanbieder nodig. Werk je met meer mensen, {L('/gids/ai-beleid-opstellen/','spreek een kort AI-beleid af')}, zodat iedereen weet wat mag.</p>
+      <p>Bepaal vooraf welke gegevens wel en niet in een AI-tool mogen. Gaat het om persoonsgegevens van klanten, dan geldt de AVG en heb je afspraken met de aanbieder nodig. Werk je met meerdere mensen, {L('/gids/ai-beleid-opstellen/','spreek een kort AI-beleid af')}, zodat iedereen weet wat mag.</p>
       <h2 id="stap-5">5. Zorg dat je team weet wat het doet</h2>
       <p>De Autoriteit Persoonsgegevens vraagt organisaties die AI-systemen gebruiken sinds 2 februari 2025 te zorgen dat hun medewerkers AI-geletterd zijn: genoeg weten en kunnen om AI verantwoord in te zetten. Welke maatregelen dat precies zijn, staat niet in de wet. Een korte uitleg aan je team over wat AI goed en slecht doet, is een begin.</p>
       <h2 id="stap-6">6. Houd de abonnementen klein</h2>
