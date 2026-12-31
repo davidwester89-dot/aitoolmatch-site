@@ -155,7 +155,7 @@ FOOT_T=f'''<footer class="site">
         </ul>
       </nav>
     </div>
-    <p class="fine">© 2026 AI Tool Match, alle rechten voorbehouden. Onderdeel van Matchcheck. Uit Nederland. KvK 42213411. <a href="mailto:info@aitoolmatch.nl">info@aitoolmatch.nl</a></p>
+    <p class="fine">© 2027 AI Tool Match, alle rechten voorbehouden. Onderdeel van Matchcheck. Uit Nederland. KvK 42213411. <a href="mailto:info@aitoolmatch.nl">info@aitoolmatch.nl</a></p>
   </div>
 </footer>
 {CONSENT_WALL}@@SCRIPTS@@
@@ -523,5 +523,14 @@ HOME_UPD='2026-12-29'  # taalronde 29-12: 'automatisch wordt verlengd'; nieuwe o
 _h=open('index.html',encoding='utf-8').read(); open('index.html','w',encoding='utf-8').write(nuchter_html(_h, vloer=HOME_UPD))
 _sm=open('sitemap.xml').read()
 open('sitemap.xml','w').write(re.sub(r'(<loc>'+re.escape(D+'/')+r'</loc><lastmod>)[^<]+', lambda m: m[1]+HOME_UPD, _sm))
+# Jaarwissel 1-1-2027: Copilot-actieprijs voorbij, titel abonnementengids 2027. L7. Home leest tools.js mee (client-side data).
+JAAR27_UPD='2027-01-01'
+JAAR27_PAD=('/','/ai-assistenten/','/ai-data-analyse/','/ai-mail-en-offertes/','/keuzehulp/','/gids/wat-kosten-ai-abonnementen/','/vergelijken/chatgpt-vs-copilot/')
+for _u in JAAR27_PAD:
+    _f=(_u.strip('/')+'/index.html').lstrip('/'); _h=open(_f,encoding='utf-8').read()
+    open(_f,'w',encoding='utf-8').write(nuchter_html(_h, vloer=JAAR27_UPD))
+_sm=open('sitemap.xml').read()
+for _u in JAAR27_PAD: _sm=re.sub(r'(<loc>'+re.escape(D+_u)+r'</loc><lastmod>)[^<]+', lambda m: m[1]+JAAR27_UPD, _sm)
+open('sitemap.xml','w').write(_sm)
 exec(open('scripts/aankleding.py').read())  # beeld in de kop, op kaarten en in het slotblok; de tekst blijft gelijk
 subprocess.run(['node', 'scripts/llms.mjs', '.'], check=True)  # llms.txt voor AI-antwoordmachines uit sitemap + titles (XXL AEO-ronde 17-12-2026)

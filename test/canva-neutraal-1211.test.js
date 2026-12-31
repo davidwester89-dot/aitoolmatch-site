@@ -331,8 +331,8 @@ test('L7: pagina\'s van de 12 vendors (16-11) staan sinds de onbetaald-neutraal-
     const h = readFileSync(join(ROOT, f), 'utf8');
     const aeo = f.startsWith('ai-data-analyse'); // AEO 22-12: extra FAQ
     const taal = f.startsWith('ai-vertalen'); // taalronde 31-12
-    assert.match(h, taal ? /"dateModified": "2026-12-31"/ : aeo ? /"dateModified": "2026-12-22"/ : /"dateModified": "2026-12-06"/, f); // auteursnamen 6-12
-    assert.match(h, taal ? /bijgewerkt op 31 december 2026/ : aeo ? /bijgewerkt op 22 december 2026/ : /bijgewerkt op 6 december 2026/, f); // auteursnamen 6-12
+    assert.match(h, taal ? /"dateModified": "2026-12-31"/ : aeo ? /"dateModified": "2027-01-01"/ : /"dateModified": "2026-12-06"/, f); // auteursnamen 6-12
+    assert.match(h, taal ? /bijgewerkt op 31 december 2026/ : aeo ? /bijgewerkt op 1 januari 2027/ : /bijgewerkt op 6 december 2026/, f); // auteursnamen 6-12
   }
   const chatbot = readFileSync(join(ROOT, 'ai-chatbot-website/index.html'), 'utf8');
   assert.match(chatbot, /"dateModified": "2026-12-27"/); // inlink Trengo-gids 17-12; auteursnamen 6-12 // partners eerst 2-12; 4-12 aitoolmatch-sectie

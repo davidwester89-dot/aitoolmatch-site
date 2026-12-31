@@ -88,7 +88,9 @@ const SIMPLYBOOK_PRIJS_OUD = "Basic; betalingen en aanbetalingen vanaf Standard 
 const SIMPLYBOOK_PRIJS_NIEUW = "Basic; betalingen, aanbetalingen en fooien bij het Basic-plan (de bedragen zie je op de prijspagina van SimplyBook.me)";
 // Stijlregel 3-12-2026 (Dave): euroteken met spatie (€ 25). Geen feitelijke of rankingwijziging, dus hier gelijkgetrokken.
 // Taalronde 27-12-2026: aaneenschrijven, alleen spelling (geen feitelijke of rankingwijziging).
-export const normaliseerSimplybookPrijs = (code) => code.replaceAll('Klantenservice-platform', 'Klantenserviceplatform').replaceAll('code-stappen', 'codestappen').replaceAll(SIMPLYBOOK_PRIJS_OUD, SIMPLYBOOK_PRIJS_NIEUW).replace(/€ (?=\d)/g, '€');
+// Copilot-actieprijs liep tot en met 31-12-2026 en is op 1-1-2027 weggehaald.
+export const COPILOT_ACTIE_OUD = '; bij aanschaf tot en met 31-12-2026 actieprijs € 15,60 voor het eerste jaar';
+export const normaliseerSimplybookPrijs = (code) => code.replaceAll(COPILOT_ACTIE_OUD, '').replaceAll(COPILOT_ACTIE_OUD.replace('€ ', '€'), '').replaceAll('Klantenservice-platform', 'Klantenserviceplatform').replaceAll('code-stappen', 'codestappen').replaceAll(SIMPLYBOOK_PRIJS_OUD, SIMPLYBOOK_PRIJS_NIEUW).replace(/€ (?=\d)/g, '€');
 export const normaliseerStijlEnFeiten = (code) => normaliseerSimplybookPrijs(normaliseerStijl(code));
 // 6-12 audit: exacte zoekterm als H2 (websitebezoekers) en ToolMatch-blok + title (ai-tekst-schrijven), bodywijziging.
 LATERE_REVISIE['/websitebezoekers-herkennen/'] = '2026-12-06';
@@ -128,3 +130,4 @@ for (const p of ['/', '/vergelijken/zapier-vs-make-vs-n8n/']) LATERE_REVISIE[p] 
 // Naamruil 25-12: html van vóór de ruil (uit git) vergelijken onder de nieuwe naam en het nieuwe domein.
 export const ruilMerk = (s) => s.replaceAll('Tool<b>Match</b>', 'AI Tool <b>Match</b>').replaceAll('ToolMatch', 'AI Tool Match').replaceAll('toolmatch.nl', 'aitoolmatch.nl');
 for (const p of ['/keuzehulp/', '/ai-tekst-schrijven/', '/ai-vertalen/']) LATERE_REVISIE[p] = '2026-12-31'; // taalronde 31-12
+for (const p of ['/', '/ai-assistenten/', '/ai-data-analyse/', '/ai-mail-en-offertes/', '/keuzehulp/', '/gids/wat-kosten-ai-abonnementen/', '/vergelijken/chatgpt-vs-copilot/']) LATERE_REVISIE[p] = '2027-01-01'; // jaarwissel 1-1-2027: Copilot-actieprijs voorbij, titel 2027
