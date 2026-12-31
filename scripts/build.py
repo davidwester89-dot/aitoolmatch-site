@@ -500,6 +500,15 @@ for _u in TAAL3012_PAD:
 _sm=open('sitemap.xml').read()
 for _u in TAAL3012_PAD: _sm=re.sub(r'(<loc>'+re.escape(D+_u)+r'</loc><lastmod>)[^<]+', lambda m: m[1]+TAAL3012_UPD, _sm)
 open('sitemap.xml','w').write(_sm)
+# Taalronde 31-12: zinsbouw (keuzehulp, tekst schrijven, vertalen). L7.
+TAAL3112_UPD='2026-12-31'
+TAAL3112_PAD=('/keuzehulp/','/ai-tekst-schrijven/','/ai-vertalen/')
+for _u in TAAL3112_PAD:
+    _f=_u.strip('/')+'/index.html'; _h=open(_f,encoding='utf-8').read()
+    open(_f,'w',encoding='utf-8').write(nuchter_html(_h, vloer=TAAL3112_UPD))
+_sm=open('sitemap.xml').read()
+for _u in TAAL3112_PAD: _sm=re.sub(r'(<loc>'+re.escape(D+_u)+r'</loc><lastmod>)[^<]+', lambda m: m[1]+TAAL3112_UPD, _sm)
+open('sitemap.xml','w').write(_sm)
 # Naamruil 25-12 (Dave): ToolMatch heet nu AI Tool Match (aitoolmatch.nl). Uitleg op /over/, woordmerk op home. L7.
 RUIL_UPD='2026-12-25'
 RUIL_PAD=('/over/','/privacy/')  # /privacy/: bezoekteller 25-12
