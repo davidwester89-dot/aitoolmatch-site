@@ -127,3 +127,4 @@ LATERE_REVISIE['/ai-website-maken/'] = '2026-12-28'; // taalronde 28-12
 for (const p of ['/', '/vergelijken/zapier-vs-make-vs-n8n/']) LATERE_REVISIE[p] = '2026-12-29'; // taalronde 29-12
 // Naamruil 25-12: html van vóór de ruil (uit git) vergelijken onder de nieuwe naam en het nieuwe domein.
 export const ruilMerk = (s) => s.replaceAll('Tool<b>Match</b>', 'AI Tool <b>Match</b>').replaceAll('ToolMatch', 'AI Tool Match').replaceAll('toolmatch.nl', 'aitoolmatch.nl');
+for (const p of ['/keuzehulp/', '/ai-tekst-schrijven/', '/ai-vertalen/']) LATERE_REVISIE[p] = '2026-12-31'; // taalronde 31-12
