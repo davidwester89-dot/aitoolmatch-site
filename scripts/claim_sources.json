@@ -147,8 +147,8 @@
         "unit": 37,
         "tag": "td",
         "kind": "choice fallback table: provider fact",
-        "before": "Copilot Business: € 18,20 per gebruiker per maand bij jaarbetaling (excl. btw); bij aanschaf tot en met 31-12-2026 actieprijs € 15,60 voor het eerste jaar. Invoegtoepassing bij een geschikt Microsoft 365 Business-abonnement",
-        "after": "<a class=\"claim-source\" href=\"https://www.microsoft.com/nl-nl/microsoft-365/copilot/business\" rel=\"noopener\">Copilot Business: € 18,20 per gebruiker per maand bij jaarbetaling (excl. btw); bij aanschaf tot en met 31-12-2026 actieprijs € 15,60 voor het eerste jaar. Invoegtoepassing bij een geschikt Microsoft 365 Business-abonnement</a>",
+        "before": "Copilot Business: € 18,20 per gebruiker per maand bij jaarbetaling (excl. btw). Invoegtoepassing bij een geschikt Microsoft 365 Business-abonnement",
+        "after": "<a class=\"claim-source\" href=\"https://www.microsoft.com/nl-nl/microsoft-365/copilot/business\" rel=\"noopener\">Copilot Business: € 18,20 per gebruiker per maand bij jaarbetaling (excl. btw). Invoegtoepassing bij een geschikt Microsoft 365 Business-abonnement</a>",
         "sources": [
           "https://www.microsoft.com/nl-nl/microsoft-365/copilot/business"
         ]
@@ -703,8 +703,8 @@
         "unit": 15,
         "tag": "td",
         "kind": "summary table: provider fact",
-        "before": "Copilot Business: € 18,20 per gebruiker per maand bij jaarbetaling (excl. btw); bij aanschaf tot en met 31-12-2026 actieprijs € 15,60 voor het eerste jaar. Invoegtoepassing bij een geschikt Microsoft 365 Business-abonnement",
-        "after": "<a class=\"claim-source\" href=\"https://www.microsoft.com/nl-nl/microsoft-365/copilot/business\" rel=\"noopener\">Copilot Business: € 18,20 per gebruiker per maand bij jaarbetaling (excl. btw); bij aanschaf tot en met 31-12-2026 actieprijs € 15,60 voor het eerste jaar. Invoegtoepassing bij een geschikt Microsoft 365 Business-abonnement</a>",
+        "before": "Copilot Business: € 18,20 per gebruiker per maand bij jaarbetaling (excl. btw). Invoegtoepassing bij een geschikt Microsoft 365 Business-abonnement",
+        "after": "<a class=\"claim-source\" href=\"https://www.microsoft.com/nl-nl/microsoft-365/copilot/business\" rel=\"noopener\">Copilot Business: € 18,20 per gebruiker per maand bij jaarbetaling (excl. btw). Invoegtoepassing bij een geschikt Microsoft 365 Business-abonnement</a>",
         "sources": [
           "https://www.microsoft.com/nl-nl/microsoft-365/copilot/business"
         ]
@@ -883,8 +883,8 @@
         "unit": 51,
         "tag": "dd",
         "kind": "tool card: feature/plan/limit",
-        "before": "Copilot Business: € 18,20 per gebruiker per maand bij jaarbetaling (excl. btw); bij aanschaf tot en met 31-12-2026 actieprijs € 15,60 voor het eerste jaar. Invoegtoepassing bij een geschikt Microsoft 365 Business-abonnement",
-        "after": "<a class=\"claim-source\" href=\"https://www.microsoft.com/nl-nl/microsoft-365/copilot/business\" rel=\"noopener\">Copilot Business: € 18,20 per gebruiker per maand bij jaarbetaling (excl. btw); bij aanschaf tot en met 31-12-2026 actieprijs € 15,60 voor het eerste jaar. Invoegtoepassing bij een geschikt Microsoft 365 Business-abonnement</a>",
+        "before": "Copilot Business: € 18,20 per gebruiker per maand bij jaarbetaling (excl. btw). Invoegtoepassing bij een geschikt Microsoft 365 Business-abonnement",
+        "after": "<a class=\"claim-source\" href=\"https://www.microsoft.com/nl-nl/microsoft-365/copilot/business\" rel=\"noopener\">Copilot Business: € 18,20 per gebruiker per maand bij jaarbetaling (excl. btw). Invoegtoepassing bij een geschikt Microsoft 365 Business-abonnement</a>",
         "sources": [
           "https://www.microsoft.com/nl-nl/microsoft-365/copilot/business"
         ]
@@ -1435,8 +1435,8 @@
         "unit": 15,
         "tag": "td",
         "kind": "summary table: provider fact",
-        "before": "Copilot Business: € 18,20 per gebruiker per maand bij jaarbetaling (excl. btw); bij aanschaf tot en met 31-12-2026 actieprijs € 15,60 voor het eerste jaar. Invoegtoepassing bij een geschikt Microsoft 365 Business-abonnement",
-        "after": "<a class=\"claim-source\" href=\"https://www.microsoft.com/nl-nl/microsoft-365/copilot/business\" rel=\"noopener\">Copilot Business: € 18,20 per gebruiker per maand bij jaarbetaling (excl. btw); bij aanschaf tot en met 31-12-2026 actieprijs € 15,60 voor het eerste jaar. Invoegtoepassing bij een geschikt Microsoft 365 Business-abonnement</a>",
+        "before": "Copilot Business: € 18,20 per gebruiker per maand bij jaarbetaling (excl. btw). Invoegtoepassing bij een geschikt Microsoft 365 Business-abonnement",
+        "after": "<a class=\"claim-source\" href=\"https://www.microsoft.com/nl-nl/microsoft-365/copilot/business\" rel=\"noopener\">Copilot Business: € 18,20 per gebruiker per maand bij jaarbetaling (excl. btw). Invoegtoepassing bij een geschikt Microsoft 365 Business-abonnement</a>",
         "sources": [
           "https://www.microsoft.com/nl-nl/microsoft-365/copilot/business"
         ]
@@ -1575,8 +1575,8 @@
         "unit": 47,
         "tag": "dd",
         "kind": "tool card: feature/plan/limit",
-        "before": "Copilot Business: € 18,20 per gebruiker per maand bij jaarbetaling (excl. btw); bij aanschaf tot en met 31-12-2026 actieprijs € 15,60 voor het eerste jaar. Invoegtoepassing bij een geschikt Microsoft 365 Business-abonnement",
-        "after": "<a class=\"claim-source\" href=\"https://www.microsoft.com/nl-nl/microsoft-365/copilot/business\" rel=\"noopener\">Copilot Business: € 18,20 per gebruiker per maand bij jaarbetaling (excl. btw); bij aanschaf tot en met 31-12-2026 actieprijs € 15,60 voor het eerste jaar. Invoegtoepassing bij een geschikt Microsoft 365 Business-abonnement</a>",
+        "before": "Copilot Business: € 18,20 per gebruiker per maand bij jaarbetaling (excl. btw). Invoegtoepassing bij een geschikt Microsoft 365 Business-abonnement",
+        "after": "<a class=\"claim-source\" href=\"https://www.microsoft.com/nl-nl/microsoft-365/copilot/business\" rel=\"noopener\">Copilot Business: € 18,20 per gebruiker per maand bij jaarbetaling (excl. btw). Invoegtoepassing bij een geschikt Microsoft 365 Business-abonnement</a>",
         "sources": [
           "https://www.microsoft.com/nl-nl/microsoft-365/copilot/business"
         ]
@@ -3056,8 +3056,8 @@
         "unit": 11,
         "tag": "td",
         "kind": "summary table: provider fact",
-        "before": "Copilot Business: € 18,20 per gebruiker per maand bij jaarbetaling (excl. btw); bij aanschaf tot en met 31-12-2026 actieprijs € 15,60 voor het eerste jaar. Invoegtoepassing bij een geschikt Microsoft 365 Business-abonnement",
-        "after": "<a class=\"claim-source\" href=\"https://www.microsoft.com/nl-nl/microsoft-365/copilot/business\" rel=\"noopener\">Copilot Business: € 18,20 per gebruiker per maand bij jaarbetaling (excl. btw); bij aanschaf tot en met 31-12-2026 actieprijs € 15,60 voor het eerste jaar. Invoegtoepassing bij een geschikt Microsoft 365 Business-abonnement</a>",
+        "before": "Copilot Business: € 18,20 per gebruiker per maand bij jaarbetaling (excl. btw). Invoegtoepassing bij een geschikt Microsoft 365 Business-abonnement",
+        "after": "<a class=\"claim-source\" href=\"https://www.microsoft.com/nl-nl/microsoft-365/copilot/business\" rel=\"noopener\">Copilot Business: € 18,20 per gebruiker per maand bij jaarbetaling (excl. btw). Invoegtoepassing bij een geschikt Microsoft 365 Business-abonnement</a>",
         "sources": [
           "https://www.microsoft.com/nl-nl/microsoft-365/copilot/business"
         ]
@@ -3176,8 +3176,8 @@
         "unit": 36,
         "tag": "dd",
         "kind": "tool card: feature/plan/limit",
-        "before": "Copilot Business: € 18,20 per gebruiker per maand bij jaarbetaling (excl. btw); bij aanschaf tot en met 31-12-2026 actieprijs € 15,60 voor het eerste jaar. Invoegtoepassing bij een geschikt Microsoft 365 Business-abonnement",
-        "after": "<a class=\"claim-source\" href=\"https://www.microsoft.com/nl-nl/microsoft-365/copilot/business\" rel=\"noopener\">Copilot Business: € 18,20 per gebruiker per maand bij jaarbetaling (excl. btw); bij aanschaf tot en met 31-12-2026 actieprijs € 15,60 voor het eerste jaar. Invoegtoepassing bij een geschikt Microsoft 365 Business-abonnement</a>",
+        "before": "Copilot Business: € 18,20 per gebruiker per maand bij jaarbetaling (excl. btw). Invoegtoepassing bij een geschikt Microsoft 365 Business-abonnement",
+        "after": "<a class=\"claim-source\" href=\"https://www.microsoft.com/nl-nl/microsoft-365/copilot/business\" rel=\"noopener\">Copilot Business: € 18,20 per gebruiker per maand bij jaarbetaling (excl. btw). Invoegtoepassing bij een geschikt Microsoft 365 Business-abonnement</a>",
         "sources": [
           "https://www.microsoft.com/nl-nl/microsoft-365/copilot/business"
         ]
@@ -3395,8 +3395,8 @@
         "unit": 8,
         "tag": "td",
         "kind": "comparison table: provider fact",
-        "before": "€ 18,20 per gebruiker per maand bij jaarbetaling (excl. btw); bij aanschaf tot en met 31-12-2026 actieprijs € 15,60 voor het eerste jaar. Alleen als invoegtoepassing bij een geschikt Microsoft 365 Business-abonnement.",
-        "after": "<a class=\"claim-source\" href=\"https://www.microsoft.com/nl-nl/microsoft-365/copilot/business\" rel=\"noopener\">€ 18,20 per gebruiker per maand bij jaarbetaling (excl. btw); bij aanschaf tot en met 31-12-2026 actieprijs € 15,60 voor het eerste jaar. Alleen als invoegtoepassing bij een geschikt Microsoft 365 Business-abonnement.</a>",
+        "before": "€ 18,20 per gebruiker per maand bij jaarbetaling (excl. btw). Alleen als invoegtoepassing bij een geschikt Microsoft 365 Business-abonnement.",
+        "after": "<a class=\"claim-source\" href=\"https://www.microsoft.com/nl-nl/microsoft-365/copilot/business\" rel=\"noopener\">€ 18,20 per gebruiker per maand bij jaarbetaling (excl. btw). Alleen als invoegtoepassing bij een geschikt Microsoft 365 Business-abonnement.</a>",
         "sources": [
           "https://www.microsoft.com/nl-nl/microsoft-365/copilot/business"
         ]
@@ -3508,8 +3508,8 @@
         "unit": 25,
         "tag": "p",
         "kind": "reviewed body/FAQ claim",
-        "before": "Copilot Business kost € 18,20 per gebruiker per maand bij jaarbetaling, exclusief btw. Bij aanschaf tot en met 31 december 2026 geldt volgens Microsoft een actieprijs van € 15,60 voor het eerste jaar.",
-        "after": "<a class=\"claim-source\" href=\"https://www.microsoft.com/nl-nl/microsoft-365/copilot/business\" rel=\"noopener\">Copilot Business kost € 18,20 per gebruiker per maand bij jaarbetaling, exclusief btw. Bij aanschaf tot en met 31 december 2026 geldt volgens Microsoft een actieprijs van € 15,60 voor het eerste jaar.</a>",
+        "before": "Copilot Business kost € 18,20 per gebruiker per maand bij jaarbetaling, exclusief btw.",
+        "after": "<a class=\"claim-source\" href=\"https://www.microsoft.com/nl-nl/microsoft-365/copilot/business\" rel=\"noopener\">Copilot Business kost € 18,20 per gebruiker per maand bij jaarbetaling, exclusief btw.</a>",
         "sources": [
           "https://www.microsoft.com/nl-nl/microsoft-365/copilot/business"
         ]

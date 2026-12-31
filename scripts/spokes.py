@@ -444,7 +444,7 @@ vs('/vergelijken/chatgpt-vs-copilot/','ChatGPT vs Copilot: verschil, prijs en ke
  ['ChatGPT','Copilot Business'],
  [('Wat het is','Losse AI-assistent van OpenAI, op web, desktop en mobiel.','AI-assistent in de Microsoft 365-apps, voor bedrijven die daar al in werken.'),
   ('Gratis instap','Ja, ChatGPT Free (met beperkingen).','Copilot Chat is zonder extra kosten beschikbaar bij geschikte Microsoft 365-plannen.'),
-  ('Betaald','Plus: € 23 per maand (btw niet vermeld op de prijspagina).','€ 18,20 per gebruiker per maand bij jaarbetaling (excl. btw); bij aanschaf tot en met 31-12-2026 actieprijs € 15,60 voor het eerste jaar. Alleen als invoegtoepassing bij een geschikt Microsoft 365 Business-abonnement.'),
+  ('Betaald','Plus: € 23 per maand (btw niet vermeld op de prijspagina).','€ 18,20 per gebruiker per maand bij jaarbetaling (excl. btw). Alleen als invoegtoepassing bij een geschikt Microsoft 365 Business-abonnement.'),
   ('Word, Excel en PowerPoint','Extensies voor Excel, Word, PowerPoint en Google Sheets: beperkt in Free, ja in Plus.','Ingebouwd in Word, Excel en PowerPoint.'),
   ('Outlook en Teams','Niet gecontroleerd.','Ingebouwd: mails opstellen en threads samenvatten in Outlook, samenvattingen van vergaderingen in Teams.'),
   ('Training op je invoer','Opt-out beschikbaar (Free, Go, Plus en Pro).','Microsoft gebruikt prompts en antwoorden niet om de modellen te trainen.'),
@@ -464,7 +464,7 @@ vs('/vergelijken/chatgpt-vs-copilot/','ChatGPT vs Copilot: verschil, prijs en ke
 ''')],
  [('Wat is het verschil tussen ChatGPT en Copilot?','ChatGPT is een losse AI-assistent. Copilot Business zit in Word, Excel, PowerPoint, Outlook en Teams en werkt met je werkgegevens in Microsoft 365.'),
   ('Is Copilot gratis?','Copilot Chat is volgens Microsoft zonder extra kosten beschikbaar bij geschikte Microsoft 365-plannen. Copilot in de apps zelf is een betaalde invoegtoepassing: Copilot Business.'),
-  ('Wat kost Copilot Business?','Copilot Business kost € 18,20 per gebruiker per maand bij jaarbetaling, exclusief btw. Bij aanschaf tot en met 31 december 2026 geldt volgens Microsoft een actieprijs van € 15,60 voor het eerste jaar.'),
+  ('Wat kost Copilot Business?','Copilot Business kost € 18,20 per gebruiker per maand bij jaarbetaling, exclusief btw.'),
   ('Wordt mijn invoer gebruikt om de AI te trainen?','Bij ChatGPT kun je dat uitzetten. Bij Copilot Business worden prompts en antwoorden volgens Microsoft niet gebruikt voor training.')],
  [CHATGPT_SRC,('Microsoft: Copilot voor kleine bedrijven','https://www.microsoft.com/nl-nl/microsoft-365/copilot/business'),AP_HULP])
 
@@ -715,7 +715,7 @@ gids('/gids/ai-beleid-opstellen/','AI-beleid opstellen, met voorbeeld | AI Tool 
 PRIJZEN=[('chatgpt','ChatGPT'),('claude','Claude'),('lechat','Le Chat'),('copilot','Copilot Business'),('gemini','Gemini in Google Workspace'),('deepl','DeepL')]
 prijsrows=''.join(f'''          <tr><th scope="row">{LG(i)}{E(n)}</th><td>{JN(T[i]['gratis'])}</td><td>{E(T[i]['prijs'])}</td><td>{', '.join(X(u,E(b)) for b,u in T[i]['bronnen'])}</td></tr>
 ''' for i,n in PRIJZEN)
-gids('/gids/wat-kosten-ai-abonnementen/','Wat kost ChatGPT Plus? AI-abonnementen 2026 | AI Tool Match',
+gids('/gids/wat-kosten-ai-abonnementen/','Wat kost ChatGPT Plus? AI-abonnementen 2027 | AI Tool Match',
  'ChatGPT Plus kost € 23 per maand (btw niet vermeld), Claude Pro € 18 excl. btw. Ook Copilot en Gemini, privé en zakelijk, met bron en datum per prijs.',
  'Wat kosten AI-abonnementen','Wat kosten ChatGPT, Copilot en andere AI-tools?',
  'De prijzen van de bekende AI-assistenten op een rij, zoals de aanbieders ze vermelden. Met waar je op moet letten: valuta, btw, jaarbetaling en prijs per gebruiker.',
@@ -737,14 +737,14 @@ gids('/gids/wat-kosten-ai-abonnementen/','Wat kost ChatGPT Plus? AI-abonnementen
         <li><strong>Kijk naar de Nederlandse prijs.</strong> Sommige aanbieders tonen hun prijs in een andere munt, afhankelijk van waar je de pagina bekijkt. Wat je betaalt, zie je op de betaalpagina voordat je afrekent.</li>
         <li><strong>Met of zonder btw.</strong> Microsoft noemt de prijs van Copilot exclusief btw, DeepL de prijs van Individual inclusief btw. Anthropic noemt de prijs van Claude exclusief btw; OpenAI vermeldt bij ChatGPT niets over btw. Vergelijk dus niet zomaar.</li>
         <li><strong>Jaarbetaling.</strong> "Per maand bij jaarbetaling" betekent dat je een jaar vooruit betaalt. Zonder jaarcontract is de prijs vaak hoger, zoals bij Google Workspace Business Starter: € 8,10 per gebruiker per maand, met een contract van 1 jaar € 6,80.</li>
-        <li><strong>Actieprijzen.</strong> Copilot Business heeft tot en met 31 december 2026 een actieprijs voor het eerste jaar. Daarna betaal je de normale prijs.</li>
+        <li><strong>Actieprijzen.</strong> Aanbieders geven soms korting op het eerste jaar. Kijk wat je daarna betaalt, want dat is de normale prijs.</li>
         <li><strong>Per gebruiker.</strong> Met vijf mensen betaal je vijf keer. Kijk of iedereen echt een eigen abonnement nodig heeft.</li>
       </ul>
       <p>Welke assistent het beste past, lees je bij {L('/ai-assistenten/','welke assistent bij je past')}.</p>
 ''',
  [('Wat kost ChatGPT per maand?','Het betaalde abonnement voor één persoon heet ChatGPT Plus en kost € 23 per maand; of daar btw bij zit, staat niet op de prijspagina. Plus betaal je per maand: jaarabonnementen noemt OpenAI alleen voor Business en Enterprise. Er is ook een gratis versie met beperkingen.'),
   ('Wat kost Claude per maand?','Claude Pro kost € 18 per maand bij maandelijks betalen, of € 15 per maand bij jaarbetaling (€ 180 vooraf). Anthropic noemt de prijzen exclusief btw.'),
-  ('Wat kost Copilot per maand?','Copilot Business kost € 18,20 per gebruiker per maand bij jaarbetaling, exclusief btw. Bij aanschaf tot en met 31 december 2026 geldt een actieprijs van € 15,60 voor het eerste jaar.'),
+  ('Wat kost Copilot per maand?','Copilot Business kost € 18,20 per gebruiker per maand bij jaarbetaling, exclusief btw.'),
   ('Wat is het verschil tussen ChatGPT Plus en Business?','Plus is een persoonlijk abonnement. Business is voor teams, met beheer en zakelijke afspraken. De prijs van Business konden we op de prijspagina niet aflezen.')],
  [tuple(b) for i,_ in PRIJZEN for b in T[i]['bronnen']])
 
