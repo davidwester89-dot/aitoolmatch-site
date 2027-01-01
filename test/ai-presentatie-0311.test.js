@@ -43,10 +43,10 @@ test('ai-presentatie: bronnen alleen naam + link, zonder datum', () => {
 
 test('L7: /ai-presentatie-maken/ datePublished 3-11, dateModified 17-11 (Gemini-partnerlink); ontwerp-hub 17-11 (Pitch-CTA neutraal)', () => {
   const sm = readFileSync('sitemap.xml', 'utf8');
-  assert.ok(sm.includes(`<loc>https://aitoolmatch.nl/ai-presentatie-maken/</loc><lastmod>2026-12-06</lastmod>`)); // auteursnamen 6-12
+  assert.ok(sm.includes(`<loc>https://aitoolmatch.nl/ai-presentatie-maken/</loc><lastmod>2027-01-01</lastmod>`)); // taalronde 1-1-2027
   assert.ok(sm.includes(`<loc>https://aitoolmatch.nl/ai-afbeeldingen-en-ontwerp/</loc><lastmod>2026-12-06</lastmod>`), 'hub 16-11'); // auteursnamen 6-12
-  assert.match(H, /"datePublished": "2026-11-03",\s*"dateModified": "2026-12-06"/); // auteursnamen 6-12
-  assert.match(H, /bijgewerkt op <time datetime="2026-12-06">6 december 2026<\/time>/);
+  assert.match(H, /"datePublished": "2026-11-03",\s*"dateModified": "2027-01-01"/); // taalronde 1-1-2027
+  assert.match(H, /bijgewerkt op <time datetime="2027-01-01">1 januari 2027<\/time>/);
   const a = readFileSync('ai-afbeeldingen-en-ontwerp/index.html', 'utf8');
   assert.match(a, /"dateModified": "2026-12-06"/); // auteursnamen 6-12
   assert.match(a, /bijgewerkt op 6 december 2026/); // auteursnamen 6-12

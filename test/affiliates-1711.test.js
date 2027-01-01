@@ -169,7 +169,7 @@ test('L7 17-11: alleen pagina\'s met bodywijziging; hubs niet gelift; lastmod ni
     ['social-media-inplannen/index.html', /"dateModified": "2026-12-16"/, /bijgewerkt op 16 december 2026/], // inlink Metricool-gids 16-12; euroteken 3-12, AEO-lead 6-12
     ['ai-assistenten/index.html', /"dateModified": "2027-01-01"/, /bijgewerkt op 1 januari 2027/] /* partnerblog Gemini 15-12 */ /* auteursnamen 6-12 */, // euroteken 3-12, aitoolmatch-sectie 4-12
     ['ai-mail-en-offertes/index.html', /"dateModified": "2027-01-01"/, /bijgewerkt op 1 januari 2027/] /* AITM-prijs 22-12 */ /* taalronde 14-12 */ /* auteursnamen 6-12 */, // euroteken 3-12, aitoolmatch-sectie 4-12
-    ['ai-presentatie-maken/index.html', /"datePublished": "2026-11-03",\s*"dateModified": "2026-12-06"/, /bijgewerkt op <time datetime="2026-12-06">6 december 2026<\/time>/] /* auteursnamen 6-12 */, // 2-12: partnerzin kort
+    ['ai-presentatie-maken/index.html', /"datePublished": "2026-11-03",\s*"dateModified": "2027-01-01"/, /bijgewerkt op <time datetime="2027-01-01">1 januari 2027<\/time>/] /* taalronde 1-1-2027 */, // 2-12: partnerzin kort
     ['keuzehulp/index.html', new RegExp(`"dateModified": "${revisieDatum('/keuzehulp/', '2026-11-18')}"`), new RegExp(`bijgewerkt op ${revisieDatumZichtbaar('/keuzehulp/', '2026-11-18')}`)],
     ['privacy/index.html', /"dateModified": "2026-12-25"/, /ijgewerkt op 25 december 2026/] /* bezoekteller 25-12 */,
   ];
