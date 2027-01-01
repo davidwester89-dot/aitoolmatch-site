@@ -525,7 +525,7 @@ _sm=open('sitemap.xml').read()
 open('sitemap.xml','w').write(re.sub(r'(<loc>'+re.escape(D+'/')+r'</loc><lastmod>)[^<]+', lambda m: m[1]+HOME_UPD, _sm))
 # Jaarwissel 1-1-2027: Copilot-actieprijs voorbij, titel abonnementengids 2027. L7. Home leest tools.js mee (client-side data).
 JAAR27_UPD='2027-01-01'
-JAAR27_PAD=('/','/ai-assistenten/','/ai-data-analyse/','/ai-mail-en-offertes/','/keuzehulp/','/gids/wat-kosten-ai-abonnementen/','/vergelijken/chatgpt-vs-copilot/')
+JAAR27_PAD=('/','/ai-assistenten/','/ai-data-analyse/','/ai-presentatie-maken/','/ai-mail-en-offertes/','/keuzehulp/','/gids/wat-kosten-ai-abonnementen/','/vergelijken/chatgpt-vs-copilot/')
 for _u in JAAR27_PAD:
     _f=(_u.strip('/')+'/index.html').lstrip('/'); _h=open(_f,encoding='utf-8').read()
     open(_f,'w',encoding='utf-8').write(nuchter_html(_h, vloer=JAAR27_UPD))

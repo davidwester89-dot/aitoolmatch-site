@@ -130,4 +130,4 @@ for (const p of ['/', '/vergelijken/zapier-vs-make-vs-n8n/']) LATERE_REVISIE[p] 
 // Naamruil 25-12: html van vóór de ruil (uit git) vergelijken onder de nieuwe naam en het nieuwe domein.
 export const ruilMerk = (s) => s.replaceAll('Tool<b>Match</b>', 'AI Tool <b>Match</b>').replaceAll('ToolMatch', 'AI Tool Match').replaceAll('toolmatch.nl', 'aitoolmatch.nl');
 for (const p of ['/keuzehulp/', '/ai-tekst-schrijven/', '/ai-vertalen/']) LATERE_REVISIE[p] = '2026-12-31'; // taalronde 31-12
-for (const p of ['/', '/ai-assistenten/', '/ai-data-analyse/', '/ai-mail-en-offertes/', '/keuzehulp/', '/gids/wat-kosten-ai-abonnementen/', '/vergelijken/chatgpt-vs-copilot/']) LATERE_REVISIE[p] = '2027-01-01'; // jaarwissel 1-1-2027: Copilot-actieprijs voorbij, titel 2027
+for (const p of ['/', '/ai-assistenten/', '/ai-data-analyse/', '/ai-presentatie-maken/', '/ai-mail-en-offertes/', '/keuzehulp/', '/gids/wat-kosten-ai-abonnementen/', '/vergelijken/chatgpt-vs-copilot/']) LATERE_REVISIE[p] = '2027-01-01'; // jaarwissel 1-1-2027: Copilot-actieprijs voorbij, titel 2027
