@@ -37,6 +37,8 @@ jobs:
         run: node scripts/topknop.mjs _site
       - name: Merklogo's in CTA-knoppen
         run: node scripts/merklogos.mjs _site
+      - name: Daisycon-knoppen tijdelijk rechtstreeks (tot medium 440699 is goedgekeurd)
+        run: node scripts/daisycon-keuring.mjs _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
